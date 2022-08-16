@@ -191765,7 +191765,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1064.606, y: 0}
+  m_SizeDelta: {x: 1355.9054, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &8249
 RectTransform:
@@ -196194,7 +196194,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 883.5, y: -50}
+  m_AnchoredPosition: {x: 883.50006, y: -50}
   m_SizeDelta: {x: 173, y: 33}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &8461
@@ -203896,7 +203896,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 680.5, y: -50}
+  m_AnchoredPosition: {x: 680.50006, y: -50}
   m_SizeDelta: {x: 173, y: 33}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &8826
@@ -237719,7 +237719,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   VideoPlayer: {fileID: 9985}
-  SoundEffect: {fileID: 0}
   PressAnyToContinue: {fileID: 132}
   VideoClips:
   - Video: {fileID: 32900000, guid: 6f869928d4dd3b747b0679db5689bfab, type: 3}
@@ -244722,8 +244721,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
         m_MethodName: OrderByButton
         m_Mode: 3
         m_Arguments:
@@ -251893,9 +251892,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: ServerFilterButton
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
+        m_MethodName: ServerCategoryButton
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -288770,8 +288769,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
         m_MethodName: OrderByButton
         m_Mode: 3
         m_Arguments:
@@ -292689,9 +292688,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: QuitGameButton
+      - m_Target: {fileID: 10211}
+        m_TargetAssemblyTypeName: ZeroGravity.CanvasManager, Assembly-CSharp
+        m_MethodName: QuitButton
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -293775,9 +293774,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 121}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 10211}
+        m_TargetAssemblyTypeName: ZeroGravity.CanvasManager, Assembly-CSharp
+        m_MethodName: PlayMP
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -293785,7 +293784,7 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 0
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &12065
 MonoBehaviour:
@@ -295621,7 +295620,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2136}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4db27b8097cb228498aa39fb829b5db6, type: 3}
   m_Name: 
@@ -295642,9 +295641,9 @@ MonoBehaviour:
   - EventID: 85412153
     EventString: Ambience
     Source: {fileID: 0}
-    PlayOnAwake: 1
+    PlayOnAwake: 0
     UseStringInsteadOfId: 0
-    IsPlaying: 0
+    IsPlaying: 1
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
@@ -297538,8 +297537,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
         m_MethodName: OrderByButton
         m_Mode: 3
         m_Arguments:
@@ -303192,8 +303191,8 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
         m_MethodName: SearchServersInput
         m_Mode: 1
         m_Arguments:
@@ -312746,8 +312745,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
         m_MethodName: OrderByButton
         m_Mode: 3
         m_Arguments:
@@ -318469,9 +318468,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: ServerFilterButton
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
+        m_MethodName: ServerCategoryButton
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -318910,8 +318909,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
         m_MethodName: OrderByButton
         m_Mode: 3
         m_Arguments:
@@ -320901,9 +320900,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: ServerFilterButton
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
+        m_MethodName: ServerCategoryButton
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -336783,13 +336782,14 @@ MonoBehaviour:
     BUILD'
   ExperimentalGameObject: {fileID: 1314}
   AllowLoadingOldSaveGames: 1
-  CurrentServerFilter: 0
+  CurrentServerFilter: 1
   CharacterInputField: {fileID: 10974}
   CreateCharacterPanel: {fileID: 2142}
   CurrentGenderText: {fileID: 12847}
   PasswordEnterPanel: {fileID: 2453}
   PasswordInputField: {fileID: 11261}
-  sampleServerButton: {fileID: 276}
+  sampleServerButton: {fileID: 1362091246388636, guid: 31b7b4bcf01e0b04785e70f1ce6fc730,
+    type: 3}
   ServerListContentPanel: {fileID: 7319}
   ServerSearchInputField: {fileID: 12369}
   ServerListScrollBar: {fileID: 13044}
@@ -336829,7 +336829,7 @@ MonoBehaviour:
   LogInResponseReceived: 0
   EnvironmentReady: 0
   UpdateServers: 0
-  QuestCollection: {fileID: 0}
+  QuestCollection: {fileID: 11400000, guid: 6cd5ada21577e8d4596ff660bb01d53a, type: 2}
   LastLoadingTipsChangeTime: 0
   OffSpeedHelper: 1
   MainMenuRoot: {fileID: 2326}
