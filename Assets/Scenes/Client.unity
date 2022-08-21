@@ -75299,7 +75299,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.0033241082, g: 0.0036909175, b: 0.0044616917, a: 1}
+  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!108 &4197
 Light:
@@ -193012,7 +193012,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 280, y: 450}
+  m_AnchoredPosition: {x: 279.99997, y: 450}
   m_SizeDelta: {x: 560, y: 430}
   m_Pivot: {x: 1, y: 1}
 --- !u!224 &8308
@@ -196194,7 +196194,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 883.50006, y: -50}
+  m_AnchoredPosition: {x: 883.5, y: -50}
   m_SizeDelta: {x: 173, y: 33}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &8461
@@ -230689,7 +230689,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 
+  m_Text: CURRENT NAME
 --- !u!114 &10059
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236206,8 +236206,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
         m_MethodName: SwitchCurrentGender
         m_Mode: 1
         m_Arguments:
@@ -243452,7 +243452,7 @@ MonoBehaviour:
     ModeOverride: 0
     LensShift: {x: 0, y: 0}
     GateFit: 2
-    m_SensorSize: {x: 1.0419512, y: 1}
+    m_SensorSize: {x: 1.1436464, y: 1}
   m_Transitions:
     m_BlendHint: 0
     m_InheritPosition: 0
@@ -251793,8 +251793,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
         m_MethodName: SwitchCurrentGender
         m_Mode: 1
         m_Arguments:
@@ -259665,7 +259665,7 @@ MonoBehaviour:
   m_CaretColor: {r: 1, g: 0.5403651, b: 0.24264705, a: 1}
   m_CustomCaretColor: 1
   m_SelectionColor: {r: 1, g: 0.5403651, b: 0.24264705, a: 0.13333334}
-  m_Text: 
+  m_Text: CURRENT NAME
   m_CaretBlinkRate: 0.87
   m_CaretWidth: 1
   m_ReadOnly: 0
@@ -297320,8 +297320,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
         m_MethodName: StopInviteCoroutine
         m_Mode: 1
         m_Arguments:
@@ -302818,8 +302818,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
         m_MethodName: CreateCharacterButton
         m_Mode: 1
         m_Arguments:
@@ -306629,8 +306629,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4294967295, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-        m_TargetAssemblyTypeName: 
+      - m_Target: {fileID: 1000187534}
+        m_TargetAssemblyTypeName: ZeroGravity.Client, Assembly-CSharp
         m_MethodName: CreateCharacterExit
         m_Mode: 1
         m_Arguments:
@@ -333395,7 +333395,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3384}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
   m_Name: 
