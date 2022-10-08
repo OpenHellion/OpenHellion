@@ -64429,7 +64429,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1018}
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.38517985, y: -1.1530771, z: 3.0639763}
+  m_LocalPosition: {x: 0.4, y: -1.15, z: 3.0639763}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -100127,7 +100127,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2.74
+      scalar: 1
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -100229,7 +100229,7 @@ ParticleSystem:
     randomizeRotationDirection: 0
     maxNumParticles: 1000
     customEmitterVelocity: {x: 0, y: 0, z: 0}
-    size3D: 0
+    size3D: 1
     rotation3D: 0
     gravityModifier:
       serializedVersion: 2
@@ -243263,7 +243263,7 @@ MonoBehaviour:
     ModeOverride: 0
     LensShift: {x: 0, y: 0}
     GateFit: 2
-    m_SensorSize: {x: 1.1436464, y: 1}
+    m_SensorSize: {x: 1.0419512, y: 1}
   m_Transitions:
     m_BlendHint: 0
     m_InheritPosition: 0
