@@ -2087,7 +2087,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!1 &122
 GameObject:
@@ -180027,7 +180027,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 478.14673, y: 40}
+  m_SizeDelta: {x: 473.0545, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &9545
 RectTransform:
@@ -204387,7 +204387,7 @@ MonoBehaviour:
     ModeOverride: 0
     LensShift: {x: 0, y: 0}
     GateFit: 2
-    m_SensorSize: {x: 1.5244526, y: 1}
+    m_SensorSize: {x: 1, y: 1}
   m_Transitions:
     m_BlendHint: 0
     m_InheritPosition: 0
@@ -206326,7 +206326,7 @@ MonoBehaviour:
   FogTransitionSize: 5
   MaxLightDistance: 128
   AboveFogPercent: 0.1
-  Offset: {x: 5739.849, y: 5204.4243, z: 0}
+  Offset: {x: 5739.849, y: 5203.94, z: 0}
 --- !u!114 &10520
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212161,10 +212161,10 @@ MonoBehaviour:
   MapToLDR: 0
   RemoveColorBanding: 1
   MatrixVP:
-    e00: -1.4881257
-    e01: -1.299416e-10
-    e02: 0.019509876
-    e03: 0.25447688
+    e00: -1.8021171
+    e01: -1.57359e-10
+    e02: 0.023626419
+    e03: 0.30817094
     e10: -0.001326063
     e11: -2.7456145
     e12: -0.101146124
@@ -212178,10 +212178,10 @@ MonoBehaviour:
     e32: -0.99923646
     e33: 0.48024938
   LastMatrixVP:
-    e00: -1.4881257
-    e01: -1.299416e-10
-    e02: 0.019509876
-    e03: 0.25447688
+    e00: -1.8021171
+    e01: -1.57359e-10
+    e02: 0.023626419
+    e03: 0.30817094
     e10: 0.001326063
     e11: 2.7456145
     e12: 0.101146124
@@ -298438,12 +298438,13 @@ GameObject:
   - component: {fileID: 1611738944}
   - component: {fileID: 1611738943}
   - component: {fileID: 1611738942}
+  - component: {fileID: 1611738961}
   m_Layer: 0
   m_Name: SoundManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!114 &1611738942
 MonoBehaviour:
@@ -298611,7 +298612,7 @@ MonoBehaviour:
   data:
     idInternal: 0
     valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d45794c1c287aee4ab9ac029bc8ce55e,
+    WwiseObjectReference: {fileID: 11400000, guid: 61f0188a8f26cb547ba5174d54ca186c,
       type: 2}
   decodeBank: 0
   loadAsynchronous: 0
@@ -298636,7 +298637,7 @@ MonoBehaviour:
   data:
     idInternal: 0
     valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: 61f0188a8f26cb547ba5174d54ca186c,
+    WwiseObjectReference: {fileID: 11400000, guid: d45794c1c287aee4ab9ac029bc8ce55e,
       type: 2}
   decodeBank: 0
   loadAsynchronous: 0
@@ -298676,7 +298677,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1611738941}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1a1e30def9bd9b4a9bac72da692b785, type: 3}
   m_Name: 
@@ -298783,6 +298784,31 @@ MonoBehaviour:
   spatialAudioPoolSize: 0
   maxSoundPropagationDepth: 0
   engineLogging: 0
+--- !u!114 &1611738961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1611738941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1a1e30def9bd9b4a9bac72da692b785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  triggerList: f7e1664c
+  useOtherObject: 0
+  data:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 31858aad0424ebf46ba391839e25aa22,
+      type: 2}
+  decodeBank: 0
+  loadAsynchronous: 0
+  saveDecodedBank: 0
+  unloadTriggerList: 958ca0ea
+  bankNameInternal: 
+  valueGuidInternal: 
 --- !u!1 &1647318640
 GameObject:
   m_ObjectHideFlags: 0
@@ -298891,8 +298917,8 @@ MonoBehaviour:
   volumeTrigger: {fileID: 3820}
   volumeLayer:
     serializedVersion: 2
-    m_Bits: 0
-  stopNaNPropagation: 1
+    m_Bits: 8192
+  stopNaNPropagation: 0
   finalBlitToCameraTarget: 0
   antialiasingMode: 0
   temporalAntialiasing:
@@ -298966,7 +298992,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c402f5bbaa3b2a84a8725fdc5ae3e2b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CubemapCamera: {fileID: 0}
+  CubemapCamera: {fileID: 1834117621}
   CubemapProbes: []
   DockingPorts: []
   DockingPortSettings:
