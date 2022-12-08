@@ -52851,7 +52851,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.0022830195, g: 0.0018491144, b: 0.0021902611, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!108 &2929
 Light:
@@ -195588,8 +195588,14 @@ PrefabInstance:
     - target: {fileID: 2575458387463272553, guid: 4e6c8db309bf72447aaebc4fe05c1a92,
         type: 3}
       propertyPath: m_fontSize
-      value: 16.25
+      value: 15.85
       objectReference: {fileID: 0}
+    - target: {fileID: 2575458387912925883, guid: 4e6c8db309bf72447aaebc4fe05c1a92,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 6076141442056808892, guid: ea57034a79a8a1d41bc1d76cc6caa8f7,
+        type: 2}
     - target: {fileID: 2575458387912926699, guid: 4e6c8db309bf72447aaebc4fe05c1a92,
         type: 3}
       propertyPath: _InSceneID
@@ -195685,6 +195691,12 @@ PrefabInstance:
       propertyPath: NameTagText
       value: AIRLOCK PORT A
       objectReference: {fileID: 0}
+    - target: {fileID: 2494877623696229846, guid: 694faaa51705ff1438ffd74e27b353da,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 6076141442056808892, guid: ea57034a79a8a1d41bc1d76cc6caa8f7,
+        type: 2}
     - target: {fileID: 3148925824284795575, guid: 694faaa51705ff1438ffd74e27b353da,
         type: 3}
       propertyPath: m_RootOrder
@@ -195760,6 +195772,16 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 2016}
     m_Modifications:
+    - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da,
+        type: 3}
+      propertyPath: m_text
+      value: DOCKING PORT A
+      objectReference: {fileID: 0}
+    - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da,
+        type: 3}
+      propertyPath: m_fontSize
+      value: 10.85
+      objectReference: {fileID: 0}
     - target: {fileID: 2494877623696228998, guid: 694faaa51705ff1438ffd74e27b353da,
         type: 3}
       propertyPath: _InSceneID
@@ -195844,7 +195866,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh33234
+  m_Name: pb_Mesh86164
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -230097,7 +230119,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh33008
+  m_Name: pb_Mesh85938
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -230262,6 +230284,12 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 2016}
     m_Modifications:
+    - target: {fileID: 2575458387912925883, guid: 4e6c8db309bf72447aaebc4fe05c1a92,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 6076141442056808892, guid: ea57034a79a8a1d41bc1d76cc6caa8f7,
+        type: 2}
     - target: {fileID: 2575458387912926699, guid: 4e6c8db309bf72447aaebc4fe05c1a92,
         type: 3}
       propertyPath: _InSceneID
