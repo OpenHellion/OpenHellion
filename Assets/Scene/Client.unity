@@ -9112,7 +9112,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3567}
   - component: {fileID: 4199}
-  - component: {fileID: 10519}
   m_Layer: 0
   m_Name: Point Light
   m_TagString: Untagged
@@ -12493,9 +12492,6 @@ GameObject:
   - component: {fileID: 3931}
   - component: {fileID: 10708}
   - component: {fileID: 9986}
-  - component: {fileID: 10707}
-  - component: {fileID: 10706}
-  - component: {fileID: 10705}
   - component: {fileID: 1257539578}
   - component: {fileID: 1257539577}
   - component: {fileID: 1257539576}
@@ -73981,7 +73977,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.0022830195, g: 0.0018491144, b: 0.0021902611, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!108 &4197
 Light:
@@ -147973,7 +147969,7 @@ RectTransform:
   m_GameObject: {fileID: 1246}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7697}
@@ -154118,7 +154114,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 280.0001, y: 450}
+  m_AnchoredPosition: {x: 280.00012, y: 450}
   m_SizeDelta: {x: 560, y: 430}
   m_Pivot: {x: 1, y: 1}
 --- !u!224 &8308
@@ -158011,7 +158007,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000015258789}
+  m_AnchoredPosition: {x: 0, y: -0.000030517578}
   m_SizeDelta: {x: 350, y: 350}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!224 &8495
@@ -185560,7 +185556,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000015258789}
+  m_AnchoredPosition: {x: 0, y: -0.000030517578}
   m_SizeDelta: {x: 350, y: 350}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!224 &9810
@@ -206260,73 +206256,6 @@ MonoBehaviour:
   UseLightProbes: 1
   DrawNormalAndGloss: 1
   HighQualityBlending: 0
---- !u!114 &10519
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 520}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d21885f395c206842a77de9f495ab9d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  NoiseTexture3D: {fileID: 0}
-  NoiseScale: {x: 0.5, y: 0.5, z: 0.5}
-  NoiseVelocity: {x: 0, y: -0.1, z: 0}
-  LightFalloff: {fileID: 0}
-  NearPlane: 0
-  NoiseEnabled: 1
-  CustomMieScatter: 0
-  CustomExtinction: 0
-  CustomExtinctionEffect: 0
-  CustomDensity: 0
-  CustomSampleCount: 0
-  CustomColor: 0
-  CustomNoiseEnabled: 1
-  CustomNoiseTexture: 0
-  CustomNoiseScale: 0
-  CustomNoiseVelocity: 1
-  CustomNoiseContrast: 1
-  CustomFogHeightEnabled: 0
-  CustomFogHeight: 0
-  CustomFogTransitionSize: 0
-  CustomAboveFogPercent: 0
-  CustomSunSize: 0
-  CustomSunBleed: 0
-  ShadowCasting: 1
-  CustomStrength: 0
-  CustomIntensity: 1
-  CustomTintMode: 0
-  CustomTintColor: 0
-  CustomTintColor2: 0
-  CustomTintGradient: 0
-  CustomTintIntensity: 0
-  CustomMaxLightDistance: 0
-  NoiseContrast: 0.62
-  TintMode: 0
-  TintColor: {r: 1, g: 0, b: 0, a: 1}
-  TintColor2: {r: 0, g: 0, b: 1, a: 1}
-  TintIntensity: 0.2
-  TintGradient: 0.2
-  Intensity: 1
-  Strength: 1
-  Color: {r: 1, g: 1, b: 1, a: 1}
-  MieScattering: 0.05
-  SunSize: 0
-  SunBleed: 1
-  Extinction: 0.01
-  Density: 0.432
-  ExtraDensity: 0
-  SampleCount: 4
-  Shadows: 1
-  FogHeightEnabled: 0
-  FogHeight: 5
-  FogTransitionSize: 5
-  MaxLightDistance: 128
-  AboveFogPercent: 0.1
-  Offset: {x: 5739.849, y: 5203.94, z: 0}
 --- !u!114 &10520
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212069,199 +211998,6 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: WARP DISTANCE
---- !u!114 &10705
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 711}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f279f2f0974df44c98c220c59171590, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  RenderOrder: 1
---- !u!114 &10706
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 711}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40b43d267f02890468c2e1f09109914f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  RenderOrder: 0
---- !u!114 &10707
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 711}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a8bb15d12c690e149bc3820ed5cffb45, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  callBackImageEffect: {fileID: 10706}
-  callBackImageEffectOpaque: {fileID: 10705}
-  TemporalSampling: 1
-  DitherSpeed: 0.6256256
-  LuminanceFeedback: 0.8
-  MaxFeedback: 0.9
-  NoiseContrast: 1
-  NoiseTexture3D: {fileID: 11700000, guid: 4917932c8a2b438438ed6efd0011b130, type: 2}
-  resolution: 1
-  SampleCount: 4
-  DirectionalSampleCount: 8
-  MaxDirectionalRayDistance: 128
-  MaxLightDistance: 128
-  Density: 1
-  AmbientLightingStrength: 0.5
-  MieScattering: 0.4
-  SunSize: 0
-  SunBleed: 1
-  Extinction: 0.05
-  ExtinctionEffect: 0
-  FogHeightEnabled: 0
-  FogHeight: 5
-  FogTransitionSize: 5
-  AboveFogPercent: 0.1
-  Ambient: 0
-  AmbientSky: {r: 1, g: 1, b: 1, a: 1}
-  AmbientEquator: {r: 1, g: 1, b: 1, a: 1}
-  AmbientGround: {r: 1, g: 1, b: 1, a: 1}
-  AmbientIntensity: 1
-  TintMode: 0
-  TintColor: {r: 1, g: 0, b: 0, a: 1}
-  TintColor2: {r: 0, g: 0, b: 1, a: 1}
-  TintIntensity: 0.2
-  TintGradient: 0.2
-  CurrentTint: {x: 0.2, y: 0, z: 0}
-  CurrentTintEdge: {x: 0, y: 0, z: 0.2}
-  NoiseEnabled: 0
-  NoiseScale: {x: 0.1, y: 0.1, z: 0.1}
-  NoiseVelocity: {x: 0, y: -0.5, z: 0}
-  ParticleDensitySupport: 0
-  densityResolution: 3
-  densityDistance: 64
-  TransparencySupport: 0
-  transparencyDistance: 10
-  BlurTransparency: 1
-  blurCount: 1
-  BlurDepthFalloff: 5
-  DownsampledBlurDepthFalloff: 5
-  UpSampledblurCount: 0
-  DepthThreshold: 0.06
-  GaussianWeights: 0
-  MapToLDR: 0
-  RemoveColorBanding: 1
-  MatrixVP:
-    e00: -1.8021171
-    e01: -1.57359e-10
-    e02: 0.023626419
-    e03: 0.30817094
-    e10: -0.001326063
-    e11: -2.7456145
-    e12: -0.101146124
-    e13: -7.2123985
-    e20: 0.00000026236296
-    e21: -0.0000007373469
-    e22: 0.000020011868
-    e23: 0.09999239
-    e30: -0.013100358
-    e31: 0.036817346
-    e32: -0.99923646
-    e33: 0.48024938
-  LastMatrixVP:
-    e00: -1.8021171
-    e01: -1.57359e-10
-    e02: 0.023626419
-    e03: 0.30817094
-    e10: 0.001326063
-    e11: 2.7456145
-    e12: 0.101146124
-    e13: 7.2123985
-    e20: 0.00000026236296
-    e21: -0.0000007373469
-    e22: 0.000020011868
-    e23: 0.09999239
-    e30: -0.013100358
-    e31: 0.036817346
-    e32: -0.99923646
-    e33: 0.48024938
-  LastMatrixVPInv:
-    e00: 0
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 0
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 0
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 0
-  LastMatrixVP2:
-    e00: 0
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 0
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 0
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 0
-  LastMatrixVPInv2:
-    e00: 0
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 0
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 0
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 0
-  MatrixV:
-    e00: -0.9999144
-    e01: -8.731149e-11
-    e02: 0.013109246
-    e03: 0.17099032
-    e10: 0.00048264745
-    e11: 0.999322
-    e12: 0.03681418
-    e13: 2.6250985
-    e20: 0.013100358
-    e21: -0.036817346
-    e22: 0.99923646
-    e23: -0.48024938
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
 --- !u!114 &10708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216779,7 +216515,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PostProcessProfile: {fileID: 11400000, guid: 169cf6c2ca44c8048ad24eebee0930b0, type: 2}
   VolumetricLights:
-  - {fileID: 10519}
+  - {fileID: 0}
   FadeInCurve:
     serializedVersion: 2
     m_Curve:
@@ -228613,10 +228349,10 @@ MonoBehaviour:
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
+  m_FillMethod: 0
+  m_FillAmount: 0
   m_FillClockwise: 1
-  m_FillOrigin: 0
+  m_FillOrigin: 1
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
 --- !u!114 &11236
@@ -255182,7 +254918,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.62793696, g: 0.82923853, b: 0.9716981, a: 1}
+  m_Color: {r: 0.22352943, g: 0.29411766, b: 0.34901962, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -297761,7 +297497,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SpServerPath: D:\Dokumenter\Unity\Client\Hellion_Data\HELLION_SP
-  _loadSimpleScene: 1
   ExperimentalBuild: 1
   ExperimentalText: 'EXPERIMENTAL
 
