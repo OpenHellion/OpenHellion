@@ -4424,7 +4424,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &255
 GameObject:
   m_ObjectHideFlags: 0
@@ -5015,7 +5015,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &288
 GameObject:
   m_ObjectHideFlags: 0
@@ -28231,7 +28231,7 @@ GameObject:
   - component: {fileID: 11593}
   - component: {fileID: 11592}
   m_Layer: 5
-  m_Name: TrackignQuest
+  m_Name: TrackingQuest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -129763,7 +129763,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 438.23428, y: 40}
+  m_SizeDelta: {x: 440.98297, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &7146
 RectTransform:
@@ -133984,7 +133984,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 25, y: 0}
+  m_AnchoredPosition: {x: 25, y: 0.000015258789}
   m_SizeDelta: {x: 25, y: 25}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!224 &7347
@@ -142525,8 +142525,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 10, y: -36.19403}
-  m_SizeDelta: {x: 540, y: 26.19403}
+  m_AnchoredPosition: {x: 10, y: -33.716217}
+  m_SizeDelta: {x: 540, y: 23.716217}
   m_Pivot: {x: 0, y: 0}
 --- !u!224 &7756
 RectTransform:
@@ -148477,7 +148477,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: -30, y: 0}
-  m_SizeDelta: {x: 246.59999, y: 40}
+  m_SizeDelta: {x: 226.61626, y: 40}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!224 &8040
 RectTransform:
@@ -149010,8 +149010,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 270, y: -13.097015}
-  m_SizeDelta: {x: 540, y: 26.19403}
+  m_AnchoredPosition: {x: 270, y: -11.858108}
+  m_SizeDelta: {x: 540, y: 23.716215}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &8065
 RectTransform:
@@ -159054,7 +159054,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 96.19403}
+  m_SizeDelta: {x: 0, y: 93.71622}
   m_Pivot: {x: 0, y: 1}
 --- !u!224 &8545
 RectTransform:
@@ -166014,7 +166014,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 600, y: 80}
+  m_SizeDelta: {x: 600, y: 0}
   m_Pivot: {x: 0, y: 0}
 --- !u!224 &8874
 RectTransform:
@@ -168934,7 +168934,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: -29.999878, y: 0}
-  m_SizeDelta: {x: 246.59999, y: 40}
+  m_SizeDelta: {x: 226.61626, y: 40}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!224 &9014
 RectTransform:
@@ -175580,7 +175580,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 280, y: -66.19403}
+  m_AnchoredPosition: {x: 280, y: -63.716217}
   m_SizeDelta: {x: 540, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &9332
@@ -180023,7 +180023,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 473.0545, y: 40}
+  m_SizeDelta: {x: 473.64838, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &9545
 RectTransform:
@@ -216514,8 +216514,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PostProcessProfile: {fileID: 11400000, guid: 169cf6c2ca44c8048ad24eebee0930b0, type: 2}
-  VolumetricLights:
-  - {fileID: 0}
   FadeInCurve:
     serializedVersion: 2
     m_Curve:
@@ -238427,14 +238425,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Text: The empty sound of vaccum filled Detective Comi's ears with cold hatred against
     the millitary man. He found himself on the same spot he was 35 years ago.
-  Substring: 161.45149
+  Substring: 163
   WriteSpeed: 30
   Buffer: 2
   OnTypeFinished:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 10881}
-        m_TargetAssemblyTypeName: 
+        m_TargetAssemblyTypeName: ZeroGravity.UI.QuestCutScene, Assembly-CSharp
         m_MethodName: OnElementFinished
         m_Mode: 6
         m_Arguments:
