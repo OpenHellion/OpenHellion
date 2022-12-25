@@ -5,14 +5,15 @@ using UnityEngine;
 using UnityEngine.Events;
 using ZeroGravity.Network;
 using ZeroGravity.Objects;
+using ZeroGravity;
 using Discord;
 
-namespace ZeroGravity
+namespace OpenHellion.ProviderSystem
 {
 	/// <summary>
 	/// 	This class handles everything related to Discord. Acts as a bridge between the game and the API.
 	/// </summary>
-	public class DiscordController : MonoBehaviour
+	public class DiscordProvider : IProvider
 	{
 		private static Dictionary<long, string> planets = new Dictionary<long, string>
 		{
@@ -45,15 +46,13 @@ namespace ZeroGravity
 		private int _callbackCalls;
 		private Discord.Discord _discord;
 		private ActivityManager _activityManager;
+		private UserManager _userManager;
+
+		private User _joinUser;
 		private Activity _activity = new();
-		public User _joinUser;
 
-		[Tooltip("When player responds to an 'ask to join' request. ")]
-		public UnityEvent HasResponded;
-
-		private void OnEnable()
+		public bool Initialise()
 		{
-			Dbg.Log("Discord: Init");
 			_callbackCalls = 0;
 
 			// Init Discord API.
@@ -63,15 +62,15 @@ namespace ZeroGravity
 			}
 			catch (ResultException)
 			{
-				Dbg.Log("Discord API could not start.");
-				this.enabled = false;
-				return;
+				return false;
 			}
 
 			_discord.SetLogHook(Discord.LogLevel.Debug, (level, message) =>
 			{
 				Dbg.Log("Log[{0}] {1}", level, message);
 			});
+
+			_userManager = _discord.GetUserManager();
 
 			_activityManager = _discord.GetActivityManager();
 
@@ -85,10 +84,17 @@ namespace ZeroGravity
 			_activityManager.OnActivityInvite += InviteCallback;
 			_activityManager.OnActivityJoinRequest += JoinRequestCallback;
 
+			Dbg.Log("Discord API initialised.");
+
+			return true;
+		}
+
+		public void Enable()
+		{
 			UpdateStatus();
 		}
 
-		private void Update()
+		public void Update()
 		{
 			_discord.RunCallbacks();
 		}
@@ -134,11 +140,10 @@ namespace ZeroGravity
 			Dbg.Log("Discord: Responding yes to Ask to Join request");
 			_activityManager.SendRequestReply(_joinUser.Id, ActivityJoinRequestReply.Yes, res => {
 				if (res == Discord.Result.Ok)
-	  			{
-	  			  Console.WriteLine("Responded successfully");
-	  			}
+				{
+				Console.WriteLine("Responded successfully");
+				}
 			});
-			HasResponded.Invoke();
 		}
 
 		public void RequestRespondNo()
@@ -146,14 +151,13 @@ namespace ZeroGravity
 			Dbg.Log("Discord: Responding no to Ask to Join request");
 			_activityManager.SendRequestReply(_joinUser.Id, ActivityJoinRequestReply.No, res => {
 				if (res == Discord.Result.Ok)
-	  			{
-	  			  Console.WriteLine("Responded successfully");
-	  			}
+				{
+				Console.WriteLine("Responded successfully");
+				}
 			});
-			HasResponded.Invoke();
 		}
 
-		private void OnDisable()
+		public void Destroy()
 		{
 			Dbg.Log("Discord: Shutdown");
 
@@ -162,6 +166,11 @@ namespace ZeroGravity
 				_discord.Dispose();
 			}
 			catch (NullReferenceException) {}
+		}
+
+		public bool IsInitialised()
+		{
+			return true;
 		}
 
 		public void UpdateStatus()
@@ -233,15 +242,49 @@ namespace ZeroGravity
 					_activity.Party.Id = string.Empty;
 				}
 
-				if (_activityManager != null)
-				{
-					_activityManager.UpdateActivity(_activity, result => {});
-				}
+				_activityManager.UpdateActivity(_activity, result => {});
 			}
 			catch (Exception ex)
 			{
 				Dbg.Error(ex.Message, ex.StackTrace);
 			}
+		}
+
+		public bool GetAchievement(AchievementID id, out bool achieved)
+		{
+			achieved = false;
+			return false;
+		}
+
+		public void SetAchievement(AchievementID id)
+		{
+
+		}
+
+		public bool GetStat(ProviderStatID id, out int value)
+		{
+			value = 0;
+			return false;
+		}
+
+		public void SetStat(ProviderStatID id, int value)
+		{
+
+		}
+
+		public void ResetStat(ProviderStatID id)
+		{
+
+		}
+
+		public void ChangeStatBy<T>(ProviderStatID id, T value)
+		{
+			throw new NotImplementedException();
+		}
+
+		public string GetUsername()
+		{
+			return _userManager.GetCurrentUser().Username;
 		}
 	}
 }
