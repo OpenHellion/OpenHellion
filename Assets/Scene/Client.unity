@@ -239877,7 +239877,7 @@ MonoBehaviour:
   Particles: []
   SoundEffects:
   - {fileID: 10823}
-  Animator: {fileID: 0}
+  Animator: {fileID: 4130}
   Events: []
 --- !u!114 &11594
 MonoBehaviour:
@@ -298382,7 +298382,6 @@ GameObject:
   - component: {fileID: 1611738949}
   - component: {fileID: 1611738948}
   - component: {fileID: 1611738947}
-  - component: {fileID: 1611738946}
   - component: {fileID: 1611738945}
   - component: {fileID: 1611738944}
   - component: {fileID: 1611738943}
@@ -298456,18 +298455,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b1fdd31412c4d374bbe524c1d0b58a5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1611738946
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1611738941}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 39d82af71f97a294f9f40d13554a409e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &1611738947
