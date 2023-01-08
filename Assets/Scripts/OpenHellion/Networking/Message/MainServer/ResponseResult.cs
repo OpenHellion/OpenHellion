@@ -1,6 +1,6 @@
-namespace OpenHellion.Networking.MainServerMessage
+namespace OpenHellion.Networking.Message.MainServer
 {
-	public enum ResponseResult {
+	public enum ResponseResult : byte {
 		Success = 0,
 		Error = 1,
 		WrongPassword = 3,
@@ -8,7 +8,7 @@ namespace OpenHellion.Networking.MainServerMessage
 		ClientVersionError = 5,
 		ServerNotFound = 6,
 		RequestInvalid = 7,
-		UserNotFound = 8,
-		UserAlreadyExists = 9
+		AccountNotFound = 8,
+		AccountAlreadyExists = 9
 	}
 }

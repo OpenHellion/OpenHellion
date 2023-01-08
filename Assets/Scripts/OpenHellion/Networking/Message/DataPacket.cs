@@ -1,8 +1,8 @@
-using System;
+using ZeroGravity;
 
-namespace OpenHellion.Networking.MainServerMessage
+namespace OpenHellion.Networking.Message
 {
-	public abstract class DataContainer
+	public class DataPacket
 	{
 		public override string ToString()
 		{
