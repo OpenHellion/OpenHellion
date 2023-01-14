@@ -55529,7 +55529,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3903}
   - component: {fileID: 9987}
-  - component: {fileID: 13179}
   - component: {fileID: 13180}
   m_Layer: 0
   m_Name: EventSystem
@@ -151130,7 +151129,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 280.0001, y: 450}
+  m_AnchoredPosition: {x: 280.00012, y: 450}
   m_SizeDelta: {x: 560, y: 430}
   m_Pivot: {x: 1, y: 1}
 --- !u!224 &8308
@@ -283077,20 +283076,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &13179
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3231}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d49b7c1bcd2e07499844da127be038d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_SendPointerHoverToParent: 1
-  m_ForceModuleActive: 0
 --- !u!114 &13180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -291131,7 +291116,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ca340c87943c774f911433011486cdf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SenderID: 0
+  PlayerGUID: 0
+  _playerId: 
 --- !u!23 &1063804785
 MeshRenderer:
   m_ObjectHideFlags: 0
