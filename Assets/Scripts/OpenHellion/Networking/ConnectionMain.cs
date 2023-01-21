@@ -1,4 +1,4 @@
-// MSConnection.cs
+// ConnectionMain.cs
 //
 // Copyright (C) 2023, OpenHellion contributors
 //
@@ -23,7 +23,10 @@ using ZeroGravity;
 namespace OpenHellion.Networking
 {
 	// TODO: Use HTTPS.
-	public class MSConnection
+	/// <summary>
+	/// 	Handles connecting to the main server.
+	/// </summary>
+	public class ConnectionMain
 	{
 		public const string IpAddress = "localhost";
 		public const ushort Port = 6001;
