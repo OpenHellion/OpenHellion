@@ -185570,7 +185570,7 @@ MonoBehaviour:
         m_snap: 0
         m_invert: 0
         m_type: 1
-        m_axis: 0
+        m_axis: 1
         m_joystick: 0
         m_gamepadButton: 0
         m_gamepadAxis: 0
@@ -291207,6 +291207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerGUID: 0
+  DataLogs: 
   _playerId: 
 --- !u!4 &370254336
 Transform:
