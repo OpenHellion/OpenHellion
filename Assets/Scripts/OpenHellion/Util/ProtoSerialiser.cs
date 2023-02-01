@@ -4,14 +4,15 @@ using System.IO;
 using System.Linq;
 using System.Net.Sockets;
 using ProtoBuf;
+using ZeroGravity.Network;
 using ZeroGravity.Objects;
 
-namespace ZeroGravity.Network
+namespace OpenHellion.Util
 {
 	/// <summary>
 	/// 	Class for deserialisation of network messages. Handles safe deserialsation of packets from the server.
 	/// </summary>
-	public static class Serializer
+	public static class ProtoSerialiser
 	{
 		public class ZeroDataException : Exception
 		{
@@ -37,15 +38,15 @@ namespace ZeroGravity.Network
 			}
 		}
 
-		private static DateTime statisticUpdateResetTime = DateTime.UtcNow;
+		private static DateTime s_statisticUpdateResetTime = DateTime.UtcNow;
 
-		private static DateTime lastStatisticUpdateTime;
+		private static DateTime s_lastStatisticUpdateTime;
 
-		private static double statisticsLogUpdateTime = 1.0;
+		private static readonly double _statisticsLogUpdateTime = 1.0;
 
-		private static Dictionary<Type, StatisticsHelper> sentStatistics = new Dictionary<Type, StatisticsHelper>();
+		private static readonly Dictionary<Type, StatisticsHelper> s_sentStatistics = new Dictionary<Type, StatisticsHelper>();
 
-		private static Dictionary<Type, StatisticsHelper> receivedStatistics = new Dictionary<Type, StatisticsHelper>();
+		private static readonly Dictionary<Type, StatisticsHelper> s_receivedStatistics = new Dictionary<Type, StatisticsHelper>();
 
 		/// <summary>
 		/// 	For deserialisation of data not sent through network.
@@ -62,11 +63,11 @@ namespace ZeroGravity.Network
 			{
 				Dbg.Error("Failed to deserialize communication data", ex.Message, ex.StackTrace);
 			}
-			if (statisticsLogUpdateTime > 0.0)
+			if (_statisticsLogUpdateTime > 0.0)
 			{
 				try
 				{
-					ProcessStatistics(networkData, ms, receivedStatistics);
+					ProcessStatistics(networkData, ms, s_receivedStatistics);
 					return networkData;
 				}
 				catch
@@ -136,11 +137,11 @@ namespace ZeroGravity.Network
 				Dbg.Error("Failed to serialize communication data", ex.Message, ex.StackTrace);
 				return null;
 			}
-			if (statisticsLogUpdateTime > 0.0)
+			if (_statisticsLogUpdateTime > 0.0)
 			{
 				try
 				{
-					ProcessStatistics(data, ms, sentStatistics);
+					ProcessStatistics(data, ms, s_sentStatistics);
 				}
 				catch
 				{
@@ -165,12 +166,12 @@ namespace ZeroGravity.Network
 			{
 				stat[type] = new StatisticsHelper(ms.Length);
 			}
-			if (!(DateTime.UtcNow.Subtract(lastStatisticUpdateTime).TotalSeconds >= statisticsLogUpdateTime))
+			if (!(DateTime.UtcNow.Subtract(s_lastStatisticUpdateTime).TotalSeconds >= _statisticsLogUpdateTime))
 			{
 				return;
 			}
-			TimeSpan timeSpan = DateTime.UtcNow.Subtract(statisticUpdateResetTime);
-			string text = (stat != sentStatistics) ? ("Received packets statistics (" + timeSpan.ToString("h':'mm':'ss") + "): \n") : ("Sent packets statistics (" + timeSpan.ToString("h':'mm':'ss") + "): \n");
+			TimeSpan timeSpan = DateTime.UtcNow.Subtract(s_statisticUpdateResetTime);
+			string text = (stat != s_sentStatistics) ? ("Received packets statistics (" + timeSpan.ToString("h':'mm':'ss") + "): \n") : ("Sent packets statistics (" + timeSpan.ToString("h':'mm':'ss") + "): \n");
 			long num = 0L;
 			string text2;
 			foreach (KeyValuePair<Type, StatisticsHelper> item in stat.OrderBy((KeyValuePair<Type, StatisticsHelper> m) => m.Value.ByteSum).Reverse())
@@ -184,7 +185,7 @@ namespace ZeroGravity.Network
 			text = text2 + "-----------------------------------------\nTotal: " + ((float)num / 1000f).ToString("##,0") + " kB (avg: " + ((double)num / timeSpan.TotalSeconds / 1000.0).ToString("##,0") + " kB/s)";
 			if (MyPlayer.Instance != null)
 			{
-				if (stat == sentStatistics)
+				if (stat == s_sentStatistics)
 				{
 					MyPlayer.Instance.SentPacketStatistics = text;
 				}
@@ -193,15 +194,15 @@ namespace ZeroGravity.Network
 					MyPlayer.Instance.ReceivedPacketStatistics = text;
 				}
 			}
-			lastStatisticUpdateTime = DateTime.UtcNow;
+			s_lastStatisticUpdateTime = DateTime.UtcNow;
 		}
 
 		public static void ResetStatistics()
 		{
-			sentStatistics.Clear();
-			receivedStatistics.Clear();
-			statisticUpdateResetTime = DateTime.UtcNow;
-			lastStatisticUpdateTime = DateTime.UtcNow;
+			s_sentStatistics.Clear();
+			s_receivedStatistics.Clear();
+			s_statisticUpdateResetTime = DateTime.UtcNow;
+			s_lastStatisticUpdateTime = DateTime.UtcNow;
 		}
 	}
 }

@@ -2,9 +2,9 @@ using System.IO;
 using Newtonsoft.Json;
 using UnityEngine;
 
-namespace ZeroGravity
+namespace OpenHellion.Util
 {
-	public static class Json
+	public static class JsonSerialiser
 	{
 		public enum Formatting
 		{
@@ -12,28 +12,28 @@ namespace ZeroGravity
 			Indented = 1
 		}
 
-		private static readonly AuxDataJsonConverter auxDataJsonConverter = new AuxDataJsonConverter();
+		private static readonly AuxDataJsonConverter s_auxConverter = new AuxDataJsonConverter();
 
-		private static readonly AttachPointDataJsonConverter attachPointDataJsonConverter = new AttachPointDataJsonConverter();
+		private static readonly AttachPointDataJsonConverter s_attachPointConverter = new AttachPointDataJsonConverter();
 
 		public static T LoadPersistent<T>(string filename)
 		{
-			return JsonConvert.DeserializeObject<T>(File.ReadAllText(Path.Combine(Application.persistentDataPath, filename)), new JsonConverter[2] { auxDataJsonConverter, attachPointDataJsonConverter });
+			return JsonConvert.DeserializeObject<T>(File.ReadAllText(Path.Combine(Application.persistentDataPath, filename)), new JsonConverter[2] { s_auxConverter, s_attachPointConverter });
 		}
 
 		public static T LoadResource<T>(string resourcePath)
 		{
-			return JsonConvert.DeserializeObject<T>(Resources.Load(resourcePath).ToString(), new JsonConverter[2] { auxDataJsonConverter, attachPointDataJsonConverter });
+			return JsonConvert.DeserializeObject<T>(Resources.Load(resourcePath).ToString(), new JsonConverter[2] { s_auxConverter, s_attachPointConverter });
 		}
 
 		public static T LoadDataPath<T>(string filePath)
 		{
-			return JsonConvert.DeserializeObject<T>(File.ReadAllText(Path.Combine(Application.dataPath, filePath)), new JsonConverter[2] { auxDataJsonConverter, attachPointDataJsonConverter });
+			return JsonConvert.DeserializeObject<T>(File.ReadAllText(Path.Combine(Application.dataPath, filePath)), new JsonConverter[2] { s_auxConverter, s_attachPointConverter });
 		}
 
 		public static T Load<T>(string filePath)
 		{
-			return JsonConvert.DeserializeObject<T>(File.ReadAllText(filePath), new JsonConverter[2] { auxDataJsonConverter, attachPointDataJsonConverter });
+			return JsonConvert.DeserializeObject<T>(File.ReadAllText(filePath), new JsonConverter[2] { s_auxConverter, s_attachPointConverter });
 		}
 
 		public static string Serialize(object obj, Formatting format = Formatting.Indented)
@@ -43,7 +43,7 @@ namespace ZeroGravity
 
 		public static T Deserialize<T>(string jsonString)
 		{
-			return JsonConvert.DeserializeObject<T>(jsonString, new JsonConverter[2] { auxDataJsonConverter, attachPointDataJsonConverter });
+			return JsonConvert.DeserializeObject<T>(jsonString, new JsonConverter[2] { s_auxConverter, s_attachPointConverter });
 		}
 
 		public static void SerializePersistent(object obj, string fileName, Formatting format = Formatting.Indented)
