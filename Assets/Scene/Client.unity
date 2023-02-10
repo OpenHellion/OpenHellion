@@ -72326,7 +72326,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.002271194, g: 0.001841423, b: 0.0021745374, a: 1}
+  m_IndirectSpecularColor: {r: 0.0022830195, g: 0.0018491144, b: 0.0021902611, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!108 &4197
 Light:
@@ -289745,7 +289745,6 @@ MonoBehaviour:
   SolarSystem: {fileID: 10124}
   CanvasManager: {fileID: 10211}
   InputModule: {fileID: 13180}
-  InputManager: {fileID: 0}
   SolarSystemRoot: {fileID: 253}
   ShipExteriorRoot: {fileID: 2092}
   ShipExteriorRotation: {fileID: 3662}
@@ -290854,7 +290853,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _debugDrawMode: 1
-  _doDebugDraw: 1
+  _doDebugDraw: 0
   m_worldType: 1
   m_collisionType: 0
   m_broadphaseType: 0
