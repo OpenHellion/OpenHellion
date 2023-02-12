@@ -1,17 +1,22 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using ZeroGravity.Network;
 
-namespace ZeroGravity.UI
+namespace OpenHellion.IO
 {
-	public class InputController
+	/// <summary>
+	/// 	Class to get keys that can be changed during runtime.
+	/// </summary>
+	public class InputController : MonoBehaviour
 	{
 		/// <summary>
 		/// 	Keys that can be customised.
 		/// </summary>
-		public enum Actions
+		public enum ConfigAction
 		{
 			Right,
 			Forward,
@@ -40,7 +45,7 @@ namespace ZeroGravity.UI
 			ToggleVisor,
 			Melee,
 			ToggleJetpack,
-			MachVelocity,
+			MatchVelocity,
 			ToggleLights,
 			WeaponMod,
 			Quick1,
@@ -61,46 +66,65 @@ namespace ZeroGravity.UI
 			}
 		}
 
-		public InputActionAsset InputActions = Resources.Load<InputActionAsset>("InputConfig");
+		public InputActionAsset InputActions;
 
 		public const string ActionMapName = "Main";
 
-		private static InputController _instance;
+		private static InputController s_instance;
 		public static InputController Instance
 		{
 			get
 			{
-				if (_instance == null)
+				if (s_instance == null)
 				{
-					_instance = new InputController();
-					_instance.InputActions.Enable();
+					Dbg.Error("Tried to get input controller before it has been initialised.");
 				}
 
-				return _instance;
+				return s_instance;
 			}
 		}
 
-		public static bool GetButton(Actions key)
+		public void Awake()
+		{
+			if (s_instance != null)
+			{
+				Destroy(this);
+				Dbg.Error("Input controller already exists.");
+				return;
+			}
+			s_instance = this;
+
+#if UNITY_EDITOR
+			if (InputActions != null)
+			{
+				Dbg.Log("Saving default controls to", Application.dataPath + "/Resources/Data/ControlsDefault.json");
+				File.WriteAllText(Application.dataPath + "/Resources/Data/ControlsDefault.json", InputActions.ToJson());
+			}
+#endif
+			LoadDefaultConfig();
+		}
+
+		public static bool GetButton(ConfigAction key)
 		{
 			return Instance.InputActions.FindAction(key.ToString(), true).IsPressed();
 		}
 
-		public static bool GetButtonDown(Actions key)
+		public static bool GetButtonDown(ConfigAction key)
 		{
 			return Instance.InputActions.FindAction(key.ToString(), true).WasPressedThisFrame();
 		}
 
-		public static bool GetButtonUp(Actions key)
+		public static bool GetButtonUp(ConfigAction key)
 		{
 			return Instance.InputActions.FindAction(key.ToString(), true).WasReleasedThisFrame();
 		}
 
-		public static float GetAxis(Actions name)
+		public static float GetAxis(ConfigAction name)
 		{
 			return Instance.InputActions.FindAction(name.ToString(), true).ReadValue<float>();
 		}
 
-		public static float GetAxisRaw(Actions name)
+		public static float GetAxisRaw(ConfigAction name)
 		{
 			return Instance.InputActions.FindAction(name.ToString(), true).ReadValue<float>();
 		}
@@ -108,26 +132,29 @@ namespace ZeroGravity.UI
 		/// <summary>
 		/// 	Load the currently modified config and overwrite the default config.
 		/// </summary>
-		public static void LoadSavedConfig(InputActionMap actionMap)
+		public static void LoadSavedConfig(string actionMap)
 		{
 			Dbg.Log("Loading custom input...");
 
 			// Get saved controls.
-			InputActionMap defaultControls = InputActionMap.FromJson(File.ReadAllText(Path.Combine(Application.persistentDataPath, "Data/ControlsDefault")))[0];
+			InputActionMap settingsControls = InputActionMap.FromJson(actionMap)[0];
+			InputActionMap defaultControls = InputActionAsset.FromJson(Resources.Load("Data/ControlsDefault").ToString()).actionMaps[0];
+
+			// If settings exist, proceed.
 			if (File.Exists(Path.Combine(Application.persistentDataPath, "Settings.json")))
 			{
 				// Quality-check settings.
-				if (actionMap.actions.Count > 0)
+				if (settingsControls.actions.Count > 0)
 				{
 					List<string> settingsControlsNames = new List<string>();
 					List<string> defaultControlsNames = new List<string>();
-					for (int i = 0; i < actionMap.actions.Count; i++)
+					foreach (InputAction action in settingsControls.actions)
 					{
-						settingsControlsNames.Add(actionMap.actions[i].name);
+						settingsControlsNames.Add(action.name);
 					}
-					for (int j = 0; j < defaultControls.actions.Count; j++)
+					foreach (InputAction action in defaultControls.actions)
 					{
-						defaultControlsNames.Add(defaultControls.actions[j].name);
+						defaultControlsNames.Add(action.name);
 					}
 
 					// Extra entries in the settings list.
@@ -136,11 +163,12 @@ namespace ZeroGravity.UI
 					{
 						for (int k = 0; k < extraEntries.Count; k++)
 						{
-							for (int l = 0; l < actionMap.actions.Count; l++)
+							for (int l = 0; l < settingsControls.actions.Count; l++)
 							{
-								if (actionMap.actions[l].name == extraEntries[k])
+								// This action exists in extra entries.
+								if (settingsControls.actions[l].name == extraEntries[k])
 								{
-									actionMap.actions[l].RemoveAction();
+									settingsControls.actions[l].RemoveAction();
 								}
 							}
 						}
@@ -156,7 +184,7 @@ namespace ZeroGravity.UI
 							{
 								if (defaultControls.actions[m].name == item)
 								{
-									InputAction action = actionMap.AddAction(defaultControls.actions[m].name);
+									InputAction action = settingsControls.AddAction(defaultControls.actions[m].name);
 									foreach (InputBinding binding in defaultControls.actions[m].bindings)
 									{
 										action.AddBinding(binding);
@@ -166,21 +194,24 @@ namespace ZeroGravity.UI
 						}
 					}
 				}
+				else
+				{
+					settingsControls = defaultControls;
+				}
 			}
 			else
 			{
-				actionMap = defaultControls;
+				settingsControls = defaultControls;
 			}
 
 			Instance.InputActions.RemoveActionMap(ActionMapName);
-			Instance.InputActions.AddActionMap(actionMap);
-			actionMap.Enable();
+			Instance.InputActions.AddActionMap(settingsControls);
+			settingsControls.Enable();
 		}
 
 		public static void LoadDefaultConfig()
 		{
-			Instance.InputActions.RemoveActionMap(ActionMapName);
-			Instance.InputActions.AddActionMap(InputActionMap.FromJson(File.ReadAllText(Path.Combine(Application.persistentDataPath, "Data/ControlsDefault")))[0]);
+			Instance.InputActions = InputActionAsset.FromJson(Resources.Load("Data/ControlsDefault").ToString());
 		}
 
 		public static void ResetInputAxis()
@@ -188,13 +219,13 @@ namespace ZeroGravity.UI
 			//InputManager.ResetInputAxes();
 		}
 
-		public static string GetAxisKeyName(Actions key, bool getAlt = false)
+		public static string GetAxisKeyName(ConfigAction key, bool getAlt = false)
 		{
-			InputAction actions = Instance.InputActions.FindAction(key.ToString());
-			//if (!getAlt)
+			InputAction action = Instance.InputActions.FindAction(key.ToString());
+			if (!getAlt)
 			{
 				// Get main binding.
-				return actions.bindings[0].ToString();
+				return action.bindings[0].ToString();
 			}
 			/*else
 			{
@@ -211,9 +242,9 @@ namespace ZeroGravity.UI
 				{
 					return actions.Bindings[1].Negative.ToString();
 				}
-			}
+			}*/
 
-			return string.Empty;*/
+			return string.Empty;
 		}
 	}
 }

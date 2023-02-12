@@ -60027,7 +60027,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!4 &3492
 Transform:
@@ -60312,7 +60312,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!4 &3510
 Transform:
@@ -60556,7 +60556,7 @@ Transform:
   - {fileID: 3757}
   - {fileID: 3662}
   m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!4 &3527
 Transform:
@@ -61338,7 +61338,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!4 &3582
 Transform:
@@ -61546,7 +61546,7 @@ Transform:
   - {fileID: 3919}
   - {fileID: 3697}
   m_Father: {fileID: 0}
-  m_RootOrder: 7
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!4 &3596
 Transform:
@@ -62375,7 +62375,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 8
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!4 &3657
 Transform:
@@ -62789,7 +62789,7 @@ Transform:
   - {fileID: 3504}
   - {fileID: 3926}
   m_Father: {fileID: 0}
-  m_RootOrder: 9
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!4 &3685
 Transform:
@@ -63909,7 +63909,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 10
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!4 &3762
 Transform:
@@ -64298,7 +64298,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 11
+  m_RootOrder: 12
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!4 &3789
 Transform:
@@ -64553,7 +64553,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 12
+  m_RootOrder: 13
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &3805
 Transform:
@@ -65271,7 +65271,7 @@ Transform:
   - {fileID: 3727}
   - {fileID: 3918}
   m_Father: {fileID: 0}
-  m_RootOrder: 13
+  m_RootOrder: 14
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!4 &3853
 Transform:
@@ -66000,7 +66000,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 14
+  m_RootOrder: 15
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!4 &3904
 Transform:
@@ -126821,7 +126821,7 @@ RectTransform:
   - {fileID: 7485}
   - {fileID: 7165}
   m_Father: {fileID: 0}
-  m_RootOrder: 15
+  m_RootOrder: 16
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -151095,7 +151095,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 280.0001, y: 450}
+  m_AnchoredPosition: {x: 280.00012, y: 450}
   m_SizeDelta: {x: 560, y: 430}
   m_Pivot: {x: 1, y: 1}
 --- !u!224 &8308
@@ -176535,7 +176535,7 @@ RectTransform:
   m_Children:
   - {fileID: 9972}
   m_Father: {fileID: 0}
-  m_RootOrder: 16
+  m_RootOrder: 17
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -274599,6 +274599,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b472056c4ac0014fa4d31faa4ae1aa8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  PowerSupply: {fileID: 0}
+  LifeSupport: {fileID: 0}
+  Cargo: {fileID: 0}
+  Cryo: {fileID: 0}
+  Security: {fileID: 0}
+  Airlock: {fileID: 0}
+  Navigation: {fileID: 0}
+  Docking: {fileID: 0}
+  Pilot: {fileID: 0}
+  PilotingOptions: {fileID: 0}
+  MessageTerminal: {fileID: 0}
+  NameTagUI: {fileID: 0}
+  TextLogTerminal: {fileID: 0}
+  ToolTip: {fileID: 0}
+  TooltipHeading: {fileID: 0}
+  TooltipContent: {fileID: 0}
 --- !u!114 &12958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284230,22 +284246,24 @@ MonoBehaviour:
   SuitHolder: {fileID: 9663}
   CommsHolder: {fileID: 9913}
   QuickHolder: {fileID: 7774}
-  settings: {fileID: 0}
   isScanning: 0
   WhoIsScanning: 
   ControlPref: {fileID: 1975421376702245, guid: e8fe5a4ed96e2a245bd6954c4288c09e,
     type: 3}
-  ControlsList: []
-  actionsRev:
-    m_name: New Action
-    m_description: 
-    m_bindings: []
-  oldKeyRev_p: 0
-  oldKeyRev_n: 0
-  oldKeyRev_ap: 0
-  oldKeyRev_an: 0
-  oldKeyOld: 0
-  ScrollListContent: {fileID: 9693}
+  _actionsRev:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  OldKeyRev_p: 0
+  OldKeyRev_n: 0
+  OldKeyRev_ap: 0
+  OldKeyRev_an: 0
+  OldKeyOld: 0
 --- !u!114 &13261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289455,7 +289473,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &673589632
 MonoBehaviour:
@@ -289749,7 +289767,6 @@ MonoBehaviour:
   SceneLoader: {fileID: 10123}
   SolarSystem: {fileID: 10124}
   CanvasManager: {fileID: 10211}
-  InputModule: {fileID: 0}
   SolarSystemRoot: {fileID: 253}
   ShipExteriorRoot: {fileID: 2092}
   ShipExteriorRotation: {fileID: 3662}
@@ -290291,6 +290308,52 @@ MonoBehaviour:
   m_BeforeTransparentBundles: []
   m_BeforeStackBundles: []
   m_AfterStackBundles: []
+--- !u!1 &1273682296
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1273682297}
+  - component: {fileID: 1273682298}
+  m_Layer: 0
+  m_Name: RuntimeControls
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1273682297
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273682296}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1273682298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273682296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d25c16812a19eed4ead753b75d11be91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  InputActions: {fileID: -944628639613478452, guid: 4b815eb32c1cace48865c1283bbe70d8,
+    type: 3}
 --- !u!1 &1281950398
 GameObject:
   m_ObjectHideFlags: 0
@@ -290699,7 +290762,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!114 &1611738960
 MonoBehaviour:

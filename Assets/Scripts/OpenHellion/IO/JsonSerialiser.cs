@@ -2,7 +2,7 @@ using System.IO;
 using Newtonsoft.Json;
 using UnityEngine;
 
-namespace OpenHellion.Util
+namespace OpenHellion.IO
 {
 	public static class JsonSerialiser
 	{

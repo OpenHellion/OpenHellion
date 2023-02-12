@@ -7,7 +7,7 @@ using ProtoBuf;
 using ZeroGravity.Network;
 using ZeroGravity.Objects;
 
-namespace OpenHellion.Util
+namespace OpenHellion.IO
 {
 	/// <summary>
 	/// 	Class for deserialisation of network messages. Handles safe deserialsation of packets from the server.
