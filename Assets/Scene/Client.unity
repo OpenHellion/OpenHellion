@@ -274599,22 +274599,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b472056c4ac0014fa4d31faa4ae1aa8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PowerSupply: {fileID: 0}
-  LifeSupport: {fileID: 0}
-  Cargo: {fileID: 0}
-  Cryo: {fileID: 0}
-  Security: {fileID: 0}
-  Airlock: {fileID: 0}
-  Navigation: {fileID: 0}
-  Docking: {fileID: 0}
-  Pilot: {fileID: 0}
-  PilotingOptions: {fileID: 0}
-  MessageTerminal: {fileID: 0}
-  NameTagUI: {fileID: 0}
-  TextLogTerminal: {fileID: 0}
-  ToolTip: {fileID: 0}
-  TooltipHeading: {fileID: 0}
-  TooltipContent: {fileID: 0}
+  PowerSupply: {fileID: 11524}
+  LifeSupport: {fileID: 12714}
+  Cargo: {fileID: 10645}
+  Cryo: {fileID: 11964}
+  Security: {fileID: 12002}
+  Airlock: {fileID: 10593}
+  Navigation: {fileID: 12614}
+  Docking: {fileID: 12615}
+  Pilot: {fileID: 11047}
+  PilotingOptions: {fileID: 11983}
+  MessageTerminal: {fileID: 12125}
+  NameTagUI: {fileID: 12120}
+  TextLogTerminal: {fileID: 10042}
+  ToolTip: {fileID: 3174}
+  TooltipHeading: {fileID: 11196}
+  TooltipContent: {fileID: 11133}
 --- !u!114 &12958
 MonoBehaviour:
   m_ObjectHideFlags: 0
