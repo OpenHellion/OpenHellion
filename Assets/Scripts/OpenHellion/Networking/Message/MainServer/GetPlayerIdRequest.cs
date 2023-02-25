@@ -16,6 +16,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 using System;
+using System.Collections.Generic;
 using Newtonsoft.Json;
 
 namespace OpenHellion.Networking.Message.MainServer
@@ -24,8 +25,13 @@ namespace OpenHellion.Networking.Message.MainServer
 	[JsonObject(ItemNullValueHandling = NullValueHandling.Ignore)]
 	public class GetPlayerIdRequest : MSMessage
 	{
-		public string SteamId;
-		public string DiscordId;
+		public struct Entry
+		{
+			public string SteamId;
+			public string DiscordId;
+		}
+
+		public List<Entry> Ids = new();
 
 		public override string GetDestination()
 		{
