@@ -585413,6 +585413,7 @@ MonoBehaviour:
   ParentShip: {fileID: 0}
   IsSlave: 0
   Locked: 0
+  DockStarted: 0
   mergeExecuters:
   - {fileID: 13421}
   mergeExecutersDistance: 1
@@ -585618,6 +585619,8 @@ MonoBehaviour:
   ProximityDistance: 3
   QuestIndicatorPosition: {x: 0.04166312, y: 0.3108521, z: 0.3048821}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -585627,8 +585630,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &11983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -585650,6 +585651,8 @@ MonoBehaviour:
   ProximityDistance: 3
   QuestIndicatorPosition: {x: 0.04166312, y: 0.3108521, z: 0.3048821}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -585659,8 +585662,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &11984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -585682,6 +585683,8 @@ MonoBehaviour:
   ProximityDistance: 3
   QuestIndicatorPosition: {x: 0.04166312, y: 0.3108521, z: 0.3048821}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -585691,8 +585694,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &11985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -585714,6 +585715,8 @@ MonoBehaviour:
   ProximityDistance: 3
   QuestIndicatorPosition: {x: 0.04166312, y: 0.3108521, z: 0.3048821}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -585723,8 +585726,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &11986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -585746,6 +585747,8 @@ MonoBehaviour:
   ProximityDistance: 3
   QuestIndicatorPosition: {x: 0.04166312, y: 0.31085205, z: 0.30488208}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -585755,8 +585758,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &11987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -590015,6 +590016,7 @@ MonoBehaviour:
   ParentShip: {fileID: 0}
   IsSlave: 0
   Locked: 0
+  DockStarted: 0
   mergeExecuters:
   - {fileID: 13418}
   mergeExecutersDistance: 1
@@ -590565,6 +590567,8 @@ MonoBehaviour:
   ProximityDistance: 10
   QuestIndicatorPosition: {x: 0, y: 1, z: 0}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -590574,8 +590578,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &12099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -590602,6 +590604,7 @@ MonoBehaviour:
   ParentShip: {fileID: 0}
   IsSlave: 0
   Locked: 0
+  DockStarted: 0
   mergeExecuters:
   - {fileID: 13391}
   mergeExecutersDistance: 1
@@ -596971,6 +596974,8 @@ MonoBehaviour:
   ProximityDistance: 10
   QuestIndicatorPosition: {x: 0.0035705785, y: 0.16536538, z: -0.05683735}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -596980,8 +596985,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &12271
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -597003,6 +597006,8 @@ MonoBehaviour:
   ProximityDistance: 10
   QuestIndicatorPosition: {x: 0.39782363, y: -0.14241311, z: 0.006986428}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -597012,8 +597017,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &12272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -597715,7 +597718,6 @@ MonoBehaviour:
       m_Calls: []
   Glossary: {fileID: 0}
   CheckAuthorizationType: 3
-  _cancelExecuterAtSameTime: 0
 --- !u!114 &12302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -597728,6 +597730,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cda31fa5d30a924d9fa2676c87879fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AuthorizedPlayers: []
   ShipNameTags: []
 --- !u!114 &12303
 MonoBehaviour:
@@ -599706,6 +599709,8 @@ MonoBehaviour:
   ProximityDistance: 10
   QuestIndicatorPosition: {x: 0, y: 41.55, z: 0}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -599715,8 +599720,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &12385
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -603995,6 +603998,8 @@ MonoBehaviour:
   ProximityDistance: 10
   QuestIndicatorPosition: {x: 0.0030586217, y: -0.09544483, z: -0.037527114}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -604004,8 +604009,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &12544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -615610,6 +615613,8 @@ MonoBehaviour:
   ProximityDistance: 10
   QuestIndicatorPosition: {x: 0, y: 36.99, z: 0}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -615619,8 +615624,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &12922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -615720,6 +615723,7 @@ MonoBehaviour:
   ParentShip: {fileID: 0}
   IsSlave: 0
   Locked: 0
+  DockStarted: 0
   mergeExecuters: []
   mergeExecutersDistance: 1
   Doors: []
@@ -618101,6 +618105,8 @@ MonoBehaviour:
   ProximityDistance: 10
   QuestIndicatorPosition: {x: 0, y: 1, z: 0}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -618110,8 +618116,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &12958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -624528,6 +624532,8 @@ MonoBehaviour:
   ProximityDistance: 10
   QuestIndicatorPosition: {x: 2.8371773, y: 0.2439549, z: 0}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -624549,8 +624555,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &13143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -626426,6 +626430,8 @@ MonoBehaviour:
   ProximityDistance: 3
   QuestIndicatorPosition: {x: 0.00061126053, y: 0.01993978, z: 0.017952256}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -626435,8 +626441,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &13217
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -626947,6 +626951,8 @@ MonoBehaviour:
   ProximityDistance: 10
   QuestIndicatorPosition: {x: 0, y: 1, z: 0}
   QuestTriggerObject: {fileID: 0}
+  Collider: {fileID: 0}
+  QuickTooltip: 
   PostTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -626956,8 +626962,6 @@ MonoBehaviour:
   CompleteTriggerEvent:
     m_PersistentCalls:
       m_Calls: []
-  Collider: {fileID: 0}
-  QuickTooltip: 
 --- !u!114 &13238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -626984,6 +626988,7 @@ MonoBehaviour:
   ParentShip: {fileID: 0}
   IsSlave: 0
   Locked: 0
+  DockStarted: 0
   mergeExecuters:
   - {fileID: 13408}
   mergeExecutersDistance: 1
