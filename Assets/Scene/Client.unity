@@ -48411,7 +48411,7 @@ GameObject:
   - component: {fileID: 12787}
   - component: {fileID: 12786}
   m_Layer: 5
-  m_Name: SelectSaveScreen
+  m_Name: SaveAndSpawnPointScreen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -187201,6 +187201,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190538,6 +190540,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191127,7 +191131,7 @@ MonoBehaviour:
   FreshStartSpawnOptions: {fileID: 7229}
   StartingPointUI: {fileID: 114020027254932169, guid: 8b4b5087ae97d0d43a2873f3423f66aa,
     type: 3}
-  SelectSaveScreen: {fileID: 2828}
+  SaveAndSpawnPointScreen: {fileID: 2828}
   SaveGamesHolder: {fileID: 7750}
   SaveGameOptionUI: {fileID: 114135360805912946, guid: e95c867e086f1134aab9be76f604f712,
     type: 3}
@@ -191139,7 +191143,6 @@ MonoBehaviour:
   GameMenuScript: {fileID: 12215}
   CanvasUI: {fileID: 13201}
   InGameMenuCanvas: {fileID: 2506}
-  ReportServerInGame: {fileID: 3332}
   InteractionCanvas: {fileID: 12195}
   TextChat: {fileID: 11753}
   TextChatCanvas: {fileID: 2878}
@@ -198487,6 +198490,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199148,6 +199153,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199813,6 +199820,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200258,6 +200267,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200431,6 +200442,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202354,6 +202367,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204534,6 +204549,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207461,6 +207478,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212202,6 +212221,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10927
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212331,6 +212352,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213238,6 +213261,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &10965
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217687,6 +217712,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11108
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219979,6 +220006,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223058,6 +223087,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223571,6 +223602,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226675,6 +226708,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228709,6 +228744,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228838,6 +228875,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230192,6 +230231,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11513
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -235391,6 +235432,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237202,6 +237245,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237654,6 +237699,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241307,6 +241354,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11878
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242507,6 +242556,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &11921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -246494,6 +246545,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247323,6 +247376,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248983,6 +249038,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249571,6 +249628,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250257,6 +250316,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47b12b759bbaa4b42b5faf66feaa20f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260348,6 +260409,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47b12b759bbaa4b42b5faf66feaa20f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262052,6 +262115,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12574
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263098,6 +263163,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -265257,6 +265324,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269579,6 +269648,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12817
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271522,6 +271593,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -272965,6 +273038,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274586,6 +274661,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &12986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -275117,6 +275194,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &13003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -275603,6 +275682,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &13018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -275860,6 +275941,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &13026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278428,6 +278511,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &13101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -280113,6 +280198,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &13159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284216,6 +284303,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &13294
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286980,6 +287069,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinData: {fileID: 0}
+  buttonType: 0
 --- !u!114 &13387
 MonoBehaviour:
   m_ObjectHideFlags: 0
