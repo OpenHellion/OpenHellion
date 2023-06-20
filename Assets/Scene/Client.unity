@@ -49162,7 +49162,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 119
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &2880
 GameObject:
   m_ObjectHideFlags: 0
@@ -140917,7 +140917,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 930.00006, y: 450}
+  m_AnchoredPosition: {x: 930, y: 450}
   m_SizeDelta: {x: 560, y: 900}
   m_Pivot: {x: 1, y: 1}
 --- !u!224 &7845
@@ -142718,10 +142718,10 @@ RectTransform:
   m_Father: {fileID: 8571}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1114.35, y: -419.35}
-  m_SizeDelta: {x: 350, y: 350}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &7932
 RectTransform:
@@ -164868,10 +164868,10 @@ RectTransform:
   m_Father: {fileID: 8571}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 714.35, y: -419.35}
-  m_SizeDelta: {x: 350, y: 350}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &9021
 RectTransform:
@@ -258825,10 +258825,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6306c6c5d42ce36499e307777b0c460d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GameComponent: {fileID: 0}
-  VideoComponent: {fileID: 0}
-  AudioComponent: {fileID: 0}
-  ControlsComponent: {fileID: 0}
+  GameComponent: {fileID: 12484}
+  VideoComponent: {fileID: 12482}
+  AudioComponent: {fileID: 12483}
+  ControlsComponent: {fileID: 12485}
 --- !u!114 &12487
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288411,7 +288411,6 @@ MonoBehaviour:
   MainMenuSceneController: {fileID: 10857}
   RCS_THRUST_SENSITIVITY: 0.5
   RCS_ROTATION_SENSITIVITY: 5
-  SceneLoader: {fileID: 0}
   SolarSystem: {fileID: 10124}
   CanvasManager: {fileID: 10211}
   SolarSystemRoot: {fileID: 253}
@@ -288438,7 +288437,6 @@ MonoBehaviour:
   OffSpeedHelper: 1
   MainMenuRoot: {fileID: 2326}
   SignInFailed: 0
-  PreloadingScreen: {fileID: 0}
   CurrentLanguageIndex: 0
   InviteScreen: {fileID: 2322}
   DebrisEffect: {fileID: 10950}
