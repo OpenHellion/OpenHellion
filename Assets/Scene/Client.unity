@@ -149902,7 +149902,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 280.00012, y: 450}
+  m_AnchoredPosition: {x: 280.0001, y: 450}
   m_SizeDelta: {x: 560, y: 430}
   m_Pivot: {x: 1, y: 1}
 --- !u!224 &8308
@@ -236015,14 +236015,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72f231582d2f2134e889cda2627831d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ChatGO: {fileID: 2833}
   ChatInputBox: {fileID: 436}
   ContentTrans: {fileID: 8873}
   ChatItemPref: {fileID: 2226}
   ChatInput: {fileID: 10316}
   ScrollBarVertical: {fileID: 12963}
+  ScrollBarHandle: {fileID: 130}
   Messages: []
-  KeepMessegesCount: 10
+  KeepMessagesCount: 10
   GlobalColor: {r: 1, g: 1, b: 1, a: 1}
   LocalColor: {r: 0.05882353, g: 0.30980393, b: 0.43529412, a: 1}
   SystemColor: {r: 0.9254902, g: 0.33333334, b: 0, a: 1}
@@ -249771,7 +249771,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b1b9851c8292db4cad7cdcfa3c7ccb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  thresholdTime: 5
+  ThresholdTime: 5
   IsOverriden: 0
 --- !u!114 &12218
 MonoBehaviour:
@@ -287101,16 +287101,20 @@ MonoBehaviour:
   ExperimentalText: 'EXPERIMENTAL
 
     BUILD'
-  ExperimentalGameObject: {fileID: 1314}
   AllowLoadingOldSaveGames: 1
+  MouseSpeedOnPanels: 30
+  ControlsVersion: 2
+  InvertMouseWhileDriving: 0
+  RCS_THRUST_SENSITIVITY: 0.5
+  RCS_ROTATION_SENSITIVITY: 5
+  DefaultCameraFov: 75
+  SpecialCameraFov: 40
+  DefaultCursor: {fileID: 2800000, guid: 1aecff2e94c7e35459803931a3becace, type: 3}
+  ExperimentalGameObject: {fileID: 1314}
   CharacterInputField: {fileID: 10974}
   CreateCharacterPanel: {fileID: 2142}
   CurrentGenderText: {fileID: 12847}
-  PasswordEnterPanel: {fileID: 0}
-  PasswordInputField: {fileID: 0}
   MainMenuSceneController: {fileID: 10857}
-  RCS_THRUST_SENSITIVITY: 0.5
-  RCS_ROTATION_SENSITIVITY: 5
   SolarSystem: {fileID: 10124}
   CanvasManager: {fileID: 10211}
   SolarSystemRoot: {fileID: 253}
@@ -287125,24 +287129,13 @@ MonoBehaviour:
   CubemapRenderer: {fileID: 12460}
   Map: {fileID: 10069}
   AmbientSounds: {fileID: 12121}
-  IsInGame: 0
-  InvertMouseWhileDriving: 0
-  InvertedMouse: 0
-  IsChatOpened: 0
-  LogoutRequestSent: 0
-  LogInResponseReceived: 0
-  EnvironmentReady: 0
-  QuestCollection: {fileID: 11400000, guid: 6cd5ada21577e8d4596ff660bb01d53a, type: 2}
-  LastLoadingTipsChangeTime: 0
-  OffSpeedHelper: 1
   MainMenuRoot: {fileID: 2326}
-  CurrentLanguageIndex: 0
   InviteScreen: {fileID: 2322}
   DebrisEffect: {fileID: 10950}
   EffectPrefabs: {fileID: 11400000, guid: 080fb4874a294a0499a743797c3cdcf4, type: 2}
   SpriteManager: {fileID: 13037}
   InGamePanels: {fileID: 12957}
-  DefaultCursor: {fileID: 2800000, guid: 1aecff2e94c7e35459803931a3becace, type: 3}
+  QuestCollection: {fileID: 11400000, guid: 6cd5ada21577e8d4596ff660bb01d53a, type: 2}
 --- !u!23 &1063804785
 MeshRenderer:
   m_ObjectHideFlags: 0
