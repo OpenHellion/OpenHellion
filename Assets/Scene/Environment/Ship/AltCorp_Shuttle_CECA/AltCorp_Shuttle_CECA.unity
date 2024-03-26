@@ -530665,7 +530665,7 @@ MonoBehaviour:
     Dependencies:
       DelegateObjects:
       - Object: {fileID: 3869}
-        ScriptFunctionName: SceneTriggerExecuter/get_IsMyPlayerLockedToPanel
+        ScriptFunctionName: SceneTriggerExecutor/get_IsMyPlayerLockedToPanel
         ScriptFunctionIndex: 16
         Operation: 0
         ValueBool: 0
