@@ -27,7 +27,11 @@ namespace OpenHellion.Social.Message
 	{
 		public float Time;
 
-		public string ServerId;
+		public string IpAddress;
+
+		public int GamePort;
+
+		public int StatusPort;
 
 		public VesselObjectID SpawnPointId;
 	}

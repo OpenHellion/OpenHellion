@@ -24,12 +24,15 @@ namespace OpenHellion.Social.Message
 	[JsonObject(ItemNullValueHandling = NullValueHandling.Ignore)]
 	public class MatchInfo
 	{
-		[JsonProperty("location")]
-		public string Location;
+		[JsonProperty("id")]
+		public string Id;
+
 		[JsonProperty("ip")]
 		public string Ip;
+
 		[JsonProperty("gamePort")]
 		public int GamePort;
+
 		[JsonProperty("statusPort")]
 		public int StatusPort;
 	}
