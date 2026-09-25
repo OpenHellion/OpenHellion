@@ -26,13 +26,9 @@ public class RegisterServerRequest : NakamaMessage
 {
 	public string AuthToken;
 
-	public string Location;
-
 	public int GamePort;
 
 	public int StatusPort;
-
-	public uint Hash;
 
 	public override string GetDestination()
 	{
