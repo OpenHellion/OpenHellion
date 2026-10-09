@@ -624811,13 +624811,13 @@ MonoBehaviour:
         ValueInt: 0
         ValueString: 
       - Object: {fileID: 178}
-        ScriptFunctionName: SceneTriggerExecuter/AdditionalData
+        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
         ValueString: 
       - Object: {fileID: 178}
-        ScriptFunctionName: SceneTriggerExecuter/CurrentState
+        ScriptFunctionName: SceneTriggerExecutor/CurrentState
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -625006,13 +625006,13 @@ MonoBehaviour:
         ValueInt: 0
         ValueString: 
       - Object: {fileID: 178}
-        ScriptFunctionName: SceneTriggerExecuter/AdditionalData
+        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
         ValueString: 
       - Object: {fileID: 178}
-        ScriptFunctionName: SceneTriggerExecuter/CurrentState
+        ScriptFunctionName: SceneTriggerExecutor/CurrentState
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -625157,13 +625157,13 @@ MonoBehaviour:
         ValueInt: 0
         ValueString: 
       - Object: {fileID: 178}
-        ScriptFunctionName: SceneTriggerExecuter/AdditionalData
+        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
         ValueString: 
       - Object: {fileID: 178}
-        ScriptFunctionName: SceneTriggerExecuter/CurrentState
+        ScriptFunctionName: SceneTriggerExecutor/CurrentState
         Operation: 0
         ValueBool: 1
         ValueInt: 0
