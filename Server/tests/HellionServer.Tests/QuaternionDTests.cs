@@ -33,7 +33,7 @@ public class QuaternionDTests
 	[Test]
 	public void EulerAnglesRoundTripsMultiAxis()
 	{
-		var angles = QuaternionD.Euler(10.0, 20.0, 30.0).EulerAngles;
+		var angles = QuaternionD.Euler(10.0, 20.0, 30.0).ToEulerAngles();
 
 		Assert.Multiple(() =>
 		{

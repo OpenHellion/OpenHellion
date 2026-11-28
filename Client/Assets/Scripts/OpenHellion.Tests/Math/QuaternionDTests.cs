@@ -89,29 +89,52 @@ namespace OpenHellion.Tests
 			MathAssert.AreSameRotation(expected, QuaternionD.Euler(10.0, 20.0, 30.0));
 		}
 
-		[Test]
-		public void Euler_MatchesUnity()
+		private static readonly object[] EulerAnglesComparedWithUnity =
 		{
-			MathAssert.AreSameRotation(Quaternion.Euler(10f, 20f, 30f).ToQuaternionD(), QuaternionD.Euler(10.0, 20.0, 30.0), 1e-5);
-			MathAssert.AreSameRotation(Quaternion.Euler(-65f, 140f, -12f).ToQuaternionD(), QuaternionD.Euler(-65.0, 140.0, -12.0), 1e-5);
+			new object[] { 0f, 0f, 0f },
+			new object[] { 10f, 20f, 30f },
+			new object[] { -45f, 120f, -170f },
+			new object[] { -65f, 140f, -12f },
+			new object[] { 170f, -100f, 250f },
+			new object[] { -0.003f, 0f, 0f },
+			new object[] { -0.01f, 0f, 0f },
+			new object[] { 80f, 30f, 40f },
+			new object[] { 88f, 30f, 40f },
+			new object[] { 89.5f, 30f, 40f },
+			new object[] { 89.8f, 30f, 40f },
+			new object[] { 89.9f, 30f, 40f },
+			new object[] { 89.95f, 30f, 40f },
+			new object[] { 90f, 30f, 40f },
+			new object[] { -88f, 30f, 40f },
+			new object[] { -89.8f, 30f, 40f },
+			new object[] { -89.9f, 30f, 40f },
+			new object[] { -90f, 30f, 40f },
+		};
+
+		[TestCaseSource(nameof(EulerAnglesComparedWithUnity))]
+		public void Euler_MatchesUnity(float x, float y, float z)
+		{
+			MathAssert.AreSameRotation(Quaternion.Euler(x, y, z).ToQuaternionD(), QuaternionD.Euler(x, y, z), 1e-5);
+		}
+
+		[TestCaseSource(nameof(EulerAnglesComparedWithUnity))]
+		public void ToEulerAngles_MatchesUnity(float x, float y, float z)
+		{
+			Vector3D unityEulerAngles = Quaternion.Euler(x, y, z).eulerAngles.ToVector3D();
+			Vector3D eulerAngles = QuaternionD.Euler(x, y, z).ToEulerAngles();
+			Assert.That(eulerAngles.X, Is.EqualTo(unityEulerAngles.X).Within(1e-2), $"x of {eulerAngles} vs Unity {unityEulerAngles}");
+			Assert.That(eulerAngles.Y, Is.EqualTo(unityEulerAngles.Y).Within(1e-2), $"y of {eulerAngles} vs Unity {unityEulerAngles}");
+			Assert.That(eulerAngles.Z, Is.EqualTo(unityEulerAngles.Z).Within(1e-2), $"z of {eulerAngles} vs Unity {unityEulerAngles}");
 		}
 
 		[Test]
-		public void EulerAngles_RoundTrips()
+		public void ToEulerAngles_RoundTrips()
 		{
-			MathAssert.AreEqual(new Vector3D(30.0, 0.0, 0.0), QuaternionD.Euler(30.0, 0.0, 0.0).EulerAngles, 1e-6);
-			MathAssert.AreEqual(new Vector3D(0.0, 20.0, 0.0), QuaternionD.Euler(0.0, 20.0, 0.0).EulerAngles, 1e-6);
-			MathAssert.AreEqual(new Vector3D(0.0, 0.0, 40.0), QuaternionD.Euler(0.0, 0.0, 40.0).EulerAngles, 1e-6);
-			MathAssert.AreEqual(new Vector3D(10.0, 20.0, 30.0), QuaternionD.Euler(10.0, 20.0, 30.0).EulerAngles, 1e-6);
-			MathAssert.AreEqual(new Vector3D(-45.0, 120.0, -170.0), QuaternionD.Euler(-45.0, 120.0, -170.0).EulerAngles, 1e-6);
-		}
-
-		[Test]
-		public void EulerAngles_Setter_MatchesEuler()
-		{
-			QuaternionD q = default;
-			q.EulerAngles = new Vector3D(15.0, 35.0, -60.0);
-			MathAssert.AreSameRotation(QuaternionD.Euler(15.0, 35.0, -60.0), q);
+			MathAssert.AreEqual(new Vector3D(30.0, 0.0, 0.0), QuaternionD.Euler(30.0, 0.0, 0.0).ToEulerAngles(), 1e-6);
+			MathAssert.AreEqual(new Vector3D(0.0, 20.0, 0.0), QuaternionD.Euler(0.0, 20.0, 0.0).ToEulerAngles(), 1e-6);
+			MathAssert.AreEqual(new Vector3D(0.0, 0.0, 40.0), QuaternionD.Euler(0.0, 0.0, 40.0).ToEulerAngles(), 1e-6);
+			MathAssert.AreEqual(new Vector3D(10.0, 20.0, 30.0), QuaternionD.Euler(10.0, 20.0, 30.0).ToEulerAngles(), 1e-6);
+			MathAssert.AreEqual(new Vector3D(315.0, 120.0, 190.0), QuaternionD.Euler(-45.0, 120.0, -170.0).ToEulerAngles(), 1e-6);
 		}
 
 		[Test]
