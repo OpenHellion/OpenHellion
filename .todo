@@ -84,12 +84,13 @@ Debugging/diagnostics:
 [x] Show game state info in console and log to file
 [x] Add assertions in code
 [x] Test ship: Needs space suits and nanite cores
-[ ] Create a TestClient on the server
+[ ] Build a `Common` project for compiling both of the projects at the same time, adding common tests and ensuring common dependencies
 [ ] Add tests to duplicate network data and similar
 [ ] Add test to ClassHasher that runs on both the client and the server
 [ ] Add test to static data integrity
 [ ] Debug menu: world position is really solar system position, local is really Unity world (anchor-relative), and there is no parent-local position.
 [ ] Add a noclip camera
+[ ] Find areas where risk of race conditions are high
 
 Graphics:
 [ ] Recreate post processing using URP volumes
@@ -144,6 +145,8 @@ Short-term:
 [ ] Fix active quest being the one you last selected in journal screen (vanilla behaviour)
 [ ] Use lever to deploy solar panels in A safe haven not registering lever pull
 [ ] Fix server player count not correct
+[ ] Fix bug where accepted quest isn't applied on client (Dock the fabricator, doing first tasks doesn't complete it)
+[ ] Fix FlexibleUIButton errors
 
 Server:
 [x] Remove VesselData
@@ -163,7 +166,6 @@ Server:
 Later:
 [x] Remove GameStarter.FixCryoPodState
 [x] Make map support fuzzy objects (objects where location is uncertain)
-[ ] Find areas where risk of race conditions are high
 [ ] Fix sounds playing based on selected target when EVAing
 [ ] Fix alarm not running and sounds playing in ships where they should not
 [ ] Sound does not mute when in 0G
