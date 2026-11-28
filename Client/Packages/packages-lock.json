@@ -1,12 +1,5 @@
 {
   "dependencies": {
-    "com.bedtime.selection-detective": {
-      "version": "https://github.com/BedtimeDigitalGames/Unity-Selection-Detective.git#1.6.0",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {},
-      "hash": "42c88a6190f665ca28690ad4f72860ac88bf499d"
-    },
     "com.browar.editor-toolbox": {
       "version": "https://github.com/arimger/Unity-Editor-Toolbox.git#upm",
       "depth": 0,
@@ -38,13 +31,6 @@
         "com.unity.modules.unitywebrequest": "1.0.0"
       },
       "hash": "06d3f2bd02d8019850f9444d4535ab1c17c32bd1"
-    },
-    "com.innogames.asset-relations-viewer": {
-      "version": "https://github.com/innogames/asset-relations-viewer.git#1.5.1",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {},
-      "hash": "2efe35444fe9100bd3bc543fb38ac3199760684f"
     },
     "com.rlabrecque.steamworks.net": {
       "version": "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#20.1.0",
@@ -122,12 +108,10 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.ide.visualstudio": {
-      "version": "2.0.26",
+      "version": "2.0.29",
       "depth": 0,
       "source": "registry",
-      "dependencies": {
-        "com.unity.test-framework": "1.1.33"
-      },
+      "dependencies": {},
       "url": "https://packages.unity.com"
     },
     "com.unity.inputsystem": {
