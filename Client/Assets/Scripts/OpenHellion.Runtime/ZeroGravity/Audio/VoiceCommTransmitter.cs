@@ -7,12 +7,13 @@ using POpusCodec.Enums;
 using Steamworks;
 using UnityEngine;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using OpenHellion.Social.RichPresence;
 using OpenHellion.IO;
 using UnityEngine.Serialization;
 using Cysharp.Threading.Tasks;
+using OpenHellion.Network.Serialisation;
 
 namespace ZeroGravity.Audio
 {

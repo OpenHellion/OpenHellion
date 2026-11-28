@@ -1,5 +1,5 @@
 using UnityEngine;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 
 [CreateAssetMenu(fileName = "MiningPointType", menuName = "Helpers/MiningPointType")]
 public class MiningPointTypeObject : ScriptableObject

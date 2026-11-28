@@ -6,10 +6,9 @@ using System.Threading.Tasks;
 using System.Timers;
 using OpenHellion;
 using OpenHellion.Net;
-using OpenHellion.Net.Message;
-using ZeroGravity.Data;
+using OpenHellion.Network.Messages;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
 using ZeroGravity.ShipComponents;
 
 namespace ZeroGravity.Objects;

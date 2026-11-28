@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.ShipComponents;
@@ -898,7 +898,7 @@ public class DistributionManager
 					SecondaryStatus = kv.Value.SecondaryStatus,
 					Output = kv.Value.Output,
 					MaxOutput = kv.Value.MaxOutput,
-					OutputRate = kv.Value.FixedConsumption && kv.Value.Status == SystemStatus.OnLine && kv.Value.OperationRate > float.Epsilon ? 1f : kv.Value.OperationRate,
+					OutputRate = kv.Value.FixedConsumption && kv.Value.Status == SystemStatus.Online && kv.Value.OperationRate > float.Epsilon ? 1f : kv.Value.OperationRate,
 					InputFactor = kv.Value.InputFactor,
 					PowerInputFactor = kv.Value.PowerInputFactor,
 					AutoRestart = kv.Value.CanReactivate,
@@ -923,7 +923,7 @@ public class DistributionManager
 					InSceneID = kv.Key.InSceneID,
 					Status = kv.Value.Status,
 					SecondaryStatus = kv.Value.SecondaryStatus,
-					OperationRate = kv.Value.FixedConsumption && kv.Value.Status == SystemStatus.OnLine && kv.Value.OperationRate > float.Epsilon ? 1f : kv.Value.OperationRate,
+					OperationRate = kv.Value.FixedConsumption && kv.Value.Status == SystemStatus.Online && kv.Value.OperationRate > float.Epsilon ? 1f : kv.Value.OperationRate,
 					InputFactor = kv.Value.InputFactor,
 					PowerInputFactor = kv.Value.PowerInputFactor,
 					AutoRestart = kv.Value.CanReactivate,
@@ -1142,7 +1142,7 @@ public class DistributionManager
 			orderby m.Capacity / m.MaxCapacity
 			select m)
 		{
-			if (cap2.Status == SystemStatus.OnLine && cap2.Capacity < cap2.MaxCapacity)
+			if (cap2.Status == SystemStatus.Online && cap2.Capacity < cap2.MaxCapacity)
 			{
 				float sum = reservedCapacities.Where((KeyValuePair<IResourceProvider, float> m) => m.Key.OutputType == DistributionSystemType.Power).Sum((KeyValuePair<IResourceProvider, float> n) => n.Value);
 				string debugText = null;
@@ -1231,7 +1231,7 @@ public class DistributionManager
 		{
 			return;
 		}
-		foreach (Generator gen in resourceProviders.Where((IResourceProvider m) => m is Generator generator && m.OutputType == rc.OutputType && generator.Status == SystemStatus.OnLine).Cast<Generator>())
+		foreach (Generator gen in resourceProviders.Where((IResourceProvider m) => m is Generator generator && m.OutputType == rc.OutputType && generator.Status == SystemStatus.Online).Cast<Generator>())
 		{
 			reservedCapacities.TryGetValue(gen, out var alreadyReserved);
 			float capacityAvailable = gen.MaxOutput - alreadyReserved;
@@ -1309,7 +1309,7 @@ public class DistributionManager
 				{
 					return;
 				}
-				foreach (IResourceProvider rp in resourceProviders.Where((IResourceProvider m) => m is not Generator generator || generator.Status == SystemStatus.OnLine))
+				foreach (IResourceProvider rp in resourceProviders.Where((IResourceProvider m) => m is not Generator generator || generator.Status == SystemStatus.Online))
 				{
 					reservedCapacities.TryGetValue(rp, out var reservedCapacity);
 					float capacityAvailable = rp.MaxOutput - reservedCapacity;
@@ -1394,7 +1394,7 @@ public class DistributionManager
 		}
 		foreach (GeneratorScrubber scrubber in resourceProviders.Where((IResourceProvider m) => m is GeneratorScrubber
 		         {
-			         Status: SystemStatus.OnLine
+			         Status: SystemStatus.Online
 		         }).Cast<GeneratorScrubber>())
 		{
 			reservedCapacities.TryGetValue(scrubber, out var alreadyReserved);

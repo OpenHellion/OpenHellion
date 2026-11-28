@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using ZeroGravity.LevelDesign;
 using OpenHellion;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects
 {

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.ShipComponents;
@@ -143,7 +143,7 @@ public abstract class Generator : VesselComponent, IResourceProvider
 	protected override async Task SetStatusAsync(SystemStatus status)
 	{
 		await base.SetStatusAsync(status);
-		if (Status != SystemStatus.OnLine)
+		if (Status != SystemStatus.Online)
 		{
 			_Output = -1f;
 			Output = 0f;
@@ -153,7 +153,7 @@ public abstract class Generator : VesselComponent, IResourceProvider
 	protected override void SetStatus(SystemStatus status)
 	{
 		base.SetStatus(status);
-		if (Status != SystemStatus.OnLine)
+		if (Status != SystemStatus.Online)
 		{
 			_Output = -1f;
 			Output = 0f;
@@ -167,11 +167,11 @@ public abstract class Generator : VesselComponent, IResourceProvider
 
 	public virtual async Task SetDetails(GeneratorDetails details)
 	{
-		if (details.Status == SystemStatus.OnLine)
+		if (details.Status == SystemStatus.Online)
 		{
 			await GoOnLine();
 		}
-		else if (details.Status == SystemStatus.OffLine)
+		else if (details.Status == SystemStatus.Offline)
 		{
 			await GoOffLine(autoRestart: false);
 		}

@@ -5,12 +5,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using OpenHellion.Net;
 using OpenHellion;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.ShipComponents;
 using ZeroGravity.Spawn;
-using OpenHellion.Net.Message;
 
 namespace ZeroGravity.Objects;
 

@@ -7,7 +7,8 @@ using System.Threading.Tasks;
 using OpenHellion;
 using OpenHellion.IO;
 using ZeroGravity;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
+using OpenHellion.Network.Serialisation;
 
 public static class Program
 {

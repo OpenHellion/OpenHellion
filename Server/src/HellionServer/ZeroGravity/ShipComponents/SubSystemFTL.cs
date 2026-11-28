@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.ShipComponents;
@@ -102,11 +102,11 @@ public class SubSystemFTL : SubSystem
 	protected override async Task SetStatusAsync(SystemStatus status)
 	{
 		bool setPrimary = false;
-		if (Status == SystemStatus.OnLine && status != SystemStatus.OnLine && ParentVessel.CurrentCourse != null)
+		if (Status == SystemStatus.Online && status != SystemStatus.Online && ParentVessel.CurrentCourse != null)
 		{
 			await ParentVessel.CurrentCourse.Invalidate();
 		}
-		else if (Status != SystemStatus.OnLine && status == SystemStatus.OnLine)
+		else if (Status != SystemStatus.Online && status == SystemStatus.Online)
 		{
 			setPrimary = true;
 		}

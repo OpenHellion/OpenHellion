@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using OpenHellion;
 using UnityEngine;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.CharacterMovement

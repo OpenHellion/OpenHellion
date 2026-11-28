@@ -1,9 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.Serialization;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.ShipComponents
 {

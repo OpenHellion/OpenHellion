@@ -7,9 +7,9 @@ using System.Reflection;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using OpenHellion.IO;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using ZeroGravity.Spawn;
 

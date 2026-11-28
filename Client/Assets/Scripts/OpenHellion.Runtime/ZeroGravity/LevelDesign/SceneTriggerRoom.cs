@@ -5,9 +5,9 @@ using OpenHellion.Net;
 using UnityEngine;
 using UnityEngine.Serialization;
 using ZeroGravity.CharacterMovement;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using ZeroGravity.UI;
 

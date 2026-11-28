@@ -10,15 +10,14 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using ZeroGravity;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.Effects;
 using OpenHellion.Math;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
 using Cysharp.Threading.Tasks;
-using OpenHellion.Net.Message;
 using System.Collections.Concurrent;
 
 namespace OpenHellion
@@ -926,7 +925,7 @@ namespace OpenHellion
 				item.AttachPoint?.DetachItem(item);
 				if (item.InvSlot is { } invSlot && invSlot.Item == item)
 				{
-					if (invSlot.SlotType == InventorySlot.Type.Hands && invSlot.Inventory != null)
+					if (invSlot.SlotType == InventorySlotData.Type.Hands && invSlot.Inventory != null)
 					{
 						invSlot.Inventory.RemoveItemFromHands(resetStance: true);
 					}

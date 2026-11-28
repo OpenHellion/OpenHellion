@@ -25,9 +25,10 @@ using OpenHellion.Social.RichPresence;
 using OpenHellion.UI;
 using UnityEngine;
 using ZeroGravity;
-using ZeroGravity.Data;
-using ZeroGravity.Network;
+using OpenHellion.Data;
+using OpenHellion.Network.Messages;
 using ZeroGravity.UI;
+using OpenHellion.Network.Serialisation;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif

@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using static OpenHellion.UI.InGameGUI;
+using OpenHellion.Data;
 
 namespace ZeroGravity
 {

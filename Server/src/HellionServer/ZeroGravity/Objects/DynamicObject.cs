@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using OpenHellion.Net;
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using OpenHellion.State;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
 using ZeroGravity.ShipComponents;
 using ZeroGravity.Spawn;
 
@@ -249,7 +248,7 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 	public bool IsVisibleTo(Player viewer)
 	{
 		return Parent is not DynamicObject holder
-			|| (holder is not { Item: Outfit outfit, Parent: Player wearer } || wearer == viewer || outfit.InventorySlots.GetValueOrDefault(InvSlotID)?.SlotType != InventorySlot.Type.General) && holder.IsVisibleTo(viewer);
+			|| (holder is not { Item: Outfit outfit, Parent: Player wearer } || wearer == viewer || outfit.InventorySlots.GetValueOrDefault(InvSlotID)?.SlotType != InventorySlotData.Type.General) && holder.IsVisibleTo(viewer);
 	}
 
 	/// <summary>

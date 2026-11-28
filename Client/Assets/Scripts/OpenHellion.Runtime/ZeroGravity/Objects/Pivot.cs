@@ -1,6 +1,7 @@
 using OpenHellion;
 using UnityEngine;
 using OpenHellion.Math;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects
 {

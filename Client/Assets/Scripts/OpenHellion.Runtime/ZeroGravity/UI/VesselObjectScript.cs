@@ -6,6 +6,7 @@ using UnityEngine.UI;
 using ZeroGravity.LevelDesign;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
+using OpenHellion.Data;
 
 namespace ZeroGravity.UI
 {

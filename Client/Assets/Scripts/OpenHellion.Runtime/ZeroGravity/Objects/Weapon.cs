@@ -1,13 +1,12 @@
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenHellion;
 using UnityEngine;
 using ZeroGravity.CharacterMovement;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.Effects;
-using ZeroGravity.Network;
 
 namespace ZeroGravity.Objects
 {
@@ -408,7 +407,7 @@ namespace ZeroGravity.Objects
 				return true;
 			}
 
-			if (mySlot.SlotType == InventorySlot.Type.Hands && nextSlot.CanFitItem(this))
+			if (mySlot.SlotType == InventorySlotData.Type.Hands && nextSlot.CanFitItem(this))
 			{
 				inv.ExitCombatStance();
 				return false;

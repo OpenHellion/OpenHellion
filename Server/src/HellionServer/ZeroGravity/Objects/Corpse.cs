@@ -2,9 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using OpenHellion.Math;
-using ZeroGravity.Network;
 
 namespace ZeroGravity.Objects;
 

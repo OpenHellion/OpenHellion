@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.UI;
 
 namespace ZeroGravity.Objects

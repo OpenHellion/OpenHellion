@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using OpenHellion.State;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using static ZeroGravity.ShipComponents.DistributionManager;
 
@@ -181,7 +181,7 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 				return;
 			}
 			_OperationRate = value;
-			if (Status == SystemStatus.OnLine)
+			if (Status == SystemStatus.Online)
 			{
 				if (OperationRate > float.Epsilon)
 				{
@@ -274,16 +274,16 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 	public virtual async Task GoOffLine(bool autoRestart, bool malfunction = false)
 	{
 		shouldAutoReactivate = autoRestart && AutoReactivate;
-		if (Status is SystemStatus.OnLine or SystemStatus.PowerUp)
+		if (Status is SystemStatus.Online or SystemStatus.Powerup)
 		{
 			if (CoolDownTime > 0f)
 			{
 				statusChangeCountdown = CoolDownTime;
-				await SetStatusAsync(SystemStatus.CoolDown);
+				await SetStatusAsync(SystemStatus.Cooldown);
 			}
 			else
 			{
-				await SetStatusAsync(SystemStatus.OffLine);
+				await SetStatusAsync(SystemStatus.Offline);
 			}
 		}
 		if (Defective)
@@ -302,7 +302,7 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 
 	public virtual async Task GoOnLine()
 	{
-		if (Status != SystemStatus.OffLine)
+		if (Status != SystemStatus.Offline)
 		{
 			return;
 		}
@@ -314,11 +314,11 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 			if (PowerUpTime > 0f)
 			{
 				statusChangeCountdown = PowerUpTime;
-				await SetStatusAsync(SystemStatus.PowerUp);
+				await SetStatusAsync(SystemStatus.Powerup);
 			}
 			else
 			{
-				await SetStatusAsync(SystemStatus.OnLine);
+				await SetStatusAsync(SystemStatus.Online);
 			}
 		}
 		else
@@ -350,16 +350,16 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 		if (statusChangeCountdown <= 0f)
 		{
 			statusChangeCountdown = 0f;
-			if (Status == SystemStatus.PowerUp)
+			if (Status == SystemStatus.Powerup)
 			{
-				await SetStatusAsync(SystemStatus.OnLine);
+				await SetStatusAsync(SystemStatus.Online);
 			}
-			else if (Status == SystemStatus.CoolDown)
+			else if (Status == SystemStatus.Cooldown)
 			{
-				await SetStatusAsync(SystemStatus.OffLine);
+				await SetStatusAsync(SystemStatus.Offline);
 			}
 		}
-		if (Status == SystemStatus.OnLine)
+		if (Status == SystemStatus.Online)
 		{
 			foreach (KeyValuePair<VesselObjectID, MachineryPartSlotData> kv in MachineryPartSlots)
 			{
@@ -371,7 +371,7 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 				}
 			}
 		}
-		else if (Status == SystemStatus.OffLine && shouldAutoReactivate)
+		else if (Status == SystemStatus.Offline && shouldAutoReactivate)
 		{
 			await GoOnLine();
 		}
@@ -389,7 +389,7 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 			debugText = debugText + name[name.Length - 1] + ": MALFUNCTION\n";
 			return false;
 		}
-		if (this is not VesselBaseSystem && IsPowerConsumer && this is not GeneratorCapacitor && ParentVessel.VesselBaseSystem.Status != SystemStatus.OnLine)
+		if (this is not VesselBaseSystem && IsPowerConsumer && this is not GeneratorCapacitor && ParentVessel.VesselBaseSystem.Status != SystemStatus.Online)
 		{
 			debugText += "Vessel power turned off\n";
 			return false;
@@ -412,7 +412,7 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 					bool canProvide = true;
 					if (rp is Generator gen)
 					{
-						if ((gen.Status == SystemStatus.OnLine || gen is GeneratorCapacitor) && gen.MaxOutput > float.Epsilon)
+						if ((gen.Status == SystemStatus.Online || gen is GeneratorCapacitor) && gen.MaxOutput > float.Epsilon)
 						{
 							Dictionary<IResourceProvider, float> reservedCapacitiesBackup2 = new Dictionary<IResourceProvider, float>(reservedCapacities);
 							Dictionary<ResourceContainer, float> reservedQuantitiesBackup2 = new Dictionary<ResourceContainer, float>(reservedQuantities);
@@ -503,7 +503,7 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 
 	public async Task<ComsumerRoomReserved> CheckStatus(float operationRate, float duration, bool standby, Dictionary<IResourceProvider, float> reservedCapacities, Dictionary<ResourceContainer, float> reservedQuantities)
 	{
-		if (Status != SystemStatus.OnLine && (Status != SystemStatus.OffLine || !CanReactivate))
+		if (Status != SystemStatus.Online && (Status != SystemStatus.Offline || !CanReactivate))
 		{
 			return new ComsumerRoomReserved
 			{
@@ -516,13 +516,13 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 		string debugText = null;
 		bool canWork = CheckAvailableResources(operationRate, duration, standby, ref reservedCapacities, ref reservedQuantities, ref debugText);
 		debugText = "Vessel " + ParentVessel.Guid + "\n" + debugText;
-		if (canWork && Status == SystemStatus.OffLine && CanReactivate)
+		if (canWork && Status == SystemStatus.Offline && CanReactivate)
 		{
 			await GoOnLine();
 		}
 		else if (!canWork)
 		{
-			if (Status == SystemStatus.OnLine)
+			if (Status == SystemStatus.Online)
 			{
 				DebugInfo = debugText;
 				await GoOffLine(autoRestart: true, malfunction: true);
@@ -542,7 +542,7 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 	{
 		if (_Defective != (_Defective = value))
 		{
-			if (value && Status is SystemStatus.OnLine or SystemStatus.PowerUp)
+			if (value && Status is SystemStatus.Online or SystemStatus.Powerup)
 			{
 				await GoOffLine(autoRestart: true);
 			}
@@ -550,7 +550,7 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 			{
 				SecondaryStatus = SystemSecondaryStatus.Defective;
 			}
-			else if (Status is SystemStatus.OffLine or SystemStatus.CoolDown && shouldAutoReactivate)
+			else if (Status is SystemStatus.Offline or SystemStatus.Cooldown && shouldAutoReactivate)
 			{
 				await GoOnLine();
 			}
@@ -569,7 +569,7 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 			return Task.CompletedTask;
 		}
 		_Status = status;
-		if (Status == SystemStatus.OnLine)
+		if (Status == SystemStatus.Online)
 		{
 			if (OperationRate > float.Epsilon)
 			{
@@ -593,7 +593,7 @@ public abstract class VesselComponent : IResourceConsumer, IResourceUser, IPersi
 			return;
 		}
 		_Status = status;
-		if (Status == SystemStatus.OnLine)
+		if (Status == SystemStatus.Online)
 		{
 			if (OperationRate > float.Epsilon)
 			{

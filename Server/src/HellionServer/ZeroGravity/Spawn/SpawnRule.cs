@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
@@ -317,7 +317,7 @@ public class SpawnRule
 	{
 		try
 		{
-			List<SpaceObjectVessel> mainVessels = await Data.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, AsteroidResourcesMultiplier);
+			List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, AsteroidResourcesMultiplier);
 			if (mainVessels != null)
 			{
 				Debug.State($"player {questTrigger.Quest.Player.Guid} quest {questTrigger.Quest.ID} trigger {questTrigger.ID} spawned '{StationName}' main vessels [{string.Join(", ", mainVessels.Select(m => $"{m.Guid} '{m.VesselName}'"))}]");
@@ -388,7 +388,7 @@ public class SpawnRule
 		}
 		try
 		{
-			List<SpaceObjectVessel> mainVessels = await Data.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, AsteroidResourcesMultiplier);
+			List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, AsteroidResourcesMultiplier);
 			int count = 0;
 			foreach (SpaceObjectVessel mainVessel in mainVessels)
 			{
@@ -426,7 +426,7 @@ public class SpawnRule
 			return null;
 		}
 		long startingSetId = GUIDFactory.NextLongRandom(1L, long.MaxValue);
-		List<SpaceObjectVessel> mainVessels = await Data.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, 1f);
+		List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, 1f);
 		List<SpaceObjectVessel> vessels = mainVessels.SelectMany((SpaceObjectVessel m) => m.AllVessels).ToList();
 		foreach (SpaceObjectVessel mainVessel in vessels)
 		{

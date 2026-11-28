@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
-using ZeroGravity.Data;
-using ZeroGravity.Network;
+using OpenHellion.Data;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.ShipComponents;
@@ -53,9 +53,9 @@ public class SubSystemRCS : SubSystem
 	{
 		get
 		{
-			if (Server.Instance.RunTime.TotalSeconds - lastSwitchOnTime > 1.0 && _Status != SystemStatus.OffLine)
+			if (Server.Instance.RunTime.TotalSeconds - lastSwitchOnTime > 1.0 && _Status != SystemStatus.Offline)
 			{
-				SetStatus(SystemStatus.OffLine);
+				SetStatus(SystemStatus.Offline);
 			}
 			return base.Status;
 		}
@@ -63,7 +63,7 @@ public class SubSystemRCS : SubSystem
 
 	protected override async Task SetStatusAsync(SystemStatus status)
 	{
-		if (status == SystemStatus.OnLine)
+		if (status == SystemStatus.Online)
 		{
 			lastSwitchOnTime = Server.Instance.RunTime.TotalSeconds;
 		}
@@ -72,7 +72,7 @@ public class SubSystemRCS : SubSystem
 
 	protected override void SetStatus(SystemStatus status)
 	{
-		if (status == SystemStatus.OnLine)
+		if (status == SystemStatus.Online)
 		{
 			lastSwitchOnTime = Server.Instance.RunTime.TotalSeconds;
 		}

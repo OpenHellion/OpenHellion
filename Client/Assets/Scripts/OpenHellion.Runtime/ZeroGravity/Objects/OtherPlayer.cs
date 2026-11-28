@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using ZeroGravity.CharacterMovement;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using OpenHellion;
 using OpenHellion.Net;
 

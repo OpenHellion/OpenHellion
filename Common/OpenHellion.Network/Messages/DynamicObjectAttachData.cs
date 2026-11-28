@@ -1,0 +1,30 @@
+using ProtoBuf;
+
+namespace OpenHellion.Network.Messages
+{
+	[ProtoContract(ImplicitFields = ImplicitFields.AllPublic)]
+	public class DynamicObjectAttachData
+	{
+		public bool IsAttached;
+
+		public long ParentGUID = -1L;
+
+		public SpaceObjectType ParentType;
+
+		public short ItemSlotID;
+
+		public short InventorySlotID;
+
+		public AttachPointDetails APDetails;
+
+		public float[] LocalPosition;
+
+		public float[] LocalRotation;
+
+		public float[] Velocity;
+
+		public float[] Torque;
+
+		public float[] ThrowForce;
+	}
+}

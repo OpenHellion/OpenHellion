@@ -11,17 +11,17 @@ using BulletSharp;
 using OpenHellion;
 using OpenHellion.IO;
 using OpenHellion.Net;
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using OpenHellion.Social;
 using OpenHellion.Social.Message;
 using OpenHellion.State;
 using ZeroGravity.BulletPhysics;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
 using ZeroGravity.Spawn;
+using OpenHellion.Network.Serialisation;
 
 namespace ZeroGravity;
 
@@ -1426,12 +1426,12 @@ public sealed class Server
 				List<InventorySlot> inventorySlots = [player.PlayerInventory.OutfitSlot];
 				if (player.PlayerInventory.CurrOutfit != null)
 				{
-					inventorySlots.AddRange(player.PlayerInventory.CurrOutfit.InventorySlots.Values.Where((InventorySlot m) => m.SlotType == InventorySlot.Type.Equip));
+					inventorySlots.AddRange(player.PlayerInventory.CurrOutfit.InventorySlots.Values.Where((InventorySlot m) => m.SlotType == InventorySlotData.Type.Equip));
 				}
 				inventorySlots.Add(player.PlayerInventory.HandsSlot);
 				if (player.PlayerInventory.CurrOutfit != null)
 				{
-					inventorySlots.AddRange(player.PlayerInventory.CurrOutfit.InventorySlots.Values.Where((InventorySlot m) => m.SlotType == InventorySlot.Type.General));
+					inventorySlots.AddRange(player.PlayerInventory.CurrOutfit.InventorySlots.Values.Where((InventorySlot m) => m.SlotType == InventorySlotData.Type.General));
 				}
 				foreach (DynamicObjectData dod in StaticData.DynamicObjectsDataList.Values)
 				{

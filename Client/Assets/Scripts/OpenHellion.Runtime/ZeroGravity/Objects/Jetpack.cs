@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects
 {
@@ -403,12 +403,12 @@ namespace ZeroGravity.Objects
 
 		public override bool ProcessSlotChange(Inventory inv, InventorySlot mySlot, InventorySlot nextSlot)
 		{
-			if (mySlot.SlotType == InventorySlot.Type.Hands && nextSlot.Item != null)
+			if (mySlot.SlotType == InventorySlotData.Type.Hands && nextSlot.Item != null)
 			{
 				return true;
 			}
 
-			if (mySlot.SlotType == InventorySlot.Type.Equip && nextSlot.Item != null)
+			if (mySlot.SlotType == InventorySlotData.Type.Equip && nextSlot.Item != null)
 			{
 				return true;
 			}

@@ -8,10 +8,10 @@ using OpenHellion.IO;
 using OpenHellion.Net;
 using UnityEngine;
 using UnityEngine.Serialization;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.UI;
 
 namespace ZeroGravity.Objects
@@ -540,7 +540,7 @@ namespace ZeroGravity.Objects
 					if (InvSlot.Item == this)
 					{
 						if (InvSlot.Inventory != null && InvSlot.Inventory.Parent is Player &&
-						    InvSlot.SlotType == InventorySlot.Type.Hands)
+						    InvSlot.SlotType == InventorySlotData.Type.Hands)
 						{
 							InvSlot.Inventory.RemoveItemFromHands(resetStance: true);
 						}
@@ -589,7 +589,7 @@ namespace ZeroGravity.Objects
 					DynamicObj.CheckRoomTrigger(null);
 				}
 
-				if (InvSlot != null && InvSlot.SlotType == InventorySlot.Type.Hands)
+				if (InvSlot != null && InvSlot.SlotType == InventorySlotData.Type.Hands)
 				{
 					InvSlot.Inventory.ItemAddedToHands(this);
 					if (PickupSound != null)
@@ -1142,7 +1142,7 @@ namespace ZeroGravity.Objects
 			{
 				MyPlayer myPlayer = DynamicObj.Parent as MyPlayer;
 				if (type == ItemAnimationType.Equip && destinationSlot != null &&
-				    destinationSlot.SlotType == InventorySlot.Type.Equip)
+				    destinationSlot.SlotType == InventorySlotData.Type.Equip)
 				{
 					myPlayer.Inventory.SetAnimationItem(this, InvSlot, destinationSlot, isDrop);
 					myPlayer.animHelper.SetParameterTrigger(AnimatorHelper.Triggers.EquipItem);
@@ -1532,7 +1532,7 @@ namespace ZeroGravity.Objects
 
 		public void RequestAttach(IItemSlot slot)
 		{
-			if (slot is InventorySlot && (slot as InventorySlot).SlotType == InventorySlot.Type.Hands &&
+			if (slot is InventorySlot && (slot as InventorySlot).SlotType == InventorySlotData.Type.Hands &&
 			    (slot as InventorySlot).Inventory.Parent is MyPlayer)
 			{
 				((slot as InventorySlot).Inventory.Parent as MyPlayer).ChangeStance(MyPlayer.PlayerStance.Passive, 1f);

@@ -2,8 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.ShipComponents;
+using OpenHellion.Data;
 
 namespace ZeroGravity.Objects;
 
@@ -53,13 +54,13 @@ public class ArtificialBody : SpaceObject
 			if (_currentCourse == null && this is Ship)
 			{
 				SpaceObjectVessel mainVessel = (this as SpaceObjectVessel).MainVessel;
-				if (mainVessel._currentCourse != null && mainVessel.MainVessel.FTL != null && mainVessel.FTL.Status == SystemStatus.OnLine)
+				if (mainVessel._currentCourse != null && mainVessel.MainVessel.FTL != null && mainVessel.FTL.Status == SystemStatus.Online)
 				{
 					return (this as SpaceObjectVessel).MainVessel._currentCourse;
 				}
 				SpaceObjectVessel courseVessel = (this as SpaceObjectVessel).MainVessel.AllDockedVessels.FirstOrDefault((SpaceObjectVessel m) => m._currentCourse != null && m.FTL is
 				{
-					Status: SystemStatus.OnLine
+					Status: SystemStatus.Online
 				});
 				if (courseVessel != null)
 				{

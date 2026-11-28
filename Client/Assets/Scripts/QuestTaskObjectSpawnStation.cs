@@ -1,5 +1,5 @@
 using UnityEngine;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 
 [CreateAssetMenu(fileName = "QuestTask", menuName = "Quests/Quest Task - Spawn Station")]
 public class QuestTaskObjectSpawnStation : QuestTaskObject

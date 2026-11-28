@@ -1,6 +1,7 @@
 using UnityEngine;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.ShipComponents;
+using OpenHellion.Data;
 
 public class SceneAnimatedSystemAccessory : MonoBehaviour, IVesselSystemAccessory
 {

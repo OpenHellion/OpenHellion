@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity
@@ -177,7 +177,7 @@ namespace ZeroGravity
 
 			foreach (InventorySlot value in Outfit.InventorySlots.Values)
 			{
-				if (value.Item == null && (!museBeEquip || value.SlotType == InventorySlot.Type.Equip) &&
+				if (value.Item == null && (!museBeEquip || value.SlotType == InventorySlotData.Type.Equip) &&
 				    value.CanFitItem(item))
 				{
 					return value;
@@ -197,7 +197,7 @@ namespace ZeroGravity
 			item.RequestDrop();
 			if (oldSlot != null)
 			{
-				if (oldSlot.SlotType == InventorySlot.Type.Hands && oldSlot.Item == item)
+				if (oldSlot.SlotType == InventorySlotData.Type.Hands && oldSlot.Item == item)
 				{
 					RemoveItemFromHands(resetStance: true);
 				}
@@ -266,7 +266,7 @@ namespace ZeroGravity
 				return false;
 			}
 
-			if (newSlot.SlotType == InventorySlot.Type.Hands)
+			if (newSlot.SlotType == InventorySlotData.Type.Hands)
 			{
 				if (newSlot.Item != null)
 				{

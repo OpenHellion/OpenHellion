@@ -3,7 +3,7 @@ using System.Collections.Concurrent;
 using Cysharp.Threading.Tasks;
 using OpenHellion.Diagnostics;
 using UnityEngine;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 
 namespace OpenHellion.Net
 {

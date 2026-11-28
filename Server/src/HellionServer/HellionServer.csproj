@@ -36,7 +36,9 @@
         <PackageReference Include="BulletSharp.x64" Version="0.12.0"/>
     </ItemGroup>
     <ItemGroup>
+        <ProjectReference Include="..\..\..\Common\OpenHellion.Data\OpenHellion.Data.csproj"/>
         <ProjectReference Include="..\..\..\Common\OpenHellion.Math\OpenHellion.Math.csproj"/>
+        <ProjectReference Include="..\..\..\Common\OpenHellion.Network\OpenHellion.Network.csproj"/>
         <ProjectReference Include="..\..\..\Common\OpenHellion.State\OpenHellion.State.csproj"/>
     </ItemGroup>
 </Project>

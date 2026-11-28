@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using OpenHellion.IO;
 using UnityEngine;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 
 namespace ZeroGravity.Objects
 {
@@ -22,7 +22,7 @@ namespace ZeroGravity.Objects
 		[Serializable]
 		public class SlotInfo
 		{
-			public InventorySlot.Type Type = InventorySlot.Type.General;
+			public InventorySlotData.Type Type = InventorySlotData.Type.General;
 
 			public bool MustBeEmptyToRemoveOutfit;
 
@@ -122,9 +122,9 @@ namespace ZeroGravity.Objects
 						MaximumCycleIndex = slot.CycleIndex;
 					}
 
-					if (slot.Type == InventorySlot.Type.Hands)
+					if (slot.Type == InventorySlotData.Type.Hands)
 					{
-						slot.Type = InventorySlot.Type.General;
+						slot.Type = InventorySlotData.Type.General;
 					}
 
 					foreach (InventorySlot.AttachData item in slot.ItemsToAttach)

@@ -1,13 +1,12 @@
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using System;
 using System.Collections.Generic;
 using OpenHellion;
 using OpenHellion.Net;
 using UnityEngine;
 using ZeroGravity.CharacterMovement;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Network;
 
 namespace ZeroGravity.Objects
 {

@@ -1,11 +1,10 @@
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Network;
 using ZeroGravity.UI;
 using OpenHellion.Net;
 using OpenHellion.IO;
@@ -220,7 +219,7 @@ namespace ZeroGravity.Objects
 			base.ProcesStatsData(dos);
 			RepairToolStats repairToolStats = dos as RepairToolStats;
 			if (repairToolStats.Active.HasValue && InvSlot != null && InvSlot.Parent is Player &&
-			    !(InvSlot.Parent is MyPlayer) && InvSlot.SlotType == InventorySlot.Type.Hands)
+			    !(InvSlot.Parent is MyPlayer) && InvSlot.SlotType == InventorySlotData.Type.Hands)
 			{
 				if (repairToolStats.Active.Value)
 				{

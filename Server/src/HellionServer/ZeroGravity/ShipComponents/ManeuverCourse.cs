@@ -4,9 +4,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using BulletSharp;
 using OpenHellion.Net;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.ShipComponents;
@@ -407,7 +407,7 @@ public class ManeuverCourse
 				if (checkSystems)
 				{
 					await parentShip.FTL.GoOnLine();
-					if (parentShip.FTL.Status != SystemStatus.OnLine)
+					if (parentShip.FTL.Status != SystemStatus.Online)
 					{
 						return false;
 					}

@@ -4,8 +4,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
+using OpenHellion.Data;
 
 namespace ZeroGravity.ShipComponents;
 

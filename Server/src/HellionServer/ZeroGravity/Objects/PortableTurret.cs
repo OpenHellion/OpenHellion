@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using OpenHellion.Net;
-using ZeroGravity.Data;
-using ZeroGravity.Network;
+using OpenHellion.Data;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects;
 
@@ -81,7 +81,7 @@ internal class PortableTurret : Item
 
 	public bool IsHostileTo(Player player)
 	{
-		if (!IsActive || isStunned || Health <= 0f || AttachPointID is not { } attachPoint || Server.Instance.GetVessel(attachPoint.VesselGUID) is not { } vessel || vessel.VesselBaseSystem?.Status != SystemStatus.OnLine)
+		if (!IsActive || isStunned || Health <= 0f || AttachPointID is not { } attachPoint || Server.Instance.GetVessel(attachPoint.VesselGUID) is not { } vessel || vessel.VesselBaseSystem?.Status != SystemStatus.Online)
 		{
 			return false;
 		}

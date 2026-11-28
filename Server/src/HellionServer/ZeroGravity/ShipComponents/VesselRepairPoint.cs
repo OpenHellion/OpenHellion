@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.ShipComponents;
@@ -91,7 +91,7 @@ public class VesselRepairPoint : IPersistantObject
 		float hPerc = _MaxHealth > 0f ? _Health / _MaxHealth : 0f;
 		if (DamageType == RepairPointDamageType.System && AffectedSystem != null)
 		{
-			if (hPerc <= MalfunctionThreshold && !AffectedSystem.Defective && AffectedSystem.Status == SystemStatus.OnLine && takingDamage)
+			if (hPerc <= MalfunctionThreshold && !AffectedSystem.Defective && AffectedSystem.Status == SystemStatus.Online && takingDamage)
 			{
 				await AffectedSystem.SetDefectiveAsync(true);
 			}

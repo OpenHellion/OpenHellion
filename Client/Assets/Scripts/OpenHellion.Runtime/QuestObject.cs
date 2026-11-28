@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.Objects;
 
 [CreateAssetMenu(fileName = "Quest", menuName = "Quests/Quest")]

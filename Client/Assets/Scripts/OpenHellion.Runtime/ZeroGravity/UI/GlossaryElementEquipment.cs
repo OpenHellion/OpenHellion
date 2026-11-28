@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.Serialization;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 
 namespace ZeroGravity.UI
 {
