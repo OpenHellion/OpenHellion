@@ -32,7 +32,7 @@
         <None Include="Data\**" CopyToPublishDirectory="PreserveNewest"/>
         <None Update="GameServer.ini;Data\**" CopyToOutputDirectory="PreserveNewest"/>
         <PackageReference Include="Newtonsoft.Json" Version="13.0.4"/>
-        <PackageReference Include="protobuf-net" Version="3.2.56"/>
+        <PackageReference Include="protobuf-net" Version="3.4.51"/>
         <PackageReference Include="BulletSharp.x64" Version="0.12.0"/>
     </ItemGroup>
     <ItemGroup>

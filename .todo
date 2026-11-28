@@ -15,7 +15,6 @@ Spawn:
 [x] Rejoining a server in the same session on the client always breaks the second time
 [x] Adding item to inventory using console doesn't update the client
 [x] Fix not spawning inside cryopod.
-[ ] Fix empty dynamic objects at scene root
 [ ] Implement respawn without needing to rejoin
 
 New central world state system:
@@ -84,8 +83,6 @@ Debugging/diagnostics:
 [x] Add assertions in code
 [x] Test ship: Needs space suits and nanite cores
 [ ] Build a `Common` project for compiling both of the projects at the same time, adding common tests and ensuring common dependencies
-[ ] Add tests to duplicate network data and similar
-[ ] Add test to ClassHasher that runs on both the client and the server
 [ ] Add test to static data integrity
 [ ] Debug menu: world position is really solar system position, local is really Unity world (anchor-relative), and there is no parent-local position.
 [ ] Add a noclip camera
@@ -138,7 +135,6 @@ Short-term:
 [ ] Test playing multiplayer still works
 [ ] Crashing into a planet when on a pivot does not kill the player
 [ ] Only use timeout for non-sensitive network messages (implement reliable/unreliable send mode in GameTransport)
-[ ] See if we can merge tick and flush in GameTransport
 [ ] Fix deleting character logging into game
 [ ] Fix all broken code references from the animators (move functionality from animators to script)
 [ ] Make Haven spawn with all of the objects stabilised to eachother
@@ -159,9 +155,9 @@ Server:
 [x] Make admin mode on for all debug builds
 [x] Add assert to Debug.cs
 [x] Collect all network messages and flush on tick
+[x] Fix server constantly being over tick time budget
 [ ] Respawn command does not work
 [ ] Fix Euler - Radians conversion (make conversion use the same values as Unity)
-[x] Fix server constantly being over tick time budget
 
 Later:
 [x] Remove GameStarter.FixCryoPodState
