@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 using OpenHellion;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace HellionServer.Tests;
 

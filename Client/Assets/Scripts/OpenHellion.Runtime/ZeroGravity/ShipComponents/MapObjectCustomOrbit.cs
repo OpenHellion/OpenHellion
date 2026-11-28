@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Objects;
 using ZeroGravity.UI;
 
@@ -147,7 +147,7 @@ namespace ZeroGravity.ShipComponents
 		public override void StartDragging(GameObject dragObject, Ray ray)
 		{
 			base.StartDragging(dragObject, ray);
-			Vector3 vector = MathHelper.RayPlaneIntersect(ray, OrbitPlane.position, OrbitPlane.up);
+			Vector3 vector = Extensions.RayPlaneIntersect(ray, OrbitPlane.position, OrbitPlane.up);
 			Vector3 vector2 = ((Orbit.Parent.Position - Map.Focus) * ObjectScale).ToVector3();
 			oldRayIntersection = PeriapsisIndicator.position;
 			Debug.DrawLine(vector2, vector);
@@ -156,7 +156,7 @@ namespace ZeroGravity.ShipComponents
 				oldPeriapsis = Orbit.PeriapsisDistance;
 				oldArgumentOfPeriapsis = Orbit.ArgumentOfPeriapsis;
 				oldPeriapsisRayDistance = (vector2 - vector).magnitude;
-				oldArgumentOfPeriapsisRayAngle = MathHelper.AngleSigned((vector2 - vector).normalized,
+				oldArgumentOfPeriapsisRayAngle = Extensions.AngleSigned((vector2 - vector).normalized,
 					(vector2 - oldRayIntersection).normalized, OrbitPlane.up);
 				oldTrueAnomalyAtZeroTime = Orbit.TrueAnomalyAtCurrentTime() * (180.0 / System.Math.PI);
 			}
@@ -165,30 +165,30 @@ namespace ZeroGravity.ShipComponents
 				oldApoapsis = Orbit.ApoapsisDistance;
 				oldArgumentOfPeriapsis = Orbit.ArgumentOfPeriapsis;
 				oldApoapsisRayDistance = (vector2 - vector).magnitude;
-				oldArgumentOfPeriapsisRayAngle = MathHelper.AngleSigned((vector2 - vector).normalized,
+				oldArgumentOfPeriapsisRayAngle = Extensions.AngleSigned((vector2 - vector).normalized,
 					(vector2 - oldRayIntersection).normalized, OrbitPlane.up);
 				oldTrueAnomalyAtZeroTime = Orbit.TrueAnomalyAtCurrentTime() * (180.0 / System.Math.PI);
 			}
 			else if (dragObject.transform == LongitudeOfAscendingNodeIndicator)
 			{
-				vector = MathHelper.RayPlaneIntersect(ray, vector2, Vector3.up);
+				vector = Extensions.RayPlaneIntersect(ray, vector2, Vector3.up);
 				oldLongitudeOfAscendingNode = Orbit.LongitudeOfAscendingNode;
 				oldRayIntersection = vector2 + Vector3.right;
-				oldLongitudeOfAscendingNodeRayAngle = MathHelper.AngleSigned((vector2 - vector).normalized,
+				oldLongitudeOfAscendingNodeRayAngle = Extensions.AngleSigned((vector2 - vector).normalized,
 					(vector2 - oldRayIntersection).normalized, Vector3.up);
 			}
 			else if (dragObject.transform == InclinationIndicator)
 			{
-				vector = MathHelper.RayPlaneIntersect(ray, vector2, LongitudeOfAscendingNodePlane.right);
+				vector = Extensions.RayPlaneIntersect(ray, vector2, LongitudeOfAscendingNodePlane.right);
 				oldRayIntersection = vector2 + LongitudeOfAscendingNodePlane.forward;
 				oldInclination = Orbit.Inclination;
-				oldInclinationRayAngle = MathHelper.AngleSigned((vector2 - vector).normalized,
+				oldInclinationRayAngle = Extensions.AngleSigned((vector2 - vector).normalized,
 					(vector2 - oldRayIntersection).normalized, LongitudeOfAscendingNodePlane.right);
 			}
 			else if (dragObject.transform == Position)
 			{
 				oldTrueAnomalyAtZeroTime = Orbit.TrueAnomalyAtCurrentTime() * (180.0 / System.Math.PI);
-				oldTrueAnomalyAtZeroTimeRayAngle = MathHelper.AngleSigned((vector2 - vector).normalized,
+				oldTrueAnomalyAtZeroTimeRayAngle = Extensions.AngleSigned((vector2 - vector).normalized,
 					(vector2 - oldRayIntersection).normalized, OrbitPlane.up);
 				dragTrueAnomaly = true;
 			}
@@ -196,7 +196,7 @@ namespace ZeroGravity.ShipComponents
 
 		public override void Dragging(Ray ray)
 		{
-			Vector3 vector = MathHelper.RayPlaneIntersect(ray, OrbitPlane.position, OrbitPlane.up);
+			Vector3 vector = Extensions.RayPlaneIntersect(ray, OrbitPlane.position, OrbitPlane.up);
 			Vector3 vector2 = ((Orbit.Parent.Position - Map.Focus) * ObjectScale).ToVector3();
 			double num = Orbit.PeriapsisDistance;
 			double num2 = Orbit.ApoapsisDistance;
@@ -213,7 +213,7 @@ namespace ZeroGravity.ShipComponents
 					num = Orbit.ApoapsisDistance;
 				}
 
-				num4 = MathHelper.AngleSigned((vector2 - vector).normalized,
+				num4 = Extensions.AngleSigned((vector2 - vector).normalized,
 					       (vector2 - oldRayIntersection).normalized, OrbitPlane.up) - oldArgumentOfPeriapsisRayAngle +
 				       oldArgumentOfPeriapsis;
 				num6 = oldTrueAnomalyAtZeroTime;
@@ -231,7 +231,7 @@ namespace ZeroGravity.ShipComponents
 					num2 = Orbit.Parent.GravityInfluenceRadius;
 				}
 
-				num4 = MathHelper.AngleSigned((vector2 - vector).normalized,
+				num4 = Extensions.AngleSigned((vector2 - vector).normalized,
 					       (vector2 - oldRayIntersection).normalized, OrbitPlane.up) - oldArgumentOfPeriapsisRayAngle +
 				       oldArgumentOfPeriapsis;
 				num6 = oldTrueAnomalyAtZeroTime;
@@ -239,23 +239,23 @@ namespace ZeroGravity.ShipComponents
 			}
 			else if (DraggingParameter == LongitudeOfAscendingNodeIndicator)
 			{
-				vector = MathHelper.RayPlaneIntersect(ray, vector2, Vector3.up);
-				num5 = MathHelper.AngleSigned((vector2 - vector).normalized,
+				vector = Extensions.RayPlaneIntersect(ray, vector2, Vector3.up);
+				num5 = Extensions.AngleSigned((vector2 - vector).normalized,
 					       (vector2 - oldRayIntersection).normalized, Vector3.up) -
 				       oldLongitudeOfAscendingNodeRayAngle +
 				       oldLongitudeOfAscendingNode;
 			}
 			else if (DraggingParameter == InclinationIndicator)
 			{
-				vector = MathHelper.RayPlaneIntersect(ray, vector2, LongitudeOfAscendingNodePlane.right);
-				num3 = 0f - (MathHelper.AngleSigned((vector2 - vector).normalized,
+				vector = Extensions.RayPlaneIntersect(ray, vector2, LongitudeOfAscendingNodePlane.right);
+				num3 = 0f - (Extensions.AngleSigned((vector2 - vector).normalized,
 					             (vector2 - oldRayIntersection).normalized,
 					             LongitudeOfAscendingNodePlane.right) -
 				             oldInclinationRayAngle) + oldInclination;
 			}
 			else if (DraggingParameter == Position)
 			{
-				num6 = MathHelper.AngleSigned((vector2 - vector).normalized,
+				num6 = Extensions.AngleSigned((vector2 - vector).normalized,
 					       (vector2 - oldRayIntersection).normalized, OrbitPlane.up) -
 				       oldTrueAnomalyAtZeroTimeRayAngle +
 				       oldTrueAnomalyAtZeroTime;

@@ -5,7 +5,7 @@ using OpenHellion.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.CharacterMovement

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using ZeroGravity.Data;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace ZeroGravity.Objects;
 

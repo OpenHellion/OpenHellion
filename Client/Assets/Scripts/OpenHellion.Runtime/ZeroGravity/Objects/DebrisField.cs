@@ -1,6 +1,6 @@
 using System;
 using OpenHellion;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Network;
 
 namespace ZeroGravity.Objects

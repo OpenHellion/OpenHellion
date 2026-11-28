@@ -5,7 +5,7 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using UnityEngine;
 using ZeroGravity.Data;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace ZeroGravity
 {
@@ -285,6 +285,25 @@ namespace ZeroGravity
 		public static Quaternion ToQuaternion(this QuaternionD value)
 		{
 			return new Quaternion((float)value.X, (float)value.Y, (float)value.Z, (float)value.W);
+		}
+
+		public static float AngleSigned(Vector3 vec1, Vector3 vec2, Vector3 planeNormal)
+		{
+			return Vector3.Angle(vec1, vec2) * MathHelper.Sign(Vector3.Dot(planeNormal, Vector3.Cross(vec1, vec2)));
+		}
+
+		public static bool SameSign(Vector3 first, Vector3 second)
+		{
+			float num = MathHelper.Sign(first.x) * MathHelper.Sign(second.x) + MathHelper.Sign(first.y) * MathHelper.Sign(second.y) +
+			            MathHelper.Sign(first.z) * MathHelper.Sign(second.z);
+			return num == 3f;
+		}
+
+		public static Vector3 RayPlaneIntersect(Ray ray, Vector3 planePos, Vector3 planeUp)
+		{
+			float num = Vector3.Dot(ray.direction, planeUp);
+			float num2 = Vector3.Dot(planePos - ray.origin, planeUp) / num;
+			return ray.origin + ray.direction * num2;
 		}
 
 		public static Vector3 FromOther(this Vector3 vec, Vector3 other)

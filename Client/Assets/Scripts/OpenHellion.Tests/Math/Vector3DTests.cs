@@ -2,7 +2,7 @@ using System;
 using NUnit.Framework;
 using UnityEngine;
 using ZeroGravity;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace OpenHellion.Tests
 {
@@ -252,7 +252,6 @@ namespace OpenHellion.Tests
 			Assert.That(unity.z, Is.EqualTo(3.125f));
 
 			MathAssert.AreEqual(new Vector3D(1.5, -2.25, 3.125), new Vector3(1.5f, -2.25f, 3.125f).ToVector3D());
-			MathAssert.AreEqual(new Vector3D(1.5, -2.25, 3.125), new Vector3D(new Vector3(1.5f, -2.25f, 3.125f)));
 		}
 
 		[Test]

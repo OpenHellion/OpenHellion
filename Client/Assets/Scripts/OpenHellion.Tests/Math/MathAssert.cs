@@ -1,5 +1,5 @@
 using NUnit.Framework;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace OpenHellion.Tests
 {

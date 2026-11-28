@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace ZeroGravity.Objects
 {

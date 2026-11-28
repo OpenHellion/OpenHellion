@@ -12,7 +12,7 @@ using UnityEngine.InputSystem;
 using ZeroGravity;
 using ZeroGravity.Data;
 using ZeroGravity.Effects;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.LevelDesign;
 using ZeroGravity.Network;
 using ZeroGravity.Objects;

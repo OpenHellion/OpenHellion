@@ -1,0 +1,5 @@
+{
+	"name": "OpenHellion.State",
+	"rootNamespace": "OpenHellion.State",
+	"noEngineReferences": true
+}

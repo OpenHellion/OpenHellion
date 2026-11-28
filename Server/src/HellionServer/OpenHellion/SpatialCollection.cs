@@ -20,7 +20,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace OpenHellion;
 
@@ -47,9 +47,9 @@ public class SpatialCollection<TValue>
 
 		public Cell(Vector3D worldPosition, double inverseCellSize)
 		{
-			X = (int)Math.Floor(worldPosition.X * inverseCellSize);
-			Y = (int)Math.Floor(worldPosition.Y * inverseCellSize);
-			Z = (int)Math.Floor(worldPosition.Z * inverseCellSize);
+			X = (int)System.Math.Floor(worldPosition.X * inverseCellSize);
+			Y = (int)System.Math.Floor(worldPosition.Y * inverseCellSize);
+			Z = (int)System.Math.Floor(worldPosition.Z * inverseCellSize);
 		}
 
 		public Cell(int cellX, int cellY, int cellZ)
@@ -227,7 +227,7 @@ public class SpatialCollection<TValue>
 		{
 			foreach ((Cell cell, ConcurrentDictionary<long, Vector3D> cellContents) in _grid)
 			{
-				if (Math.Abs(cell.X - centerCell.X) <= extent && Math.Abs(cell.Y - centerCell.Y) <= extent && Math.Abs(cell.Z - centerCell.Z) <= extent)
+				if (System.Math.Abs(cell.X - centerCell.X) <= extent && System.Math.Abs(cell.Y - centerCell.Y) <= extent && System.Math.Abs(cell.Z - centerCell.Z) <= extent)
 				{
 					yield return cellContents;
 				}
@@ -265,7 +265,7 @@ public class SpatialCollection<TValue>
 			return results;
 		}
 
-		int extent = (int)Math.Ceiling(Math.Abs(radius) / _cellSize);
+		int extent = (int)System.Math.Ceiling(System.Math.Abs(radius) / _cellSize);
 		Cell centerCell = new Cell(centre, _inverseCellSize);
 		double radiusSquared = radius * radius;
 
@@ -304,7 +304,7 @@ public class SpatialCollection<TValue>
 			return results;
 		}
 
-		int extent = (int)Math.Ceiling(Math.Abs(radius) / _cellSize);
+		int extent = (int)System.Math.Ceiling(System.Math.Abs(radius) / _cellSize);
 		Cell centerCell = new Cell(centre, _inverseCellSize);
 		double radiusSquared = radius * radius;
 
@@ -340,7 +340,7 @@ public class SpatialCollection<TValue>
 		long? nearestId = null;
 		double nearestDistanceSquared = radius * radius;
 
-		int maxExtent = (int)Math.Ceiling(radius * _inverseCellSize);
+		int maxExtent = (int)System.Math.Ceiling(radius * _inverseCellSize);
 		for (int extent = 0; extent <= maxExtent; extent++)
 		{
 			if (extent == 0)
@@ -425,7 +425,7 @@ public class SpatialCollection<TValue>
 		long? nearestId = null;
 		double nearestDistanceSquared = radius * radius;
 
-		int maxExtent = (int)Math.Ceiling(radius * _inverseCellSize);
+		int maxExtent = (int)System.Math.Ceiling(radius * _inverseCellSize);
 		for (int extent = 0; extent <= maxExtent; extent++)
 		{
 			if (extent == 0)
@@ -503,7 +503,7 @@ public class SpatialCollection<TValue>
 			return false;
 		}
 
-		int extent = (int)Math.Ceiling(Math.Abs(radius) / _cellSize);
+		int extent = (int)System.Math.Ceiling(System.Math.Abs(radius) / _cellSize);
 		Cell centerCell = new Cell(centre, _inverseCellSize);
 		double radiusSquared = radius * radius;
 

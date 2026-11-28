@@ -6,7 +6,7 @@ using OpenHellion.Net;
 using OpenHellion.Net.Message;
 using OpenHellion.State;
 using ZeroGravity.Data;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Network;
 using ZeroGravity.ShipComponents;
 using ZeroGravity.Spawn;

@@ -22,7 +22,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\HellionServer\HellionServer.csproj" />
-    <ProjectReference Include="..\..\src\OpenHellion.State\OpenHellion.State.csproj" />
+    <ProjectReference Include="..\..\..\Common\OpenHellion.Math\OpenHellion.Math.csproj" />
+    <ProjectReference Include="..\..\..\Common\OpenHellion.State\OpenHellion.State.csproj" />
   </ItemGroup>
 
 </Project>

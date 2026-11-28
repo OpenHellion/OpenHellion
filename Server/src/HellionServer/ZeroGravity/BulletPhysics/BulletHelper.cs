@@ -1,5 +1,6 @@
 using BulletSharp.Math;
-using ZeroGravity.Math;
+using OpenHellion.Math;
+using Matrix = BulletSharp.Math.Matrix;
 
 namespace ZeroGravity.BulletPhysics;
 

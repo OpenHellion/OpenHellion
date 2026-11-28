@@ -17,7 +17,7 @@
 
 using System.Diagnostics;
 using ZeroGravity;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace HellionServer.Tests;
 

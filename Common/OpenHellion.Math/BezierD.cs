@@ -1,4 +1,4 @@
-namespace ZeroGravity.Math
+namespace OpenHellion.Math
 {
 	public class BezierD
 	{

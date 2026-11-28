@@ -25,7 +25,7 @@ using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.UIElements;
 using ZeroGravity;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace OpenHellion.UI
 {

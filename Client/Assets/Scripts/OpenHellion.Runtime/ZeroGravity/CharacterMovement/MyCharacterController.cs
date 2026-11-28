@@ -5,7 +5,7 @@ using OpenHellion.IO;
 using UnityEngine;
 using UnityEngine.Serialization;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.CharacterMovement
@@ -288,7 +288,7 @@ namespace ZeroGravity.CharacterMovement
 				var freeLookForward = _cameraController.FreeLookXTransform.forward;
 				var mouseLookForward = _cameraController.MouseLookXTransform.forward;
 				var mouseLookUp = _cameraController.MouseLookXTransform.up;
-				float rotationSigned = MathHelper.AngleSigned(Vector3.ProjectOnPlane(freeLookForward, mouseLookUp).normalized,
+				float rotationSigned = Extensions.AngleSigned(Vector3.ProjectOnPlane(freeLookForward, mouseLookUp).normalized,
 					mouseLookForward, mouseLookUp);
 				float degreeOfRotation = (Quaternion.FromToRotation(mouseLookForward,
 						freeLookForward).Inverse() * _cameraController.transform.rotation)
@@ -1233,7 +1233,7 @@ namespace ZeroGravity.CharacterMovement
 					    _currSpeeds.ForwardVelocity * _currSpeeds.ForwardVelocity)
 					{
 						Vector3 vector2 = Vector3.Project(vector, RigidBody.linearVelocity);
-						if (MathHelper.SameSign(RigidBody.linearVelocity.normalized, vector2.normalized))
+						if (Extensions.SameSign(RigidBody.linearVelocity.normalized, vector2.normalized))
 						{
 							vector -= vector2;
 						}

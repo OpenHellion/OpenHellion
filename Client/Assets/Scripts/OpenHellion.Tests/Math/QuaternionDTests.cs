@@ -2,7 +2,7 @@ using System;
 using NUnit.Framework;
 using UnityEngine;
 using ZeroGravity;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace OpenHellion.Tests
 {
@@ -48,7 +48,7 @@ namespace OpenHellion.Tests
 
 			MathAssert.AreEqual(a * (b * v), (a * b) * v);
 			MathAssert.AreEqual(new Vector3D(3.0, 1.0, 2.0), (a * b) * v);
-			Assert.That(Math.Abs(QuaternionD.Dot(a * b, b * a)), Is.LessThan(0.9));
+			Assert.That(System.Math.Abs(QuaternionD.Dot(a * b, b * a)), Is.LessThan(0.9));
 		}
 
 		[Test]
@@ -138,7 +138,7 @@ namespace OpenHellion.Tests
 		{
 			Assert.That(QuaternionD.Dot(QuaternionD.Identity, QuaternionD.Identity), Is.EqualTo(1.0).Within(1e-12));
 			Assert.That(QuaternionD.Dot(QuaternionD.Identity, QuaternionD.AngleAxis(60.0, Vector3D.Up)),
-				Is.EqualTo(Math.Cos(30.0 * MathHelper.DegToRad)).Within(1e-12));
+				Is.EqualTo(System.Math.Cos(30.0 * MathHelper.DegToRad)).Within(1e-12));
 
 			QuaternionD q = QuaternionD.Euler(15.0, 25.0, 35.0);
 			Assert.That(QuaternionD.Dot(q, q), Is.EqualTo(1.0).Within(1e-9));

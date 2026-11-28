@@ -2,7 +2,7 @@ using System.Linq;
 using OpenHellion.Net;
 using UnityEngine;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Objects;
 using Conditional = System.Diagnostics.ConditionalAttribute;
 
