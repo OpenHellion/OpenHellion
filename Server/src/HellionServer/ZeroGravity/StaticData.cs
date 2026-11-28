@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using OpenHellion.IO;
 using ZeroGravity.Data;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace ZeroGravity;
 

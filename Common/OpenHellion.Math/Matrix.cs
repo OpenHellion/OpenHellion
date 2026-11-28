@@ -1,7 +1,7 @@
 using System;
 using System.Text.RegularExpressions;
 
-namespace ZeroGravity.Math
+namespace OpenHellion.Math
 {
 	public class Matrix
 	{

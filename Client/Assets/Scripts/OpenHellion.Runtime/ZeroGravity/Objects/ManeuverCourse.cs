@@ -5,7 +5,7 @@ using OpenHellion;
 using UnityEngine;
 using ZeroGravity.Data;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Network;
 using ZeroGravity.ShipComponents;
 
@@ -339,8 +339,8 @@ namespace ZeroGravity.Objects
 				_periapsisPosition =
 					((StartOrbit.PositionAtTrueAnomaly(0.0, getRelativePosition: false) - Map.Focus) * ObjectScale)
 					.ToVector3();
-				zero = MathHelper.RayPlaneIntersect(ray, zero2, rotation.ToQuaternion() * Vector3.up);
-				_oldRayAngle = MathHelper.AngleSigned((zero2 - zero).normalized,
+				zero = Extensions.RayPlaneIntersect(ray, zero2, rotation.ToQuaternion() * Vector3.up);
+				_oldRayAngle = Extensions.AngleSigned((zero2 - zero).normalized,
 					(zero2 - _periapsisPosition).normalized, rotation.ToQuaternion() * Vector3.up);
 				if (_oldRayAngle < 0.0)
 				{
@@ -363,8 +363,8 @@ namespace ZeroGravity.Objects
 				_periapsisPosition =
 					((EndOrbit.PositionAtTrueAnomaly(0.0, getRelativePosition: false) - Map.Focus) * ObjectScale)
 					.ToVector3();
-				zero = MathHelper.RayPlaneIntersect(ray, zero2, rotation.ToQuaternion() * Vector3.up);
-				_oldRayAngle = MathHelper.AngleSigned((zero2 - zero).normalized,
+				zero = Extensions.RayPlaneIntersect(ray, zero2, rotation.ToQuaternion() * Vector3.up);
+				_oldRayAngle = Extensions.AngleSigned((zero2 - zero).normalized,
 					(zero2 - _periapsisPosition).normalized, rotation.ToQuaternion() * Vector3.up);
 				if (_oldRayAngle < 0.0)
 				{
@@ -397,8 +397,8 @@ namespace ZeroGravity.Objects
 				_periapsisPosition =
 					((StartOrbit.PositionAtTrueAnomaly(0.0, getRelativePosition: false) - Map.Focus) * ObjectScale)
 					.ToVector3();
-				zero = MathHelper.RayPlaneIntersect(ray, zero2, rotation.ToQuaternion() * Vector3.up);
-				double num = MathHelper.AngleSigned((zero2 - zero).normalized, (zero2 - _periapsisPosition).normalized,
+				zero = Extensions.RayPlaneIntersect(ray, zero2, rotation.ToQuaternion() * Vector3.up);
+				double num = Extensions.AngleSigned((zero2 - zero).normalized, (zero2 - _periapsisPosition).normalized,
 					rotation.ToQuaternion() * Vector3.up);
 				if (num < 0.0)
 				{
@@ -421,8 +421,8 @@ namespace ZeroGravity.Objects
 				_periapsisPosition =
 					((EndOrbit.PositionAtTrueAnomaly(0.0, getRelativePosition: false) - Map.Focus) * ObjectScale)
 					.ToVector3();
-				zero = MathHelper.RayPlaneIntersect(ray, zero2, rotation.ToQuaternion() * Vector3.up);
-				double num2 = MathHelper.AngleSigned((zero2 - zero).normalized, (zero2 - _periapsisPosition).normalized,
+				zero = Extensions.RayPlaneIntersect(ray, zero2, rotation.ToQuaternion() * Vector3.up);
+				double num2 = Extensions.AngleSigned((zero2 - zero).normalized, (zero2 - _periapsisPosition).normalized,
 					rotation.ToQuaternion() * Vector3.up);
 				if (num2 < 0.0)
 				{

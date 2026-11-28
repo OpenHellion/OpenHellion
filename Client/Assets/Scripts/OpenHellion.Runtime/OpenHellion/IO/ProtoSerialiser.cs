@@ -191,7 +191,7 @@ namespace OpenHellion.IO
 			// If the stream supports seeking, do it in one go.
 			if (stream.CanSeek)
 			{
-				long toSkip = Math.Min(stream.Length - stream.Position, bytesToSkip);
+				long toSkip = System.Math.Min(stream.Length - stream.Position, bytesToSkip);
 				stream.Seek(toSkip, SeekOrigin.Current);
 				return;
 			}
@@ -202,7 +202,7 @@ namespace OpenHellion.IO
 			long remaining = bytesToSkip;
 			while (remaining > 0)
 			{
-				int chunk = (int)Math.Min(discardBufferSize, remaining);
+				int chunk = (int)System.Math.Min(discardBufferSize, remaining);
 				int read = await stream.ReadAsync(discardBuffer, 0, chunk, cancellationToken);
 				if (read == 0)
 				{

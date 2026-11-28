@@ -4,7 +4,7 @@ using System.IO;
 using Newtonsoft.Json;
 using OpenHellion.IO;
 using ZeroGravity.Data;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.Spawn;

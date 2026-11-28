@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Objects;
 using ZeroGravity.UI;
 
@@ -666,7 +666,7 @@ namespace ZeroGravity.ShipComponents
 				}
 
 				RotationIndicator.localRotation = Quaternion.Euler(0f, 0f,
-					MathHelper.AngleSigned(Vector3.right, shipRotationCursor, Vector3.forward));
+					Extensions.AngleSigned(Vector3.right, shipRotationCursor, Vector3.forward));
 				RotationIndicatorArrow.transform.localPosition = new Vector3(0f, 0f - num, 0f);
 				Color color = RotationIndicatorArrow.GetComponent<Image>().color;
 				color.a = num / RotationIndicator.rect.height;

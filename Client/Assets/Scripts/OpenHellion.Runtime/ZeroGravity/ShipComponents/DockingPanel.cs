@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using ZeroGravity.Data;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Objects;
 using ZeroGravity.UI;
 using Object = UnityEngine.Object;
@@ -309,7 +309,7 @@ namespace ZeroGravity.ShipComponents
 					Vector3.ProjectOnPlane(dockingPort.SceneDockingTriggerTrans.up,
 						TargetDockingPort.SceneDockingTriggerTrans.forward),
 					TargetDockingPort.SceneDockingTriggerTrans.forward);
-				float num6 = MathHelper.AngleSigned(dockingPort.SceneDockingTriggerTrans.forward,
+				float num6 = Extensions.AngleSigned(dockingPort.SceneDockingTriggerTrans.forward,
 					-TargetDockingPort.SceneDockingTriggerTrans.forward, dockingPort.SceneDockingTriggerTrans.up);
 				float num7 = Vector3.Distance(dockingPort.SceneDockingTriggerTrans.position,
 					TargetDockingPort.SceneDockingTriggerTrans.position);

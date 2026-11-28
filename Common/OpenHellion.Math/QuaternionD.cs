@@ -1,6 +1,6 @@
 using System;
 
-namespace ZeroGravity.Math
+namespace OpenHellion.Math
 {
 	public struct QuaternionD
 	{

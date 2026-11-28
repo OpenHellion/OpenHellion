@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.UI;
 
 namespace ZeroGravity.ShipComponents

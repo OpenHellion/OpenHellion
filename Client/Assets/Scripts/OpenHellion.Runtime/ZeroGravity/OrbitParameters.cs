@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using OpenHellion;
 using OpenHellion.Diagnostics;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Network;
 using ZeroGravity.Objects;
 

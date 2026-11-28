@@ -17,7 +17,7 @@ using OpenHellion.Social.Message;
 using OpenHellion.State;
 using ZeroGravity.BulletPhysics;
 using ZeroGravity.Data;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Network;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;

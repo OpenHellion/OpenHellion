@@ -5,7 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using ZeroGravity.Data;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Network;
 using ZeroGravity.Objects;
 

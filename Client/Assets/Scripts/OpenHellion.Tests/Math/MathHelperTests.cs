@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
-using ZeroGravity.Math;
+using OpenHellion.Math;
+using ZeroGravity;
 
 namespace OpenHellion.Tests
 {
@@ -198,9 +199,9 @@ namespace OpenHellion.Tests
 		[Test]
 		public void AngleSigned_Vector3_UsesPlaneNormalForSign()
 		{
-			Assert.That(MathHelper.AngleSigned(Vector3.right, Vector3.up, Vector3.forward), Is.EqualTo(90f).Within(1e-4f));
-			Assert.That(MathHelper.AngleSigned(Vector3.right, Vector3.up, Vector3.back), Is.EqualTo(-90f).Within(1e-4f));
-			Assert.That(MathHelper.AngleSigned(Vector3.forward, new Vector3(-1f, 0f, 1f), Vector3.up), Is.EqualTo(-45f).Within(1e-4f));
+			Assert.That(Extensions.AngleSigned(Vector3.right, Vector3.up, Vector3.forward), Is.EqualTo(90f).Within(1e-4f));
+			Assert.That(Extensions.AngleSigned(Vector3.right, Vector3.up, Vector3.back), Is.EqualTo(-90f).Within(1e-4f));
+			Assert.That(Extensions.AngleSigned(Vector3.forward, new Vector3(-1f, 0f, 1f), Vector3.up), Is.EqualTo(-45f).Within(1e-4f));
 		}
 
 		[Test]
@@ -214,7 +215,7 @@ namespace OpenHellion.Tests
 				Vector3D normal = new Vector3D(random.NextDouble() * 2.0 - 1.0, random.NextDouble() * 2.0 - 1.0, random.NextDouble() * 2.0 - 1.0);
 
 				double expected = MathHelper.AngleSigned(a, b, normal);
-				float actual = MathHelper.AngleSigned(
+				float actual = Extensions.AngleSigned(
 					new Vector3((float)a.X, (float)a.Y, (float)a.Z),
 					new Vector3((float)b.X, (float)b.Y, (float)b.Z),
 					new Vector3((float)normal.X, (float)normal.Y, (float)normal.Z));

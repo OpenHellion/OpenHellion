@@ -29,7 +29,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 using ZeroGravity;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace OpenHellion.UI
 {

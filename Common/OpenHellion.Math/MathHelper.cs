@@ -1,7 +1,6 @@
 using System;
-using UnityEngine;
 
-namespace ZeroGravity.Math
+namespace OpenHellion.Math
 {
 	public static class MathHelper
 	{
@@ -10,12 +9,6 @@ namespace ZeroGravity.Math
 		public const double DegToRad = System.Math.PI / 180.0;
 
 		private static System.Random _randGenerator = new System.Random();
-
-		public static float DimbeProgression(float val)
-		{
-			val *= 7.8f;
-			return (Mathf.Log(val + 0.2f, 2f) + 2.3f) / 5.3f;
-		}
 
 		public static int Clamp(int value, int min, int max)
 		{
@@ -30,12 +23,6 @@ namespace ZeroGravity.Math
 		public static double Clamp(double value, double min, double max)
 		{
 			return (value < min) ? min : ((!(value > max)) ? value : max);
-		}
-
-		public static Vector3 Clamp(Vector3 value, Vector3 min, Vector3 max)
-		{
-			return new Vector3(Clamp(value.x, min.x, max.x), Clamp(value.y, min.y, max.y),
-				Clamp(value.z, min.z, max.z));
 		}
 
 		public static float Lerp(float value1, float value2, float amount)
@@ -105,18 +92,16 @@ namespace ZeroGravity.Math
 			return resultMin + (resoultMax - resultMin) * ((basedOnCurrent - basedOnMin) / (basedOnMax - basedOnMin));
 		}
 
+		public static double ProportionalValueDouble(double basedOnCurrent, double basedOnMin, double basedOnMax, double resultMin, double resoultMax)
+		{
+			return resultMin + (resoultMax - resultMin) * ((basedOnCurrent - basedOnMin) / (basedOnMax - basedOnMin));
+		}
+
 		public static Vector3D ProportionalValue(Vector3D basedOnCurrent, Vector3D basedOnMin, Vector3D basedOnMax,
 			Vector3D resultMin, Vector3D resoultMax)
 		{
 			return resultMin + (resoultMax - resultMin) *
 				((basedOnCurrent - basedOnMin).Magnitude / (basedOnMax - basedOnMin).Magnitude);
-		}
-
-		public static bool SameSign(Vector3 first, Vector3 second)
-		{
-			float num = Sign(first.x) * Sign(second.x) + Sign(first.y) * Sign(second.y) +
-			            Sign(first.z) * Sign(second.z);
-			return num == 3f;
 		}
 
 		public static float SetEpsilonZero(float value, float epsilon = float.Epsilon)
@@ -130,46 +115,6 @@ namespace ZeroGravity.Math
 			rand.NextBytes(array);
 			long num = BitConverter.ToInt64(array, 0);
 			return System.Math.Abs(num % (max - min)) + min;
-		}
-
-		public static Quaternion QuaternionSlerp(Quaternion from, Quaternion to, float amount, ref bool done)
-		{
-			float num = from.x * to.x + from.y * to.y + from.z * to.z + from.w * to.w;
-			bool flag = false;
-			if (num < 0f)
-			{
-				flag = true;
-				num = 0f - num;
-			}
-
-			float num2;
-			float num3;
-			if (num > 0.999999f)
-			{
-				num2 = 1f - amount;
-				num3 = ((!flag) ? amount : (0f - amount));
-				done = true;
-			}
-			else
-			{
-				float num4 = Mathf.Acos(num);
-				float num5 = 1f / Mathf.Sin(num4);
-				num2 = Mathf.Sin((1f - amount) * num4) * num5;
-				num3 = ((!flag) ? (Mathf.Sin(amount * num4) * num5) : ((0f - Mathf.Sin(amount * num4)) * num5));
-			}
-
-			return new Quaternion(num2 * from.x + num3 * to.x, num2 * from.y + num3 * to.y, num2 * from.z + num3 * to.z,
-				num2 * from.w + num3 * to.w);
-		}
-
-		public static float AngleSigned(Vector3 vec1, Vector3 vec2, Vector3 planeNormal)
-		{
-			return Vector3.Angle(vec1, vec2) * Sign(Vector3.Dot(planeNormal, Vector3.Cross(vec1, vec2)));
-		}
-
-		public static Vector3 RotateAroundPivot(Vector3 vector, Vector3 pivot, Vector3 angles)
-		{
-			return Quaternion.Euler(angles) * (vector - pivot) + pivot;
 		}
 
 		public static double AngleSigned(Vector3D vec1, Vector3D vec2, Vector3D planeNormal)
@@ -223,11 +168,9 @@ namespace ZeroGravity.Math
 			return _randGenerator.Next();
 		}
 
-		public static Vector3 RayPlaneIntersect(Ray ray, Vector3 planePos, Vector3 planeUp)
+		public static QuaternionD RandomRotation()
 		{
-			float num = Vector3.Dot(ray.direction, planeUp);
-			float num2 = Vector3.Dot(planePos - ray.origin, planeUp) / num;
-			return ray.origin + ray.direction * num2;
+			return QuaternionD.Euler(RandomRange(0.0, 359.99), RandomRange(0.0, 359.99), RandomRange(0.0, 359.99));
 		}
 	}
 }

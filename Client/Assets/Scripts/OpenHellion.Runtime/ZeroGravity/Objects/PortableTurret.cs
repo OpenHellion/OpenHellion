@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using ZeroGravity.Data;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Network;
 using ZeroGravity.ShipComponents;
 using OpenHellion.Net;
@@ -331,10 +331,10 @@ namespace ZeroGravity.Objects
 				? CurrentTarget.transform.position
 				: (CurrentTarget.MainObject as Player).AnimHelper.GetBone(AnimatorHelper.HumanBones.Spine2).position;
 			Vector3 vec = vector - turretBaseMovable.position;
-			upDownAngle = Mathf.Clamp(135f - MathHelper.AngleSigned(turretBaseMovable.up, vec, turretBaseMovable.right),
+			upDownAngle = Mathf.Clamp(135f - Extensions.AngleSigned(turretBaseMovable.up, vec, turretBaseMovable.right),
 				0f, 135f);
 			Vector3 vec2 = Vector3.ProjectOnPlane(vector - turretBaseStatic.position, turretBaseStatic.up);
-			leftRightAngle = MathHelper.AngleSigned(turretBaseStatic.forward, vec2, turretBaseStatic.up);
+			leftRightAngle = Extensions.AngleSigned(turretBaseStatic.forward, vec2, turretBaseStatic.up);
 			if (leftRightAngle <= 0f && leftRightAngle >= -180f)
 			{
 				animationPercentage_Horizontal = (leftRightAngle + 360f) / 360f;

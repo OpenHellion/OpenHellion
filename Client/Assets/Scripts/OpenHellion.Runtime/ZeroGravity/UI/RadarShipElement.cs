@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
 
@@ -30,9 +30,9 @@ namespace ZeroGravity.UI
 				Vector3 vector = PilotP.ParentShip.transform.rotation.Inverse() *
 				                 (Target.Position - PilotP.ParentShip.transform.position);
 				Vector3 vec = Vector3.ProjectOnPlane(vector, Vector3.up);
-				float f = MathHelper.AngleSigned(Vector3.forward, vec, Vector3.up);
+				float f = Extensions.AngleSigned(Vector3.forward, vec, Vector3.up);
 				Vector3 vec2 = Vector3.ProjectOnPlane(vector, Vector3.right);
-				float f2 = MathHelper.AngleSigned(Vector3.forward, vec2, Vector3.right);
+				float f2 = Extensions.AngleSigned(Vector3.forward, vec2, Vector3.right);
 				Vector3 vector2 = Vector3.ProjectOnPlane(vector, Vector3.forward);
 				float f3 = Mathf.Atan2(vector2.x, vector2.y) + (float)System.Math.PI / 2f;
 				f2 = Mathf.Abs(f2);

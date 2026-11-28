@@ -310,6 +310,12 @@
       "dependencies": {},
       "hash": "b75c648f6547e5b355cd889ee8ced1fd718cdc8a"
     },
+    "org.openhellion.common": {
+      "version": "file:../../Common",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,

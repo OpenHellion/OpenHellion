@@ -1,5 +1,5 @@
 using System.Threading.Tasks;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace ZeroGravity;
 

@@ -10,7 +10,7 @@ using OpenHellion.Net.Message;
 using UnityEngine;
 using ZeroGravity.Data;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Network;
 using ZeroGravity.ShipComponents;
 

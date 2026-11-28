@@ -161,6 +161,5 @@ CLAUDE.md
 *.log
 *.save
 
-# Built by Server/src/OpenHellion.State (dotnet build Server/)
-Client/Assets/Plugins/OpenHellion.State/
-Client/Assets/Plugins/OpenHellion.State.meta
+# dotnet build output of the shared Common projects
+Common/.build/

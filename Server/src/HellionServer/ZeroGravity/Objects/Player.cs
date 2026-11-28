@@ -8,7 +8,7 @@ using OpenHellion;
 using OpenHellion.Net;
 using OpenHellion.Net.Message;
 using ZeroGravity.Data;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Network;
 using ZeroGravity.ShipComponents;
 

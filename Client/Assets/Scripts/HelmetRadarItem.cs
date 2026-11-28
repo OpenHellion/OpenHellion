@@ -1,5 +1,6 @@
 using UnityEngine;
-using ZeroGravity.Math;
+using OpenHellion.Math;
+using ZeroGravity;
 using ZeroGravity.Objects;
 
 public class HelmetRadarItem : MonoBehaviour
@@ -26,9 +27,9 @@ public class HelmetRadarItem : MonoBehaviour
 		if (RadarTarget != null)
 		{
 			Vector3 vec = Vector3.ProjectOnPlane(RadarTarget.position - playerCamera.position, playerCamera.up);
-			float basedOnCurrent = MathHelper.AngleSigned(playerCamera.forward, vec, playerCamera.up);
+			float basedOnCurrent = Extensions.AngleSigned(playerCamera.forward, vec, playerCamera.up);
 			Vector3 vec2 = Vector3.ProjectOnPlane(RadarTarget.position - playerCamera.position, playerCamera.right);
-			float num = MathHelper.AngleSigned(playerCamera.forward, vec2, playerCamera.right);
+			float num = Extensions.AngleSigned(playerCamera.forward, vec2, playerCamera.right);
 			if ((num < -8f && num > -172f) || (num > 8f && num < 172f))
 			{
 				if (MathHelper.Sign(num) < 1f)

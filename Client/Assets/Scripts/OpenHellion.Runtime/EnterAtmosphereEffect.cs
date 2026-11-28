@@ -1,7 +1,7 @@
 using System.Collections;
 using OpenHellion;
 using UnityEngine;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Objects;
 
 [ExecuteInEditMode]

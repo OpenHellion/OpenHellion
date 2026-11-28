@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using OpenHellion.Map;
 using OpenHellion.State;
 using UnityEngine;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 using ZeroGravity.Objects;
 using ZeroGravity.UI;
 

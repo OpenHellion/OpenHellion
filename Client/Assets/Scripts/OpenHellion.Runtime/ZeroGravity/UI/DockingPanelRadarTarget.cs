@@ -1,5 +1,5 @@
 using UnityEngine;
-using ZeroGravity.Math;
+using OpenHellion.Math;
 
 namespace ZeroGravity.UI
 {
@@ -22,9 +22,9 @@ namespace ZeroGravity.UI
 			if (!(TargetTrans == null) && !(ParentTrans == null))
 			{
 				Vector3 vec = Vector3.ProjectOnPlane(TargetTrans.position - ParentTrans.position, ParentTrans.up);
-				float num = MathHelper.AngleSigned(ParentTrans.forward, vec, ParentTrans.up);
+				float num = Extensions.AngleSigned(ParentTrans.forward, vec, ParentTrans.up);
 				Vector3 vec2 = Vector3.ProjectOnPlane(TargetTrans.position - ParentTrans.position, ParentTrans.right);
-				float num2 = MathHelper.AngleSigned(ParentTrans.forward, vec2, ParentTrans.right);
+				float num2 = Extensions.AngleSigned(ParentTrans.forward, vec2, ParentTrans.right);
 				Vector3 vector =
 					Vector3.ProjectOnPlane(TargetTrans.position - ParentTrans.position, ParentTrans.forward);
 				float f = Mathf.Atan2(num, num2) + (float)System.Math.PI / 2f;

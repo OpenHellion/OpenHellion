@@ -1,7 +1,6 @@
 using System;
-using UnityEngine;
 
-namespace ZeroGravity.Math
+namespace OpenHellion.Math
 {
 	[Serializable]
 	public struct Vector3D
@@ -79,13 +78,6 @@ namespace ZeroGravity.Math
 			X = x;
 			Y = y;
 			Z = 0.0;
-		}
-
-		public Vector3D(Vector3 other)
-		{
-			X = other.x;
-			Y = other.y;
-			Z = other.z;
 		}
 
 		public static Vector3D operator +(Vector3D lhs, Vector3D rhs)
