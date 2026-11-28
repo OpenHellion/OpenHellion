@@ -21,6 +21,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using Steamworks;
 using UnityEngine;
@@ -685,7 +686,7 @@ namespace OpenHellion.UI
 
 		public void SetCurrentTrackingQuest(Quest quest)
 		{
-			Diagnostics.Assert(quest == null || quest.Status != QuestStatus.Completed, $"tracking completed quest {quest?.ID}");
+			DiagnosticsLog.Assert(quest == null || quest.Status != QuestStatus.Completed, $"tracking completed quest {quest?.ID}");
 			CurrentTrackingQuest = quest;
 			QuestTracker.Refresh(quest);
 			UpdateQuestMarkers();

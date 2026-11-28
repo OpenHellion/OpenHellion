@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using OpenHellion;
+using OpenHellion.Diagnostics;
 using ZeroGravity.Math;
 using ZeroGravity.Network;
 using ZeroGravity.Objects;
@@ -215,7 +216,7 @@ namespace ZeroGravity
 			double magnitude = RelativePosition.Magnitude;
 			if (magnitude < 1.0)
 			{
-				Diagnostics.Assert(false, $"orbit created at the centre of its parent {parent.GUID}");
+				DiagnosticsLog.Assert(false, $"orbit created at the centre of its parent {parent.GUID}");
 				return;
 			}
 
@@ -223,7 +224,7 @@ namespace ZeroGravity
 			Vector3D rhs = Vector3D.Cross(RelativePosition, RelativeVelocity);
 			if (rhs.Magnitude / magnitude < minimumTangentialSpeed)
 			{
-				Diagnostics.Assert(false, $"orbit created as degenerate straight-line trajectory at speed {RelativeVelocity.Magnitude:F1} m/s, distance {magnitude / 1000.0:F0} km");
+				DiagnosticsLog.Assert(false, $"orbit created as degenerate straight-line trajectory at speed {RelativeVelocity.Magnitude:F1} m/s, distance {magnitude / 1000.0:F0} km");
 				Vector3D axis = rhs.SqrMagnitude > 0.0 ? rhs : Vector3D.Cross(RelativePosition, System.Math.Abs(RelativePosition.Y / magnitude) < 0.9 ? Vector3D.Up : Vector3D.Right);
 				RelativeVelocity += Vector3D.Cross(axis, RelativePosition).Normalized * (minimumTangentialSpeed - rhs.Magnitude / magnitude);
 				rhs = Vector3D.Cross(RelativePosition, RelativeVelocity);
@@ -671,7 +672,7 @@ namespace ZeroGravity
 				return;
 			}
 
-			Diagnostics.Assert(IsOrbitValid, $"updating degenerate orbit of {GUID} with semi-major axis {_semiMajorAxis} and semi-minor axis {_semiMinorAxis}");
+			DiagnosticsLog.Assert(IsOrbitValid, $"updating degenerate orbit of {GUID} with semi-major axis {_semiMajorAxis} and semi-minor axis {_semiMinorAxis}");
 			if (IsOrbitValid)
 			{
 				_timeSincePeriapsis = solarSystemTime - SolarSystemTimeAtPeriapsis;

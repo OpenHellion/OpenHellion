@@ -63,17 +63,16 @@ Movement:
 [x] Fix stabilising on hull of ship causing jumping around
 [x] Fix vessels jump along their orbit (position discontinuity) as quest ships around Haven moved 80,000 km (surfaced after save and load)
 [x] Fix moving from 0g to 1g fast making you fall out of the world
+[x] Fix items, corpses and other players sliding when the anchor changes
 [ ] Fix moving from 0g to 1g with ragdoll making you stand sideways/upside down
-[ ] Fix items, corpses and other players sliding when the anchor changes (fixed for items)
 [ ] Landing on asteroid is impossible (because object spins)
 [ ] Fix parent flipping on border between two ships
 [ ] Harden collision damage
 [ ] Enable movement when hooked onto panel (so that you can't stop collision by opening the ship door panel)
 [ ] Make sure stabilisation doesn't make you immune to depressurisation movement
-[ ] Piloting on a laggy server is horrible
-[ ] Rip out bullet physics and only rely on local client-side micro-level physics simulation and orbital calculations on the server
+[ ] Piloting on a laggy server is almost impossible (lag)
 [ ] Fix walls on some modules not having collisions
-[ ] Fix bug with inverted y-axis on ship movement
+[ ] Fix bug with inverted y-axis on ship movement when docked
 
 Debugging/diagnostics:
 [x] Fix console (add errors and make player admin)
@@ -91,6 +90,7 @@ Debugging/diagnostics:
 [ ] Debug menu: world position is really solar system position, local is really Unity world (anchor-relative), and there is no parent-local position.
 [ ] Add a noclip camera
 [ ] Find areas where risk of race conditions are high
+[ ] Add -nosave program argument on server
 
 Graphics:
 [ ] Recreate post processing using URP volumes
@@ -166,6 +166,7 @@ Server:
 Later:
 [x] Remove GameStarter.FixCryoPodState
 [x] Make map support fuzzy objects (objects where location is uncertain)
+[x] Fix logging in on same session breaking scene loading
 [ ] Fix sounds playing based on selected target when EVAing
 [ ] Fix alarm not running and sounds playing in ships where they should not
 [ ] Sound does not mute when in 0G
@@ -173,7 +174,6 @@ Later:
 [ ] Fix client CPU hog
 [ ] Make ShipStatsMessage send deltas
 [ ] Do an examination on EventSystem to find likely weaknesses
-[ ] Fix logging in on same session breaking scene loading
 [ ] Fix audio continuing after exiting game
 [ ] Remove ImpactDetector.cs
 [ ] Figure out what Effects/DefaultBloodEffects can be used for.
@@ -206,3 +206,4 @@ Later:
 [ ] Server-authortative view, push full state of object in view instead client requesting it
 [ ] Parent onto moving platform
 [ ] Fix quest markers disappearing when ship is more than 10km away
+[ ] Rip out bullet physics and only rely on local client-side micro-level physics simulation and orbital calculations on the server

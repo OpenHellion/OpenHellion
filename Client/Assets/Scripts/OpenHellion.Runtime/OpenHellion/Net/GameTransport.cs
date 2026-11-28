@@ -23,6 +23,7 @@ using System.IO;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
+using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using UnityEngine;
 using ZeroGravity.Network;
@@ -159,7 +160,9 @@ namespace OpenHellion.Net
 				else
 				{
 					DroppedCount++;
-					Diagnostics.Log($"dropped {data.GetType().Name}, expired {(received.ReceivedUtc - data.ExpirationUtc).TotalMilliseconds:0}ms before receive");
+					double expiredMillisecondsBeforeReceive = (received.ReceivedUtc - data.ExpirationUtc).TotalMilliseconds;
+					Debug.LogWarning($"Dropped {data.GetType().Name} because it expired {expiredMillisecondsBeforeReceive:0} ms before it was received.");
+					FlightRecorder.Record(FlightRecorder.FlightEventKind.MessageDropped, 0, 0, $"{data.GetType().Name} expired {expiredMillisecondsBeforeReceive:0} ms");
 				}
 
 				ReceivedCount++;

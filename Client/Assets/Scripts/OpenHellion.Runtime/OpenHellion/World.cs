@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using OpenHellion.Diagnostics;
 using OpenHellion.Net;
 using OpenHellion.Social;
 using OpenHellion.Social.RichPresence;
@@ -358,11 +359,13 @@ namespace OpenHellion
 
 		public void AddPlayer(long guid, OtherPlayer pl)
 		{
+			FlightRecorder.Record(FlightRecorder.FlightEventKind.Spawned, guid, 0, nameof(OtherPlayer));
 			_spaceObjects.TryAdd(guid, pl);
 		}
 
 		public void RemovePlayer(long guid)
 		{
+			FlightRecorder.Record(FlightRecorder.FlightEventKind.Despawned, guid, 0, nameof(OtherPlayer));
 			_spaceObjects.TryRemove(guid, out _);
 		}
 
@@ -407,6 +410,7 @@ namespace OpenHellion
 
 		public void AddDynamicObject(long guid, DynamicObject obj)
 		{
+			FlightRecorder.Record(FlightRecorder.FlightEventKind.Spawned, guid, 0, nameof(DynamicObject));
 			_spaceObjects.TryAdd(guid, obj);
 		}
 
@@ -415,6 +419,7 @@ namespace OpenHellion
 			// Safety check so pivot's arent accidentaly removed as they share guid.
 			if (_spaceObjects.TryGetValue(guid, out SpaceObject registered) && registered == obj)
 			{
+				FlightRecorder.Record(FlightRecorder.FlightEventKind.Despawned, guid, 0, nameof(DynamicObject));
 				_spaceObjects.TryRemove(guid, out _);
 			}
 		}
@@ -432,11 +437,13 @@ namespace OpenHellion
 
 		public void AddCorpse(long guid, Corpse obj)
 		{
+			FlightRecorder.Record(FlightRecorder.FlightEventKind.Spawned, guid, 0, nameof(Corpse));
 			_spaceObjects.TryAdd(guid, obj);
 		}
 
 		public void RemoveCorpse(long guid)
 		{
+			FlightRecorder.Record(FlightRecorder.FlightEventKind.Despawned, guid, 0, nameof(Corpse));
 			_spaceObjects.TryRemove(guid, out _);
 		}
 
@@ -479,6 +486,7 @@ namespace OpenHellion
 
 		public void AddArtificialBody(ArtificialBody body)
 		{
+			FlightRecorder.Record(FlightRecorder.FlightEventKind.Spawned, body.Guid, 0, body.GetType().Name);
 			// A pivot shares the guid of the object it contains, so it displaces that object here.
 			_spaceObjects.TryRemove(body.Guid, out _);
 			_spaceObjects.TryAdd(body.Guid, body);
@@ -498,6 +506,7 @@ namespace OpenHellion
 				return;
 			}
 
+			FlightRecorder.Record(FlightRecorder.FlightEventKind.Despawned, body.Guid, 0, body.GetType().Name);
 			_spaceObjects.TryRemove(body.Guid, out _);
 
 			if (restoreContained != null)
@@ -580,6 +589,8 @@ namespace OpenHellion
 			DrainSpawnQueue();
 
 			RichPresenceManager.Update();
+
+			WorldDiagnostics.CheckInvariantsPeriodically(MyPlayer.Instance);
 		}
 
 		/// <summary>
@@ -639,7 +650,8 @@ namespace OpenHellion
 				bool anchorChanged = AnchorGuid != movementMessage.AnchorGuid;
 				if (anchorChanged)
 				{
-					Diagnostics.SnapshotBeforeRebase(this, MyPlayer.Instance);
+					FlightRecorder.Record(FlightRecorder.FlightEventKind.AnchorChanged, movementMessage.AnchorGuid, AnchorGuid, null);
+					WorldDiagnostics.SnapshotBeforeRebase(this, MyPlayer.Instance);
 					AnchorGuid = movementMessage.AnchorGuid;
 					ReOrigin();
 				}
@@ -654,7 +666,7 @@ namespace OpenHellion
 					AnchorThrustVelocity = Vector3.zero;
 				}
 
-				Diagnostics.Assert(!parentChanged || TryGetSpaceObject(movementMessage.ParentGuid, out SpaceObject _),
+				DiagnosticsLog.Assert(!parentChanged || TryGetSpaceObject(movementMessage.ParentGuid, out SpaceObject _),
 					$"movement message puts the player on unknown parent {movementMessage.ParentGuid}");
 				MyPlayer.Instance.ProcessMovementMessage(
 					movementMessage.ParentGuid,
@@ -792,7 +804,7 @@ namespace OpenHellion
 					ReconcileView(movementMessage.VisibleObjects);
 				}
 
-				Diagnostics.AssertRebaseKeptRelativePositions(this, MyPlayer.Instance);
+				WorldDiagnostics.AssertRebaseKeptRelativePositions(this, MyPlayer.Instance);
 			}
 			catch (NullReferenceException ex)
 			{
@@ -980,7 +992,7 @@ namespace OpenHellion
 				Debug.LogWarning($"Attempted to spawn objects {string.Join(",", guids)} but got no response.");
 				return;
 			}
-			Diagnostics.Log($"mass spawn: objects info received for {guids.Length} objects, {response.ShipObjects?.Length} ships, {response.AsteroidObjects?.Length} asteroids, {response.DynamicObjects?.Length} dynamic objects");
+			DiagnosticsLog.Write($"mass spawn: objects info received for {guids.Length} objects, {response.ShipObjects?.Length} ships, {response.AsteroidObjects?.Length} asteroids, {response.DynamicObjects?.Length} dynamic objects");
 
 			if (response.ShipObjects != null)
 			{
@@ -992,7 +1004,7 @@ namespace OpenHellion
 							shipData.Tag,shipData.SceneId, shipData.CollidersCenterOffset, shipData.IsDebrisFragment, shipData.IsDistressSignalActive,
 							shipData.IsAlwaysVisible, shipData.DockingControlsDisabled, shipData.SecurityPanelsLocked, shipData.VesselObjects, shipData.DockedVessels,
 							shipData.Guid == mainObjectGuid || (shipData.DockedVessels != null && shipData.DockedVessels.Any(m => m.Guid == mainObjectGuid)));
-						Diagnostics.Log($"mass spawn: ship '{shipData.VesselRegistration}' ({shipData.Guid}) scene {shipData.SceneId} with {shipData.DockedVessels?.Length ?? 0} docked created");
+						DiagnosticsLog.Write($"mass spawn: ship '{shipData.VesselRegistration}' ({shipData.Guid}) scene {shipData.SceneId} with {shipData.DockedVessels?.Length ?? 0} docked created");
 					}
 					catch (Exception ex)
 					{
@@ -1010,7 +1022,7 @@ namespace OpenHellion
 						await Asteroid.Create(this, asteroidData.Guid, asteroidData.Position.ToVector3(), asteroidData.Rotation.ToQuaternion(), asteroidData.VesselRegistration,
 							asteroidData.VesselName, asteroidData.Tag, asteroidData.SceneId, asteroidData.IsDebrisFragment, asteroidData.IsAlwaysVisible, asteroidData.Radius,
 							asteroidData.MiningPoints, asteroidData.Guid == mainObjectGuid);
-						Diagnostics.Log($"mass spawn: asteroid '{asteroidData.VesselRegistration}' ({asteroidData.Guid}) scene {asteroidData.SceneId} created");
+						DiagnosticsLog.Write($"mass spawn: asteroid '{asteroidData.VesselRegistration}' ({asteroidData.Guid}) scene {asteroidData.SceneId} created");
 					}
 					catch (Exception ex)
 					{
@@ -1078,7 +1090,7 @@ namespace OpenHellion
 					}
 				}
 			}
-			Diagnostics.Log("mass spawn: done");
+			DiagnosticsLog.Write("mass spawn: done");
 		}
 
 
@@ -1232,14 +1244,14 @@ namespace OpenHellion
 			SolarSystem.Set(this, GameObject.Find("/SolarSystemRoot/SunRoot").transform,
 				GameObject.Find("/SolarSystemRoot/PlanetsRoot").transform, logInResponse.ServerTime);
 			SolarSystem.LoadDataFromResources();
-			Diagnostics.Log("login: solar system data loaded");
+			DiagnosticsLog.Write("login: solar system data loaded");
 
 			_pendingSpawn.Clear();
 			_spawnInFlight.Clear();
 			_failedSpawnTimes.Clear();
 
 			await MyPlayer.SpawnMyPlayer(this, logInResponse);
-			Diagnostics.Log("login: my player spawned");
+			DiagnosticsLog.Write("login: my player spawned");
 
 			foreach (DebrisFieldDetails debrisField in logInResponse.DebrisFields)
 			{
@@ -1289,9 +1301,9 @@ namespace OpenHellion
 
 			try
 			{
-				Diagnostics.Log("login: spawn request sent");
+				DiagnosticsLog.Write("login: spawn request sent");
 				var spawnResponse = await NetworkController.SendReceiveAsync(playerSpawnRequest, 10000) as PlayerSpawnResponse;
-				Diagnostics.Log($"login: spawn response received, {spawnResponse.AllNearbySpaceObjects?.Length} nearby objects");
+				DiagnosticsLog.Write($"login: spawn response received, {spawnResponse.AllNearbySpaceObjects?.Length} nearby objects");
 
 				if (spawnResponse.Status != NetworkData.MessageStatus.Success)
 				{
@@ -1321,7 +1333,7 @@ namespace OpenHellion
 				}
 
 				await MassSpawn(spawnResponse.AllNearbySpaceObjects, spawnResponse.ParentGuid);
-				Diagnostics.Log("login: mass spawn done");
+				DiagnosticsLog.Write("login: mass spawn done");
 
 				if (TryGetSpaceObject(spawnResponse.ParentGuid, out SpaceObject parent))
 				{

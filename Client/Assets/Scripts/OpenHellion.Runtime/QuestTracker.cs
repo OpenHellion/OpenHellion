@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using OpenHellion;
+using OpenHellion.Diagnostics;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -96,7 +97,7 @@ public class QuestTracker : MonoBehaviour
 			}
 		}
 
-		Diagnostics.Assert(Tasks.Keys.Any(m => m.Status == QuestStatus.Active), $"quest tracker shows active quest {quest.ID} without active tasks");
+		DiagnosticsLog.Assert(Tasks.Keys.Any(m => m.Status == QuestStatus.Active), $"quest tracker shows active quest {quest.ID} without active tasks");
 	}
 
 	public void TriggerNonTrackedTask(QuestTrigger trigger)

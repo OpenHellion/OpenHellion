@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using OpenHellion;
+using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using OpenHellion.Net;
 using OpenHellion.Net.Message;
@@ -371,7 +372,7 @@ namespace ZeroGravity.Objects
 					|| !((previousParent as SpaceObjectVessel).MainVessel == (value as SpaceObjectVessel).MainVessel);
 				Vector3 positionBefore = transform.position;
 				base.Parent = value;
-				Diagnostics.Assert((transform.position - positionBefore).sqrMagnitude < 0.0001f,
+				DiagnosticsLog.Assert((transform.position - positionBefore).sqrMagnitude < 0.0001f,
 					$"parent change {previousParent?.Guid ?? 0} -> {value?.Guid ?? 0} moved the player from {positionBefore} to {transform.position}");
 
 				if (PlayerReady && previousParent != null && value != null && previousParent != value)
@@ -1642,7 +1643,7 @@ namespace ZeroGravity.Objects
 				  Inventory.ItemInHands != null &&
 				  LookingAtTrigger.PlayerHandsItemType.Contains(Inventory.ItemInHands.Type))))
 			{
-				Diagnostics.Assert(LookingAtTrigger.GetComponentInParent<GeometryRoot>() is { MainObject: SpaceObjectVessel { SceneObjectsLoaded: true } },
+				DiagnosticsLog.Assert(LookingAtTrigger.GetComponentInParent<GeometryRoot>() is { MainObject: SpaceObjectVessel { SceneObjectsLoaded: true } },
 					$"interacting with trigger '{LookingAtTrigger.name}' ({LookingAtTrigger.TriggerType}) whose vessel is missing or not loaded: {LookingAtTrigger.GetComponentInParent<GeometryRoot>()?.MainObject?.Guid ?? 0}");
 				if (LookingAtTrigger.ExclusivePlayerLocking)
 				{
@@ -2359,10 +2360,10 @@ namespace ZeroGravity.Objects
 		/// </summary>
 		public static async UniTask SpawnMyPlayer(World world, LogInResponse res)
 		{
-			Diagnostics.Log("spawn my player: instantiating character");
+			DiagnosticsLog.Write("spawn my player: instantiating character");
 			GameObject characterObject = Instantiate(Resources.Load("Models/Units/Characters/FirstPersonCharacter")) as GameObject;
 			characterObject.SetActive(false);
-			Diagnostics.Log("spawn my player: character instantiated");
+			DiagnosticsLog.Write("spawn my player: character instantiated");
 
 			GenderSettings genderSettings = characterObject.GetComponent<GenderSettings>();
 			GenderSettings.GenderItem genderItem = null;
@@ -2394,7 +2395,7 @@ namespace ZeroGravity.Objects
 			headObject.transform.localPosition = new Vector3(0f, -1.34f, 0f);
 			headObject.transform.localRotation = Quaternion.identity;
 			headObject.transform.localScale = Vector3.one;
-			Diagnostics.Log("spawn my player: head instantiated");
+			DiagnosticsLog.Write("spawn my player: head instantiated");
 
 			AnimatorHelper animatorHelper = genderItem.Outfit.GetComponent<AnimatorHelper>();
 			myPlayer.FpsController.AnimatorHelper = animatorHelper;
@@ -2430,7 +2431,7 @@ namespace ZeroGravity.Objects
 			myPlayer.rigidBody.isKinematic = true;
 			AkSoundEngine.SetRTPCValue(SoundManager.InGameVolume, 0f);
 			world.InGameGUI.Console.CheckIfGodAndUpdate();
-			Diagnostics.Log("spawn my player: done");
+			DiagnosticsLog.Write("spawn my player: done");
 
 			Debug.Log("Successfully spawned player.");
 		}
@@ -3608,7 +3609,7 @@ namespace ZeroGravity.Objects
 						.FirstOrDefault((BaseSceneTrigger m) => m.GetID().InSceneID == ltm.TriggerID.InSceneID);
 				}
 
-				Diagnostics.Assert(LookingAtTrigger != null,
+				DiagnosticsLog.Assert(LookingAtTrigger != null,
 					$"server locked player to trigger {ltm.TriggerID.InSceneID} on vessel {ltm.TriggerID.VesselGUID}, which is not found (vessel known: {vessel != null})");
 			}
 
@@ -3641,7 +3642,7 @@ namespace ZeroGravity.Objects
 			Quest quest = World.Quests.FirstOrDefault((Quest m) => m.ID == details.ID);
 			if (quest == null)
 			{
-				Diagnostics.Assert(false, $"no quest {details.ID}, its status {details.Status} was dropped");
+				DiagnosticsLog.Assert(false, $"no quest {details.ID}, its status {details.Status} was dropped");
 				return null;
 			}
 
