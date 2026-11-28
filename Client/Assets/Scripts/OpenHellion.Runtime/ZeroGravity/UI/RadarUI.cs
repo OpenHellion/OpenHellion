@@ -8,6 +8,7 @@ using UnityEngine.Serialization;
 using UnityEngine.UI;
 using OpenHellion.Math;
 using ZeroGravity.Objects;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.UI
 {

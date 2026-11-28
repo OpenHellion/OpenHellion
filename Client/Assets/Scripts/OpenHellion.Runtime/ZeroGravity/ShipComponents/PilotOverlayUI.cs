@@ -5,7 +5,7 @@ using OpenHellion;
 using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using OpenHellion.Map;
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;

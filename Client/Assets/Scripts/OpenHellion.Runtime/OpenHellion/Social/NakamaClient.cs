@@ -29,7 +29,7 @@ using OpenHellion.IO;
 using OpenHellion.Social.Message;
 using UnityEngine;
 using ZeroGravity;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.UI;
 using Cysharp.Threading.Tasks;
 

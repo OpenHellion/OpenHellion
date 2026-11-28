@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
 using OpenHellion;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
 using ZeroGravity.Objects;
 

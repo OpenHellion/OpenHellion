@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using OpenHellion;
 using OpenHellion.Diagnostics;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity

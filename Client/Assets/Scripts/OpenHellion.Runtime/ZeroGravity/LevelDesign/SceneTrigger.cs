@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 using ZeroGravity.CharacterMovement;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.LevelDesign

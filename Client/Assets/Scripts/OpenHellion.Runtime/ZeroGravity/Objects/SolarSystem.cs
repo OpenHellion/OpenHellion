@@ -6,12 +6,11 @@ using OpenHellion;
 using OpenHellion.IO;
 using OpenHellion.Map;
 using OpenHellion.Net;
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using UnityEngine;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
 using OpenHellion.Math;
-using ZeroGravity.Network;
 using ZeroGravity.ShipComponents;
 
 namespace ZeroGravity.Objects

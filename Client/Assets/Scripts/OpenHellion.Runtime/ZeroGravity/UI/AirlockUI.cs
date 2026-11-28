@@ -4,9 +4,10 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
+using OpenHellion.Data;
 
 namespace ZeroGravity.UI
 {

@@ -17,7 +17,7 @@
 
 using System;
 using Newtonsoft.Json;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 
 namespace OpenHellion.Social.Message
 {

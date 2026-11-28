@@ -20,7 +20,7 @@
 using OpenHellion.Math;
 using ZeroGravity.Objects;
 using ZeroGravity;
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 
 namespace OpenHellion.Map
 {

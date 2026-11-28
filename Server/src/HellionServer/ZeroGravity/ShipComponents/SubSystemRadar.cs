@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using OpenHellion.State;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.ShipComponents;
@@ -40,7 +40,7 @@ public class SubSystemRadar : SubSystem
 		SpaceObjectVessel vessel = (parent as SpaceObjectVessel)?.MainVessel;
 		return vessel is { IsWarping: false }
 			? vessel.MainDistributionManager?.GetSubSystems().OfType<SubSystemRadar>()
-				.FirstOrDefault((SubSystemRadar m) => m.ParentVessel.VesselBaseSystem?.Status == SystemStatus.OnLine)
+				.FirstOrDefault((SubSystemRadar m) => m.ParentVessel.VesselBaseSystem?.Status == SystemStatus.Online)
 			: null;
 	}
 
@@ -56,7 +56,7 @@ public class SubSystemRadar : SubSystem
 
 	protected override async Task SetStatusAsync(SystemStatus status)
 	{
-		if (base.Status != SystemStatus.OnLine && status == SystemStatus.OnLine)
+		if (base.Status != SystemStatus.Online && status == SystemStatus.Online)
 		{
 			stopActiveScanTime = Server.SolarSystemTime + ActiveScanDuration;
 		}
@@ -67,7 +67,7 @@ public class SubSystemRadar : SubSystem
 	{
 		await base.Update(duration);
 		PowerInputFactor *= (float)Amplification;
-		if (stopActiveScanTime > 0.0 && stopActiveScanTime <= Server.SolarSystemTime && Status == SystemStatus.OnLine)
+		if (stopActiveScanTime > 0.0 && stopActiveScanTime <= Server.SolarSystemTime && Status == SystemStatus.Online)
 		{
 			await GoOffLine(autoRestart: false);
 		}

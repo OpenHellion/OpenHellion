@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.Objects;
 
 [CreateAssetMenu(fileName = "QuestTask", menuName = "Quests/Quest Task")]

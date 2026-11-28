@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using OpenHellion;
 using OpenHellion.IO;
 using UnityEngine;
-using ZeroGravity.Data;
-using ZeroGravity.Network;
+using OpenHellion.Data;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
 

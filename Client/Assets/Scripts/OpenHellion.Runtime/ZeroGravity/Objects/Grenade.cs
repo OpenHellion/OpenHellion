@@ -1,8 +1,7 @@
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using OpenHellion;
 using UnityEngine;
-using ZeroGravity.Data;
-using ZeroGravity.Network;
+using OpenHellion.Data;
 
 namespace ZeroGravity.Objects
 {

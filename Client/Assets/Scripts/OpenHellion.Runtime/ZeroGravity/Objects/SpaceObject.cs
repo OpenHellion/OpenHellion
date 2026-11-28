@@ -2,6 +2,7 @@ using System;
 using OpenHellion;
 using OpenHellion.Diagnostics;
 using UnityEngine;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects
 {

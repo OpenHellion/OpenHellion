@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using OpenHellion;
 using UnityEngine;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.Effects;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
 

@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 
 public static class NameGenerator
 {

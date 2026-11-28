@@ -18,7 +18,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using ZeroGravity;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace OpenHellion.Social.RichPresence

@@ -18,7 +18,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 using System;
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using UnityEngine;
 using UnityEngine.UI;
 using ZeroGravity;

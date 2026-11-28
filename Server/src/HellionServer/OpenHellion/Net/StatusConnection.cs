@@ -3,10 +3,10 @@ using System.Linq;
 using System.Net.Sockets;
 using System.Threading;
 using OpenHellion.IO;
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using ZeroGravity;
-using ZeroGravity.Network;
 using ZeroGravity.Objects;
+using OpenHellion.Network.Serialisation;
 
 namespace OpenHellion.Net;
 

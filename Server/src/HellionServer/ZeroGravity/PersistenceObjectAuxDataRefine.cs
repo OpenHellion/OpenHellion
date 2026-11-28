@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity;
 

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using OpenHellion.UI;
 using UnityEngine;
-using ZeroGravity.Data;
-using ZeroGravity.Network;
+using OpenHellion.Data;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.UI

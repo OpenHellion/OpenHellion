@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using OpenHellion.Net;
 using OpenHellion.State;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Spawn;
 
 namespace ZeroGravity.Objects;

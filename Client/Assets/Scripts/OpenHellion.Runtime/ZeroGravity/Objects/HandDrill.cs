@@ -5,9 +5,9 @@ using OpenHellion;
 using OpenHellion.Net;
 using UnityEngine;
 using UnityEngine.UI;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects
 {

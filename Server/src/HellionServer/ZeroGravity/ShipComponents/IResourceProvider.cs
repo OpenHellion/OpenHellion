@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using OpenHellion.Data;
 
 namespace ZeroGravity.ShipComponents;
 

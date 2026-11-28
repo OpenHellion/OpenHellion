@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using ZeroGravity.Data;
-using ZeroGravity.Network;
+using OpenHellion.Data;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.ShipComponents;
@@ -80,7 +80,7 @@ public class SubSystemRefinery : SubSystem, ICargo
 	public override async Task Update(double duration)
 	{
 		await base.Update(duration);
-		if (Status != SystemStatus.OnLine)
+		if (Status != SystemStatus.Online)
 		{
 			return;
 		}

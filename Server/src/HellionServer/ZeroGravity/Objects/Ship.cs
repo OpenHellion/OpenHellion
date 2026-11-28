@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using OpenHellion.Net;
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using OpenHellion.State;
 using ZeroGravity.BulletPhysics;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
 using ZeroGravity.ShipComponents;
 using ZeroGravity.Spawn;
 using System.Collections.Immutable;
@@ -336,7 +335,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			updateDM = true;
 		}
 		Ship[] rcsShips = [.. MainVessel.AllVessels.OfType<Ship>().Where((Ship m) => m.RCS != null)];
-		foreach (Ship ship in rcsShips.Where((Ship m) => m.RCS.Status != SystemStatus.OnLine))
+		foreach (Ship ship in rcsShips.Where((Ship m) => m.RCS.Status != SystemStatus.Online))
 		{
 			await ship.RCS.GoOnLine();
 			updateDM = true;
@@ -346,7 +345,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			await MainDistributionManager.UpdateSystems(connectionsChanged: false, compoundRoomsChanged: false);
 		}
 
-		if (Engine is { Status: SystemStatus.OnLine })
+		if (Engine is { Status: SystemStatus.Online })
 		{
 			_engineThrustPercentage = message.EngineThrustPercentage;
 			Engine.RequiredThrust = (float)System.Math.Abs(_engineThrustPercentage);
@@ -365,7 +364,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			rotation = rotation.Normalized;
 		}
 
-		foreach (Ship ship in rcsShips.Where((Ship m) => m.RCS.Status == SystemStatus.OnLine))
+		foreach (Ship ship in rcsShips.Where((Ship m) => m.RCS.Status == SystemStatus.Online))
 		{
 			ship.RcsThrustDirection = thrust * ship.RCS.MaxOperationRate;
 			ship._isRcsOnline = !ship.RcsThrustDirection.IsEpsilonEqual(Vector3D.Zero, 0.0001);

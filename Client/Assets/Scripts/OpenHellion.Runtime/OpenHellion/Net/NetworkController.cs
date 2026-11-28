@@ -28,8 +28,9 @@ using System.Net.Sockets;
 using System.Threading;
 using OpenHellion.IO;
 using OpenHellion.Social.RichPresence;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using Cysharp.Threading.Tasks;
+using OpenHellion.Network.Serialisation;
 
 #if UNITY_EDITOR
 using System.Linq;

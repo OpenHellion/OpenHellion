@@ -1,8 +1,8 @@
 using OpenHellion.State;
 using System.Threading.Tasks;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects;
 

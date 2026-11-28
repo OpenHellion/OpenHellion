@@ -4,8 +4,8 @@ using OpenHellion;
 using OpenHellion.Diagnostics;
 using OpenHellion.Social.RichPresence;
 using UnityEngine;
-using ZeroGravity.Data;
-using ZeroGravity.Network;
+using OpenHellion.Data;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects
 {

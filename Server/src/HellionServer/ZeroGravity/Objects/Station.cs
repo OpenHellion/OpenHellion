@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using OpenHellion.Math;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects;
 

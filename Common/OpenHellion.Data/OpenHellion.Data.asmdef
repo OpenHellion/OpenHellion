@@ -1,0 +1,15 @@
+{
+	"name": "OpenHellion.Data",
+	"rootNamespace": "OpenHellion.Data",
+	"references": [
+		"GUID:9420380fb128cec4492ae5900c6518dd",
+		"GUID:30495286dad84bb7a61f90d43172005c"
+	],
+	"overrideReferences": true,
+	"precompiledReferences": [
+		"protobuf-net.dll",
+		"protobuf-net.Core.dll",
+		"Newtonsoft.Json.dll"
+	],
+	"noEngineReferences": true
+}

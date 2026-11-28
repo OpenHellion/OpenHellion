@@ -9,13 +9,12 @@ using OpenHellion.Map;
 using OpenHellion.State;
 using UnityEngine;
 using UnityEngine.UI;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using ZeroGravity.UI;
 using OpenHellion.Net;
-using OpenHellion.Net.Message;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 

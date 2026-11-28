@@ -5,8 +5,9 @@ using System.Net.Sockets;
 using System.Threading.Tasks;
 using OpenHellion.IO;
 using ZeroGravity;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
+using OpenHellion.Network.Serialisation;
 
 namespace OpenHellion.Net;
 

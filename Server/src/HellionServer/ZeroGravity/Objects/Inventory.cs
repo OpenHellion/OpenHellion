@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using OpenHellion.State;
+using OpenHellion.Data;
 
 namespace ZeroGravity.Objects;
 
@@ -20,21 +21,21 @@ public class Inventory
 
 	public Inventory()
 	{
-		HandsSlot = new InventorySlot(InventorySlot.Type.Hands, -1, null, mustBeEmptyToRemoveOutfit: true, null, this);
-		OutfitSlot = new InventorySlot(InventorySlot.Type.Equip, -2, null, mustBeEmptyToRemoveOutfit: false, null, this);
+		HandsSlot = new InventorySlot(InventorySlotData.Type.Hands, -1, null, mustBeEmptyToRemoveOutfit: true, null, this);
+		OutfitSlot = new InventorySlot(InventorySlotData.Type.Equip, -2, null, mustBeEmptyToRemoveOutfit: false, null, this);
 	}
 
 	public Inventory(Player pl)
 	{
 		parentPlayer = pl;
 		parentCorpse = null;
-		HandsSlot = new InventorySlot(InventorySlot.Type.Hands, -1, null, mustBeEmptyToRemoveOutfit: true, null, this);
-		OutfitSlot = new InventorySlot(InventorySlot.Type.Equip, -2, null, mustBeEmptyToRemoveOutfit: false, null, this);
+		HandsSlot = new InventorySlot(InventorySlotData.Type.Hands, -1, null, mustBeEmptyToRemoveOutfit: true, null, this);
+		OutfitSlot = new InventorySlot(InventorySlotData.Type.Equip, -2, null, mustBeEmptyToRemoveOutfit: false, null, this);
 	}
 
 	public T Equipped<T>() where T : Item
 	{
-		return CurrOutfit?.InventorySlots.Values.Where(m => m.SlotType == InventorySlot.Type.Equip).Select(m => m.Item).OfType<T>().FirstOrDefault();
+		return CurrOutfit?.InventorySlots.Values.Where(m => m.SlotType == InventorySlotData.Type.Equip).Select(m => m.Item).OfType<T>().FirstOrDefault();
 	}
 
 	public InventorySlot GetSlot(short slotId)

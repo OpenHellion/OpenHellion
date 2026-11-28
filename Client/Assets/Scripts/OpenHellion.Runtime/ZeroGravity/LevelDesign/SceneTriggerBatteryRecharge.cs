@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 
 namespace ZeroGravity.LevelDesign
 {

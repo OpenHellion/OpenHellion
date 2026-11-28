@@ -1,0 +1,16 @@
+{
+	"name": "OpenHellion.Network",
+	"rootNamespace": "OpenHellion.Network",
+	"references": [
+		"GUID:9420380fb128cec4492ae5900c6518dd",
+		"GUID:30495286dad84bb7a61f90d43172005c",
+		"GUID:b10179ef06ff43b990fa052f0e242b03"
+	],
+	"overrideReferences": true,
+	"precompiledReferences": [
+		"protobuf-net.dll",
+		"protobuf-net.Core.dll",
+		"Newtonsoft.Json.dll"
+	],
+	"noEngineReferences": true
+}

@@ -82,7 +82,7 @@ Debugging/diagnostics:
 [x] Show game state info in console and log to file
 [x] Add assertions in code
 [x] Test ship: Needs space suits and nanite cores
-[ ] Build a `Common` project for compiling both of the projects at the same time, adding common tests and ensuring common dependencies
+[x] Build a `Common` project for compiling both of the projects at the same time, adding common tests and ensuring common dependencies
 [ ] Add test to static data integrity
 [ ] Debug menu: world position is really solar system position, local is really Unity world (anchor-relative), and there is no parent-local position.
 [ ] Add a noclip camera

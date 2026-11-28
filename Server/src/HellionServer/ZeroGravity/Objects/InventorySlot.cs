@@ -1,18 +1,11 @@
 using System.Collections.Generic;
 using OpenHellion.State;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 
 namespace ZeroGravity.Objects;
 
 public class InventorySlot
 {
-	public enum Type
-	{
-		Hands,
-		General,
-		Equip
-	}
-
 	public const short NoneSlotID = -1111;
 
 	public const short HandsSlotID = -1;
@@ -25,7 +18,7 @@ public class InventorySlot
 
 	public Outfit Outfit { get; private set; }
 
-	public Type SlotType { get; private set; }
+	public InventorySlotData.Type SlotType { get; private set; }
 
 	public short SlotID { get; private set; }
 
@@ -37,7 +30,7 @@ public class InventorySlot
 		? Server.Instance.GetItem(Server.Instance.SolarSystem.State.Guid(item))
 		: null;
 
-	public InventorySlot(Type slotType, short slotID, List<ItemType> itemTypes, bool mustBeEmptyToRemoveOutfit, Outfit outfit, Inventory inventory)
+	public InventorySlot(InventorySlotData.Type slotType, short slotID, List<ItemType> itemTypes, bool mustBeEmptyToRemoveOutfit, Outfit outfit, Inventory inventory)
 	{
 		SlotType = slotType;
 		SlotID = slotID;
@@ -57,7 +50,7 @@ public class InventorySlot
 
 	public bool CanStoreItem(ItemType itemType)
 	{
-		return SlotType == Type.Hands || (this == Inventory?.OutfitSlot && itemType is >= ItemType.AltairPressurisedSuit and <= (ItemType)399) || (ItemTypes?.Contains(itemType) ?? false);
+		return SlotType == InventorySlotData.Type.Hands || (this == Inventory?.OutfitSlot && itemType is >= ItemType.AltairPressurisedSuit and <= (ItemType)399) || (ItemTypes?.Contains(itemType) ?? false);
 	}
 
 	public SpaceObject GetParent()

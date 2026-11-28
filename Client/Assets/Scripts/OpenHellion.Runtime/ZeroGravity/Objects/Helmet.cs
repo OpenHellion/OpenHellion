@@ -1,9 +1,8 @@
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using System;
 using UnityEngine;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
-using ZeroGravity.Network;
 using ZeroGravity.UI;
 
 namespace ZeroGravity.Objects
@@ -310,7 +309,7 @@ namespace ZeroGravity.Objects
 
 		public override bool ProcessSlotChange(Inventory inv, InventorySlot mySlot, InventorySlot nextSlot)
 		{
-			if (mySlot.SlotType == InventorySlot.Type.Equip && (nextSlot == null || nextSlot.CanFitItem(this)))
+			if (mySlot.SlotType == InventorySlotData.Type.Equip && (nextSlot == null || nextSlot.CanFitItem(this)))
 			{
 				if (inv.ItemInHands != null && !inv.AddToInventoryOrDrop(inv.ItemInHands, inv.HandsSlot))
 				{
@@ -322,7 +321,7 @@ namespace ZeroGravity.Objects
 				return true;
 			}
 
-			if (nextSlot != null && nextSlot.SlotType == InventorySlot.Type.Equip && nextSlot.CanFitItem(this))
+			if (nextSlot != null && nextSlot.SlotType == InventorySlotData.Type.Equip && nextSlot.CanFitItem(this))
 			{
 				if (inv.ItemInHands != null && inv.ItemInHands != this &&
 				    !inv.AddToInventoryOrDrop(inv.ItemInHands, inv.HandsSlot))

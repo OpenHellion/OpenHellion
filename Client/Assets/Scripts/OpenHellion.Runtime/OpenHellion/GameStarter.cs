@@ -27,7 +27,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using OpenHellion.UI;
 using ZeroGravity;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using System.Net.Sockets;
 using Cysharp.Threading.Tasks;

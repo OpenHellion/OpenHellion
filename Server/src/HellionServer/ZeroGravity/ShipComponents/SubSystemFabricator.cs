@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.ShipComponents;
@@ -102,7 +102,7 @@ public class SubSystemFabricator : SubSystem, ICargo
 				await ChangeQuantityByAsync(GetCompartment().ID, kv.Key, kv.Value, wholeAmount: true);
 			}
 		}
-		if (Status == SystemStatus.OnLine || (Status == SystemStatus.OffLine && SecondaryStatus == SystemSecondaryStatus.Malfunction))
+		if (Status == SystemStatus.Online || (Status == SystemStatus.Offline && SecondaryStatus == SystemSecondaryStatus.Malfunction))
 		{
 			await GoOffLine(autoRestart: false);
 		}
@@ -121,7 +121,7 @@ public class SubSystemFabricator : SubSystem, ICargo
 		{
 			return;
 		}
-		if (TimeLeft > 0.0 && Status == SystemStatus.OnLine)
+		if (TimeLeft > 0.0 && Status == SystemStatus.Online)
 		{
 			TimeLeft = MathHelper.Clamp(TimeLeft - duration, 0.0, 3.4028234663852886E+38);
 		}
@@ -136,7 +136,7 @@ public class SubSystemFabricator : SubSystem, ICargo
 				StatusChanged = true;
 				TimeLeft = -1.0;
 			}
-			if (Status == SystemStatus.OnLine)
+			if (Status == SystemStatus.Online)
 			{
 				await GoOffLine(autoRestart: false);
 			}

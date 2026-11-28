@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using ZeroGravity.ShipComponents;
+using OpenHellion.Data;
 
 namespace ZeroGravity.LevelDesign
 {
@@ -9,7 +10,7 @@ namespace ZeroGravity.LevelDesign
 		[Tooltip("InSceneID will be assigned automatically")] [SerializeField]
 		private int _inSceneID;
 
-		public StructureConnection.ConnectionType Type;
+		public StructureSceneConnectionData.ConnectionType Type;
 
 		[Tooltip("If true connection point is output (other structure connect to that point)")]
 		public bool IsOut;

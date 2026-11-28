@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using OpenHellion.IO;
 using UnityEngine;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using ZeroGravity.UI;
 
 namespace ZeroGravity.Objects
@@ -17,13 +17,6 @@ namespace ZeroGravity.Objects
 			public GameObject Point;
 
 			public bool HideAttachedObject;
-		}
-
-		public enum Type
-		{
-			Hands = 0,
-			General = 1,
-			Equip = 2
 		}
 
 		public enum Size
@@ -58,7 +51,7 @@ namespace ZeroGravity.Objects
 
 		private bool mustBeEmptyToRemoveOutfit;
 
-		private Type slotType;
+		private InventorySlotData.Type slotType;
 
 		private Size slotSize;
 
@@ -80,7 +73,7 @@ namespace ZeroGravity.Objects
 
 		public bool MustBeEmptyToRemoveOutfit => mustBeEmptyToRemoveOutfit;
 
-		public Type SlotType => slotType;
+		public InventorySlotData.Type SlotType => slotType;
 
 		public int SlotSizeInt => (int)slotSize;
 
@@ -123,7 +116,7 @@ namespace ZeroGravity.Objects
 			}
 		}
 
-		public InventorySlot(Outfit outfit, short slotID, Type type, Size size, Group group,
+		public InventorySlot(Outfit outfit, short slotID, InventorySlotData.Type type, Size size, Group group,
 			ControlsSubsystem.ConfigAction? shortKey, int cycleIndex, bool mustBeEmptyToRemove, Item item,
 			List<AttachData> points, Inventory inv)
 		{
@@ -175,15 +168,15 @@ namespace ZeroGravity.Objects
 				{
 					item.AttachToObject(this, sendMessage && slotInventory != null && slotInventory.Parent is MyPlayer);
 					Item.EquipType type = Item.EquipType.None;
-					if (slotType == Type.Hands)
+					if (slotType == InventorySlotData.Type.Hands)
 					{
 						type = Item.EquipType.Hands;
 					}
-					else if (slotType == Type.Equip)
+					else if (slotType == InventorySlotData.Type.Equip)
 					{
 						type = Item.EquipType.EquipInventory;
 					}
-					else if (slotType == Type.General)
+					else if (slotType == InventorySlotData.Type.General)
 					{
 						type = Item.EquipType.Inventory;
 					}
@@ -205,15 +198,15 @@ namespace ZeroGravity.Objects
 			if (slotInventory != null && slotInventory.Parent is Player)
 			{
 				Item.EquipType type2 = Item.EquipType.None;
-				if (slotType == Type.Hands)
+				if (slotType == InventorySlotData.Type.Hands)
 				{
 					type2 = Item.EquipType.Hands;
 				}
-				else if (slotType == Type.Equip)
+				else if (slotType == InventorySlotData.Type.Equip)
 				{
 					type2 = Item.EquipType.EquipInventory;
 				}
-				else if (slotType == Type.General)
+				else if (slotType == InventorySlotData.Type.General)
 				{
 					type2 = Item.EquipType.Inventory;
 				}
@@ -224,7 +217,7 @@ namespace ZeroGravity.Objects
 
 		public bool CanFitItem(Item item)
 		{
-			if (item is Outfit && SlotType == Type.Hands && Item != null)
+			if (item is Outfit && SlotType == InventorySlotData.Type.Hands && Item != null)
 			{
 				return false;
 			}
@@ -234,12 +227,12 @@ namespace ZeroGravity.Objects
 				return false;
 			}
 
-			return slotType == Type.Hands || attachPoints.ContainsKey(item.Type);
+			return slotType == InventorySlotData.Type.Hands || attachPoints.ContainsKey(item.Type);
 		}
 
 		public bool CanFitAnyItemType(params ItemType[] itemTypes)
 		{
-			if (slotType == Type.Hands)
+			if (slotType == InventorySlotData.Type.Hands)
 			{
 				return true;
 			}
@@ -257,7 +250,7 @@ namespace ZeroGravity.Objects
 
 		public AttachData GetAttachPoint(Item item)
 		{
-			if (slotType == Type.Hands || SlotID == -2)
+			if (slotType == InventorySlotData.Type.Hands || SlotID == -2)
 			{
 				return attachPoints[ItemType.None];
 			}
@@ -272,7 +265,7 @@ namespace ZeroGravity.Objects
 
 		public static InventorySlot CreateHandsSlot(GameObject handsAttachPoint, Inventory inv)
 		{
-			return new InventorySlot(null, -1, Type.Hands, Size.One, Group.Hands, null, -1, true, null,
+			return new InventorySlot(null, -1, InventorySlotData.Type.Hands, Size.One, Group.Hands, null, -1, true, null,
 				new List<AttachData>
 				{
 					new AttachData
@@ -286,7 +279,7 @@ namespace ZeroGravity.Objects
 
 		public static InventorySlot CreateOutfitSlot(GameObject outfitAttachPoint, Inventory inv)
 		{
-			return new InventorySlot(null, -2, Type.Equip, Size.One, Group.Outfit, null, -1, false, null,
+			return new InventorySlot(null, -2, InventorySlotData.Type.Equip, Size.One, Group.Outfit, null, -1, false, null,
 				new List<AttachData>
 				{
 					new AttachData

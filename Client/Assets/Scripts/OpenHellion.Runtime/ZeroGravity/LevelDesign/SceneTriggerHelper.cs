@@ -1,7 +1,7 @@
 using System.Linq;
 using OpenHellion;
 using UnityEngine;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.LevelDesign

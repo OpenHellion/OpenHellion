@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects
 {

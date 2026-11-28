@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.ShipComponents;
@@ -72,7 +72,7 @@ public abstract class SubSystem : VesselComponent
 		_CoolDownTime = data.CoolDownTime;
 		SetStatus(data.Status);
 		_AutoReactivate = data.AutoReactivate;
-		shouldAutoReactivate = Status != SystemStatus.OffLine && AutoReactivate;
+		shouldAutoReactivate = Status != SystemStatus.Offline && AutoReactivate;
 		OperationRate = data.OperationRate;
 		AutoTuneOperationRate = data.AutoTuneOperationRate;
 		SetAuxData(data.AuxData);
@@ -85,11 +85,11 @@ public abstract class SubSystem : VesselComponent
 
 	public virtual async Task SetDetails(SubSystemDetails details)
 	{
-		if (details.Status == SystemStatus.OnLine)
+		if (details.Status == SystemStatus.Online)
 		{
 			await GoOnLine();
 		}
-		else if (details.Status == SystemStatus.OffLine)
+		else if (details.Status == SystemStatus.Offline)
 		{
 			await GoOffLine(autoRestart: false);
 		}

@@ -6,6 +6,7 @@ using UnityEngine.UI;
 using ZeroGravity.LevelDesign;
 using ZeroGravity.Objects;
 using ZeroGravity.UI;
+using OpenHellion.Data;
 
 namespace ZeroGravity
 {
@@ -561,7 +562,7 @@ namespace ZeroGravity
 			         select m)
 			{
 				InventorySlot inventorySlot = Inventory.GetAllSlots().Values
-					.OrderBy((InventorySlot m) => m.SlotType == InventorySlot.Type.Hands).FirstOrDefault(
+					.OrderBy((InventorySlot m) => m.SlotType == InventorySlotData.Type.Hands).FirstOrDefault(
 						(InventorySlot m) => m.CanFitItem(slot.Item) && m.Item == null && !skipSlots.Contains(m));
 				if (inventorySlot != null)
 				{

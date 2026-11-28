@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 
 namespace ZeroGravity.ShipComponents;
 

@@ -4,14 +4,13 @@ using System.Collections.Generic;
 using System.Linq;
 using OpenHellion;
 using OpenHellion.Map;
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Scripting;
 using UnityEngine.Serialization;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.ShipComponents

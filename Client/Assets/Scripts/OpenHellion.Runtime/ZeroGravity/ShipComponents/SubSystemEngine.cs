@@ -1,6 +1,6 @@
 using UnityEngine;
-using ZeroGravity.Data;
-using ZeroGravity.Network;
+using OpenHellion.Data;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.ShipComponents
 {

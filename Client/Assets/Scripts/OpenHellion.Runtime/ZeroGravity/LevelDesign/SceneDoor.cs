@@ -4,7 +4,7 @@ using System.Linq;
 using OpenHellion.IO;
 using UnityEngine;
 using ZeroGravity.Effects;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using ZeroGravity.UI;
 

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 
 [CreateAssetMenu(fileName = "Cut Scene", menuName = "Quests/Cut Scene")]
 public class QuestCutSceneData : ScriptableObject

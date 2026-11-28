@@ -4,7 +4,7 @@ using POpusCodec;
 using POpusCodec.Enums;
 using UnityEngine;
 using OpenHellion.Math;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using OpenHellion.Net;
 using Photon.Voice;

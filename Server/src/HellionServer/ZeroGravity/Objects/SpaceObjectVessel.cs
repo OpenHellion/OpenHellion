@@ -7,12 +7,11 @@ using BulletSharp;
 using BulletSharp.Math;
 using OpenHellion;
 using OpenHellion.Net;
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using OpenHellion.State;
 using ZeroGravity.BulletPhysics;
-using ZeroGravity.Data;
+using OpenHellion.Data;
 using OpenHellion.Math;
-using ZeroGravity.Network;
 using ZeroGravity.ShipComponents;
 using ZeroGravity.Spawn;
 
@@ -248,7 +247,7 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		{
 			if (Engine != null)
 			{
-				return Engine.Status == SystemStatus.OnLine;
+				return Engine.Status == SystemStatus.Online;
 			}
 			return false;
 		}
@@ -357,7 +356,7 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		double machineSignature = 0.0;
 		foreach (VesselComponent component in Systems)
 		{
-			if (component.Status != SystemStatus.OnLine || component == VesselBaseSystem)
+			if (component.Status != SystemStatus.Online || component == VesselBaseSystem)
 			{
 				continue;
 			}
@@ -371,7 +370,7 @@ public abstract class SpaceObjectVessel : ArtificialBody
 			}
 		}
 		double healthFraction = MaxHealth > 0f ? Health / MaxHealth : 1.0;
-		bool isPowered = VesselBaseSystem?.Status == SystemStatus.OnLine;
+		bool isPowered = VesselBaseSystem?.Status == SystemStatus.Online;
 		return RadarDetection.GetHullSignature(RadarCrossSection, healthFraction, isPowered, isRock: this is Asteroid) + machineSignature;
 	}
 
@@ -859,9 +858,9 @@ public abstract class SpaceObjectVessel : ArtificialBody
 			radiusMultiplier = IsDebrisFragment ? Server.DebrisVesselExplosionRadiusMultiplier : Server.VesselExplosionRadiusMultiplier;
 			damageMultiplier = IsDebrisFragment ? Server.DebrisVesselExplosionDamageMultiplier : Server.VesselExplosionDamageMultiplier;
 		}
-		float radius = (float)((System.Math.Sqrt(Mass / 1000.0) + (Engine is { Status: SystemStatus.OnLine } ? 10 : 0) + (FTL is
+		float radius = (float)((System.Math.Sqrt(Mass / 1000.0) + (Engine is { Status: SystemStatus.Online } ? 10 : 0) + (FTL is
 		{
-			Status: SystemStatus.OnLine
+			Status: SystemStatus.Online
 		} ? 20 : 0)) * radiusMultiplier);
 		float baseDamage = (float)(MaxHealth * damageMultiplier);
 		foreach (ArtificialBody artificialBody in Server.Instance.SolarSystem.GetArtificialBodiesInRange(Position, radius, Guid))
@@ -1391,18 +1390,18 @@ public abstract class SpaceObjectVessel : ArtificialBody
 
 	public async Task CheckMainPropulsionVessel()
 	{
-		if (!IsMainVessel && MainVessel.FTL is { Status: SystemStatus.OnLine })
+		if (!IsMainVessel && MainVessel.FTL is { Status: SystemStatus.Online })
 		{
 			await MainVessel.FTL.GoOffLine(autoRestart: false);
 		}
 		foreach (SpaceObjectVessel vessel in MainVessel.AllDockedVessels.Where((SpaceObjectVessel m) => m != this))
 		{
-			if (vessel.FTL is { Status: SystemStatus.OnLine })
+			if (vessel.FTL is { Status: SystemStatus.Online })
 			{
 				await vessel.FTL.GoOffLine(autoRestart: false);
 			}
 		}
-		if (!Server.Instance.WorldInitialized && FTL is { Status: SystemStatus.OnLine })
+		if (!Server.Instance.WorldInitialized && FTL is { Status: SystemStatus.Online })
 		{
 			await FTL.GoOffLine(autoRestart: false);
 		}

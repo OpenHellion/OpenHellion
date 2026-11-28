@@ -6,6 +6,7 @@ using UnityEngine;
 using OpenHellion.Math;
 using ZeroGravity.Objects;
 using ZeroGravity.UI;
+using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.ShipComponents
 {

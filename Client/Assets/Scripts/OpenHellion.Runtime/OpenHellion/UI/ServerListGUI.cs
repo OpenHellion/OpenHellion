@@ -22,14 +22,13 @@ using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using OpenHellion.Net;
-using OpenHellion.Net.Message;
+using OpenHellion.Network.Messages;
 using OpenHellion.Social;
 using OpenHellion.Social.RichPresence;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using ZeroGravity;
-using ZeroGravity.Network;
 using System.Security.Principal;
 using System.Runtime.CompilerServices;
 
