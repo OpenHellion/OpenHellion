@@ -11,10 +11,6 @@ namespace ZeroGravity.Objects
 	{
 		private const float CorrectionTime = 0.15f;
 
-		public ManeuverData Maneuver;
-
-		public bool ManeuverExited;
-
 		public VesselDestructionEffects DestructionEffects;
 
 		public Rigidbody ArtificialRigidbody;

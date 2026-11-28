@@ -793,13 +793,6 @@ namespace ZeroGravity
 				data.ArgumentOfPeriapsis, data.LongitudeOfAscendingNode, currentTime - data.SolarSystemPeriapsisTime, currentTime);
 		}
 
-		public void ParseNetworkData(World world, ManeuverData data)
-		{
-			CheckParent(world, data.ParentGUID);
-			RelativePosition = data.RelPosition.ToVector3D();
-			RelativeVelocity = data.RelVelocity.ToVector3D();
-		}
-
 		public List<Vector3D> GetFlightPathPositions(World world, int numberOfPositions, double timeStep, out bool parentChanged)
 		{
 			parentChanged = false;
