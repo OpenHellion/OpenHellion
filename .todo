@@ -156,8 +156,8 @@ Server:
 [x] Add assert to Debug.cs
 [x] Collect all network messages and flush on tick
 [x] Fix server constantly being over tick time budget
+[x] Fix Euler - Radians conversion (make conversion use the same values as Unity)
 [ ] Respawn command does not work
-[ ] Fix Euler - Radians conversion (make conversion use the same values as Unity)
 
 Later:
 [x] Remove GameStarter.FixCryoPodState

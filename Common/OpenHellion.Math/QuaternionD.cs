@@ -55,18 +55,6 @@ namespace OpenHellion.Math
 
 		public static QuaternionD Identity => new QuaternionD(0.0, 0.0, 0.0, 1.0);
 
-		public Vector3D EulerAngles
-		{
-			get
-			{
-				return ToEulerRadians() * RadiansToDegrees;
-			}
-			set
-			{
-				this = FromEulerRadians(value * DegreesToRadians);
-			}
-		}
-
 		public QuaternionD(double x, double y, double z, double w)
 		{
 			X = x;
@@ -384,33 +372,54 @@ namespace OpenHellion.Math
 				);
 		}
 
-		/// <summary>
-		/// 	Inverse of <see cref="FromEulerRadians"/>, read back off the rotation matrix. Looking straight
-		/// 	up or down leaves the first and last angles interchangeable, so roll is pinned to zero there.
-		/// </summary>
-		private Vector3D ToEulerRadians()
+		public Vector3D ToEulerAngles()
 		{
-			double m00 = 1.0 - (2.0 * Y * Y + 2.0 * Z * Z);
-			double m01 = 2.0 * Y * X - 2.0 * Z * W;
-			double m02 = 2.0 * Z * X + 2.0 * Y * W;
-			double m10 = 2.0 * Y * X + 2.0 * Z * W;
-			double m11 = 1.0 - (2.0 * X * X + 2.0 * Z * Z);
-			double m12 = 2.0 * Z * Y - 2.0 * X * W;
-			double m22 = 1.0 - (2.0 * X * X + 2.0 * Y * Y);
-
-			Vector3D euler = Vector3D.Zero;
-			double pitch = 0.0 - System.Math.Asin(m12);
-			if (pitch >= System.Math.PI / 2.0)
+			double sinePitch = MathHelper.Clamp(2.0 * (X * W - Y * Z), -1.0, 1.0);
+			double pitch = System.Math.Asin(sinePitch);
+			double yaw;
+			double roll;
+			if (System.Math.Abs(sinePitch) < 1.0 - 2E-06)
 			{
-				euler.Set(System.Math.PI / 2.0, System.Math.Atan2(m01, m00), 0.0);
-			}
-			else if (pitch <= -System.Math.PI / 2.0)
-			{
-				euler.Set(-System.Math.PI / 2.0, System.Math.Atan2(0.0 - m01, m00), 0.0);
+				yaw = System.Math.Atan2(2.0 * (X * Z + Y * W), 1.0 - 2.0 * (X * X + Y * Y));
+				roll = System.Math.Atan2(2.0 * (X * Y + Z * W), 1.0 - 2.0 * (X * X + Z * Z));
 			}
 			else
 			{
-				euler.Set(pitch, System.Math.Atan2(m02, m22), System.Math.Atan2(m10, m11));
+				yaw = 2.0 * System.Math.Atan2(Y, W);
+				roll = 0.0;
+			}
+
+			Vector3D euler = new Vector3D(pitch, yaw, roll) * RadiansToDegrees;
+
+			// Unity's Quaternion.Internal_MakePositive: wrap each angle into 0-360.
+			const double negativeFlip = -0.0001 * RadiansToDegrees;
+			const double positiveFlip = 360.0 + negativeFlip;
+
+			if (euler.X < negativeFlip)
+			{
+				euler.X += 360.0;
+			}
+			else if (euler.X > positiveFlip)
+			{
+				euler.X -= 360.0;
+			}
+
+			if (euler.Y < negativeFlip)
+			{
+				euler.Y += 360.0;
+			}
+			else if (euler.Y > positiveFlip)
+			{
+				euler.Y -= 360.0;
+			}
+
+			if (euler.Z < negativeFlip)
+			{
+				euler.Z += 360.0;
+			}
+			else if (euler.Z > positiveFlip)
+			{
+				euler.Z -= 360.0;
 			}
 
 			return euler;
