@@ -458,22 +458,6 @@ public class ManeuverCourse
 		return course;
 	}
 
-	public ManeuverData CurrentData()
-	{
-		if (!IsValid || type != ManeuverType.Warp || Server.SolarSystemTime < startSolarSystemTime || Server.SolarSystemTime > endSolarSystemTime)
-		{
-			return null;
-		}
-		return new ManeuverData
-		{
-			GUID = GUID,
-			Type = type,
-			ParentGUID = parentShip.Orbit.Parent.CelestialBody.GUID,
-			RelPosition = parentShip.Orbit.RelativePosition.ToArray(),
-			RelVelocity = parentShip.Orbit.RelativeVelocity.ToArray()
-		};
-	}
-
 	public async Task SendCourseStartResponse()
 	{
 		if (isValid)
