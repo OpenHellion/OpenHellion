@@ -42,11 +42,6 @@ namespace ZeroGravity.UI
 
 		[FormerlySerializedAs("_worldState")] [SerializeField] private World _world;
 
-		private void Start()
-		{
-			NakamaClient.OnChatMessageReceived += ReceiveMessage;
-		}
-
 		private void Update()
 		{
 			if (!Settings.SettingsData.GameSettings.DisableChat)
@@ -84,11 +79,6 @@ namespace ZeroGravity.UI
 					ChatInput.MoveTextEnd(false);
 				}
 			}
-		}
-
-		private void OnDestroy()
-		{
-			NakamaClient.OnChatMessageReceived -= ReceiveMessage;
 		}
 
 		public void CreateSystemMessage(SystemMessagesTypes type, object[] param)
@@ -203,7 +193,6 @@ namespace ZeroGravity.UI
 			}
 		}
 
-		// Shows or hides the chat box.
 		private async UniTaskVoid ShowChat(bool show)
 		{
 			if (Settings.SettingsData.GameSettings.DisableChat)

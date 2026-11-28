@@ -45,7 +45,6 @@ namespace OpenHellion.Social
 	{
 		public static Action OnRequireAuthentication;
 		public static Action<string, Action> OnNakamaError;
-		public static Action<string, string> OnChatMessageReceived;
 
 		public static bool HasAuthenticated { get; private set; }
 
@@ -54,8 +53,6 @@ namespace OpenHellion.Social
 		private static ISession _session;
 
 		private static ISocket _socket;
-
-		private static IChannel _chatChannel;
 
 		private static readonly string NakamaHost = Properties.GetProperty("main_server_ip", "127.0.0.1");
 		private static readonly int NakamaPort = Properties.GetProperty("main_server_port", 7350);
@@ -297,8 +294,6 @@ namespace OpenHellion.Social
 				Debug.LogError("Nakama disconnected when doing task");
 				OnNakamaError?.Invoke(Localization.NoNakamaConnection, NakamaConnectionTerminated);
 			}
-
-			_socket.ReceivedChannelMessage += message => { OnChatMessageReceived(message.Username, message.Content); };
 
 			_socket.ReceivedError += exception => { OnNakamaError?.Invoke(exception.Message, null); };
 
