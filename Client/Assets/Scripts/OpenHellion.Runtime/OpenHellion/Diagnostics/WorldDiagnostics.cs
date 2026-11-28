@@ -1,5 +1,3 @@
-using System;
-using System.IO;
 using System.Linq;
 using OpenHellion.Net;
 using UnityEngine;
@@ -8,9 +6,9 @@ using ZeroGravity.Math;
 using ZeroGravity.Objects;
 using Conditional = System.Diagnostics.ConditionalAttribute;
 
-namespace OpenHellion
+namespace OpenHellion.Diagnostics
 {
-	public static class Diagnostics
+	public static class WorldDiagnostics
 	{
 		public sealed class DiagnosticsState
 		{
@@ -75,11 +73,19 @@ namespace OpenHellion
 		public const int ObjectsRow = 20;
 		public const int RowCount = 21;
 
-		private static StreamWriter _log;
+		private const float InvariantCheckIntervalSeconds = 2f;
+
+		private const float SlowFrameSeconds = 0.1f;
+
+		private const float MaxUprightDeviationDegrees = 60f;
+
+		private const float ParentFlippingWindowSeconds = 2f;
 
 		private static (long Guid, Vector3 Offset, float RelativeSpeed)[] _rebaseSnapshot;
 
 		private static long _rebaseFromAnchor;
+
+		private static float _nextInvariantCheckUnscaledTime;
 
 		public static bool TryGather(out DiagnosticsState state)
 		{
@@ -208,14 +214,6 @@ namespace OpenHellion
 		};
 
 		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
-		public static void Log(string message)
-		{
-			_log ??= new StreamWriter(Path.Combine(Application.persistentDataPath,
-				$"Diagnostics-{DateTime.Now:yyyyMMdd-HHmmss}.log")) { AutoFlush = true };
-			_log.WriteLine($"{DateTime.UtcNow:HH:mm:ss.ffff} f{Time.frameCount} {message}");
-		}
-
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
 		public static void SnapshotBeforeRebase(World world, MyPlayer player)
 		{
 			Vector3 playerVelocity = player.FpsController.Velocity;
@@ -238,7 +236,7 @@ namespace OpenHellion
 				if (world.TryGetSpaceObject(guid, out ArtificialBody body))
 				{
 					float error = (body.transform.position - player.transform.position - offset).magnitude;
-					Assert(error <= 1f + relativeSpeed * 0.5f,
+					DiagnosticsLog.Assert(error <= 1f + relativeSpeed * 0.5f,
 						$"anchor {_rebaseFromAnchor} -> {world.AnchorGuid} moved {guid} by {error:F2} m relative to the player");
 				}
 			}
@@ -247,21 +245,41 @@ namespace OpenHellion
 		}
 
 		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
-		public static void Assert(bool condition, string message)
+		public static void CheckInvariantsPeriodically(MyPlayer player)
 		{
-			if (condition)
+			float now = Time.unscaledTime;
+			if (Time.unscaledDeltaTime > SlowFrameSeconds)
+			{
+				FlightRecorder.Record(FlightRecorder.FlightEventKind.SlowFrame, 0, 0, $"{Time.unscaledDeltaTime * 1000f:F0} ms");
+			}
+
+			if (now < _nextInvariantCheckUnscaledTime)
 			{
 				return;
 			}
 
-			UnityEngine.Debug.LogError("Assertion failed: " + message);
-			Log("assertion failed: " + message);
-			if (TryGather(out DiagnosticsState state))
+			float previousInvariantCheckUnscaledTime = _nextInvariantCheckUnscaledTime - InvariantCheckIntervalSeconds;
+			_nextInvariantCheckUnscaledTime = now + InvariantCheckIntervalSeconds;
+
+			bool playerStateSettled = FlightRecorder.CountSince(FlightRecorder.FlightEventKind.PlayerStateChanged, player.Guid, now - InvariantCheckIntervalSeconds) == 0;
+			if (playerStateSettled && !player.FpsController.IsZeroG && player.FpsController.IsGrounded && !player.IsRagdolled &&
+			    !player.FpsController.IsGravityChangeRagdolled && player.Gravity.sqrMagnitude > 0.0001f)
 			{
-				for (int row = 0; row < RowCount; row++)
-				{
-					Log("  " + Row(state, row));
-				}
+				float deviation = Vector3.Angle(player.transform.up, -player.Gravity);
+				DiagnosticsLog.Assert(deviation <= MaxUprightDeviationDegrees,
+					$"player stands {deviation:F0} degrees off upright in 1g on {Describe(player.Parent)}");
+			}
+
+			FlightRecorder.FlightEvent[] latestParentChanges = FlightRecorder.LatestEvents(FlightRecorder.FlightEventKind.ParentChanged, player.Guid, 2);
+			if (latestParentChanges.Length == 2)
+			{
+				FlightRecorder.FlightEvent leavingParentChange = latestParentChanges[0];
+				FlightRecorder.FlightEvent returningParentChange = latestParentChanges[1];
+				bool returnedToParentJustLeft = leavingParentChange.OtherGuid == (player.Parent?.Guid ?? 0);
+				float secondsAwayFromParent = returningParentChange.UnscaledTime - leavingParentChange.UnscaledTime;
+				bool returnedSincePreviousCheck = returningParentChange.UnscaledTime > previousInvariantCheckUnscaledTime;
+				DiagnosticsLog.Assert(!returnedToParentJustLeft || !returnedSincePreviousCheck || secondsAwayFromParent > ParentFlippingWindowSeconds,
+					$"player parent flipped from {Describe(player.Parent)} to {returningParentChange.OtherGuid} and back within {secondsAwayFromParent:F1} s");
 			}
 		}
 	}

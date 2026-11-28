@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using OpenHellion.Diagnostics;
 using UnityEngine;
 using OpenHellion;
 using ZeroGravity.Data;
@@ -61,7 +62,7 @@ public class QuestIndicators : MonoBehaviour
 			}
 
 			SceneQuestTriggers.Add(sceneQuestTrigger, component);
-			Diagnostics.Log($"quest indicator added in world: quest {sceneQuestTrigger.QuestTrigger.Quest.ID} trigger {sceneQuestTrigger.QuestTrigger.ID} '{component.TaskName.text}' on {sceneQuestTrigger.name} visibility {sceneQuestTrigger.Visibility}");
+			DiagnosticsLog.Write($"quest indicator added in world: quest {sceneQuestTrigger.QuestTrigger.Quest.ID} trigger {sceneQuestTrigger.QuestTrigger.ID} '{component.TaskName.text}' on {sceneQuestTrigger.name} visibility {sceneQuestTrigger.Visibility}");
 		}
 	}
 
@@ -147,7 +148,7 @@ public class QuestIndicators : MonoBehaviour
 						(KeyValuePair<IMapMainObject, MapObject> m) =>
 							m.Key is MapItemData item && item.Guid == trigger.StationMainVesselGUID)
 					.Value;
-				Diagnostics.Log($"quest map marker: quest {trigger.Quest.ID} trigger {trigger.ID} target {trigger.StationMainVesselGUID} map object {(value != null ? value.name + " at " + value.Position.transform.position : "none")} map open {_world.Map.gameObject.activeInHierarchy} existing {MapQuestIndicators.ContainsKey(trigger)}");
+				DiagnosticsLog.Write($"quest map marker: quest {trigger.Quest.ID} trigger {trigger.ID} target {trigger.StationMainVesselGUID} map object {(value != null ? value.name + " at " + value.Position.transform.position : "none")} map open {_world.Map.gameObject.activeInHierarchy} existing {MapQuestIndicators.ContainsKey(trigger)}");
 				if (value != null && !MapQuestIndicators.ContainsKey(trigger))
 				{
 					QuestIndicatorUI component = Instantiate(MapQuestIndicatorPrefab, IndicatorParent)
@@ -178,7 +179,7 @@ public class QuestIndicators : MonoBehaviour
 
 	public void RemoveMarkersOnMap()
 	{
-		Diagnostics.Log($"quest map markers removed: {MapQuestIndicators.Count}, in-world indicators remaining {SceneQuestTriggers.Count}");
+		DiagnosticsLog.Write($"quest map markers removed: {MapQuestIndicators.Count}, in-world indicators remaining {SceneQuestTriggers.Count}");
 		foreach (QuestTrigger key in MapQuestIndicators.Keys)
 		{
 			Destroy(MapQuestIndicators[key].Item2.gameObject);

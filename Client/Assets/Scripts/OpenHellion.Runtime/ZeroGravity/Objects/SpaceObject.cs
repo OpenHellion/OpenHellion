@@ -1,5 +1,6 @@
 using System;
 using OpenHellion;
+using OpenHellion.Diagnostics;
 using UnityEngine;
 
 namespace ZeroGravity.Objects
@@ -22,11 +23,25 @@ namespace ZeroGravity.Objects
 
 		public Vector3? TargetPosition;
 
+		private SpaceObject _parent;
+
 		public long Guid { get; set; }
 
 		public virtual SpaceObjectType Type => SpaceObjectType.None;
 
-		public virtual SpaceObject Parent { get; set; }
+		public virtual SpaceObject Parent
+		{
+			get => _parent;
+			set
+			{
+				if (!ReferenceEquals(_parent, value))
+				{
+					FlightRecorder.Record(FlightRecorder.FlightEventKind.ParentChanged, Guid, _parent?.Guid ?? 0, $"to {value?.Guid ?? 0}");
+				}
+
+				_parent = value;
+			}
+		}
 
 		public virtual Vector3 Velocity => Vector3.zero;
 

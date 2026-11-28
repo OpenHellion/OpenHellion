@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using OpenHellion;
+using OpenHellion.Diagnostics;
 using OpenHellion.Social.RichPresence;
 using UnityEngine;
 using ZeroGravity.Data;
@@ -81,7 +82,7 @@ namespace ZeroGravity.Objects
 				QuestTrigger trigger = QuestTriggers.FirstOrDefault((QuestTrigger m) => m.ID == qtd.ID);
 				if (trigger == null)
 				{
-					Diagnostics.Assert(false, $"quest {ID} has no trigger {qtd.ID}, its status {qtd.Status} was dropped");
+					DiagnosticsLog.Assert(false, $"quest {ID} has no trigger {qtd.ID}, its status {qtd.Status} was dropped");
 					continue;
 				}
 

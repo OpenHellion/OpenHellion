@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using Cysharp.Threading.Tasks;
+using OpenHellion.Diagnostics;
 using UnityEngine;
 using ZeroGravity.Network;
 
@@ -111,6 +112,7 @@ namespace OpenHellion.Net
 		/// </summary>
 		internal static void Dispatch(NetworkData data)
 		{
+			FlightRecorder.Record(FlightRecorder.FlightEventKind.MessageDispatched, 0, 0, data.GetType().Name);
 			if (_networkDataListeners.TryGetValue(data.GetType(), out Action<NetworkData> listener))
 			{
 				try

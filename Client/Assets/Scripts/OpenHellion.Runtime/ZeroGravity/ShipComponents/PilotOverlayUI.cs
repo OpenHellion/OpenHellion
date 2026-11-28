@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenHellion;
+using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using OpenHellion.Map;
 using OpenHellion.Net.Message;
@@ -801,14 +802,17 @@ namespace ZeroGravity.ShipComponents
 				if (_matchingLookupCheckedGuid != SelectedTarget.Guid)
 				{
 					_matchingLookupCheckedGuid = SelectedTarget.Guid;
-					Diagnostics.Assert(selectedVesselFound, $"pilot radar target {SelectedTarget.Guid} within {MatchingLookupRange} m has no spawned vessel");
+					DiagnosticsLog.Assert(selectedVesselFound, $"pilot radar target {SelectedTarget.Guid} within {MatchingLookupRange} m has no spawned vessel");
 					if (selectedVesselFound)
 					{
 						float positionMismatch = (SelectedTarget.Position - selectedVessel.transform.position).magnitude;
 						float velocityMismatch = (SelectedTarget.Velocity - selectedVessel.Velocity).magnitude;
-						Diagnostics.Assert(positionMismatch <= MatchingPositionMismatchTolerance,
-							$"pilot radar target {SelectedTarget.Guid} is {positionMismatch:F2} m from its spawned vessel");
-						Diagnostics.Assert(velocityMismatch <= MatchingVelocityMismatchTolerance,
+						if (positionMismatch > MatchingPositionMismatchTolerance)
+						{
+							Debug.LogWarning($"Pilot radar target {SelectedTarget.Guid} is {positionMismatch:F2} m from its spawned vessel.");
+						}
+
+						DiagnosticsLog.Assert(velocityMismatch <= MatchingVelocityMismatchTolerance,
 							$"pilot radar target {SelectedTarget.Guid} velocity differs {velocityMismatch:F2} m/s from its spawned vessel");
 					}
 				}

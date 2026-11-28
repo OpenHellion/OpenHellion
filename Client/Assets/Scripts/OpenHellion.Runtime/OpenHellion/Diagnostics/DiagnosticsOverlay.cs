@@ -1,8 +1,9 @@
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
 using UnityEngine;
 using UnityEngine.InputSystem;
+using ZeroGravity.Objects;
 
-namespace OpenHellion
+namespace OpenHellion.Diagnostics
 {
 	public class DiagnosticsOverlay : MonoBehaviour
 	{
@@ -11,9 +12,9 @@ namespace OpenHellion
 		private const float Margin = 10f;
 
 		private bool _visible;
-		private Diagnostics.DiagnosticsState _state;
-		private readonly string[] _rows = new string[Diagnostics.RowCount];
-		private readonly float[] _changedAt = new float[Diagnostics.RowCount];
+		private WorldDiagnostics.DiagnosticsState _state;
+		private readonly string[] _rows = new string[WorldDiagnostics.RowCount];
+		private readonly float[] _changedAt = new float[WorldDiagnostics.RowCount];
 		private GUIStyle _style;
 
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -32,19 +33,19 @@ namespace OpenHellion
 			}
 
 			bool hadState = _state != null;
-			Diagnostics.TryGather(out _state);
+			WorldDiagnostics.TryGather(out _state);
 			if (_state == null)
 			{
 				return;
 			}
 
 			float now = Time.unscaledTime;
-			Diagnostics.Assert(!hadState || Diagnostics.Row(_state, Diagnostics.GravityRow) == _rows[Diagnostics.GravityRow] ||
-				Diagnostics.Row(_state, Diagnostics.RoomRow) != _rows[Diagnostics.RoomRow],
-				$"gravity changed without a room change: {_rows[Diagnostics.GravityRow]} -> {Diagnostics.Row(_state, Diagnostics.GravityRow)}");
-			for (int row = 0; row < Diagnostics.RowCount; row++)
+			DiagnosticsLog.Assert(!hadState || WorldDiagnostics.Row(_state, WorldDiagnostics.GravityRow) == _rows[WorldDiagnostics.GravityRow] ||
+				WorldDiagnostics.Row(_state, WorldDiagnostics.RoomRow) != _rows[WorldDiagnostics.RoomRow],
+				$"gravity changed without a room change: {_rows[WorldDiagnostics.GravityRow]} -> {WorldDiagnostics.Row(_state, WorldDiagnostics.GravityRow)}");
+			for (int row = 0; row < WorldDiagnostics.RowCount; row++)
 			{
-				string text = Diagnostics.Row(_state, row);
+				string text = WorldDiagnostics.Row(_state, row);
 				if (hadState && text == _rows[row])
 				{
 					continue;
@@ -52,9 +53,14 @@ namespace OpenHellion
 
 				_rows[row] = text;
 				_changedAt[row] = now;
-				if (!hadState || Diagnostics.IsLogged(row))
+				if (!hadState || WorldDiagnostics.IsLogged(row))
 				{
-					Diagnostics.Log(text);
+					DiagnosticsLog.Write(text);
+				}
+
+				if (row <= WorldDiagnostics.GravityRow)
+				{
+					FlightRecorder.Record(FlightRecorder.FlightEventKind.PlayerStateChanged, MyPlayer.Instance.Guid, 0, text);
 				}
 			}
 		}
@@ -70,11 +76,11 @@ namespace OpenHellion
 			float line = _style.lineHeight + 2f;
 			float now = Time.unscaledTime;
 
-			DrawGroup("player", Diagnostics.ParentRow, Diagnostics.ParentHealthRow, false, Margin);
-			float parentTop = DrawGroup("network", Diagnostics.LatencyRow, Diagnostics.ObjectsRow, true, Margin);
-			float roomTop = DrawGroup("parent object", Diagnostics.ParentHealthRow, Diagnostics.RoomAirRow, true, parentTop + line);
-			DrawGroup("room", Diagnostics.RoomAirRow, Diagnostics.LatencyRow, true, roomTop + line);
-			DrawGroup("objects", Diagnostics.ObjectsRow, Diagnostics.RowCount, false, Screen.height - Margin - 2f * line);
+			DrawGroup("player", WorldDiagnostics.ParentRow, WorldDiagnostics.ParentHealthRow, false, Margin);
+			float parentTop = DrawGroup("network", WorldDiagnostics.LatencyRow, WorldDiagnostics.ObjectsRow, true, Margin);
+			float roomTop = DrawGroup("parent object", WorldDiagnostics.ParentHealthRow, WorldDiagnostics.RoomAirRow, true, parentTop + line);
+			DrawGroup("room", WorldDiagnostics.RoomAirRow, WorldDiagnostics.LatencyRow, true, roomTop + line);
+			DrawGroup("objects", WorldDiagnostics.ObjectsRow, WorldDiagnostics.RowCount, false, Screen.height - Margin - 2f * line);
 			GUI.color = Color.white;
 			_style.alignment = TextAnchor.UpperLeft;
 
@@ -92,9 +98,9 @@ namespace OpenHellion
 				for (int row = first; row < end; row++)
 				{
 					top += line;
-					Color colour = Diagnostics.IsInvalid(_state, row) ? Color.red
-						: Diagnostics.IsLogged(row) && now - _changedAt[row] < FlashSeconds && Mathf.Repeat(now * 4f, 1f) < 0.5f ? Color.yellow
-						: row == Diagnostics.MessagesRow && now - _changedAt[row] > StaleSeconds ? Color.grey
+					Color colour = WorldDiagnostics.IsInvalid(_state, row) ? Color.red
+						: WorldDiagnostics.IsLogged(row) && now - _changedAt[row] < FlashSeconds && Mathf.Repeat(now * 4f, 1f) < 0.5f ? Color.yellow
+						: row == WorldDiagnostics.MessagesRow && now - _changedAt[row] > StaleSeconds ? Color.grey
 						: Color.white;
 					DrawLabel(x, top, width, _rows[row], colour);
 				}
