@@ -139,7 +139,7 @@ Short-term:
 [ ] Fix deleting character logging into game
 [ ] Fix all broken code references from the animators (move functionality from animators to script)
 [ ] Make Haven spawn with all of the objects stabilised to eachother
-[ ] Fix active quest being the one you last selected in journal screen (vanilla behaviour)
+[x] Fix active quest being the one you last selected in journal screen (vanilla behaviour)
 [ ] Use lever to deploy solar panels in A safe haven not registering lever pull
 [ ] Fix server player count not correct
 [ ] Fix bug where accepted quest isn't applied on client (Dock the fabricator, doing first tasks doesn't complete it)
