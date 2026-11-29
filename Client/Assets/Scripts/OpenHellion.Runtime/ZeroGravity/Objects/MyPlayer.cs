@@ -507,7 +507,7 @@ namespace ZeroGravity.Objects
 
 			CheckCameraShake();
 			CheckRoomTrigger(null);
-			FpsController.HeadBobStrength = Settings.SettingsData.GameSettings.HeadBobStrength;
+			FpsController.HeadBobStrength = Settings.SettingsData.HeadBobStrength;
 			InitializeCameraEffects();
 			StartCoroutine(DebrisFieldCheckCoroutine());
 			World.Invoke(nameof(LatencyTestMessage), 1f);
@@ -517,7 +517,7 @@ namespace ZeroGravity.Objects
 		public void InitializeCameraEffects()
 		{
 			PostProcessLayer.Antialiasing antialiasingOption =
-				(PostProcessLayer.Antialiasing)Settings.SettingsData.VideoSettings.AntialiasingIndex;
+				(PostProcessLayer.Antialiasing)Settings.SettingsData.AntialiasingIndex;
 			FpsController.MainCamera.GetComponent<PostProcessLayer>().antialiasingMode = antialiasingOption;
 		}
 
@@ -1108,7 +1108,7 @@ namespace ZeroGravity.Objects
 					// Must be the same as the other mouse delta.
 					Vector2 mouseDelta = Mouse.current.delta.ReadValue() * 0.05f;
 					ShipRotationCursor.x +=
-						(Settings.SettingsData.ControlsSettings.InvertMouseWhileDriving ? 1 : -1) * mouseDelta.y;
+						(Settings.SettingsData.InvertMouseWhileDriving ? 1 : -1) * mouseDelta.y;
 					ShipRotationCursor.y += mouseDelta.x;
 
 					// Stabilise rotation cursor.
@@ -1917,7 +1917,7 @@ namespace ZeroGravity.Objects
 				Vector2 mouseDelta = Mouse.current.delta.ReadValue() * 0.05f;
 				if (FpsController.MouseUpAxis.IsNotEpsilonZero())
 				{
-					pitch = (Settings.SettingsData.ControlsSettings.InvertMouseWhileDriving ? 1 : -1) * mouseDelta.y;
+					pitch = (Settings.SettingsData.InvertMouseWhileDriving ? 1 : -1) * mouseDelta.y;
 				}
 
 				if (FpsController.MouseRightAxis.IsNotEpsilonZero())
@@ -3031,12 +3031,12 @@ namespace ZeroGravity.Objects
 				if (fovVal == Globals.Instance.DefaultCameraFov)
 				{
 					World.InGameGUI.HelmetHud.transform.localScale = new Vector3(1f, 1f, 1f);
-					ControlsSubsystem.RealSensitivity = Settings.SettingsData.ControlsSettings.MouseSensitivity;
+					ControlsSubsystem.RealSensitivity = Settings.SettingsData.MouseSensitivity;
 				}
 				else
 				{
 					// Reduce the sensitivity if the fov is reduced.
-					ControlsSubsystem.RealSensitivity = Settings.SettingsData.ControlsSettings.MouseSensitivity *
+					ControlsSubsystem.RealSensitivity = Settings.SettingsData.MouseSensitivity *
 												   (fovVal / 100f);
 				}
 			}

@@ -1,152 +1,106 @@
+// Settings.cs
+//
+// Copyright (C) 2026, OpenHellion contributors
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
 using System;
 using System.IO;
 using OpenHellion.Data;
 using OpenHellion.IO;
 using OpenHellion.UI;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using ZeroGravity.UI;
+using UnityEngine.InputSystem;
 
 namespace OpenHellion
 {
 	/// <summary>
-	///		The settings class handles the underlying code and data required for changing the settings in-game.
+	///		Owns the settings the player has applied: loads them from disk, pushes them into the engine and saves them.
 	/// </summary>
 	public static class Settings
 	{
-		public enum SettingsType
-		{
-			Game = 0,
-			Controls = 1,
-			Video = 2,
-			Audio = 3,
-			All = 4
-		}
+		private const string SettingsFileName = "Settings.json";
 
 		public static SettingsData SettingsData = new SettingsData();
 
-		public static ControlsRebinder ControlsRebind;
-
-		internal static bool RestartOnSave;
-
 		public static Action OnSaveAction;
 
-		public static void LoadSettings(SettingsType type)
+		public static void LoadSettings()
 		{
-			if (File.Exists(Path.Combine(Application.persistentDataPath, "Settings.json")))
+			SettingsData loadedSettings = null;
+			if (File.Exists(Path.Combine(Application.persistentDataPath, SettingsFileName)))
 			{
 				try
 				{
-					SettingsData = JsonSerialiser.LoadPersistent<SettingsData>("Settings.json");
+					loadedSettings = JsonSerialiser.LoadPersistent<SettingsData>(SettingsFileName);
 				}
-				catch
+				catch (Exception exception)
 				{
-					File.Delete(Path.Combine(Application.persistentDataPath, "Settings.json"));
-					SaveDefaultSettingsJson();
+					Debug.LogWarning($"Replacing unreadable settings file with defaults: {exception.Message}");
 				}
+			}
 
-				if (SettingsData == null)
-				{
-					SettingsData = new SettingsData();
-				}
-
-				if (SettingsData.SettingsVersion != Globals.SettingsVersion)
-				{
-					SaveDefaultSettingsJson();
-					return;
-				}
-
-				if (type == SettingsType.All)
-				{
-					if (Screen.resolutions.Length <= SettingsData.VideoSettings.ResolutionIndex)
-					{
-						SettingsData.VideoSettings.ResolutionIndex = Screen.resolutions.Length - 1;
-					}
-
-					GlobalGUI.SetGameSettings(SettingsData.GameSettings);
-					GlobalGUI.SetControlsSettings(SettingsData.ControlsSettings);
-					GlobalGUI.SetVideoSettings(SettingsData.VideoSettings);
-					GlobalGUI.SetAudioSettings(SettingsData.AudioSettings);
-
-					ControlsSubsystem.RealSensitivity = SettingsData.ControlsSettings.MouseSensitivity;
-					QualitySettings.SetQualityLevel(SettingsData.VideoSettings.QualityIndex, applyExpensiveChanges: true);
-					QualitySettings.globalTextureMipmapLimit = SettingsData.VideoSettings.TextureIndex;
-					QualitySettings.shadows = (ShadowQuality)SettingsData.VideoSettings.ShadowIndex;
-					var resolution = Screen.resolutions[SettingsData.VideoSettings.ResolutionIndex];
-					Screen.SetResolution(resolution.width, resolution.height, SettingsData.VideoSettings.Fullscreen);
-					AkSoundEngine.SetRTPCValue(SoundManager.MasterVolume, SettingsData.AudioSettings.Volume);
-					AkSoundEngine.SetRTPCValue(SoundManager.AmbienceVolume, SettingsData.AudioSettings.AmbienceVolume);
-					AudioListener.volume = SettingsData.AudioSettings.VoiceVolume / 100f;
-
-					GlobalGUI.UpdatePostEffects(SettingsData.VideoSettings);
-				}
-
-				if (type == SettingsType.Controls)
-				{
-					GlobalGUI.SetControlsSettings(SettingsData.ControlsSettings);
-				}
-
-				if (File.Exists(Path.Combine(Application.persistentDataPath, "Controls.json")))
-				{
-					ControlsSubsystem.LoadSavedConfig(File.ReadAllText(Path.Combine(Application.persistentDataPath,
-						"Controls.json")));
-				}
+			bool settingsFileIsUsable = loadedSettings != null && loadedSettings.SettingsVersion == Globals.SettingsVersion;
+			int highestResolutionIndex = Screen.resolutions.Length - 1;
+			if (settingsFileIsUsable)
+			{
+				SettingsData = loadedSettings;
+				SettingsData.ResolutionIndex =
+					System.Math.Min(SettingsData.ResolutionIndex, highestResolutionIndex);
 			}
 			else
 			{
-				SaveDefaultSettingsJson();
+				SettingsData = new SettingsData();
+				SettingsData.ResolutionIndex = highestResolutionIndex;
+			}
+
+			ApplySettings(SettingsData);
+
+			if (!settingsFileIsUsable)
+			{
+				SaveSettings();
 			}
 		}
 
-		public static void SaveSettings(SettingsType type)
+		public static void ApplySettings(SettingsData settings)
 		{
-			if (type == SettingsType.All)
+			ControlsSubsystem.RealSensitivity = settings.MouseSensitivity;
+			ControlsSubsystem.InputActions.RemoveAllBindingOverrides();
+			if (!string.IsNullOrEmpty(settings.BindingOverridesJson))
 			{
-				SettingsData.GameSettings = GlobalGUI.GetGameSettings();
-				SettingsData.ControlsSettings = GlobalGUI.GetControlsSettings();
-				SettingsData.VideoSettings = GlobalGUI.GetVideoSettings();
-				SettingsData.AudioSettings = GlobalGUI.GetAudioSettings();
-				SettingsData.SettingsVersion = Globals.SettingsVersion;
-
-				ControlsSubsystem.RealSensitivity = SettingsData.ControlsSettings.MouseSensitivity;
-				QualitySettings.SetQualityLevel(SettingsData.VideoSettings.QualityIndex, applyExpensiveChanges: true);
-				QualitySettings.globalTextureMipmapLimit = SettingsData.VideoSettings.TextureIndex;
-				QualitySettings.shadows = (ShadowQuality)SettingsData.VideoSettings.ShadowIndex;
-				var resolution = Screen.resolutions[SettingsData.VideoSettings.ResolutionIndex];
-				Screen.SetResolution(resolution.width, resolution.height, SettingsData.VideoSettings.Fullscreen);
-				AkSoundEngine.SetRTPCValue(SoundManager.MasterVolume, SettingsData.AudioSettings.Volume);
-				AkSoundEngine.SetRTPCValue(SoundManager.AmbienceVolume, SettingsData.AudioSettings.AmbienceVolume);
-				AudioListener.volume = SettingsData.AudioSettings.VoiceVolume / 100f;
-
-				GlobalGUI.UpdatePostEffects(SettingsData.VideoSettings);
+				ControlsSubsystem.InputActions.LoadBindingOverridesFromJson(settings.BindingOverridesJson);
 			}
 
-			if (type == SettingsType.Controls)
-			{
-				SettingsData.ControlsSettings = GlobalGUI.GetControlsSettings();
-				SettingsData.SettingsVersion = Globals.SettingsVersion;
-			}
+			QualitySettings.SetQualityLevel(settings.QualityIndex, applyExpensiveChanges: true);
+			QualitySettings.globalTextureMipmapLimit = settings.TextureIndex;
+			QualitySettings.shadows = (ShadowQuality)settings.ShadowIndex;
+			Resolution resolution = Screen.resolutions[settings.ResolutionIndex];
+			Screen.SetResolution(resolution.width, resolution.height, settings.Fullscreen);
 
-			if (ControlsRebind != null && !ControlsRebind.CheckIfEmpty())
-			{
-				File.WriteAllText(Path.Combine(Application.persistentDataPath, "Controls.json"),
-					ControlsSubsystem.InputActions.FindActionMap(ControlsSubsystem.ActionMapName).ToJson());
-			}
+			AkSoundEngine.SetRTPCValue(SoundManager.MasterVolume, settings.MasterVolume);
+			AkSoundEngine.SetRTPCValue(SoundManager.AmbienceVolume, settings.AmbienceVolume);
+			AudioListener.volume = settings.VoiceVolume / 100f;
 
+			GlobalGUI.UpdatePostEffects(settings);
+		}
+
+		public static void SaveSettings()
+		{
+			JsonSerialiser.SerializePersistent(SettingsData, SettingsFileName);
 			OnSaveAction?.Invoke();
-
-			JsonSerialiser.SerializePersistent(SettingsData, "Settings.json");
-			if (RestartOnSave)
-			{
-				RestartOnSave = false;
-				SceneManager.LoadScene(1);
-			}
-		}
-
-		private static void SaveDefaultSettingsJson()
-		{
-			GlobalGUI.ResetSettings();
-			SaveSettings(SettingsType.All);
 		}
 	}
 }

@@ -212,8 +212,6 @@ namespace OpenHellion
 			EventSystem.AddListener<PlayersOnServerResponse>(PlayersOnServerResponseListener);
 			EventSystem.AddListener(typeof(ShipCollisionMessage), ShipCollisionMessageListener);
 			EventSystem.AddListener(typeof(UpdateVesselDataMessage), UpdateVesselDataMessageListener);
-
-			Settings.LoadSettings(Settings.SettingsType.Game);
 		}
 
 		private void ShipCollisionMessageListener(NetworkData data)
@@ -1129,7 +1127,7 @@ namespace OpenHellion
 				panelWidth);
 			float y = Mathf.Clamp(
 				trans.localPosition.y + Mouse.current.delta.y.ReadValue() * Globals.Instance.MouseSpeedOnPanels *
-				(!Settings.SettingsData.ControlsSettings.InvertMouse ? 1 : (-1)), 0f, panelHeight);
+				(!Settings.SettingsData.InvertMouse ? 1 : (-1)), 0f, panelHeight);
 			trans.localPosition = new Vector3(x, y, trans.localPosition.z);
 		}
 

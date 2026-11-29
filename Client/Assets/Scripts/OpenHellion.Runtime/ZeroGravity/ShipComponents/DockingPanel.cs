@@ -504,7 +504,7 @@ namespace ZeroGravity.ShipComponents
 			_changeTargetedModulePort = true;
 			MakeMyDockingPorts();
 			ReloadRadarElements();
-			DockingTips.Activate(Settings.SettingsData.GameSettings.ShowTips);
+			DockingTips.Activate(Settings.SettingsData.ShowTips);
 			MakeTargetModulePorts();
 			gameObject.SetActive(value: true);
 		}

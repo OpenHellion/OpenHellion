@@ -1,6 +1,6 @@
 ﻿// GlobalGUI.cs
 //
-// Copyright (C) 2025, OpenHellion contributors
+// Copyright (C) 2026, OpenHellion contributors
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
@@ -40,14 +40,6 @@ namespace OpenHellion.UI
 			LoadWorld
 		}
 
-		private enum SettingsMenu
-		{
-			Game,
-			Controls,
-			Video,
-			Audio
-		}
-
 		private VisualElement _messageBox;
 		private Label _messageTitle;
 		private Label _messageDescription;
@@ -69,15 +61,6 @@ namespace OpenHellion.UI
 		private Label _loadingTips;
 
 		private VisualElement _settingsScreen;
-		private Button _gameSettingsButton;
-		private Button _controlsSettingsButton;
-		private Button _videoSettingsButton;
-		private Button _audioSettingsButton;
-		private VisualElement _gameSettingsScreen;
-		private VisualElement _controlsSettingsScreen;
-		private VisualElement _videoSettingsScreen;
-		private VisualElement _audioSettingsScreen;
-
 
 		private VisualElement _expermientalBanner;
 
@@ -89,8 +72,6 @@ namespace OpenHellion.UI
 		private IEnumerator<string> _shuffledLoadingTexts;
 
 		private float _lastTimeLoadingTipsChanged;
-
-		[SerializeField] private SettingsMenuViewModel _settingsViewModel;
 
 		[SerializeField] private List<PostProcessProfile> _postEffectProfiles;
 
@@ -135,14 +116,7 @@ namespace OpenHellion.UI
 			_loadingTips = _loadingScreen.Q("LoadingTips") as Label;
 
 			_settingsScreen = uiDocument.rootVisualElement.Q("SettingsScreen");
-			_gameSettingsButton = _settingsScreen.Q("Game") as Button;
-			_controlsSettingsButton = _settingsScreen.Q("Controls") as Button;
-			_videoSettingsButton = _settingsScreen.Q("Video") as Button;
-			_audioSettingsButton = _settingsScreen.Q("Audio") as Button;
-			_gameSettingsScreen = _settingsScreen.Q("GameSettings");
-			_controlsSettingsScreen = _settingsScreen.Q("ControlsSettings");
-			_videoSettingsScreen = _settingsScreen.Q("VideoSettings");
-			_audioSettingsScreen = _settingsScreen.Q("AudioSettings");
+			SettingsScreen.Initialise(_settingsScreen);
 
 			_expermientalBanner = uiDocument.rootVisualElement.Q("ExperimentalBanner");
 			_experimentalBannerText = _expermientalBanner.Q("ExperimentalBannerText") as Label;
@@ -150,40 +124,13 @@ namespace OpenHellion.UI
 			Debug.Assert(_messageClose != null);
 			_messageClose.clicked += CloseMessageBox;
 			Debug.Assert(_errorBoxClose != null);
-			_errorBoxClose.clicked += CloseErrorBox;
 			Debug.Assert(_confirmYes != null);
-			_confirmYes.clicked += CloseConfirmMessageBox;
 			Debug.Assert(_confirmNo != null);
-			_confirmNo.clicked += CloseConfirmMessageBox;
-
-			Debug.Assert(_gameSettingsButton != null);
-			_gameSettingsButton.clicked += () => ChangeSettingsScreen(SettingsMenu.Game);
-			Debug.Assert(_controlsSettingsButton != null);
-			_controlsSettingsButton.clicked += () => ChangeSettingsScreen(SettingsMenu.Controls);
-			Debug.Assert(_videoSettingsButton != null);
-			_videoSettingsButton.clicked += () => ChangeSettingsScreen(SettingsMenu.Video);
-			Debug.Assert(_audioSettingsButton != null);
-			_audioSettingsButton.clicked += () => ChangeSettingsScreen(SettingsMenu.Audio);
-
-			// TODO: Confirm saving settings.
 
 			_messageBox.visible = false;
 			_errorBox.visible = false;
 			_confirmMessageBox.visible = false;
 			_loadingScreen.visible = false;
-			_settingsScreen.visible = false;
-
-			//resolutionDropdown.options.Clear();
-			//foreach (var resolution in Screen.resolutions)
-			//{
-			//	resolutionDropdown.options.Add(new Dropdown.OptionData(resolution.ToString()));
-			//}
-
-			//qualitySettingsDropdown.options.Clear();
-			//foreach (string text in QualitySettings.names)
-			//{
-			//	qualitySettingsDropdown.options.Add(new Dropdown.OptionData(text.ToString()));
-			//}
 
 			if (Application.isEditor || Debug.isDebugBuild || Application.version.Contains("rc"))
 			{
@@ -202,7 +149,7 @@ namespace OpenHellion.UI
 			CloseMessageBox();
 			CloseConfirmMessageBox();
 			CloseLoadingScreen();
-			CloseSettingsScreen();
+			_settingsScreen.visible = false;
 		}
 
 		/// <summary>
@@ -236,8 +183,12 @@ namespace OpenHellion.UI
 			_instance._errorTitle.text = title;
 			_instance._errorDescription.text = text;
 
-			_instance._errorBoxClose.clicked += onClose;
-			_instance._errorBoxClose.clicked += () => { _instance._errorBoxClose.clicked -= onClose; };
+			// Replacing the clickable drops the previous box's close action.
+			_instance._errorBoxClose.clickable = new Clickable(() =>
+			{
+				_instance.CloseErrorBox();
+				onClose?.Invoke();
+			});
 		}
 
 		private void CloseErrorBox()
@@ -261,13 +212,20 @@ namespace OpenHellion.UI
 			_instance._confirmTitle.text = title;
 			_instance._confirmDescription.text = message;
 
+			// Replacing the clickables drops the previous box's actions.
 			_instance._confirmYes.text = yesText;
-			_instance._confirmYes.clicked += onYes;
-			_instance._confirmYes.clicked += () => { _instance._errorBoxClose.clicked -= onYes; };
+			_instance._confirmYes.clickable = new Clickable(() =>
+			{
+				_instance.CloseConfirmMessageBox();
+				onYes?.Invoke();
+			});
 
 			_instance._confirmNo.text = noText;
-			_instance._confirmNo.clicked += onNo;
-			_instance._confirmNo.clicked += () => { _instance._errorBoxClose.clicked -= onNo; };
+			_instance._confirmNo.clickable = new Clickable(() =>
+			{
+				_instance.CloseConfirmMessageBox();
+				onNo?.Invoke();
+			});
 		}
 
 		private void CloseConfirmMessageBox()
@@ -311,99 +269,19 @@ namespace OpenHellion.UI
 			_instance.CancelInvoke(nameof(RefreshLoadingScreen));
 		}
 
+		public static bool IsSettingsScreenOpen => _instance._settingsScreen.visible;
+
 		public static void OpenSettingsScreen()
 		{
-			_instance._settingsScreen.visible = true;
-		}
-
-		private void ChangeSettingsScreen(SettingsMenu menu)
-		{
-			switch (menu)
-			{
-				case SettingsMenu.Game:
-					_gameSettingsScreen.style.display = DisplayStyle.Flex;
-					_controlsSettingsScreen.style.display = DisplayStyle.None;
-					_videoSettingsScreen.style.display = DisplayStyle.None;
-					_audioSettingsScreen.style.display = DisplayStyle.None;
-					break;
-				case SettingsMenu.Controls:
-					_gameSettingsScreen.style.display = DisplayStyle.None;
-					_controlsSettingsScreen.style.display = DisplayStyle.Flex;
-					_videoSettingsScreen.style.display = DisplayStyle.None;
-					_audioSettingsScreen.style.display = DisplayStyle.None;
-					break;
-				case SettingsMenu.Video:
-					_gameSettingsScreen.style.display = DisplayStyle.None;
-					_controlsSettingsScreen.style.display = DisplayStyle.None;
-					_videoSettingsScreen.style.display = DisplayStyle.Flex;
-					_audioSettingsScreen.style.display = DisplayStyle.None;
-					break;
-				case SettingsMenu.Audio:
-					_gameSettingsScreen.style.display = DisplayStyle.None;
-					_controlsSettingsScreen.style.display = DisplayStyle.None;
-					_videoSettingsScreen.style.display = DisplayStyle.None;
-					_audioSettingsScreen.style.display = DisplayStyle.Flex;
-					break;
-			}
-		}
-
-		/// <summary>
-		///		Resets settings back to their initial values.
-		/// </summary>
-		public static void ResetSettings()
-		{
-			_instance._settingsViewModel.ResetAudioSettings();
-			_instance._settingsViewModel.ResetControlsSettings();
-			_instance._settingsViewModel.ResetGameSettings();
-			_instance._settingsViewModel.ResetVideoSettings();
-		}
-
-		public static GameSettingsData GetGameSettings()
-		{
-			return _instance._settingsViewModel.GetGameSettings();
-		}
-
-		public static void SetGameSettings(GameSettingsData data)
-		{
-			_instance._settingsViewModel.SetGameSettings(data);
-		}
-
-		public static ControlsSettingsData GetControlsSettings()
-		{
-			return _instance._settingsViewModel.GetControlsSettings();
-		}
-
-		public static void SetControlsSettings(ControlsSettingsData data)
-		{
-			_instance._settingsViewModel.SetControlsSettings(data);
-		}
-
-		public static VideoSettingsData GetVideoSettings()
-		{
-			return _instance._settingsViewModel.GetVideoSettings();
-		}
-
-		public static void SetVideoSettings(VideoSettingsData data)
-		{
-			_instance._settingsViewModel.SetVideoSettings(data);
-		}
-
-		public static AudioSettingsData GetAudioSettings()
-		{
-			return _instance._settingsViewModel.GetAudioSettings();
-		}
-
-		public static void SetAudioSettings(AudioSettingsData data)
-		{
-			_instance._settingsViewModel.SetAudioSettings(data);
+			SettingsScreen.Open(_instance._settingsScreen, Settings.SettingsData);
 		}
 
 		public static void CloseSettingsScreen()
 		{
-			_instance._settingsScreen.visible = false;
+			SettingsScreen.Close(_instance._settingsScreen);
 		}
 
-		public static void UpdatePostEffects(VideoSettingsData videoData)
+		public static void UpdatePostEffects(SettingsData settings)
 		{
 			foreach (PostProcessProfile postEffectProfile in _instance._postEffectProfiles)
 			{
@@ -411,23 +289,23 @@ namespace OpenHellion.UI
 				{
 					if (setting.name == "AmbientOcclusion")
 					{
-						setting.active = videoData.AmbientOcclusion;
+						setting.active = settings.AmbientOcclusion;
 					}
 					else if (setting.name == "MotionBlur")
 					{
-						setting.active = videoData.MotionBlur;
+						setting.active = settings.MotionBlur;
 					}
 					else if (setting.name == "AutoExposure")
 					{
-						setting.active = videoData.EyeAdaptation;
+						setting.active = settings.EyeAdaptation;
 					}
 					else if (setting.name == "Bloom")
 					{
-						setting.active = videoData.Bloom;
+						setting.active = settings.Bloom;
 					}
 					else if (setting.name == "ChromaticAberration")
 					{
-						setting.active = videoData.ChromaticAberration;
+						setting.active = settings.ChromaticAberration;
 					}
 				}
 			}

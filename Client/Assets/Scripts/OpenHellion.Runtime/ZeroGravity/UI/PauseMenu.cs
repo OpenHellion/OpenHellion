@@ -1,7 +1,5 @@
 using System;
-using System.Collections.Generic;
 using OpenHellion;
-using OpenHellion.IO;
 using OpenHellion.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,23 +13,13 @@ namespace ZeroGravity.UI
 	{
 		public bool gameMenuUp;
 
-		public bool SettingsMenuUp;
-
 		public bool GlossaryMenuUp;
 
-		private int currentPanel;
-
 		public GameObject MainMenuPanel;
-
-		public GameObject SettingsMenuPanel;
 
 		public GameObject GlosseryMenuPanel;
 
 		public static bool DisableGameMenu;
-
-		public List<GameObject> ListaPanela;
-
-		public List<GameObject> ActiveButtonList;
 
 		public Text LogoutMainMenu;
 
@@ -42,10 +30,6 @@ namespace ZeroGravity.UI
 		public GameObject ServerRestart;
 
 		public Text ServerRestartTime;
-
-		private string _oldSettings;
-
-		private string _newSettings;
 
 		[FormerlySerializedAs("_worldState")] [SerializeField] private World _world;
 
@@ -76,17 +60,17 @@ namespace ZeroGravity.UI
 
 			if (Keyboard.current.escapeKey.wasPressedThisFrame && !DisableGameMenu)
 			{
-				if (GlossaryMenuUp)
+				if (GlobalGUI.IsSettingsScreenOpen)
+				{
+					GlobalGUI.CloseSettingsScreen();
+				}
+				else if (GlossaryMenuUp)
 				{
 					GlosseryMenuButton();
 				}
-				else if (gameMenuUp) // If no other menus are up.
+				else if (gameMenuUp)
 				{
 					ResumeButton();
-				}
-				else
-				{
-					GlobalGUI.CloseSettingsScreen();
 				}
 			}
 		}
@@ -103,45 +87,9 @@ namespace ZeroGravity.UI
 			}
 		}
 
-		public void SettingsMenu(bool isUp)
+		public void OpenSettingsButton()
 		{
-			if (!isUp && Settings.ControlsRebind != null && Settings.ControlsRebind.CheckIfEmpty())
-			{
-				return;
-			}
-
-			SettingsMenuPanel.SetActive(isUp);
-			SettingsMenuUp = isUp;
-			if (isUp)
-			{
-				ActionOnButton(0);
-				_oldSettings = JsonSerialiser.Serialize(Settings.SettingsData);
-
-				gameMenuUp = false;
-				MainMenu(false);
-				return;
-			}
-
-			_newSettings = JsonSerialiser.Serialize(Settings.SettingsData);
-			if (_oldSettings != _newSettings)
-			{
-				GlobalGUI.ShowConfirmMessageBox(Localization.Settings, Localization.AreYouSureYouWantToSave,
-					Localization.Yes, Localization.No, ConfirmSave, DiscardChanges);
-			}
-
-			foreach (GameObject item in ListaPanela)
-			{
-				item.SetActive(false);
-			}
-
-			foreach (GameObject activeButton in ActiveButtonList)
-			{
-				activeButton.SetActive(false);
-			}
-
-			currentPanel = 0;
-			gameMenuUp = true;
-			MainMenu(true);
+			GlobalGUI.OpenSettingsScreen();
 		}
 
 		public void ResumeButton()
@@ -196,67 +144,11 @@ namespace ZeroGravity.UI
 			GlobalGUI.ShowLoadingScreen(GlobalGUI.LoadingScreenType.ConnectingToGame);
 		}
 
-		public void ActionOnButton(int current)
-		{
-			currentPanel = current;
-			foreach (GameObject item in ListaPanela)
-			{
-				item.SetActive(false);
-			}
-
-			foreach (GameObject activeButton in ActiveButtonList)
-			{
-				activeButton.SetActive(false);
-			}
-
-			ListaPanela[currentPanel].SetActive(true);
-			ActiveButtonList[currentPanel].SetActive(true);
-			if (current == 1)
-			{
-				ListaPanela[1].GetComponentInChildren<ControlsRebinder>().EnableAllButtons(true);
-			}
-		}
-
 		public void GlosseryMenuButton()
 		{
 			GlosseryMenuPanel.SetActive(!GlosseryMenuPanel.activeInHierarchy);
 			GlossaryMenuUp = !GlossaryMenuUp;
 			MainMenu(!gameMenuUp);
-		}
-
-		private void ResetKeybindings()
-		{
-			GlobalGUI.ShowConfirmMessageBox(Localization.ResetControls, Localization.ResetControlsMessage,
-				Localization.Yes, Localization.No,
-				() =>
-				{
-					ControlsSubsystem.Reset();
-					Settings.SaveSettings(Settings.SettingsType.Controls);
-				});
-		}
-
-		private void SaveSettingsButton()
-		{
-			if (Settings.ControlsRebind == null || !Settings.ControlsRebind.CheckIfEmpty())
-			{
-				string text = JsonSerialiser.Serialize(Settings.SettingsData);
-				if (text != _oldSettings)
-				{
-					GlobalGUI.ShowConfirmMessageBox(Localization.SaveGameSettings, Localization.AreYouSureYouWantToSave,
-						Localization.Yes, Localization.No, ConfirmSave, DiscardChanges);
-				}
-			}
-		}
-
-		private void ConfirmSave()
-		{
-			Settings.SaveSettings(Settings.SettingsType.All);
-			_oldSettings = JsonSerialiser.Serialize(Settings.SettingsData);
-		}
-
-		private void DiscardChanges()
-		{
-			Settings.LoadSettings(Settings.SettingsType.All);
 		}
 
 		public void ServerInfoButton()

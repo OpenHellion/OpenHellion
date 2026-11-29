@@ -44,7 +44,7 @@ namespace ZeroGravity.UI
 
 		private void Update()
 		{
-			if (!Settings.SettingsData.GameSettings.DisableChat)
+			if (!Settings.SettingsData.DisableChat)
 			{
 				if (ControlsSubsystem.GetButtonDown(ControlsSubsystem.ConfigAction.Chat) && !ChatInputBox.activeInHierarchy &&
 				    !_world.InGameGUI.ConsoleIsUp &&
@@ -195,7 +195,7 @@ namespace ZeroGravity.UI
 
 		private async UniTaskVoid ShowChat(bool show)
 		{
-			if (Settings.SettingsData.GameSettings.DisableChat)
+			if (Settings.SettingsData.DisableChat)
 			{
 				return;
 			}

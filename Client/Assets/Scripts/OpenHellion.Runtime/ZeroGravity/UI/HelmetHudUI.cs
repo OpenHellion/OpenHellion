@@ -348,7 +348,7 @@ namespace ZeroGravity.UI
 			OxygenFiller.fillAmount = CurrentHelmet.Oxygen;
 			OxygenWarning.Activate(CurrentHelmet.Oxygen < 0.21f);
 			LightsOn.Activate(CurrentHelmet.LightOn);
-			if (Settings.SettingsData.GameSettings.ShowTips)
+			if (Settings.SettingsData.ShowTips)
 			{
 				ZeroGravityTips.Activate(MyPlayer.Instance.FpsController.IsZeroG);
 			}
