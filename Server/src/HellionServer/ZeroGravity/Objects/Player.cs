@@ -539,14 +539,17 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		{
 			return;
 		}
+		Debug.State($"player {Guid} quest trigger message received: quest {message.QuestID} trigger {message.TriggerID}");
 		Quest quest = Quests.FirstOrDefault((Quest m) => m.ID == message.QuestID);
 		if (quest == null || (quest.DependencyQuests != null && Quests.FirstOrDefault((Quest m) => quest.DependencyQuests.Contains(m.ID) && m.Status != QuestStatus.Completed) != null))
 		{
+			Debug.State($"player {Guid} quest {message.QuestID} trigger {message.TriggerID} rejected: quest missing or dependency quests unfinished");
 			return;
 		}
 		QuestTrigger qt = quest.QuestTriggers.FirstOrDefault((QuestTrigger m) => m.ID == message.TriggerID);
 		if (qt is not { Status: QuestStatus.Active })
 		{
+			Debug.State($"player {Guid} quest {message.QuestID} trigger {message.TriggerID} rejected: trigger status {qt?.Status.ToString() ?? "missing"}");
 			return;
 		}
 		await qt.SetQuestStatusAsync(QuestStatus.Completed);
