@@ -26,11 +26,13 @@ using System.Runtime.InteropServices;
 using System.Collections.Concurrent;
 using System.Net.Sockets;
 using System.Threading;
+using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using OpenHellion.Social.RichPresence;
 using OpenHellion.Network.Messages;
 using Cysharp.Threading.Tasks;
 using OpenHellion.Network.Serialisation;
+using OpenHellion.Network.Transport;
 
 #if UNITY_EDITOR
 using System.Linq;
@@ -40,7 +42,7 @@ namespace OpenHellion.Net
 {
 	public class NetworkController : MonoBehaviour
 	{
-		private static GameTransport _gameTransport;
+		private static ClientTransport _gameTransport;
 
 		private bool _getP2PPacketsThreadActive;
 
@@ -77,7 +79,7 @@ namespace OpenHellion.Net
 
 		private void Update()
 		{
-			_gameTransport?.Tick();
+			_gameTransport?.Tick(EventSystem.Dispatch, OnExpiredMessage, OnMalformedMessage, OnInvalidSyncResponseMessage);
 
 			// Handle Steam P2P packets.
 			if (RichPresenceManager.HasSteam && !_getP2PPacketsThreadActive)
@@ -88,14 +90,40 @@ namespace OpenHellion.Net
 
 		public async static UniTask ConnectToGame(string ipAddress, int port, Action onDisconnected)
 		{
-			_gameTransport?.DisconnectImmediateInternal();
-			_gameTransport = new GameTransport(() =>
+			if (_gameTransport != null)
 			{
+				_gameTransport.DisconnectImmediate();
+				Debug.Log("Used internal disconnect.");
+			}
+
+			_gameTransport = new ClientTransport(reason =>
+			{
+				if (reason != null)
+				{
+					Debug.LogWarning($"Socket terminated, disconnecting client: {reason.Message}");
+				}
+
 				_gameTransport = null;
 				onDisconnected();
 			});
 
-			await _gameTransport.Connect(ipAddress, port);
+			await _gameTransport.Connect(ipAddress, port).AsUniTask();
+		}
+
+		private static void OnExpiredMessage(NetworkData data, TimeSpan lateness)
+		{
+			Debug.LogWarning($"Dropped {data.GetType().Name} because it expired {lateness.TotalMilliseconds:0} ms before it was received.");
+			FlightRecorder.Record(FlightRecorder.FlightEventKind.MessageDropped, 0, 0, $"{data.GetType().Name} expired {lateness.TotalMilliseconds:0} ms");
+		}
+
+		private static void OnMalformedMessage(Exception reason)
+		{
+			Debug.LogException(reason);
+		}
+
+		private static void OnInvalidSyncResponseMessage(Guid conversationGuid)
+		{
+			Debug.LogWarning($"Received a sync response for conversation '{conversationGuid}' with no matching pending request. It likely already timed out; ignoring.");
 		}
 
 
@@ -108,7 +136,7 @@ namespace OpenHellion.Net
 		public static void SendAndForget(NetworkData data)
 		{
 			if (_gameTransport == null) return;
-			_gameTransport.SendInternal(data).Forget();
+			_gameTransport.SendAsync(data).AsUniTask().Forget();
 		}
 
 		/// <summary>
@@ -119,7 +147,7 @@ namespace OpenHellion.Net
 		public static async UniTask SendAsync(NetworkData data)
 		{
 			if (_gameTransport == null) return;
-			await _gameTransport.SendAsyncInternal(data);
+			await _gameTransport.SendAsync(data);
 		}
 
 		/// <summary>
@@ -130,7 +158,7 @@ namespace OpenHellion.Net
 		/// <exception cref="TimeoutException"/>
 		public static UniTask<NetworkData> SendReceiveAsync(NetworkData data)
 		{
-			return _gameTransport.SendReceiveAsyncInternal(data);
+			return _gameTransport.SendReceiveAsync(data).AsUniTask();
 		}
 
 		/// <summary>
@@ -142,7 +170,7 @@ namespace OpenHellion.Net
 		/// <exception cref="TimeoutException"/>
 		public static UniTask<NetworkData> SendReceiveAsync(NetworkData data, int timeout)
 		{
-			return _gameTransport.SendReceiveAsyncInternal(data, timeout);
+			return _gameTransport.SendReceiveAsync(data, timeout).AsUniTask();
 		}
 
 		/// <summary>
@@ -197,7 +225,7 @@ namespace OpenHellion.Net
 
 		private void OnDestroy()
 		{
-			_gameTransport?.DisconnectInternal();
+			_gameTransport?.Disconnect();
 		}
 
 		/// <summary>
@@ -205,7 +233,7 @@ namespace OpenHellion.Net
 		/// </summary>
 		public static void Disconnect()
 		{
-			_gameTransport?.DisconnectInternal();
+			_gameTransport?.Disconnect();
 		}
 
 		/// <summary>

@@ -1,6 +1,6 @@
-// GameTransport.cs
+// ClientTransport.cs
 //
-// Copyright (C) 2024, OpenHellion contributors
+// Copyright (C) 2026, OpenHellion contributors
 //
 // Inspiration taken from WatsonTcp.
 //
@@ -23,52 +23,52 @@ using System.IO;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
-using OpenHellion.Diagnostics;
-using OpenHellion.IO;
-using UnityEngine;
-using ZeroGravity.Network;
-using Cysharp.Threading.Tasks;
+using System.Threading.Tasks;
+using OpenHellion.Network.Messages;
+using OpenHellion.Network.Serialisation;
 
-
-namespace OpenHellion.Net
+namespace OpenHellion.Network.Transport
 {
 	/// <summary>
-	/// 	Lightweight single-connection game transport with framing.
+	/// 	Single-connection game transport with framing for the client. Received messages queue on a socket thread and
+	/// 	are handed out in <see cref="Tick" />.
 	/// </summary>
 	/// <remarks>
-	/// 	Does not support TLS. Depends upon <c>ProtoSerialiser</c> and <c>NetworkData</c>.
-	/// 	Insipred by WatsonTcp.
+	/// 	Does not support TLS. Insipred by WatsonTcp.
 	/// </remarks>
-	internal sealed class GameTransport
+	public sealed class ClientTransport
 	{
-		private const int TIMEOUT_MS = 4000;
+		private const int DefaultTimeoutMilliseconds = 4000;
 
-		private const int MAX_MESSAGE_SIZE = 16000000;
+		private const int MaxMessageSize = 16000000;
 
-		private Action _onDisconnected;
+		private readonly Action<Exception> _onDisconnected;
 		private Socket _client;
 		private NetworkStream _connectionStream;
-		private bool _isConnectionOpen;
-		private bool _disconnectPending;
+		private volatile bool _isConnectionOpen;
+		private volatile bool _disconnectPending;
 		private bool _disconnectRaised;
+		private Exception _disconnectReason;
 
-		internal int ReceivedCount;
-		internal int DroppedCount;
+		public int ReceivedCount;
+		public int DroppedCount;
 
-		private readonly ConcurrentQueue<(NetworkData Data, DateTime ReceivedUtc)> _inboundQueue = new();
+		private readonly ConcurrentQueue<(NetworkData Data, DateTime ReceivedUtc)> _inboundQueue = new ConcurrentQueue<(NetworkData, DateTime)>();
+
+		private readonly ConcurrentQueue<Exception> _malformedMessages = new ConcurrentQueue<Exception>();
 
 		// Requests awaiting a matching sync response from the server, keyed by conversation.
-		private readonly ConcurrentDictionary<Guid, PendingRequest> _pendingRequests = new();
+		private readonly ConcurrentDictionary<Guid, PendingRequest> _pendingRequests = new ConcurrentDictionary<Guid, PendingRequest>();
 
-		private CancellationTokenSource _cancellationToken = new CancellationTokenSource();
+		private readonly CancellationTokenSource _cancellationToken = new CancellationTokenSource();
 
 		private sealed class PendingRequest
 		{
-			public UniTaskCompletionSource<NetworkData> Completion;
+			public TaskCompletionSource<NetworkData> Completion;
 			public DateTime ExpiresUtc;
 		}
 
-		internal GameTransport(Action onDisconnected)
+		public ClientTransport(Action<Exception> onDisconnected)
 		{
 			_onDisconnected = onDisconnected;
 		}
@@ -76,55 +76,45 @@ namespace OpenHellion.Net
 		/// <summary>
 		/// 	Establish a connection to a specified game server.
 		/// </summary>
-		internal async UniTask Connect(string ip, int port)
+		public async Task Connect(string ip, int port)
 		{
-			_client = new(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp)
+			_client = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp)
 			{
 				Blocking = true
 			};
 
-			try
-			{
-				await _client.ConnectAsync(new IPEndPoint(IPAddress.Parse(ip), port));
-			}
-			finally
-			{
-				await UniTask.SwitchToMainThread();
-			}
+			await _client.ConnectAsync(new IPEndPoint(IPAddress.Parse(ip), port));
 
 			_connectionStream = new NetworkStream(_client, true);
 			_isConnectionOpen = true;
 
-			UniTask.RunOnThreadPool(() => ListenTask(_cancellationToken.Token), false).Forget();
+			CancellationToken token = _cancellationToken.Token;
+			_ = Task.Run(() => ListenLoop(token));
 		}
 
-		internal async UniTask ListenTask(CancellationToken token)
+		private async Task ListenLoop(CancellationToken token)
 		{
 			while (_isConnectionOpen)
 			{
 				try
 				{
-					NetworkData networkData = await ProtoSerialiser.Unpack(_connectionStream, MAX_MESSAGE_SIZE, token);
-					if (networkData != null)
-					{
-						_inboundQueue.Enqueue((networkData, DateTime.UtcNow));
-					}
+					NetworkData networkData = await ProtoSerialiser.Unpack(_connectionStream, MaxMessageSize, token);
+					_inboundQueue.Enqueue((networkData, DateTime.UtcNow));
 				}
 				catch (OperationCanceledException)
 				{
 					// Expected when the connection is being torn down.
 					break;
 				}
-				catch (ArgumentException ex)
+				catch (Exception ex) when (ex is ArgumentException || ex is InvalidDataException)
 				{
 					// Malformed or oversized message; log it and keep listening.
-					Debug.LogException(ex);
+					_malformedMessages.Enqueue(ex);
 				}
-				catch (Exception)
+				catch (Exception ex)
 				{
 					// Connection reset (IOException/SocketException) or closed by the remote host.
-					Debug.Log("Socket terminated, disconnecting client.");
-					DisconnectInternal();
+					CloseConnection(ex);
 					break;
 				}
 			}
@@ -133,8 +123,13 @@ namespace OpenHellion.Net
 		/// <summary>
 		/// 	Dispatch everything received since the last tick on the main thread.
 		/// </summary>
-		internal void Tick()
+		public void Tick(Action<NetworkData> dispatchEvent, Action<NetworkData, TimeSpan> onExpiredMessage, Action<Exception> onMalformedMessage, Action<Guid> onInvalidSyncResponseMessage)
 		{
+			while (_malformedMessages.TryDequeue(out Exception malformedMessage))
+			{
+				onMalformedMessage(malformedMessage);
+			}
+
 			while (_inboundQueue.TryDequeue(out (NetworkData Data, DateTime ReceivedUtc) received))
 			{
 				NetworkData data = received.Data;
@@ -146,23 +141,17 @@ namespace OpenHellion.Net
 					}
 					else
 					{
-						Debug.LogWarning($"Received a sync response for conversation '{data.ConversationGuid}' with no matching pending request. It likely already timed out; ignoring.");
+						onInvalidSyncResponseMessage(data.ConversationGuid);
 					}
-				}
-				else if (data.SyncRequest)
-				{
-					ProcessSyncRequest(data).Forget();
 				}
 				else if (received.ReceivedUtc <= data.ExpirationUtc)
 				{
-					EventSystem.Dispatch(data);
+					dispatchEvent(data);
 				}
 				else
 				{
 					DroppedCount++;
-					double expiredMillisecondsBeforeReceive = (received.ReceivedUtc - data.ExpirationUtc).TotalMilliseconds;
-					Debug.LogWarning($"Dropped {data.GetType().Name} because it expired {expiredMillisecondsBeforeReceive:0} ms before it was received.");
-					FlightRecorder.Record(FlightRecorder.FlightEventKind.MessageDropped, 0, 0, $"{data.GetType().Name} expired {expiredMillisecondsBeforeReceive:0} ms");
+					onExpiredMessage(data, received.ReceivedUtc - data.ExpirationUtc);
 				}
 
 				ReceivedCount++;
@@ -192,104 +181,88 @@ namespace OpenHellion.Net
 			if (_disconnectPending && !_disconnectRaised)
 			{
 				_disconnectRaised = true;
-				_onDisconnected();
+				_onDisconnected(_disconnectReason);
 			}
 		}
 
-		private async UniTaskVoid ProcessSyncRequest(NetworkData data)
+		public async Task SendAsync(NetworkData data)
 		{
-			NetworkData response = await EventSystem.InvokeSyncRequest(data);
-			response.ConversationGuid = data.ConversationGuid;
-			response.SyncResponse = true;
-			SendInternal(response).Forget();
-		}
-
-		internal async UniTaskVoid SendInternal(NetworkData data)
-		{
-			if (!_isConnectionOpen) return;
-			try
+			NetworkStream stream = _connectionStream;
+			if (!_isConnectionOpen || stream == null)
 			{
-				if (data.ExpirationUtc != DateTime.MaxValue)
-				{
-					data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(TIMEOUT_MS);
-				}
-				byte[] packedData = await ProtoSerialiser.Pack(data);
-				if (packedData != null)
-				{
-					await _connectionStream.WriteAsync(packedData).ConfigureAwait(false);
-				}
-			}
-			catch (Exception ex) when (ex is IOException or SocketException)
-			{
-				Debug.LogWarning("Socket terminated, disconnecting client.");
-				DisconnectInternal();
-			}
-		}
-
-		internal async UniTask SendAsyncInternal(NetworkData data)
-		{
-			if (!_isConnectionOpen)
-			{
-				await UniTask.SwitchToMainThread();
 				return;
 			}
 
-			try
+			if (data.ExpirationUtc != DateTime.MaxValue)
 			{
-				if (data.ExpirationUtc != DateTime.MaxValue)
-				{
-					data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(TIMEOUT_MS);
-				}
-				byte[] packedData = await ProtoSerialiser.Pack(data);
-				if (packedData != null)
-				{
-					await _connectionStream.WriteAsync(packedData);
-				}
+				data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(DefaultTimeoutMilliseconds);
 			}
-			catch (Exception ex) when (ex is IOException or SocketException)
-			{
-				Debug.LogWarning("Socket terminated, disconnecting client.");
-				DisconnectInternal();
-			}
-
-			await UniTask.SwitchToMainThread();
-		}
-
-		internal async UniTask<NetworkData> SendReceiveAsyncInternal(NetworkData data, int timeout = TIMEOUT_MS)
-		{
-			if (!_isConnectionOpen) return null;
-
-			data.SyncRequest = true;
-			data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(timeout);
-
-			PendingRequest pending = new()
-			{
-				Completion = new UniTaskCompletionSource<NetworkData>(),
-				ExpiresUtc = DateTime.UtcNow.AddMilliseconds(timeout)
-			};
-			_pendingRequests[data.ConversationGuid] = pending;
 
 			byte[] packedData = await ProtoSerialiser.Pack(data);
-			if (packedData == null)
+			try
 			{
-				_pendingRequests.TryRemove(data.ConversationGuid, out _);
+				await stream.WriteAsync(packedData, 0, packedData.Length);
+			}
+			catch (Exception ex) when (ex is IOException || ex is SocketException || ex is ObjectDisposedException)
+			{
+				CloseConnection(ex);
+			}
+		}
+
+		public async Task<NetworkData> SendReceiveAsync(NetworkData data, int timeoutMilliseconds = DefaultTimeoutMilliseconds)
+		{
+			NetworkStream stream = _connectionStream;
+			if (!_isConnectionOpen || stream == null)
+			{
 				return null;
 			}
 
+			data.SyncRequest = true;
+			data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(timeoutMilliseconds);
+
+			PendingRequest pending = new PendingRequest
+			{
+				Completion = new TaskCompletionSource<NetworkData>(),
+				ExpiresUtc = DateTime.UtcNow.AddMilliseconds(timeoutMilliseconds)
+			};
+			_pendingRequests[data.ConversationGuid] = pending;
+
+			byte[] packedData;
 			try
 			{
-				await _connectionStream.WriteAsync(packedData);
+				packedData = await ProtoSerialiser.Pack(data);
 			}
-			catch (Exception ex) when (ex is IOException or SocketException)
+			catch
 			{
-				Debug.LogWarning("Socket terminated, disconnecting client.");
-				DisconnectInternal();
+				_pendingRequests.TryRemove(data.ConversationGuid, out _);
+				throw;
+			}
+
+			try
+			{
+				await stream.WriteAsync(packedData, 0, packedData.Length);
+			}
+			catch (Exception ex) when (ex is IOException || ex is SocketException || ex is ObjectDisposedException)
+			{
+				CloseConnection(ex);
 			}
 
 			return await pending.Completion.Task;
 		}
 
-		internal void DisconnectInternal()
+		public void Disconnect()
+		{
+			CloseConnection(null);
+		}
+
+		public void DisconnectImmediate()
+		{
+			_isConnectionOpen = false;
+			_connectionStream?.Close();
+			_cancellationToken.Cancel();
+		}
+
+		private void CloseConnection(Exception reason)
 		{
 			if (!_isConnectionOpen)
 			{
@@ -297,6 +270,7 @@ namespace OpenHellion.Net
 			}
 
 			_isConnectionOpen = false;
+			_disconnectReason = reason;
 			_disconnectPending = true;
 			try
 			{
@@ -313,14 +287,6 @@ namespace OpenHellion.Net
 			_cancellationToken.Cancel();
 			_client = null;
 			_connectionStream = null;
-		}
-
-		internal void DisconnectImmediateInternal()
-		{
-			_isConnectionOpen = false;
-			_connectionStream?.Close();
-			_cancellationToken.Cancel();
-			Debug.Log("Used internal disconnect.");
 		}
 	}
 }
