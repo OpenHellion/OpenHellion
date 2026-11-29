@@ -32,7 +32,6 @@ New central world state system:
 [ ] Make saving simply writing and reading stored state on disk (server)
 [ ] Remove pivots
 [ ] Queue state update messages when loading, and apply after loading is done
-[ ] Fix ship driving without power and engine
 [ ] Move collections of all space objects into SolarSystem.cs on the server and only allow access trough getters and setters
 [ ] Fix refused state request echoing back same request instead of sending actual state or error
 [ ] Make OrbitParameters and common math into a library and use state to keep ingame orbits in sync
@@ -67,7 +66,6 @@ Movement:
 [ ] Landing on asteroid is impossible (because object spins)
 [ ] Fix parent flipping on border between two ships
 [ ] Harden collision damage
-[ ] Enable movement when hooked onto panel (so that you can't stop collision by opening the ship door panel)
 [ ] Make sure stabilisation doesn't make you immune to depressurisation movement
 [ ] Piloting on a laggy server is almost impossible (implement object borrowing first)
 [ ] Fix walls on some modules not having collisions
@@ -144,7 +142,7 @@ Short-term:
 [ ] Fix server player count not correct
 [ ] Fix undocking causing undocked ship's movement to be jittery
 [ ] Fix canisters only working once, not filling up oxygen more than 25%
-[ ] Fix FlexibleUIButton errors
+[x] Fix FlexibleUIButton errors
 
 Server:
 [x] Remove VesselData
@@ -205,3 +203,5 @@ Later:
 [ ] Parent onto moving platform
 [ ] Fix quest markers disappearing when ship is more than 10km away
 [ ] Rip out bullet physics and only rely on local client-side micro-level physics simulation and orbital calculations on the server
+[ ] Enable movement when hooked onto panel (so that you can't stop collision by opening the ship door panel)
+[ ] Evaluate what to do with ship engines vs RCS

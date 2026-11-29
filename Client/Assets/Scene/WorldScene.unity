@@ -929,7 +929,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6999}
-  - component: {fileID: 10087}
   - component: {fileID: 10086}
   - component: {fileID: 4396}
   - component: {fileID: 10085}
@@ -2516,7 +2515,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7097}
-  - component: {fileID: 10192}
   - component: {fileID: 10191}
   - component: {fileID: 4484}
   - component: {fileID: 10190}
@@ -6110,7 +6108,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7333}
-  - component: {fileID: 10468}
   - component: {fileID: 10467}
   - component: {fileID: 4678}
   - component: {fileID: 10466}
@@ -6432,7 +6429,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7352}
-  - component: {fileID: 10490}
   - component: {fileID: 10489}
   - component: {fileID: 4695}
   - component: {fileID: 10488}
@@ -6723,7 +6719,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7368}
-  - component: {fileID: 10511}
   - component: {fileID: 10510}
   - component: {fileID: 4711}
   - component: {fileID: 10509}
@@ -6937,7 +6932,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7381}
-  - component: {fileID: 10529}
   - component: {fileID: 10528}
   - component: {fileID: 4720}
   - component: {fileID: 10527}
@@ -6976,7 +6970,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7383}
-  - component: {fileID: 10534}
   - component: {fileID: 10533}
   - component: {fileID: 4722}
   - component: {fileID: 10532}
@@ -7869,7 +7862,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7439}
-  - component: {fileID: 10597}
   - component: {fileID: 10596}
   - component: {fileID: 4769}
   - component: {fileID: 10595}
@@ -8924,7 +8916,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7503}
-  - component: {fileID: 10665}
   - component: {fileID: 10664}
   - component: {fileID: 4825}
   - component: {fileID: 10663}
@@ -10136,7 +10127,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7587}
-  - component: {fileID: 10770}
   - component: {fileID: 10769}
   - component: {fileID: 4901}
   - component: {fileID: 10768}
@@ -12619,7 +12609,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7742}
-  - component: {fileID: 10926}
   - component: {fileID: 10925}
   - component: {fileID: 5025}
   - component: {fileID: 10924}
@@ -13082,7 +13071,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7772}
-  - component: {fileID: 10964}
   - component: {fileID: 10963}
   - component: {fileID: 5048}
   - component: {fileID: 10962}
@@ -15071,7 +15059,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7897}
-  - component: {fileID: 11107}
   - component: {fileID: 11106}
   - component: {fileID: 5155}
   - component: {fileID: 11105}
@@ -17605,7 +17592,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8053}
-  - component: {fileID: 11282}
   - component: {fileID: 11281}
   - component: {fileID: 5291}
   - component: {fileID: 11280}
@@ -17788,7 +17774,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8065}
-  - component: {fileID: 11300}
   - component: {fileID: 11299}
   - component: {fileID: 5301}
   - component: {fileID: 11298}
@@ -19245,7 +19230,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8155}
-  - component: {fileID: 11400}
   - component: {fileID: 11399}
   - component: {fileID: 5381}
   - component: {fileID: 11398}
@@ -20134,7 +20118,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8216}
-  - component: {fileID: 11467}
   - component: {fileID: 11466}
   - component: {fileID: 5432}
   - component: {fileID: 11465}
@@ -20658,7 +20641,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8251}
-  - component: {fileID: 11512}
   - component: {fileID: 11511}
   - component: {fileID: 5462}
   - component: {fileID: 11510}
@@ -23520,7 +23502,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8424}
-  - component: {fileID: 11685}
   - component: {fileID: 11684}
   - component: {fileID: 5603}
   - component: {fileID: 11683}
@@ -24410,7 +24391,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8477}
-  - component: {fileID: 11744}
   - component: {fileID: 11743}
   - component: {fileID: 5646}
   - component: {fileID: 11742}
@@ -24587,7 +24567,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8488}
-  - component: {fileID: 11759}
   - component: {fileID: 11758}
   - component: {fileID: 5654}
   - component: {fileID: 11757}
@@ -26348,7 +26327,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8596}
-  - component: {fileID: 11877}
   - component: {fileID: 11876}
   - component: {fileID: 5748}
   - component: {fileID: 11875}
@@ -27049,7 +27027,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8634}
-  - component: {fileID: 11920}
   - component: {fileID: 11919}
   - component: {fileID: 5784}
   - component: {fileID: 11918}
@@ -28811,7 +28788,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8740}
-  - component: {fileID: 12057}
   - component: {fileID: 12056}
   - component: {fileID: 5876}
   - component: {fileID: 12055}
@@ -29198,7 +29174,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8765}
-  - component: {fileID: 12083}
   - component: {fileID: 12082}
   - component: {fileID: 5895}
   - component: {fileID: 12081}
@@ -30020,7 +29995,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8813}
-  - component: {fileID: 12135}
   - component: {fileID: 12134}
   - component: {fileID: 5933}
   - component: {fileID: 12133}
@@ -30325,7 +30299,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8836}
-  - component: {fileID: 12158}
   - component: {fileID: 12157}
   - component: {fileID: 5951}
   - component: {fileID: 12156}
@@ -30560,7 +30533,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8849}
-  - component: {fileID: 12182}
   - component: {fileID: 12181}
   - component: {fileID: 5963}
   - component: {fileID: 12180}
@@ -35431,7 +35403,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9151}
-  - component: {fileID: 12517}
   - component: {fileID: 12516}
   - component: {fileID: 6225}
   - component: {fileID: 12515}
@@ -36280,7 +36251,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9197}
-  - component: {fileID: 12573}
   - component: {fileID: 12572}
   - component: {fileID: 6269}
   - component: {fileID: 12571}
@@ -36748,7 +36718,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9227}
-  - component: {fileID: 12605}
   - component: {fileID: 12604}
   - component: {fileID: 6296}
   - component: {fileID: 12603}
@@ -37698,7 +37667,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9286}
-  - component: {fileID: 12672}
   - component: {fileID: 12671}
   - component: {fileID: 6349}
   - component: {fileID: 12670}
@@ -40021,7 +39989,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9425}
-  - component: {fileID: 12816}
   - component: {fileID: 12815}
   - component: {fileID: 6466}
   - component: {fileID: 12814}
@@ -40957,7 +40924,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9481}
-  - component: {fileID: 12880}
   - component: {fileID: 12879}
   - component: {fileID: 6519}
   - component: {fileID: 12878}
@@ -41705,7 +41671,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9529}
-  - component: {fileID: 12929}
   - component: {fileID: 12928}
   - component: {fileID: 6559}
   - component: {fileID: 12927}
@@ -42480,7 +42445,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9577}
-  - component: {fileID: 12985}
   - component: {fileID: 12984}
   - component: {fileID: 6597}
   - component: {fileID: 12983}
@@ -42679,7 +42643,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9592}
-  - component: {fileID: 13002}
   - component: {fileID: 13001}
   - component: {fileID: 6610}
   - component: {fileID: 13000}
@@ -42947,7 +42910,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9606}
-  - component: {fileID: 13017}
   - component: {fileID: 13016}
   - component: {fileID: 6624}
   - component: {fileID: 13015}
@@ -43120,7 +43082,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9616}
-  - component: {fileID: 13025}
   - component: {fileID: 13024}
   - component: {fileID: 6631}
   - component: {fileID: 13023}
@@ -44197,7 +44158,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9680}
-  - component: {fileID: 13100}
   - component: {fileID: 13099}
   - component: {fileID: 6689}
   - component: {fileID: 13098}
@@ -44968,7 +44928,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9728}
-  - component: {fileID: 13158}
   - component: {fileID: 13157}
   - component: {fileID: 6731}
   - component: {fileID: 13156}
@@ -47011,7 +46970,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9858}
-  - component: {fileID: 13293}
   - component: {fileID: 13292}
   - component: {fileID: 6841}
   - component: {fileID: 13291}
@@ -48378,7 +48336,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9943}
-  - component: {fileID: 13386}
   - component: {fileID: 13385}
   - component: {fileID: 6907}
   - component: {fileID: 13384}
@@ -137218,20 +137175,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &10087
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &10088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140005,20 +139948,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &10192
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 196}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &10193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146813,20 +146742,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &10468
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 469}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &10469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147246,7 +147161,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 1
     m_MinSize: 2
-    m_MaxSize: 20
+    m_MaxSize: 26
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -147267,7 +147182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.228}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -147328,20 +147243,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &10490
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 491}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &10491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147994,20 +147895,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &10511
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 510}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &10512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148376,20 +148263,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &10529
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 528}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &10530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148550,20 +148423,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &10534
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 532}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &10535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150185,7 +150044,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.78431374}
     m_PressedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.98039216}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.78431374}
-    m_DisabledColor: {r: 0.6544118, g: 0.39264706, b: 0, a: 1}
+    m_DisabledColor: {r: 0, g: 0, b: 0, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -150216,20 +150075,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &10597
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 596}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &10598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152019,7 +151864,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.78431374}
     m_PressedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.98039216}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.78431374}
-    m_DisabledColor: {r: 0.6544118, g: 0.39264706, b: 0, a: 1}
+    m_DisabledColor: {r: 0, g: 0, b: 0, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -152050,20 +151895,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &10665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 672}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &10666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154454,20 +154285,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &10770
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 763}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &10771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158436,20 +158253,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &10926
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 935}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &10927
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159241,7 +159044,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.228}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -159302,20 +159105,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &10964
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 972}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &10965
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -163147,20 +162936,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &11107
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1112}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &11109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167581,20 +167356,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &11282
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1294}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &11283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167964,20 +167725,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &11300
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1310}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &11302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170719,7 +170466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.228}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -170780,20 +170527,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &11400
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1408}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &11401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172367,20 +172100,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &11467
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1475}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &11468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173537,7 +173256,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.228}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -173610,20 +173329,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &11512
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1510}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &11513
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178390,20 +178095,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &11685
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1707}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &11686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179994,20 +179685,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &11744
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1768}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &11749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180330,20 +180007,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &11759
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1779}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &11761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183514,20 +183177,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &11877
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1898}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &11878
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184212,7 +183861,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 1
     m_MinSize: 2
-    m_MaxSize: 20
+    m_MaxSize: 26
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -184647,20 +184296,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &11920
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1941}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &11921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187963,20 +187598,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &12057
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2065}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188601,20 +188222,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &12083
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2093}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190024,20 +189631,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
---- !u!114 &12135
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2148}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190549,20 +190142,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &12158
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2172}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191053,20 +190632,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &12182
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2190}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47b12b759bbaa4b42b5faf66feaa20f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199478,20 +199043,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &12517
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2540}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47b12b759bbaa4b42b5faf66feaa20f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201079,20 +200630,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &12573
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2594}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12574
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201119,7 +200656,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 1
     m_MinSize: 2
-    m_MaxSize: 20
+    m_MaxSize: 26
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -202062,20 +201599,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &12605
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2626}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203947,7 +203470,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.228}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -204008,20 +203531,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &12672
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2693}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207669,20 +207178,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &12816
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2857}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12817
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209415,20 +208910,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &12880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2920}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209669,7 +209150,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 1
     m_MinSize: 2
-    m_MaxSize: 20
+    m_MaxSize: 26
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -210653,20 +210134,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &12929
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2977}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212106,20 +211573,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &12985
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3030}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &12986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212568,20 +212021,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &13002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &13003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213021,20 +212460,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &13017
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3067}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &13019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213245,20 +212670,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &13025
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3079}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &13029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214247,7 +213658,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 1
     m_MinSize: 2
-    m_MaxSize: 20
+    m_MaxSize: 26
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -215235,20 +214646,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &13100
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3149}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &13101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216619,20 +216016,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &13158
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3203}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &13160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219917,20 +219300,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &13293
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3354}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &13294
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222332,20 +221701,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &13386
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3447}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinData: {fileID: 0}
-  buttonType: 0
 --- !u!114 &13388
 MonoBehaviour:
   m_ObjectHideFlags: 0
