@@ -150,7 +150,7 @@ public static class NetworkController
 		Debug.Log("Started looking for connections.");
 	}
 
-	private static async void LogOutRequestListener(NetworkData data)
+	private static async Task LogOutRequestListener(NetworkData data)
 	{
 		await _transport.PrioritySend(data.Sender, new LogOutResponse
 		{
@@ -284,7 +284,7 @@ public static class NetworkController
 		Debug.LogError($"Network fault for client {guid}.", fault);
 	}
 
-	private static async void OnDisconnected(long guid, Exception reason)
+	private static async Task OnDisconnected(long guid, Exception reason)
 	{
 		if (reason is IOException || reason is OperationCanceledException)
 		{
@@ -296,11 +296,17 @@ public static class NetworkController
 		}
 
 		var player = Server.Instance.GetPlayer(guid);
-		await player?.RemovePlayerFromTrigger();
-		player?.LogoutDisconnectReset();
-		player?.DisconnectFromNetworkController();
+		if (player is null)
+		{
+			Debug.LogError("Disconnected client has no player.", guid);
+			return;
+		}
 
-		Debug.LogInfo("Player disconnected:", player?.Name, guid);
+		await player.RemovePlayerFromTrigger();
+		player.LogoutDisconnectReset();
+		player.DisconnectFromNetworkController();
+
+		Debug.LogInfo("Player disconnected:", player.Name, guid);
 	}
 
 	public static void Stop()

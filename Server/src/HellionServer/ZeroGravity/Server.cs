@@ -986,7 +986,7 @@ public sealed class Server
 		return retVal;
 	}
 
-	private async void LatencyTestListener(NetworkData data)
+	private async Task LatencyTestListener(NetworkData data)
 	{
 		await NetworkController.SendAsync(data.Sender, data);
 	}
@@ -1036,7 +1036,7 @@ public sealed class Server
 		Debug.UnformattedMessage("r\n\tServer ID: " + NetworkController.ServerId + "\r\n");
 	}
 
-	public void TransferResourcesMessageListener(NetworkData data)
+	public Task TransferResourcesMessageListener(NetworkData data)
 	{
 		var message = data as TransferResourceMessage;
 		SpaceObjectVessel fromVessel = Instance.GetVessel(message.FromVesselGuid);
@@ -1064,7 +1064,7 @@ public sealed class Server
 					VentResources(item, message.FromCompartmentID, message.ResourceType, message.Quantity);
 				}
 			}
-			return;
+			return Task.CompletedTask;
 		}
 		if (message.ToLocationType == ResourceLocationType.ResourcesTransferPoint)
 		{
@@ -1089,7 +1089,7 @@ public sealed class Server
 					VentResources(item, message.FromCompartmentID, message.ResourceType, message.Quantity);
 				}
 			}
-			return;
+			return Task.CompletedTask;
 		}
 		ICargo fromCargo = null;
 		if (message.FromLocationType == ResourceLocationType.CargoBay)
@@ -1128,12 +1128,13 @@ public sealed class Server
 		else if (message.ToLocationType == ResourceLocationType.None)
 		{
 			VentResources(fromCargo, message.FromCompartmentID, message.ResourceType, message.Quantity);
-			return;
+			return Task.CompletedTask;
 		}
 		if (fromCargo != null && toCargo != null)
 		{
 			TransferResources(fromCargo, message.FromCompartmentID, toCargo, message.ToCompartmentID, message.ResourceType, message.Quantity);
 		}
+		return Task.CompletedTask;
 	}
 
 	public void TransferResources(ICargo fromCargo, short fromCompartmentId, ICargo toCargo, short toCompartmentId, ResourceType resourceType, float quantity)
@@ -1187,7 +1188,7 @@ public sealed class Server
 		}
 	}
 
-	private void FabricateItemMessageListener(NetworkData data)
+	private Task FabricateItemMessageListener(NetworkData data)
 	{
 		var message = data as FabricateItemMessage;
 		SpaceObjectVessel vessel = GetVessel(message.ID.VesselGUID);
@@ -1195,9 +1196,10 @@ public sealed class Server
 		{
 			fabricator.Fabricate(message.ItemType);
 		}
+		return Task.CompletedTask;
 	}
 
-	private async void CancelFabricationMessageListener(NetworkData data)
+	private async Task CancelFabricationMessageListener(NetworkData data)
 	{
 		var message = data as CancelFabricationMessage;
 		SpaceObjectVessel vessel = GetVessel(message.ID.VesselGUID);
@@ -1207,7 +1209,7 @@ public sealed class Server
 		}
 	}
 
-	private async void RepairMessageListener(NetworkData data)
+	private async Task RepairMessageListener(NetworkData data)
 	{
 		Player pl = GetPlayer(data.Sender);
 		Item rTool = pl?.PlayerInventory.HandsSlot.Item;
@@ -1232,7 +1234,7 @@ public sealed class Server
 		}
 	}
 
-	private async void HurtPlayerMessageListener(NetworkData data)
+	private async Task HurtPlayerMessageListener(NetworkData data)
 	{
 		var message = data as HurtPlayerMessage;
 		Player pl = GetPlayer(message.Sender);
@@ -1261,7 +1263,7 @@ public sealed class Server
 		return await ProcessConsoleCommand(message.Text, player);
 	}
 
-	private async void TextChatMessageListener(NetworkData data)
+	private async Task TextChatMessageListener(NetworkData data)
 	{
 		var message = data as TextChatMessage;
 		Player player = _players[message.Sender];
@@ -2765,7 +2767,7 @@ public sealed class Server
 		while (Interlocked.CompareExchange(ref timer.OnTick, (UpdateTimer.TimeStepDelegate)Delegate.Remove(current, del), current) != current);
 	}
 
-	public async void PlayersOnServerRequestListener(NetworkData data)
+	public async Task PlayersOnServerRequestListener(NetworkData data)
 	{
 		var req = data as PlayersOnServerRequest;
 		SpaceObjectVessel ves = null;
@@ -2857,11 +2859,12 @@ public sealed class Server
 		return Task.FromResult<NetworkData>(null);
 	}
 
-	public void ServerShutDownMessageListener(NetworkData data)
+	public Task ServerShutDownMessageListener(NetworkData data)
 	{
+		return Task.CompletedTask;
 	}
 
-	private async void NameTagMessageListener(NetworkData data)
+	private async Task NameTagMessageListener(NetworkData data)
 	{
 		var message = data as NameTagMessage;
 		SpaceObjectVessel vessel = GetVessel(message.ID.VesselGUID);
@@ -3057,7 +3060,7 @@ public sealed class Server
 		}
 	}
 
-	private async void ExplosionMessageListener(NetworkData data)
+	private async Task ExplosionMessageListener(NetworkData data)
 	{
 		var message = data as ExplosionMessage;
 		Item item = GetItem(message.ItemGUID);

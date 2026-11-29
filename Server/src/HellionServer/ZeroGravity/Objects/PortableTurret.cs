@@ -61,7 +61,7 @@ internal class PortableTurret : Item
 		ApplyTierMultiplier();
 	}
 
-	private async void PortableTurretShootingMessageListener(NetworkData data)
+	private async Task PortableTurretShootingMessageListener(NetworkData data)
 	{
 		var message = data as PortableTurretShootingMessage;
 		if (message.TurretGUID == GUID && Server.Instance.GetPlayer(message.Sender) is { } sender && (!message.IsShooting || IsHostileTo(sender)))

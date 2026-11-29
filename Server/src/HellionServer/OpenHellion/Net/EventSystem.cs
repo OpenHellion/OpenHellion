@@ -10,13 +10,13 @@ namespace OpenHellion.Net;
 public class EventSystem
 {
 
-	private static readonly ConcurrentDictionary<Type, Action<NetworkData>> _networkDataListeners = new ConcurrentDictionary<Type, Action<NetworkData>>();
+	private static readonly ConcurrentDictionary<Type, Func<NetworkData, Task>> _networkDataListeners = new ConcurrentDictionary<Type, Func<NetworkData, Task>>();
 	private static readonly ConcurrentDictionary<Type, Func<NetworkData, Task<NetworkData>>> _syncRequestListeners = new();
 
 	/// <summary>
 	/// 	Add listener for custom events.
 	/// </summary>
-	public static void AddListener<T>(Action<NetworkData> function)
+	public static void AddListener<T>(Func<NetworkData, Task> function)
 	{
 		if (_networkDataListeners.ContainsKey(typeof(T)))
 		{
@@ -46,7 +46,7 @@ public class EventSystem
 	/// <summary>
 	/// 	Remove listener for custom events.
 	/// </summary>
-	public static void RemoveListener<T>(Action<NetworkData> function)
+	public static void RemoveListener<T>(Func<NetworkData, Task> function)
 	{
 		if (_networkDataListeners.ContainsKey(typeof(T)))
 		{
@@ -68,11 +68,14 @@ public class EventSystem
 	/// <summary>
 	/// 	Execute corresponding code for request.
 	/// </summary>
-	internal static void Invoke(NetworkData data)
+	internal static async Task Invoke(NetworkData data)
 	{
-		if (_networkDataListeners.ContainsKey(data.GetType()) && _networkDataListeners[data.GetType()] != null)
+		if (_networkDataListeners.TryGetValue(data.GetType(), out Func<NetworkData, Task> listeners) && listeners != null)
 		{
-			_networkDataListeners[data.GetType()](data);
+			foreach (Func<NetworkData, Task> listener in listeners.GetInvocationList())
+			{
+				await listener(data);
+			}
 		}
 		else
 		{

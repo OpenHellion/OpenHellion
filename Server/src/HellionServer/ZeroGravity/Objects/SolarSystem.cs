@@ -215,7 +215,7 @@ public class SolarSystem
 	/// <summary>
 	/// 	Runs a client's request against the state. Whatever it changes reaches the clients as a delta.
 	/// </summary>
-	public async void StateUpdateRequestListener(NetworkData data)
+	public async Task StateUpdateRequestListener(NetworkData data)
 	{
 		StateUpdateRequest request = (StateUpdateRequest)data;
 		Player sender = Server.Instance.GetPlayer(data.Sender);
