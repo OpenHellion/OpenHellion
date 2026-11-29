@@ -11,12 +11,12 @@ public static class Debug
 
 	public static void Initialize()
 	{
-		string fileName = OutputDir + "log.txt";
+		string fileName = OutputDir + "server.log";
 		try
 		{
 			if (File.Exists(fileName))
 			{
-				string backupFileName = OutputDir + "log_backup.txt";
+				string backupFileName = OutputDir + "server_old.log";
 				File.Move(fileName, backupFileName, true);
 			}
 		}
