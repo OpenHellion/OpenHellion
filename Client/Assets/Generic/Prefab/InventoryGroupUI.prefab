@@ -261,7 +261,6 @@ GameObject:
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
   - component: {fileID: 224023292711510511}
-  - component: {fileID: 114515739387408200}
   - component: {fileID: 114065808467909276}
   - component: {fileID: 222973095258030723}
   - component: {fileID: 114120216601820120}
@@ -292,19 +291,6 @@ RectTransform:
   m_AnchoredPosition: {x: -5, y: -1.7166138E-05}
   m_SizeDelta: {x: 130.52, y: 23.01}
   m_Pivot: {x: 1, y: 0.5}
---- !u!114 &114515739387408200
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1478052123545421}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b30c8f8d7b2ed3428f7c0b6d18f8d2e, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  skinData: {fileID: 11400000, guid: 2914f35091dfe514baba6b5443bfbc92, type: 2}
-  buttonType: 3
 --- !u!114 &114065808467909276
 MonoBehaviour:
   m_ObjectHideFlags: 0
