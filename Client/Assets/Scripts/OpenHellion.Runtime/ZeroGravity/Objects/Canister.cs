@@ -65,7 +65,7 @@ namespace ZeroGravity.Objects
 			}
 
 			CargoCompartment.Capacity = canisterStats.Capacity ?? CargoCompartment.Capacity;
-			CargoCompartment.Resources = canisterStats.Resources ?? CargoCompartment.Resources;
+			CargoCompartment.Resources = canisterStats.Resources ?? new List<CargoResourceData>();
 			ResourceBarFiller.fillAmount = ResourcePercentage;
 			if (AttachPoint != null && MyPlayer.Instance != null &&
 			    MyPlayer.Instance.LockedToTrigger is SceneTriggerCargoPanel cargoPanel)

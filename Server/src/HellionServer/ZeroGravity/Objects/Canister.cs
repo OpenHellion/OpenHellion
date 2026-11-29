@@ -67,10 +67,7 @@ internal class Canister : Item, ICargo
 	{
 		base.FillStats(stats, fields);
 		CanisterStats canister = (CanisterStats)stats;
-		if ((fields & ItemChanges.Resources) != 0)
-		{
-			canister.Resources = GetCompartment().Resources;
-		}
+		canister.Resources = GetCompartment().Resources;
 		if (fields == ItemChanges.All)
 		{
 			canister.Capacity = cargoCompartment.Capacity;
