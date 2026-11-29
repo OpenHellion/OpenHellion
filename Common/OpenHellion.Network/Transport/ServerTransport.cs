@@ -1,4 +1,4 @@
-// GameTransport.cs
+// ServerTransport.cs
 //
 // Copyright (C) 2026, OpenHellion contributors
 //
@@ -19,177 +19,192 @@
 
 using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
-using OpenHellion.IO;
-using ZeroGravity.Network;
+using OpenHellion.Network.Messages;
+using OpenHellion.Network.Serialisation;
 
-namespace OpenHellion.Net;
-
-/// <summary>
-/// 	Lightweight single-connection game transport with framing.
-/// </summary>
-/// <remarks>
-/// 	Needs TLS support. Depends upon <c>ProtoSerialiser</c> and <c>NetworkData</c>.
-/// 	Insipred by WatsonTcp.
-/// </remarks>
-internal sealed class GameTransport
+namespace OpenHellion.Network.Transport
 {
-	private const int TIMEOUT_MS = 4000;
-
-	private const int MAX_MESSAGE_SIZE = 16000000;
-
-	// How long a closing socket keeps reading before it is forced shut.
-	private const int DrainTimeoutMs = 500;
-
-	private readonly Dictionary<long, ConnectionData> _connections = [];
-
-	private readonly ConcurrentQueue<(long Guid, NetworkData Data)> _received = new();
-
-	private readonly ConcurrentQueue<long> _disconnectQueue = new();
-
-	private Socket _server;
-
-	private readonly Func<NetworkStream, long[], int, Task<long>> _onConnected;
-
-	private readonly Action<long> _onDisconnected;
-
-	internal int ReceivedCount;
-
-	internal int SentCount;
-
-	private readonly Func<int> _maxConnections;
-
-	private readonly CancellationTokenSource _mainCancellationToken = new CancellationTokenSource();
-
-	internal int Connections
+	/// <summary>
+	/// 	Multi-connection game transport with framing for the server. Messages from all clients queue up and are dispatched in <see cref="Tick" /> and outgoing messages queue per client and are written in <see cref="Flush" />.
+	/// </summary>
+	/// <remarks>
+	/// 	Needs TLS support. Insipred by WatsonTcp.
+	/// </remarks>
+	public sealed class ServerTransport
 	{
-		get
+		private const int DefaultTimeoutMilliseconds = 4000;
+
+		private const int MaxMessageSize = 16000000;
+
+		// How long a closing socket keeps reading before it is forced shut.
+		private const int CloseTimeoutMilliseconds = 500;
+
+		private const int ListenBacklog = int.MaxValue;
+
+		private readonly ConcurrentDictionary<long, ConnectionData> _connections = new ConcurrentDictionary<long, ConnectionData>();
+
+		private readonly ConcurrentQueue<(long Guid, NetworkData Data)> _received = new ConcurrentQueue<(long, NetworkData)>();
+
+		private readonly ConcurrentQueue<(long Guid, Exception Reason)> _disconnectQueue = new ConcurrentQueue<(long, Exception)>();
+
+		private Socket _server;
+
+		private readonly Func<NetworkStream, long[], int, Task<long>> _authenticate;
+
+		private readonly Func<int> _maxConnections;
+
+		private readonly Action<long, Exception> _onDisconnected;
+
+		private readonly Action<EndPoint, string> _onConnectionRejected;
+
+		private readonly Action<long, Exception> _onMessageDiscarded;
+
+		private readonly Action<long, Exception> _onError;
+
+		public int ReceivedCount;
+
+		public int SentCount;
+
+		private readonly CancellationTokenSource _mainCancellationToken = new CancellationTokenSource();
+
+		public int Connections => _connections.Count;
+
+		private struct ConnectionData
 		{
-			return _connections.Count;
+			internal Socket Socket;
+			internal NetworkStream Stream;
+			internal CancellationTokenSource CancellationToken;
+			internal ConcurrentQueue<NetworkData> Outbound;
 		}
-	}
 
-	struct ConnectionData
-	{
-		internal Socket socket;
-		internal NetworkStream stream;
-		internal CancellationTokenSource cancellationToken;
-		internal ConcurrentQueue<NetworkData> outbound;
-	}
-
-	internal GameTransport(Func<NetworkStream, long[], int, Task<long>> onConnected, Action<long> onDisconnected, Func<int> maxConnections)
-	{
-		_onConnected = onConnected;
-		_onDisconnected = onDisconnected;
-		_maxConnections = maxConnections;
-	}
-
-	internal void Start(int port)
-	{
-		_server = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp)
+		public ServerTransport(Func<NetworkStream, long[], int, Task<long>> authenticate, Func<int> maxConnections,
+			Action<long, Exception> onDisconnected, Action<EndPoint, string> onConnectionRejected,
+			Action<long, Exception> onMessageDiscarded, Action<long, Exception> onError)
 		{
-			Blocking = true,
-		};
-		_server.Bind(new IPEndPoint(IPAddress.Any, port));
-		_server.Listen();
+			_authenticate = authenticate;
+			_maxConnections = maxConnections;
+			_onDisconnected = onDisconnected;
+			_onConnectionRejected = onConnectionRejected;
+			_onMessageDiscarded = onMessageDiscarded;
+			_onError = onError;
+		}
 
-		Task.Run(() => AcceptConnections(_mainCancellationToken.Token));
-	}
-
-	internal async Task AcceptConnections(CancellationToken token)
-	{
-		Debug.Log("Started looking for connections.");
-		while (true)
+		public void Start(int port)
 		{
-			token.ThrowIfCancellationRequested();
-			await Task.Delay(5, token);
-			try
+			_server = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp)
 			{
-				Socket handler = await _server.AcceptAsync(token);
+				Blocking = true,
+			};
+			_server.Bind(new IPEndPoint(IPAddress.Any, port));
+			_server.Listen(ListenBacklog);
+
+			CancellationToken token = _mainCancellationToken.Token;
+			Task.Run(() => AcceptConnections(token));
+		}
+
+		private async Task AcceptConnections(CancellationToken token)
+		{
+			while (!token.IsCancellationRequested)
+			{
+				Socket handler;
+				try
+				{
+					await Task.Delay(5, token);
+					handler = await _server.AcceptAsync();
+				}
+				catch (Exception ex) when (ex is OperationCanceledException || ex is ObjectDisposedException || ex is SocketException)
+				{
+					break;
+				}
+
+				EndPoint remoteEndPoint = handler.RemoteEndPoint;
 				if (_connections.Count >= _maxConnections())
 				{
-					Debug.LogWarning("Maximum number of players exceeded.");
-					return;
+					_onConnectionRejected(remoteEndPoint, "Maximum number of players exceeded.");
+					CloseRejected(handler, null);
+					continue;
 				}
-
-				Debug.LogFormat("Received connection from {0}.", handler.RemoteEndPoint.ToString());
 
 				var stream = new NetworkStream(handler, true);
-				long guid = await _onConnected(stream, _connections.Keys.ToArray(), MAX_MESSAGE_SIZE);
-
-				if (guid is -1)
+				long guid;
+				try
 				{
-					Debug.LogWarning("Got connection with guid of -1.");
-					try
-					{
-						handler.Shutdown(SocketShutdown.Both);
-					}
-					finally
-					{
-						stream.Close();
-					}
-					return;
+					guid = await _authenticate(stream, _connections.Keys.ToArray(), MaxMessageSize);
+				}
+				catch (Exception ex)
+				{
+					_onConnectionRejected(remoteEndPoint, $"Login failed: {ex}");
+					CloseRejected(handler, stream);
+					continue;
 				}
 
-				if (_connections.ContainsKey(guid))
+				if (guid == -1)
 				{
-					Debug.LogWarning("Got connection with guid already logged in.");
-					try
-					{
-						handler.Shutdown(SocketShutdown.Both);
-					}
-					finally
-					{
-						stream.Close();
-					}
-					return;
+					_onConnectionRejected(remoteEndPoint, "Got connection with guid of -1.");
+					CloseRejected(handler, stream);
+					continue;
 				}
 
-				var cancelToken = CancellationTokenSource.CreateLinkedTokenSource(token);
-				var connection = new ConnectionData()
+				var connection = new ConnectionData
 				{
-					socket = handler,
-					stream = stream,
-					cancellationToken = cancelToken,
-					outbound = new ConcurrentQueue<NetworkData>()
+					Socket = handler,
+					Stream = stream,
+					CancellationToken = CancellationTokenSource.CreateLinkedTokenSource(token),
+					Outbound = new ConcurrentQueue<NetworkData>()
 				};
+
+				if (!_connections.TryAdd(guid, connection))
+				{
+					_onConnectionRejected(remoteEndPoint, "Got connection with guid already logged in.");
+					CloseRejected(handler, stream);
+					continue;
+				}
 
 				new Thread(() => ListenerThread(guid, connection))
 				{
 					IsBackground = true
 				}.Start();
-
-				_connections.Add(guid, connection);
-				Debug.LogFormat("Storing new connection with id: {0}.", _connections.Count);
-			}
-			catch (TaskCanceledException)
-			{
-				break;
 			}
 		}
 
-		Debug.Log("Stopped looking for connections.");
-	}
-
-	private async void ListenerThread(long guid, ConnectionData data)
-	{
-		Debug.Log("Started network listener for client", guid);
-
-		while (true)
+		private static void CloseRejected(Socket handler, NetworkStream stream)
 		{
 			try
 			{
-				if (data.stream.DataAvailable)
+				handler.Shutdown(SocketShutdown.Both);
+			}
+			catch (SocketException)
+			{
+			}
+			finally
+			{
+				if (stream != null)
 				{
-					NetworkData networkData = await ProtoSerialiser.Unpack(data.stream, MAX_MESSAGE_SIZE, guid, data.cancellationToken.Token);
-					if (networkData != null)
+					stream.Close();
+				}
+				else
+				{
+					handler.Close();
+				}
+			}
+		}
+
+		private async void ListenerThread(long guid, ConnectionData data)
+		{
+			while (true)
+			{
+				try
+				{
+					if (data.Stream.DataAvailable)
 					{
+						NetworkData networkData = await ProtoSerialiser.Unpack(data.Stream, MaxMessageSize, data.CancellationToken.Token);
 						networkData.Sender = guid;
 
 						if (networkData.SyncRequest || DateTime.UtcNow <= networkData.ExpirationUtc)
@@ -198,228 +213,232 @@ internal sealed class GameTransport
 						}
 						else
 						{
-							Debug.LogWarning($"Discarding expired messages from client {guid}; the loop is behind, or the clocks disagree");
+							_onMessageDiscarded(guid, new TimeoutException("Expired; the loop is behind, or the clocks disagree."));
 						}
 					}
 				}
-			}
-			catch (ProtoSerialiser.ZeroDataException ex)
-			{
-				Debug.Log("Client closed the connection, disconnecting", guid, ex.Message);
-				DisconnectInternal(guid);
-				break;
-			}
-			catch (IOException ex)
-			{
-				Debug.Log("Socket terminated in the receive loop, disconnecting client", guid, ex.Message);
-				DisconnectInternal(guid);
-				break;
-			}
-			catch (ObjectDisposedException)
-			{
-				// Our own DisconnectInternal closed the stream; nothing to report.
-				break;
-			}
-			catch (ArgumentException ex)
-			{
-				// Unpack throws this for a frame declaring more than MAX_MESSAGE_SIZE.
-				Debug.LogException(ex);
-			}
-			catch (Exception ex)
-			{
-				// Connection reset (IOException/SocketException) or closed by the remote host.
-				Debug.LogError("Unhandled fault in the receive loop, disconnecting client", guid, ex);
-				DisconnectInternal(guid);
-				break;
-			}
-		}
-	}
-
-	internal async Task Tick()
-	{
-		while (_received.TryDequeue(out var received))
-		{
-			Interlocked.Increment(ref ReceivedCount);
-			try
-			{
-				if (received.Data.SyncRequest)
+				catch (Exception ex) when (ex is ArgumentException || ex is InvalidDataException)
 				{
-					NetworkData res = await EventSystem.InvokeSyncRequest(received.Data);
-					res.ConversationGuid = received.Data.ConversationGuid;
-					res.SyncResponse = true;
-					await SendAsyncInternal(received.Guid, res);
+					// The frame was whole, so the connection is still in sync; only this message is lost.
+					_onMessageDiscarded(guid, ex);
 				}
-				else
+				catch (ObjectDisposedException)
 				{
-					EventSystem.Invoke(received.Data);
+					// Our own Disconnect closed the stream; nothing to report.
+					break;
+				}
+				catch (Exception ex)
+				{
+					// Connection reset (IOException/SocketException) or closed by the remote host.
+					CloseConnection(guid, ex);
+					break;
 				}
 			}
-			catch (Exception ex)
+		}
+
+		public async Task Tick(Action<NetworkData> invoke, Func<NetworkData, Task<NetworkData>> answerSyncRequest)
+		{
+			while (_received.TryDequeue(out var received))
 			{
-				Debug.LogException(ex);
+				Interlocked.Increment(ref ReceivedCount);
+				try
+				{
+					if (received.Data.SyncRequest)
+					{
+						NetworkData response = await answerSyncRequest(received.Data);
+						response.ConversationGuid = received.Data.ConversationGuid;
+						response.SyncResponse = true;
+						Send(received.Guid, response);
+					}
+					else
+					{
+						invoke(received.Data);
+					}
+				}
+				catch (Exception ex)
+				{
+					_onError(received.Guid, ex);
+				}
+			}
+
+			while (_disconnectQueue.TryDequeue(out var disconnected))
+			{
+				_onDisconnected(disconnected.Guid, disconnected.Reason);
 			}
 		}
 
-		while (_disconnectQueue.TryDequeue(out long guid))
+		public void Send(long guid, NetworkData data)
 		{
-			_onDisconnected(guid);
+			if (_connections.TryGetValue(guid, out var connectionData))
+			{
+				if (data.ExpirationUtc != DateTime.MaxValue)
+				{
+					data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(DefaultTimeoutMilliseconds);
+				}
+				connectionData.Outbound.Enqueue(data);
+			}
 		}
-	}
 
-	internal Task SendAsyncInternal(long guid, NetworkData data)
-	{
-		if (_connections.TryGetValue(guid, out var connectionData))
+		public void SendToAll(NetworkData data, long skipPlayerGuid = -1L)
 		{
 			if (data.ExpirationUtc != DateTime.MaxValue)
 			{
-				data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(TIMEOUT_MS);
+				data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(DefaultTimeoutMilliseconds);
 			}
-			connectionData.outbound.Enqueue(data);
-		}
-		return Task.CompletedTask;
-	}
-
-	internal Task SendToAllAsyncInternal(NetworkData data, long skipPlayerGuid = -1L)
-	{
-		if (data.ExpirationUtc != DateTime.MaxValue)
-		{
-			data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(TIMEOUT_MS);
-		}
-		foreach (var connection in _connections.ToArray())
-		{
-			if (connection.Key != skipPlayerGuid)
+			foreach (var connection in _connections)
 			{
-				connection.Value.outbound.Enqueue(data);
+				if (connection.Key != skipPlayerGuid)
+				{
+					connection.Value.Outbound.Enqueue(data);
+				}
 			}
 		}
-		return Task.CompletedTask;
-	}
 
-	internal async Task PrioritySendAsyncInternal(long guid, NetworkData data)
-	{
-		if (!_connections.TryGetValue(guid, out var connectionData))
+		public async Task PrioritySend(long guid, NetworkData data)
 		{
-			Debug.LogWarning("Priority send to disconnected client.");
-			return;
+			if (!_connections.TryGetValue(guid, out var connectionData))
+			{
+				_onMessageDiscarded(guid, new InvalidOperationException($"Priority {data.GetType().Name} to a disconnected client."));
+				return;
+			}
+
+			while (connectionData.Outbound.TryDequeue(out _))
+			{
+			}
+
+			if (data.ExpirationUtc != DateTime.MaxValue)
+			{
+				data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(DefaultTimeoutMilliseconds);
+			}
+
+			byte[] packedData;
+			try
+			{
+				packedData = await ProtoSerialiser.Pack(data);
+			}
+			catch (Exception ex)
+			{
+				_onError(guid, new InvalidOperationException($"Dropping a priority {data.GetType().Name} for client {guid} that could not be serialised.", ex));
+				return;
+			}
+
+			try
+			{
+				await connectionData.Stream.WriteAsync(packedData, 0, packedData.Length, connectionData.CancellationToken.Token).ConfigureAwait(false);
+				Interlocked.Increment(ref SentCount);
+			}
+			catch (Exception ex) when (ex is IOException || ex is OperationCanceledException || ex is ObjectDisposedException)
+			{
+				CloseConnection(guid, ex);
+			}
 		}
 
-		connectionData.outbound.Clear();
-		if (data.ExpirationUtc != DateTime.MaxValue)
+		public Task Flush()
 		{
-			data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(TIMEOUT_MS);
-		}
-		byte[] packedData = await ProtoSerialiser.Pack(data);
-		if (packedData == null)
-		{
-			Debug.LogError($"Dropping a priority {data.GetType().Name} for client {guid} that could not be serialised.");
-			return;
+			return Task.WhenAll(_connections.ToArray().Select(connection => FlushConnection(connection.Key, connection.Value)));
 		}
 
-		try
+		private async Task FlushConnection(long guid, ConnectionData connection)
 		{
-			await connectionData.stream.WriteAsync(packedData, connectionData.cancellationToken.Token).ConfigureAwait(false);
-			Interlocked.Increment(ref SentCount);
-		}
-		catch (Exception ex) when (ex is IOException or OperationCanceledException or ObjectDisposedException)
-		{
-			Debug.Log("Socket terminated during a priority send, disconnecting client", guid, ex.Message);
-			DisconnectInternal(guid);
-		}
-	}
-
-	internal async Task Flush()
-	{
-		await Parallel.ForEachAsync(_connections.ToArray(), async (connection, _) =>
-		{
-			if (connection.Value.outbound.IsEmpty)
+			if (connection.Outbound.IsEmpty)
 			{
 				return;
 			}
 
-			using MemoryStream batch = new();
-			while (connection.Value.outbound.TryDequeue(out NetworkData data))
+			using MemoryStream batch = new MemoryStream();
+			while (connection.Outbound.TryDequeue(out NetworkData data))
 			{
-				byte[] packedData = await ProtoSerialiser.Pack(data);
-				if (packedData == null)
+				byte[] packedData;
+				try
 				{
-					Debug.LogError($"Dropping a {data.GetType().Name} for client {connection.Key} that could not be serialised.");
+					packedData = await ProtoSerialiser.Pack(data).ConfigureAwait(false);
+				}
+				catch (Exception ex)
+				{
+					_onError(guid, new InvalidOperationException($"Dropping a {data.GetType().Name} for client {guid} that could not be serialised.", ex));
 					continue;
 				}
-				batch.Write(packedData);
+				batch.Write(packedData, 0, packedData.Length);
 				Interlocked.Increment(ref SentCount);
 			}
 
 			try
 			{
-				await connection.Value.stream.WriteAsync(batch.GetBuffer().AsMemory(0, (int)batch.Length), connection.Value.cancellationToken.Token).ConfigureAwait(false);
+				await connection.Stream.WriteAsync(batch.GetBuffer(), 0, (int)batch.Length, connection.CancellationToken.Token).ConfigureAwait(false);
 			}
-			catch (Exception ex) when (ex is IOException or OperationCanceledException or ObjectDisposedException)
+			catch (Exception ex) when (ex is IOException || ex is OperationCanceledException || ex is ObjectDisposedException)
 			{
-				Debug.Log("Socket terminated during a send, disconnecting client", connection.Key, ex.Message);
-				DisconnectInternal(connection.Key);
+				CloseConnection(guid, ex);
 			}
-		});
-	}
-
-	internal bool IsClientConnected(long guid)
-	{
-		return _connections.ContainsKey(guid);
-	}
-
-	internal long[] GetConnectionsGuidAsync()
-	{
-		return _connections.Keys.ToArray();
-	}
-
-	// Disconnect a client with the provided id.
-	internal void DisconnectInternal(long guid)
-	{
-		if (!_connections.TryGetValue(guid, out ConnectionData connection)) return;
-
-		_connections.Remove(guid);
-		_disconnectQueue.Enqueue(guid);
-		connection.cancellationToken.Cancel();
-
-		Task.Run(() =>
-		{
-			try
-			{
-				connection.socket.Shutdown(SocketShutdown.Send);
-				connection.socket.ReceiveTimeout = DrainTimeoutMs;
-
-				byte[] drain = new byte[4096];
-				long deadline = Environment.TickCount64 + DrainTimeoutMs;
-				while (Environment.TickCount64 < deadline && connection.socket.Receive(drain) > 0)
-				{
-				}
-			}
-			catch (Exception)
-			{
-				// The peer is already gone, which is the state this was closing towards anyway.
-			}
-			finally
-			{
-				try { connection.stream.Close(); } catch (Exception) { }
-				try { connection.socket.Close(); } catch (Exception) { }
-			}
-		});
-	}
-
-	/// <summary>
-	/// 	Disconnects all clients.
-	/// </summary>
-	internal void DisconnectAll()
-	{
-		foreach (var guid in _connections.Keys.ToArray())
-		{
-			DisconnectInternal(guid);
 		}
-	}
 
-	internal void StopInternal()
-	{
-		_mainCancellationToken.Cancel();
-		DisconnectAll();
-		_server.Close();
+		public bool IsConnected(long guid)
+		{
+			return _connections.ContainsKey(guid);
+		}
+
+		public long[] ConnectedGuids()
+		{
+			return _connections.Keys.ToArray();
+		}
+
+		// Disconnect a client with the provided id.
+		public void Disconnect(long guid)
+		{
+			CloseConnection(guid, null);
+		}
+
+		/// <summary>
+		/// 	Disconnects all clients.
+		/// </summary>
+		public void DisconnectAll()
+		{
+			foreach (long guid in _connections.Keys.ToArray())
+			{
+				CloseConnection(guid, null);
+			}
+		}
+
+		public void Stop()
+		{
+			_mainCancellationToken.Cancel();
+			DisconnectAll();
+			_server.Close();
+		}
+
+		private void CloseConnection(long guid, Exception reason)
+		{
+			if (!_connections.TryRemove(guid, out ConnectionData connection))
+			{
+				return;
+			}
+
+			_disconnectQueue.Enqueue((guid, reason));
+			connection.CancellationToken.Cancel();
+
+			Task.Run(() =>
+			{
+				try
+				{
+					connection.Socket.Shutdown(SocketShutdown.Send);
+					connection.Socket.ReceiveTimeout = CloseTimeoutMilliseconds;
+
+					byte[] drain = new byte[4096];
+					Stopwatch drainTime = Stopwatch.StartNew();
+					while (drainTime.ElapsedMilliseconds < CloseTimeoutMilliseconds && connection.Socket.Receive(drain) > 0)
+					{
+					}
+				}
+				catch (Exception)
+				{
+					// The peer is already gone, which is the state this was closing towards anyway.
+				}
+				finally
+				{
+					try { connection.Stream.Close(); } catch (Exception) { }
+					try { connection.Socket.Close(); } catch (Exception) { }
+				}
+			});
+		}
 	}
 }

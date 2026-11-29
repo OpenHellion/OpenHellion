@@ -88,6 +88,7 @@ Debugging/diagnostics:
 [ ] Add a noclip camera
 [ ] Find areas where risk of race conditions are high
 [ ] Add -nosave program argument on server
+[ ] Make error handling in the game transports consistent
 
 Graphics:
 [ ] Recreate post processing using URP volumes

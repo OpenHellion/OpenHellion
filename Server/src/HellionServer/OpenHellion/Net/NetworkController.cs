@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Sockets;
 using System.Threading.Tasks;
 using OpenHellion.IO;
@@ -8,12 +10,13 @@ using ZeroGravity;
 using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using OpenHellion.Network.Serialisation;
+using OpenHellion.Network.Transport;
 
 namespace OpenHellion.Net;
 
 public static class NetworkController
 {
-	private static readonly GameTransport _transport;
+	private static readonly ServerTransport _transport;
 
 	private static StatusConnectionListener _statusPortConnectionListener;
 
@@ -29,12 +32,14 @@ public static class NetworkController
 
 	static NetworkController()
 	{
-		_transport = new GameTransport(OnClientConnected, OnDisconnected, maxConnections: () => MaxPlayers);
+		_transport = new ServerTransport(OnClientConnected, maxConnections: () => MaxPlayers, OnDisconnected,
+			OnConnectionRejected, OnMessageDiscarded, OnError);
 		EventSystem.AddListener<LogOutRequest>(LogOutRequestListener);
 	}
 
 	private static async Task<long> OnClientConnected(NetworkStream stream, long[] otherConnections, int maxMessageSize)
 	{
+		Debug.LogFormat("Received connection from {0}.", stream.Socket.RemoteEndPoint);
 		try
 		{
 			var loginData = await ProtoSerialiser.Unpack(stream, maxMessageSize) as LogInRequest;
@@ -142,11 +147,12 @@ public static class NetworkController
 		_statusPortConnectionListener = new StatusConnectionListener();
 		_statusPortConnectionListener.Start(Server.StatusPort);
 		_transport.Start(Server.GamePort);
+		Debug.Log("Started looking for connections.");
 	}
 
 	private static async void LogOutRequestListener(NetworkData data)
 	{
-		await _transport.PrioritySendAsyncInternal(data.Sender, new LogOutResponse
+		await _transport.PrioritySend(data.Sender, new LogOutResponse
 		{
 			Sender = 0L,
 			Status = NetworkData.MessageStatus.Success,
@@ -159,7 +165,7 @@ public static class NetworkController
 
 	public static Task Tick()
 	{
-		return _transport.Tick();
+		return _transport.Tick(EventSystem.Invoke, EventSystem.InvokeSyncRequest);
 	}
 
 	public static Task Flush()
@@ -172,7 +178,7 @@ public static class NetworkController
 	/// </summary>
 	public static Player[] GetAllConnectedPlayers()
 	{
-		return (from guid in _transport.GetConnectionsGuidAsync() select Server.Instance.GetPlayer(guid)).ToArray();
+		return (from guid in _transport.ConnectedGuids() select Server.Instance.GetPlayer(guid)).ToArray();
 	}
 
 	/// <summary>
@@ -182,7 +188,8 @@ public static class NetworkController
 	/// <param name="data">Data to send.</param>
 	public static Task SendAsync(long guid, NetworkData data)
 	{
-		return _transport.SendAsyncInternal(guid, data);
+		_transport.Send(guid, data);
+		return Task.CompletedTask;
 	}
 
 	/// <summary>
@@ -193,7 +200,8 @@ public static class NetworkController
 	/// <param name="skipPlayerGuid">Guid of a player to skip.</param>
 	public static Task SendToAllAsync(NetworkData data, long skipPlayerGuid = -1L)
 	{
-		return _transport.SendToAllAsyncInternal(data, skipPlayerGuid);
+		_transport.SendToAll(data, skipPlayerGuid);
+		return Task.CompletedTask;
 	}
 
 	/// <summary>
@@ -240,7 +248,7 @@ public static class NetworkController
 	/// </summary>
 	public static bool IsPlayerConnected(long guid)
 	{
-		return _transport.IsClientConnected(guid);
+		return _transport.IsConnected(guid);
 	}
 
 	/// <summary>
@@ -249,7 +257,7 @@ public static class NetworkController
 	/// </summary>
 	public static void DisconnectClient(long guid)
 	{
-		_transport.DisconnectInternal(guid);
+		_transport.Disconnect(guid);
 	}
 
 	/// <summary>
@@ -261,8 +269,32 @@ public static class NetworkController
 		_transport.DisconnectAll();
 	}
 
-	private static async void OnDisconnected(long guid)
+	private static void OnConnectionRejected(EndPoint remoteEndPoint, string reason)
 	{
+		Debug.LogWarning(reason, remoteEndPoint);
+	}
+
+	private static void OnMessageDiscarded(long guid, Exception reason)
+	{
+		Debug.LogWarning($"Discarding a message from client {guid}: {reason.Message}");
+	}
+
+	private static void OnError(long guid, Exception fault)
+	{
+		Debug.LogError($"Network fault for client {guid}.", fault);
+	}
+
+	private static async void OnDisconnected(long guid, Exception reason)
+	{
+		if (reason is IOException || reason is OperationCanceledException)
+		{
+			Debug.Log("Connection closed, disconnecting client", guid, reason.Message);
+		}
+		else if (reason != null)
+		{
+			Debug.LogError("Unhandled fault in the connection, disconnecting client", guid, reason);
+		}
+
 		var player = Server.Instance.GetPlayer(guid);
 		await player?.RemovePlayerFromTrigger();
 		player?.LogoutDisconnectReset();
@@ -275,6 +307,7 @@ public static class NetworkController
 	{
 		DisconnectAllClients();
 		_statusPortConnectionListener.Stop();
-		_transport.StopInternal();
+		_transport.Stop();
+		Debug.Log("Stopped looking for connections.");
 	}
 }
