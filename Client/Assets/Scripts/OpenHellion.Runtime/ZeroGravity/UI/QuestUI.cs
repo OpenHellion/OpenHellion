@@ -47,6 +47,11 @@ namespace ZeroGravity.UI
 		{
 			QuestSystem.SelectedQuest = this;
 			Selected.SetActive(true);
+			if (Quest.Status != QuestStatus.Completed)
+			{
+				_inGameGUI.SetCurrentTrackingQuest(Quest);
+			}
+
 			QuestSystem.RefreshSelectedQuest();
 		}
 
