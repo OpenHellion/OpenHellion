@@ -71,7 +71,7 @@ Movement:
 [ ] Make sure stabilisation doesn't make you immune to depressurisation movement
 [ ] Piloting on a laggy server is almost impossible (lag)
 [ ] Fix walls on some modules not having collisions
-[ ] Fix bug with inverted y-axis on ship movement when docked
+[x] Fix bug with inverted y-axis on ship movement when docked
 
 Debugging/diagnostics:
 [x] Fix console (add errors and make player admin)
