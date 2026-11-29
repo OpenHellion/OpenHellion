@@ -16,6 +16,7 @@ using UnityEngine.InputSystem;
 using OpenHellion.IO;
 using Cysharp.Threading.Tasks;
 using OpenHellion.Network.Serialisation;
+using TMPro;
 
 namespace ZeroGravity
 {
@@ -31,7 +32,7 @@ namespace ZeroGravity
 
 		public ScrollRect Scroll;
 
-		public InputField Input;
+		public TMP_InputField Input;
 
 		public GameObject TextElement;
 
@@ -110,10 +111,10 @@ namespace ZeroGravity
 
 			GameObject gameObject = Instantiate(TextElement, Scroll.content);
 			gameObject.transform.SetAsLastSibling();
-			gameObject.GetComponent<Text>().text = text;
+			gameObject.GetComponent<TextMeshProUGUI>().text = text;
 			if (color.HasValue)
 			{
-				gameObject.GetComponent<Text>().color = color.Value;
+				gameObject.GetComponent<TextMeshProUGUI>().color = color.Value;
 			}
 
 			gameObject.SetActive(value: true);
