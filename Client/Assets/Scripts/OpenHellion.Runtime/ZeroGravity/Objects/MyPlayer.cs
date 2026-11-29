@@ -1101,6 +1101,8 @@ namespace ZeroGravity.Objects
 				else if (ShipControlMode == ShipControlMode.Piloting && !FpsController.IsFreeLook &&
 						 !World.InGameGUI.ConsoleIsUp)
 				{
+					Quaternion rotationInMainVesselFrame =
+						spaceObjectVessel.MainVessel.transform.rotation.Inverse() * spaceObjectVessel.transform.rotation;
 					Vector3 oldShipRotationCursor = ShipRotationCursor;
 
 					// Must be the same as the other mouse delta.
@@ -1142,7 +1144,7 @@ namespace ZeroGravity.Objects
 					else
 					{
 						ShipRotationCursor = Vector3.Lerp(ShipRotationCursor,
-							spaceObjectVessel.transform.rotation.Inverse() *
+							rotationInMainVesselFrame.Inverse() *
 							spaceObjectVessel.MainVessel.AngularVelocity,
 							(Time.realtimeSinceStartup - _lastShipRotationCursorChangeTime) / 5f);
 						ShipRotationCursor.z = 0f;
@@ -1180,7 +1182,7 @@ namespace ZeroGravity.Objects
 					if (spaceObjectVessel is Ship pilotedShip)
 					{
 						pilotedShip.SetPilotInput(RcsThrustModifier * _shipThrustStrength * _shipThrust,
-							_shipRotation * _shipRotationStrength);
+							rotationInMainVesselFrame * (_shipRotation * _shipRotationStrength));
 					}
 				}
 			}
