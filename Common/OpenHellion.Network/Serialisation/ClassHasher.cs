@@ -25,12 +25,12 @@ namespace OpenHellion.Network.Serialisation
 			}
 			Type[] array = new Type[classes.Count];
 			classes.CopyTo(array);
-			Array.Sort(array, (Type x, Type y) => string.Compare(x.Name, y.Name, StringComparison.Ordinal));
+			Array.Sort(array, (Type x, Type y) => string.Compare(x.FullName, y.FullName, StringComparison.Ordinal));
 			string text = string.Empty;
 			Type[] array2 = array;
 			foreach (Type type3 in array2)
 			{
-				text = text + type3.Name + ":";
+				text = text + type3.FullName + ":";
 				AddHashingData(type3, ref text, type.Namespace, new HashSet<Type>());
 				text += "\r\n";
 			}
@@ -45,13 +45,13 @@ namespace OpenHellion.Network.Serialisation
 
 		private static void AddClass(Type type, HashSet<Type> classes, string nspace)
 		{
-			if ((!type.IsClass && !type.IsInterface && !type.IsEnum) || type.IsNested || !(type.Namespace == nspace))
-			{
-				return;
-			}
-			if (type.IsArray)
+			while (type.IsArray)
 			{
 				type = type.GetElementType();
+			}
+			if ((!type.IsClass && !type.IsInterface && !type.IsEnum) || !(type.Namespace == nspace))
+			{
+				return;
 			}
 			if (type.IsInterface)
 			{
@@ -174,11 +174,15 @@ namespace OpenHellion.Network.Serialisation
 
 		private static void AddHashingDataMember(Type t, ref string str, string nspace, HashSet<Type> visited)
 		{
+			while (t.IsArray)
+			{
+				t = t.GetElementType();
+			}
 			if (t.IsPrimitive)
 			{
 				str = str + " " + t.Name;
 			}
-			if (t.IsClass && !t.IsNested && t.Namespace == nspace)
+			if (t.IsClass && t.Namespace == nspace)
 			{
 				AddHashingData(t, ref str, nspace, visited);
 			}
