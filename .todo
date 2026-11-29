@@ -136,11 +136,13 @@ Short-term:
 [ ] Fix all broken code references from the animators (move functionality from animators to script)
 [ ] Make Haven spawn with all of the objects stabilised to eachother
 [x] Fix active quest being the one you last selected in journal screen (vanilla behaviour)
-[ ] Use lever to deploy solar panels in A safe haven not registering lever pull
+[x] Use lever to deploy solar panels in A safe haven quest not registering lever pull
 [ ] Fix server player count not correct
 [ ] Fix undocking causing undocked ship's movement to be jittery
 [x] Fix canisters only working once, not filling up oxygen more than 25%
 [x] Fix FlexibleUIButton errors
+[x] Fix welder not working on repair points outside ship
+[ ] Add settings option for auto-stabilising using jetpack
 
 Server:
 [x] Remove VesselData

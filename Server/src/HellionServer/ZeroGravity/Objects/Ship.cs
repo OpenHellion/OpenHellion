@@ -1270,9 +1270,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			await MainDistributionManager.UpdateSystems(ConnectionsChanged, ConnectionsChanged);
 			ConnectionsChanged = false;
 		}
-		SpaceObjectVessel main = MainVessel;
-		if (NetworkController.HasConnectedClients
-			&& (main.VesselCrew.Count != 0 || main.AllDockedVessels.Any((SpaceObjectVessel m) => m.VesselCrew.Count > 0)))
+		if (NetworkController.HasConnectedClients)
 		{
 			ShipStatsMessage ssm = new ShipStatsMessage
 			{

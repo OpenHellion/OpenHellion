@@ -302,6 +302,13 @@ namespace ZeroGravity.LevelDesign
 			}
 
 			foreach (SceneQuestTrigger item in from m in go.GetComponents<SceneQuestTrigger>()
+			         where m.TriggerEvent == triggerEvent && m.QuestTrigger?.Status != QuestStatus.Active
+			         select m)
+			{
+				DiagnosticsLog.Write($"quest trigger {item.QuestID}/{item.QuestTriggerID} on {go.name}: {triggerEvent} ignored, trigger status {item.QuestTrigger?.Status.ToString() ?? "no trigger"}");
+			}
+
+			foreach (SceneQuestTrigger item in from m in go.GetComponents<SceneQuestTrigger>()
 			         where m.TriggerEvent == triggerEvent && m.QuestTrigger != null &&
 			               m.QuestTrigger.Status == QuestStatus.Active
 			         select m)
