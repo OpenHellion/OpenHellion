@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="protobuf-net" Version="3.4.51" />
+		<ProjectReference Include="..\OpenHellion.Math\OpenHellion.Math.csproj" />
+		<ProjectReference Include="..\OpenHellion.State\OpenHellion.State.csproj" />
+	</ItemGroup>
+</Project>
