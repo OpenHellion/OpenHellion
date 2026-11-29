@@ -69,7 +69,7 @@ Movement:
 [ ] Harden collision damage
 [ ] Enable movement when hooked onto panel (so that you can't stop collision by opening the ship door panel)
 [ ] Make sure stabilisation doesn't make you immune to depressurisation movement
-[ ] Piloting on a laggy server is almost impossible (lag)
+[ ] Piloting on a laggy server is almost impossible (implement object borrowing first)
 [ ] Fix walls on some modules not having collisions
 [x] Fix bug with inverted y-axis on ship movement when docked
 
