@@ -192,7 +192,7 @@ namespace OpenHellion.Net
 		/// 	Used for the status port, which is reachable without being connected to the game.
 		/// </summary>
 		public static async UniTask<NetworkData> SendTcp(NetworkData data, string address, int port,
-			bool getResponse = true, bool logException = false, int timeoutMs = 4000)
+			bool getResponse = true, int timeoutMs = 4000)
 		{
 			using CancellationTokenSource timeout = new CancellationTokenSource(timeoutMs);
 
@@ -214,10 +214,7 @@ namespace OpenHellion.Net
 			}
 			catch (Exception ex)
 			{
-				if (logException)
-				{
-					Debug.LogException(ex);
-				}
+				Debug.LogException(ex);
 			}
 
 			return null;
