@@ -139,7 +139,7 @@ Short-term:
 [ ] Use lever to deploy solar panels in A safe haven not registering lever pull
 [ ] Fix server player count not correct
 [ ] Fix undocking causing undocked ship's movement to be jittery
-[ ] Fix canisters only working once, not filling up oxygen more than 25%
+[x] Fix canisters only working once, not filling up oxygen more than 25%
 [x] Fix FlexibleUIButton errors
 
 Server:
