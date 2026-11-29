@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using OpenHellion.Diagnostics;
 using OpenHellion.Net;
 using UnityEngine;
 using UnityEngine.Events;
@@ -130,6 +131,7 @@ namespace ZeroGravity.LevelDesign
 				                                                              m.Status != QuestStatus.Completed) !=
 			                                                              null))
 			{
+				DiagnosticsLog.Write($"quest trigger {QuestID}/{QuestTriggerID} on {name}: rejected by activation cooldown or unfinished dependency quests");
 				return;
 			}
 
@@ -137,9 +139,11 @@ namespace ZeroGravity.LevelDesign
 			if (_quest.IsFinished || _questTrigger == null || _questTrigger.Status != QuestStatus.Active ||
 			    !_questTrigger.CheckLocation(_parentVessel.World, ParentVessel))
 			{
+				DiagnosticsLog.Write($"quest trigger {QuestID}/{QuestTriggerID} on {name}: rejected, quest finished {_quest.IsFinished} trigger status {_questTrigger?.Status} location ok {_questTrigger?.CheckLocation(_parentVessel.World, ParentVessel)} vessel {ParentVessel.Guid} tag '{ParentVessel.Tag}'");
 				return;
 			}
 
+			DiagnosticsLog.Write($"quest trigger {QuestID}/{QuestTriggerID} on {name}: sent to server");
 			NetworkController.SendAndForget(new QuestTriggerMessage
 			{
 				QuestID = QuestID,

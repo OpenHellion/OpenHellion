@@ -856,6 +856,10 @@ namespace ZeroGravity.Objects
 					{
 						SceneDockingPort structureObject8 =
 							GetStructureObject<SceneDockingPort>(dockingPort.ID.InSceneID);
+						if ((structureObject8.DockedToPort == null) != (dockingPort.DockedToID == null))
+						{
+							DiagnosticsLog.Write($"docking port update: ship {Guid} port {dockingPort.ID.InSceneID} docked-to-port before {(structureObject8.DockedToPort != null ? $"{structureObject8.DockedToPort.ParentShip.Guid}/{structureObject8.DockedToPort.InSceneID}" : "none")} -> {(dockingPort.DockedToID != null ? $"{dockingPort.DockedToID.VesselGUID}/{dockingPort.DockedToID.InSceneID}" : "none")}, locked to {MyPlayer.Instance.LockedToTrigger?.GetType().Name ?? "none"}, quest triggers {string.Join(", ", structureObject8.GetComponents<SceneQuestTrigger>().Select(m => m.QuestTrigger != null ? $"{m.QuestTrigger.Quest.ID}/{m.QuestTrigger.ID} {m.TriggerEvent} {m.QuestTrigger.Status}" : "unbound"))}");
+						}
 						if (MyPlayer.Instance.LockedToTrigger is SceneTriggerDockingPanel ||
 							MyPlayer.Instance.LockedToTrigger is SceneTriggerShipControl)
 						{

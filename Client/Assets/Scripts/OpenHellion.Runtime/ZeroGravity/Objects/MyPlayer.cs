@@ -3621,6 +3621,7 @@ namespace ZeroGravity.Objects
 		private void QuestStatsMessageListener(NetworkData data)
 		{
 			QuestStatsMessage questStatsMessage = data as QuestStatsMessage;
+			DiagnosticsLog.Write($"quest stats received: quest {questStatsMessage.QuestDetails.ID} {questStatsMessage.QuestDetails.Status}, triggers {string.Join(", ", questStatsMessage.QuestDetails.QuestTriggers.Select(m => $"{m.ID} {m.Status}"))}");
 			if (SetQuestDetails(questStatsMessage.QuestDetails) is { } completed)
 			{
 				World.InGameGUI.QuestTriggerUpdate(completed);

@@ -142,7 +142,8 @@ Short-term:
 [x] Fix active quest being the one you last selected in journal screen (vanilla behaviour)
 [ ] Use lever to deploy solar panels in A safe haven not registering lever pull
 [ ] Fix server player count not correct
-[ ] Fix bug where accepted quest isn't applied on client (Dock the fabricator, doing first tasks doesn't complete it)
+[ ] Fix undocking causing undocked ship's movement to be jittery
+[ ] Fix canisters only working once, not filling up oxygen more than 25%
 [ ] Fix FlexibleUIButton errors
 
 Server:
