@@ -143,15 +143,6 @@ public class Persistence
 		per.DoomControllerData = Server.Instance.DoomedShipController.GetPersistenceData();
 		per.SpawnManagerData = SpawnManager.GetPersistenceData();
 		DirectoryInfo d = new DirectoryInfo(Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), Server.ConfigDir));
-		FileInfo[] Files = d.GetFiles("*.save");
-		if (Server.MaxNumberOfSaveFiles > 0 && Files.Length >= Server.MaxNumberOfSaveFiles)
-		{
-			Array.Sort(Files, (FileInfo file1, FileInfo file2) => file2.CreationTimeUtc.CompareTo(file1.CreationTimeUtc));
-			for (int i = Server.MaxNumberOfSaveFiles - 1; i < Files.Length; i++)
-			{
-				Files[i].Delete();
-			}
-		}
 
 		if (filename == null)
 		{
@@ -159,15 +150,28 @@ public class Persistence
 		}
 
 		string savePath = Path.Combine(d.FullName, filename);
+		string unfinishedSavePath = savePath + ".tmp";
 		try
 		{
-			JsonSerialiser.SerializeToFile(per, savePath, JsonSerialiser.Formatting.None);
+			JsonSerialiser.SerializeToFile(per, unfinishedSavePath, JsonSerialiser.Formatting.None);
+			File.Move(unfinishedSavePath, savePath, overwrite: true);
 			Debug.Log("Saved world...");
 		}
 		catch (Exception ex)
 		{
 			Debug.LogError("Failed to save world", savePath, ex.Message);
+			File.Delete(unfinishedSavePath);
 			return;
+		}
+
+		FileInfo[] Files = d.GetFiles("*.save");
+		if (Server.MaxNumberOfSaveFiles > 0 && Files.Length > Server.MaxNumberOfSaveFiles)
+		{
+			Array.Sort(Files, (FileInfo file1, FileInfo file2) => file2.CreationTimeUtc.CompareTo(file1.CreationTimeUtc));
+			for (int i = Server.MaxNumberOfSaveFiles; i < Files.Length; i++)
+			{
+				Files[i].Delete();
+			}
 		}
 	}
 
