@@ -278,6 +278,8 @@ public sealed class Server
 
 	private static bool _cleanStart;
 
+	private static bool _persistenceSavingDisabled;
+
 	public static bool Restart;
 
 	public static bool CleanRestart = false;
@@ -422,10 +424,6 @@ public sealed class Server
 	public static readonly uint CombinedHash = unchecked(NetworkDataHash * SceneDataHash);
 
 	private bool _manualSave;
-
-	private string _manualSaveFileName;
-
-	private SaveFileAuxData _manualSaveAuxData;
 
 	private SpaceObjectVessel[] _shipSystemSweep = [];
 
@@ -717,6 +715,9 @@ public sealed class Server
 				case "-clean":
 				case "-noload":
 					_cleanStart = true;
+				break;
+				case "-nosave":
+					_persistenceSavingDisabled = true;
 				break;
 				case "-load":
 					i++;
@@ -1315,6 +1316,7 @@ public sealed class Server
 			{
 				return Ok(string.Join("\r\n",
 					"help                                 list these commands",
+					"save                                 save the game now, even with -nosave",
 					"refill                               refill held item, suit and station storages",
 					"restock                              refill every empty attach point on this vessel",
 					"spawn <item|scene> [tier|tag]        spawn an item, corpse, ship or asteroid",
@@ -1339,6 +1341,16 @@ public sealed class Server
 					"spawnrulescleanup                    destroy vessels no spawn rule owns",
 					"unmatchall                           disable stabilisation everywhere",
 					"resetblueprints                      reset every player's blueprints"));
+			}
+			case "save":
+			{
+				if (parts.Length != 1)
+				{
+					return Error("save: expected no arguments.");
+				}
+
+				_manualSave = true;
+				return Ok("save: queued for the next save check.");
 			}
 			case "refill":
 			{
@@ -2599,17 +2611,15 @@ public sealed class Server
 				lastOverrunLogTime = DateTime.UtcNow;
 			}
 
-			if (PersistenceSaveInterval > 0.0 || _manualSave)
+			if ((!_persistenceSavingDisabled && PersistenceSaveInterval > 0.0) || _manualSave)
 			{
 				_persistenceSaveTimer += DeltaTime;
 				if (_persistenceSaveTimer >= PersistenceSaveInterval || _manualSave)
 				{
 					_persistenceSaveTimer = 0.0;
-					Persistence.Save(_manualSaveFileName, _manualSaveAuxData);
+					Persistence.Save();
 				}
 				_manualSave = false;
-				_manualSaveFileName = null;
-				_manualSaveAuxData = null;
 			}
 
 			tickDeadline += tickPeriod;
@@ -2624,7 +2634,7 @@ public sealed class Server
 
 		NetworkController.Stop();
 
-		if (SavePersistenceDataOnShutdown)
+		if (SavePersistenceDataOnShutdown && !_persistenceSavingDisabled)
 		{
 			Persistence.Save();
 		}
