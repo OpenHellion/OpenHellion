@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -88,69 +85,6 @@ namespace OpenHellion.IO
 		public static float GetAxisRaw(ConfigAction name)
 		{
 			return InputActions.FindAction(name.ToString(), true).ReadValue<float>();
-		}
-
-		/// <summary>
-		/// 	Load the currently modified config and overwrite the default config.
-		/// </summary>
-		public static void LoadSavedConfig(string actionMap)
-		{
-			Debug.Log("Loading custom input...");
-
-			// Get saved controls.
-			InputActionMap loadedControls = InputActionMap.FromJson(actionMap)[0];
-			InputActionMap defaultControls =
-				InputActionAsset.FromJson(Resources.Load("Data/ControlsDefault").ToString()).actionMaps[0];
-
-			// If settings exist, proceed.
-			if (File.Exists(Path.Combine(Application.persistentDataPath, "Settings.json")))
-			{
-				// Quality-check settings.
-				if (loadedControls.actions.Count > 0)
-				{
-					List<string> settingsControlsNames = loadedControls.actions.Select(action => action.name).ToList();
-					List<string> defaultControlsNames = defaultControls.actions.Select(action => action.name).ToList();
-
-					// Extra entries in the settings list.
-					List<string> extraEntries = settingsControlsNames.Except(defaultControlsNames).ToList();
-					if (extraEntries.Count > 0)
-					{
-						foreach (var loadedAction in extraEntries.SelectMany(extraEntry => loadedControls.actions.Where(loadedEntry => loadedEntry.name == extraEntry)))
-						{
-							loadedAction.RemoveAction();
-						}
-					}
-
-					// Entries missing from the settings list.
-					List<string> missingEntries = defaultControlsNames.Except(settingsControlsNames).ToList();
-					if (missingEntries.Count > 0)
-					{
-						foreach (string missingAction in missingEntries)
-						{
-							foreach (var regularAction in defaultControls.actions)
-							{
-								if (regularAction.name == missingAction)
-								{
-									InputAction action = loadedControls.AddAction(regularAction.name);
-									foreach (InputBinding binding in regularAction.bindings)
-									{
-										action.AddBinding(binding);
-									}
-								}
-							}
-						}
-					}
-				}
-				else
-				{
-					loadedControls = defaultControls;
-				}
-
-				InputActions.FindActionMap(ActionMapName).Disable();
-				InputActions.RemoveActionMap(ActionMapName);
-				InputActions.AddActionMap(loadedControls);
-				loadedControls.Enable();
-			}
 		}
 
 		public static void ResetInputAxis()

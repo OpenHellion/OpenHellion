@@ -185,7 +185,7 @@ namespace OpenHellion.UI
 
 		private void Awake()
 		{
-			Settings.OnSaveAction += () => ToggleCrosshair(Settings.SettingsData.GameSettings.ShowCrosshair);
+			Settings.OnSaveAction += () => ToggleCrosshair(Settings.SettingsData.ShowCrosshair);
 			ToggleCroshair(true);
 		}
 
@@ -501,7 +501,7 @@ namespace OpenHellion.UI
 				SetTooltip(lookingAtTrigger, canLoot);
 			}
 
-			if (Settings.SettingsData.GameSettings.ShowTips && lookingAtTrigger != null &&
+			if (Settings.SettingsData.ShowTips && lookingAtTrigger != null &&
 			    lookingAtTrigger.Glossary != null)
 			{
 				Help.Activate(value: true);
@@ -521,7 +521,7 @@ namespace OpenHellion.UI
 				Tooltip.GetComponentInChildren<Text>().text = string.Format(Localization.HoldToLoot,
 					ControlsSubsystem.GetAxisKeyName(ControlsSubsystem.ConfigAction.Interact));
 			}
-			else if (lookingAtTrigger != null && Settings.SettingsData.GameSettings.ShowTips)
+			else if (lookingAtTrigger != null && Settings.SettingsData.ShowTips)
 			{
 				Tooltip.SetActive(value: true);
 				if (lookingAtTrigger is BaseSceneAttachPoint { InteractionTip: not null } attachPoint)
@@ -551,7 +551,7 @@ namespace OpenHellion.UI
 
 		public void ToggleDefaultInteractionTip()
 		{
-			if (!DefaultInteractionTipSeen && Settings.SettingsData.GameSettings.ShowTips)
+			if (!DefaultInteractionTipSeen && Settings.SettingsData.ShowTips)
 			{
 				DefaultInteractionTip.GetComponentInChildren<Text>(includeInactive: true).text = string
 					.Format(Localization.PressToInteract,
@@ -634,7 +634,7 @@ namespace OpenHellion.UI
 
 		public void ShowTutorialUI(int tut)
 		{
-			if (Settings.SettingsData.GameSettings.ShowTutorial && !ShownTutorials.Contains(tut))
+			if (Settings.SettingsData.ShowTutorial && !ShownTutorials.Contains(tut))
 			{
 				string text = Localization.TutorialText[0];
 				if (Localization.TutorialText.TryGetValue(tut, out var value))

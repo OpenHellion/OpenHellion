@@ -66,11 +66,9 @@ namespace OpenHellion
 			}
 
 			ControlsSubsystem.Reset();
-			Settings.LoadSettings(Settings.SettingsType.All);
+			Settings.LoadSettings();
 
-			Localization.LoadLanguage(Settings.SettingsData.GameSettings.LanguageIndex);
-
-			ControlsRebinder.Initialize();
+			Localization.LoadLanguage(Settings.SettingsData.LanguageCode);
 
 			if (!Profile.OfflineMode)
 			{

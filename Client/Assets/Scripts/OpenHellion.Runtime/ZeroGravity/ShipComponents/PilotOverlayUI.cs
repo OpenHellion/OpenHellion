@@ -322,7 +322,7 @@ namespace ZeroGravity.ShipComponents
 				                                           FormatHelper.DistanceFormat(RadarRange[currentRadarRange]);
 			}
 
-			DrivingTips.Activate(Settings.SettingsData.GameSettings.ShowTips);
+			DrivingTips.Activate(Settings.SettingsData.ShowTips);
 			gameObject.SetActive(value: true);
 		}
 
@@ -672,7 +672,7 @@ namespace ZeroGravity.ShipComponents
 				color.a = num / RotationIndicator.rect.height;
 				RotationIndicatorArrow.GetComponent<Image>().color = color;
 				RotationDanger.SetActive(num / RotationIndicator.rect.height > 0.9f);
-				if (Settings.SettingsData.GameSettings.AutoStabilization && !ParentShip.IsRotationStabilized)
+				if (Settings.SettingsData.AutoStabilization && !ParentShip.IsRotationStabilized)
 				{
 					StabilizeRotationTimer += Time.deltaTime;
 					if (shipRotationCursor.magnitude > 5f || shipRotationCursor.magnitude < 0.5 ||

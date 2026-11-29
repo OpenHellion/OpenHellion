@@ -84,9 +84,7 @@ Debugging/diagnostics:
 [x] Add -nosave program argument on server
 [ ] Move static data to common
 [ ] Debug menu: world position is really solar system position, local is really Unity world (anchor-relative), and there is no parent-local position.
-[ ] Add a noclip camera
 [ ] Find areas where risk of race conditions are high
-[ ] Make error handling in the game transports consistent
 
 Graphics:
 [ ] Recreate post processing using URP volumes
@@ -94,7 +92,7 @@ Graphics:
 [ ] Implement a new volumetric fog solution replacing HxVolumetricFog
 [ ] Fix planets on map having no texture
 [ ] Enable helmet shader
-[ ] Fix health shader in helmet
+[ ] Fix health shader in UI
 [ ] NavMapObject draws below planets (or planets draw above)
 
 Short-term:
@@ -177,7 +175,7 @@ Later:
 [ ] Automatically generate data files from scene state
 [ ] Saving scene generates new static data
 [ ] Add hashing to static data
-[ ] Fix settings menu (especially controls binding)
+[x] Fix settings menu (especially controls binding)
 [ ] Readd sound effect to RepairPointParticleEffect.cs (serialised property removed in scene data)
 [ ] Search through all used scripts on monobehaviours and see if they have been deleted accidentaly
 [ ] See if auto sync transforms in physics settings can be turned off
@@ -205,3 +203,6 @@ Later:
 [ ] Rip out bullet physics and only rely on local client-side micro-level physics simulation and orbital calculations on the server
 [ ] Enable movement when hooked onto panel (so that you can't stop collision by opening the ship door panel)
 [ ] Evaluate what to do with ship engines vs RCS
+[ ] Delete ControlsSubsystem.cs and create a new OpenHellion.Input assembly for default bindings and game input handling
+[ ] Add a noclip camera
+[ ] Make error handling in the game transports consistent

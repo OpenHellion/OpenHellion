@@ -257,7 +257,7 @@ namespace ZeroGravity.CharacterMovement
 		{
 			_mouseRightAxis = Mouse.current.delta.x.ReadValue() * 0.1f * ControlsSubsystem.RealSensitivity;
 			_mouseUpAxis = Mouse.current.delta.y.ReadValue() * 0.1f * ControlsSubsystem.RealSensitivity;
-			_mouseUpAxis = Settings.SettingsData.ControlsSettings.InvertMouse
+			_mouseUpAxis = Settings.SettingsData.InvertMouse
 				? 0.1f
 				: -0.1f * Mouse.current.delta.y.ReadValue() * ControlsSubsystem.RealSensitivity;
 		}

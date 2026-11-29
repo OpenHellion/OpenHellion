@@ -14,24 +14,106 @@
     font-size: 16px;
     color: rgb(255, 255, 255);
     -unity-text-align: middle-center;
-    background-image: url('project://database/Assets/Textures/HellionStyleAtlas.png?fileID=501491700&guid=35606b2a1bd3cf74ebc8d50751a10f48&type=3#Button');
+    background-image: url('project://database/Assets/Generic/Texture2D/MainMenuSpriteAtlas.png?fileID=21300012&guid=fecc2e23573e5d24e87bdb7a1edccceb&type=3#ButtonFrame');
+    -unity-background-image-tint-color: rgb(255, 255, 255);
     background-color: rgba(0, 0, 0, 0);
-    width: 170px;
-    height: 34px;
+    width: 176px;
+    height: 35px;
+    padding: 0;
     border-left-width: 0;
     border-right-width: 0;
     border-top-width: 0;
     border-bottom-width: 0;
+    transition-property: -unity-background-image-tint-color;
+    transition-duration: 0.1s;
 }
 
-.hellion-button:hover {
-    background-image: url('project://database/Assets/Textures/HellionStyleAtlas.png?fileID=-1531697472&guid=35606b2a1bd3cf74ebc8d50751a10f48&type=3#ButtonHover');
+/* Selectors include .unity-button and :enabled to outrank the default theme's grey .unity-button:hover:enabled. */
+.unity-button.hellion-button:hover:enabled,
+.unity-button.hellion-button:hover:active:enabled {
     background-color: rgba(0, 0, 0, 0);
+    -unity-background-image-tint-color: rgb(160, 211, 248);
 }
 
-.hellion-button:focus {
-    background-image: url('project://database/Assets/Textures/HellionStyleAtlas.png?fileID=1851832882&guid=35606b2a1bd3cf74ebc8d50751a10f48&type=3#ButtonClicked');
-    background-color: rgba(0, 0, 0, 0);
+.hellion-button__background,
+.hellion-button__hover-arrows {
+    position: absolute;
+    left: 1px;
+    right: 2px;
+    top: 1px;
+    bottom: 1px;
+    transition-property: -unity-background-image-tint-color, scale;
+    transition-duration: 0.1s, 0.2s;
+}
+
+.hellion-button__background {
+    background-image: url('project://database/Assets/Generic/Texture2D/MainMenuSpriteAtlas.png?fileID=21300008&guid=fecc2e23573e5d24e87bdb7a1edccceb&type=3#Pozadina');
+    -unity-slice-left: 18;
+    -unity-slice-right: 18;
+    -unity-background-image-tint-color: rgb(69, 79, 98);
+}
+
+.hellion-button__hover-arrows {
+    background-image: url('project://database/Assets/Generic/Texture2D/MainMenuSpriteAtlas.png?fileID=21300014&guid=fecc2e23573e5d24e87bdb7a1edccceb&type=3#ButtonHover');
+    -unity-slice-left: 34;
+    -unity-slice-right: 34;
+    -unity-background-image-tint-color: rgb(160, 211, 248);
+    scale: 0 1;
+}
+
+.hellion-button:hover:enabled > .hellion-button__background {
+    -unity-background-image-tint-color: rgb(160, 211, 248);
+}
+
+.hellion-button:hover:enabled > .hellion-button__hover-arrows {
+    scale: 1 1;
+}
+
+.hellion-button--confirm > .hellion-button__background {
+    -unity-background-image-tint-color: rgb(61, 101, 89);
+}
+
+.hellion-button--confirm:hover:enabled > .hellion-button__background {
+    -unity-background-image-tint-color: rgb(38, 165, 63);
+}
+
+.hellion-button--confirm > .hellion-button__hover-arrows {
+    -unity-background-image-tint-color: rgb(29, 189, 53);
+}
+
+.hellion-button--decline > .hellion-button__background {
+    -unity-background-image-tint-color: rgb(93, 76, 91);
+}
+
+.hellion-button--decline:hover:enabled > .hellion-button__background {
+    -unity-background-image-tint-color: rgb(162, 68, 72);
+}
+
+.hellion-button--decline > .hellion-button__hover-arrows {
+    -unity-background-image-tint-color: rgb(188, 65, 65);
+}
+
+.hellion-button--action > .hellion-button__background {
+    -unity-background-image-tint-color: rgb(106, 91, 91);
+}
+
+.hellion-button--action:hover:enabled > .hellion-button__background {
+    -unity-background-image-tint-color: rgb(214, 125, 70);
+}
+
+.hellion-button--action > .hellion-button__hover-arrows {
+    -unity-background-image-tint-color: rgb(255, 138, 62);
+}
+
+.hellion-button__text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
 }
 
 .setting-element {
@@ -40,8 +122,20 @@
 }
 
 .settings-header {
-    justify-content: center;
-    align-items: center;
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+.settings-element-control {
+    width: 385px;
+}
+
+.settings-element-control > .unity-toggle__input {
+    flex-grow: 0;
+    flex-shrink: 0;
+    min-width: 34px;
+    max-width: 34px;
+    min-height: 20px;
 }
 
 .settings-element-label {

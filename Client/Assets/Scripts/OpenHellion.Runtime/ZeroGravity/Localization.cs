@@ -46,7 +46,36 @@ namespace ZeroGravity
 			Docking = 25
 		}
 
-		public static Dictionary<int, string> LocalizationFiles;
+		public static readonly (string Code, string NativeName)[] Languages =
+		{
+			("en-GB", "English (UK)"),
+			("en-US", "English (US)"),
+			("sr-RS", "Srpski"),
+			("zh-CN", "简体中文"),
+			("zh-TW", "繁體中文"),
+			("fr-FR", "Français"),
+			("it-IT", "Italiano"),
+			("pt-PT", "Português"),
+			("pt-BR", "Português do Brasil"),
+			("ru-RU", "Русский"),
+			("es-ES", "Español"),
+			("tr-TR", "Türkçe"),
+			("cs-CZ", "Čeština"),
+			("da-DK", "Dansk"),
+			("nl-NL", "Nederlands"),
+			("fi-FI", "Suomi"),
+			("de-DE", "Deutsch"),
+			("el-GR", "Ελληνικά"),
+			("hu-HU", "Magyar"),
+			("ja-JP", "日本語"),
+			("nb-NO", "Norsk"),
+			("pl-PL", "Polski"),
+			("ro-RO", "Română"),
+			("sk-SK", "Slovenčina"),
+			("sl-SL", "Slovenščina"),
+			("sv-SE", "Svenska"),
+			("uk-UA", "Українська")
+		};
 
 		public static string[] PreloadText;
 
@@ -1855,40 +1884,6 @@ namespace ZeroGravity
 
 		public static Dictionary<ItemCategory, string> ItemCategoryNames;
 
-		static Localization()
-		{
-			LocalizationFiles = new Dictionary<int, string>
-			{
-				{ 0, "Localisation/en-GB" },
-				{ 1, "Localisation/en-US" },
-				{ 2, "Localisation/sr-RS" },
-				{ 3, "Localisation/zh-CN" },
-				{ 4, "Localisation/fr-FR" },
-				{ 5, "Localisation/it-IT" },
-				{ 6, "Localisation/pt-PT" },
-				{ 7, "Localisation/ru-RU" },
-				{ 8, "Localisation/es-ES" },
-				{ 9, "Localisation/tr-TR" },
-				{ 10, "Localisation/cs-CZ" },
-				{ 11, "Localisation/da-DK" },
-				{ 12, "Localisation/nl-NL" },
-				{ 13, "Localisation/fi-FI" },
-				{ 14, "Localisation/de-DE" },
-				{ 15, "Localisation/el-GR" },
-				{ 16, "Localisation/hu-HU" },
-				{ 17, "Localisation/ja-JP" },
-				{ 18, "Localisation/nb-NO" },
-				{ 19, "Localisation/pl-PL" },
-				{ 20, "Localisation/pt-BR" },
-				{ 21, "Localisation/ro-RO" },
-				{ 22, "Localisation/sk-SK" },
-				{ 23, "Localisation/sl-SL" },
-				{ 24, "Localisation/sv-SE" },
-				{ 25, "Localisation/uk-UA" },
-				{ 26, "Localisation/zh-TW" }
-			};
-		}
-
 		private static void GenerateDictionaries()
 		{
 			TutorialText = new Dictionary<int, string>
@@ -2031,11 +2026,6 @@ namespace ZeroGravity
 
 			Enums = new Dictionary<Enum, string>
 			{
-				{ OpenHellion.Settings.SettingsType.All, All },
-				{ OpenHellion.Settings.SettingsType.Audio, Audio },
-				{ OpenHellion.Settings.SettingsType.Controls, Controls },
-				{ OpenHellion.Settings.SettingsType.Video, Video },
-				{ OpenHellion.Settings.SettingsType.Game, Game },
 				{ Gender.Male, Male?.ToUpper() },
 				{ Gender.Female, Female?.ToUpper() },
 				{ SpawnPointState.Authorized, Authorized },
@@ -2697,16 +2687,16 @@ namespace ZeroGravity
 			};
 		}
 
-		public static void LoadLanguage(int id)
+		public static void LoadLanguage(string languageCode)
 		{
-			if (LocalizationFiles.TryGetValue(id, out var value))
+			TextAsset languageFile = Resources.Load<TextAsset>("Localisation/" + languageCode);
+			if (languageFile == null)
 			{
-				ImportFromJson(Resources.Load<TextAsset>(value).text);
+				Debug.LogWarning($"Could not find a localisation file for language {languageCode}.");
+				return;
 			}
-			else
-			{
-				Debug.LogWarning("Error when loading language. Could not find language.");
-			}
+
+			ImportFromJson(languageFile.text);
 		}
 
 		public static void ImportFromJson(string jsonObject)

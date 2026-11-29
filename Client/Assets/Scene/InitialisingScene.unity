@@ -394,7 +394,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0a3aa4532d041c5be32682eb517b494, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _settingsViewModel: {fileID: 11400000, guid: 8101a0f0150714443a20b8f0a2427377, type: 2}
   _postEffectProfiles:
   - {fileID: 11400000, guid: 2966e7762ff4c6f4dafb3f06b5fb8ac9, type: 2}
 --- !u!1 &1130133856
