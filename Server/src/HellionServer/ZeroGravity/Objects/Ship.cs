@@ -110,7 +110,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		AngularVelocity = Vector3D.Zero;
 	}
 
-	private async void ManeuverCourseRequestListener(NetworkData data)
+	private async Task ManeuverCourseRequestListener(NetworkData data)
 	{
 		var request = data as ManeuverCourseRequest;
 		if (request.ShipGUID != Guid)
@@ -312,7 +312,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 	/// 	Applies the pilot's control axes. The message carries axis state rather than an impulse,
 	/// 	so the newest one simply replaces the last and dropping one costs nothing.
 	/// </summary>
-	public async void PilotInputMessageListener(NetworkData data)
+	public async Task PilotInputMessageListener(NetworkData data)
 	{
 		var message = data as ShipThrustMessage;
 		if (message.VesselGuid != Guid)
@@ -397,7 +397,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		}
 	}
 
-	public async void ShipStatsMessageListener(NetworkData data)
+	public async Task ShipStatsMessageListener(NetworkData data)
 	{
 		var message = data as ShipStatsMessage;
 		if (message.Guid != Guid)
@@ -1620,7 +1620,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		}
 	}
 
-	public async void VesselRequestListener(NetworkData data)
+	public async Task VesselRequestListener(NetworkData data)
 	{
 		var request = data as VesselRequest;
 		if (request.GUID != Guid)
@@ -1734,7 +1734,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		}
 	}
 
-	public void DistressCallRequestListener(NetworkData data)
+	public Task DistressCallRequestListener(NetworkData data)
 	{
 		var request = data as DistressCallRequest;
 		if (request.GUID == Guid)
@@ -1742,9 +1742,10 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			IsDistressSignalActive = request.IsDistressActive;
 			MainVessel.UpdateVesselData();
 		}
+		return Task.CompletedTask;
 	}
 
-	public async void VesselSecurityRequestListener(NetworkData data)
+	public async Task VesselSecurityRequestListener(NetworkData data)
 	{
 		var request = data as VesselSecurityRequest;
 		if (request.VesselGUID != Guid)
@@ -1803,17 +1804,17 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		}
 	}
 
-	public void RoomPressureMessageListener(NetworkData data)
+	public Task RoomPressureMessageListener(NetworkData data)
 	{
 		var message = data as RoomPressureMessage;
 		if (message.ID.VesselGUID != Guid)
 		{
-			return;
+			return Task.CompletedTask;
 		}
 		Room room = Rooms.FirstOrDefault((Room m) => m.ID.Equals(message.ID));
 		if (room == null)
 		{
-			return;
+			return Task.CompletedTask;
 		}
 		if (message.TargetPressure.HasValue)
 		{
@@ -1834,9 +1835,10 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			room.TargetPressure = null;
 			room.EquilizePressureRoom = null;
 		}
+		return Task.CompletedTask;
 	}
 
-	public async void RecycleItemMessageListener(NetworkData data)
+	public async Task RecycleItemMessageListener(NetworkData data)
 	{
 		var message = data as RecycleItemMessage;
 		if (message.ID.VesselGUID == Guid && AttachPoints.TryGetValue(message.ID.InSceneID, out var ap))

@@ -369,7 +369,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 	}
 
-	private async void PlayerStatsMessageListener(NetworkData data)
+	private async Task PlayerStatsMessageListener(NetworkData data)
 	{
 		var message = data as PlayerStatsMessage;
 		if (FakeGuid == message.GUID)
@@ -401,7 +401,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		await NetworkController.SendToAllAsync(sending, psm.Sender);
 	}
 
-	protected async void PlayerShootingListener(NetworkData data)
+	protected async Task PlayerShootingListener(NetworkData data)
 	{
 		var message = data as PlayerShootingMessage;
 		if (message.Sender != Guid)
@@ -453,7 +453,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 	}
 
-	protected async void PlayerDrillingListener(NetworkData data)
+	protected async Task PlayerDrillingListener(NetworkData data)
 	{
 		var message = data as PlayerDrillingMessage;
 		if (message.Sender == Guid && ItemInHands is HandDrill drill)
@@ -475,7 +475,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 	}
 
-	protected async void EnvironmentReadyListener(NetworkData data)
+	protected async Task EnvironmentReadyListener(NetworkData data)
 	{
 		var message = data as EnvironmentReadyMessage;
 		if (message.Sender != Guid)
@@ -505,7 +505,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		EnvironmentReady = true;
 	}
 
-	private async void SuicideListener(NetworkData data)
+	private async Task SuicideListener(NetworkData data)
 	{
 		if (data.Sender == Guid)
 		{
@@ -513,7 +513,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 	}
 
-	private async void AuthorizedVesselsRequestListener(NetworkData data)
+	private async Task AuthorizedVesselsRequestListener(NetworkData data)
 	{
 		if (data.Sender == Guid)
 		{
@@ -532,7 +532,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		await NetworkController.SendAsync(Guid, avr);
 	}
 
-	private async void QuestTriggerMessageListener(NetworkData data)
+	private async Task QuestTriggerMessageListener(NetworkData data)
 	{
 		var message = data as QuestTriggerMessage;
 		if (message.Sender != Guid)
@@ -602,7 +602,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 	}
 
-	private async void SkipQuestMessageListener(NetworkData data)
+	private async Task SkipQuestMessageListener(NetworkData data)
 	{
 		var message = data as SkipQuestMessage;
 		if (message.Sender != Guid)
@@ -647,7 +647,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 	}
 
-	private async void LockToTriggerMessageListener(NetworkData data)
+	private async Task LockToTriggerMessageListener(NetworkData data)
 	{
 		var message = data as LockToTriggerMessage;
 		if (message.Sender == Guid)
@@ -664,26 +664,28 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 	}
 
-	private void MoveObjectRequestListener(NetworkData data)
+	private Task MoveObjectRequestListener(NetworkData data)
 	{
 		var message = data as MoveObjectRequest;
 		if (message.Guid != FakeGuid || message.Sender != Guid)
 		{
-			return;
+			return Task.CompletedTask;
 		}
 
 		_pendingMoveRequests.Enqueue(message);
+		return Task.CompletedTask;
 	}
 
-	private void ChangeParentMessageListener(NetworkData data)
+	private Task ChangeParentMessageListener(NetworkData data)
 	{
 		var message = data as ChangeParentMessage;
 		if (message.Guid != FakeGuid || message.Sender != Guid)
 		{
-			return;
+			return Task.CompletedTask;
 		}
 
 		_pendingMoveRequests.Enqueue(message);
+		return Task.CompletedTask;
 	}
 
 	/// <summary>
@@ -910,7 +912,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 			|| (LocalVelocity - reportedVelocity).Magnitude > TransformCorrectionEpsilon;
 	}
 
-	private async void CharacterAnimationMessageListener(NetworkData data)
+	private async Task CharacterAnimationMessageListener(NetworkData data)
 	{
 		var message = data as CharacterAnimationMessage;
 		if (message.Guid != FakeGuid || message.Sender != Guid)
@@ -993,12 +995,12 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 	}
 
-	public void PlayerRoomMessageListener(NetworkData data)
+	public Task PlayerRoomMessageListener(NetworkData data)
 	{
 		var message = data as PlayerRoomMessage;
 		if (message.Sender != Guid)
 		{
-			return;
+			return Task.CompletedTask;
 		}
 		isOutsideRoom = message.IsOutsideRoom.HasValue && message.IsOutsideRoom.Value;
 		Room newRoom = null;
@@ -1016,6 +1018,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 		newRoom?.AddAirConsumer(this);
 		CurrentRoom = newRoom;
+		return Task.CompletedTask;
 	}
 
 	public ObjectsInfoResponse.PlayerData GetPlayerData(Player pl)
@@ -1435,7 +1438,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		};
 	}
 
-	private async void ScanForObjectsRequestListener(NetworkData data)
+	private async Task ScanForObjectsRequestListener(NetworkData data)
 	{
 		ScanForObjectsRequest request = data as ScanForObjectsRequest;
 		if (request.Sender != Guid)

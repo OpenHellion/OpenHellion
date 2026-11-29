@@ -60,7 +60,7 @@ namespace OpenHellion.Network.Transport
 
 		private readonly Func<int> _maxConnections;
 
-		private readonly Action<long, Exception> _onDisconnected;
+		private readonly Func<long, Exception, Task> _onDisconnected;
 
 		private readonly Action<EndPoint, string> _onConnectionRejected;
 
@@ -85,7 +85,7 @@ namespace OpenHellion.Network.Transport
 		}
 
 		public ServerTransport(Func<NetworkStream, long[], int, Task<long>> authenticate, Func<int> maxConnections,
-			Action<long, Exception> onDisconnected, Action<EndPoint, string> onConnectionRejected,
+			Func<long, Exception, Task> onDisconnected, Action<EndPoint, string> onConnectionRejected,
 			Action<long, Exception> onMessageDiscarded, Action<long, Exception> onError)
 		{
 			_authenticate = authenticate;
@@ -167,10 +167,7 @@ namespace OpenHellion.Network.Transport
 					continue;
 				}
 
-				new Thread(() => ListenerThread(guid, connection))
-				{
-					IsBackground = true
-				}.Start();
+				_ = Task.Run(() => ReceiveMessages(guid, connection));
 			}
 		}
 
@@ -196,25 +193,22 @@ namespace OpenHellion.Network.Transport
 			}
 		}
 
-		private async void ListenerThread(long guid, ConnectionData data)
+		private async Task ReceiveMessages(long guid, ConnectionData data)
 		{
 			while (true)
 			{
 				try
 				{
-					if (data.Stream.DataAvailable)
-					{
-						NetworkData networkData = await ProtoSerialiser.Unpack(data.Stream, MaxMessageSize, data.CancellationToken.Token);
-						networkData.Sender = guid;
+					NetworkData networkData = await ProtoSerialiser.Unpack(data.Stream, MaxMessageSize, data.CancellationToken.Token);
+					networkData.Sender = guid;
 
-						if (networkData.SyncRequest || DateTime.UtcNow <= networkData.ExpirationUtc)
-						{
-							_received.Enqueue((guid, networkData));
-						}
-						else
-						{
-							_onMessageDiscarded(guid, new TimeoutException("Expired; the loop is behind, or the clocks disagree."));
-						}
+					if (networkData.SyncRequest || DateTime.UtcNow <= networkData.ExpirationUtc)
+					{
+						_received.Enqueue((guid, networkData));
+					}
+					else
+					{
+						_onMessageDiscarded(guid, new TimeoutException("Expired; the loop is behind, or the clocks disagree."));
 					}
 				}
 				catch (Exception ex) when (ex is ArgumentException || ex is InvalidDataException)
@@ -236,7 +230,7 @@ namespace OpenHellion.Network.Transport
 			}
 		}
 
-		public async Task Tick(Action<NetworkData> invoke, Func<NetworkData, Task<NetworkData>> answerSyncRequest)
+		public async Task Tick(Func<NetworkData, Task> invoke, Func<NetworkData, Task<NetworkData>> answerSyncRequest)
 		{
 			while (_received.TryDequeue(out var received))
 			{
@@ -252,7 +246,7 @@ namespace OpenHellion.Network.Transport
 					}
 					else
 					{
-						invoke(received.Data);
+						await invoke(received.Data);
 					}
 				}
 				catch (Exception ex)
@@ -263,7 +257,14 @@ namespace OpenHellion.Network.Transport
 
 			while (_disconnectQueue.TryDequeue(out var disconnected))
 			{
-				_onDisconnected(disconnected.Guid, disconnected.Reason);
+				try
+				{
+					await _onDisconnected(disconnected.Guid, disconnected.Reason);
+				}
+				catch (Exception ex)
+				{
+					_onError(disconnected.Guid, ex);
+				}
 			}
 		}
 
