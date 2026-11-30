@@ -2965,6 +2965,7 @@ namespace ZeroGravity.Objects
 				FpsController.ToggleColliders(isEnabled: false);
 				rigidBody.isKinematic = true;
 				ragdollComponent.ToggleRagdoll(enabled: true, this, velocity);
+				WorldDiagnostics.RecordRagdollStartOverlaps(this);
 				FpsController.ResetVelocity();
 				FpsController.ToggleCameraAttachToHeadBone(true);
 				return;

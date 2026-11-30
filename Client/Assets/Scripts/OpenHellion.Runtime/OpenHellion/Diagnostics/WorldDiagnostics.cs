@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using OpenHellion.Net;
 using UnityEngine;
@@ -311,6 +312,66 @@ namespace OpenHellion.Diagnostics
 			}
 		}
 
+		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		public static void RecordRagdollStartOverlaps(MyPlayer player)
+		{
+			IReadOnlyList<Collider> ragdollColliders = player.RagdollComponent.RagdollColliders;
+			Quaternion toParentFrame = player.Parent != null ? Quaternion.Inverse(player.Parent.transform.rotation) : Quaternion.identity;
+			List<string> overlapDescriptions = new List<string>();
+			float deepestPenetration = 0f;
+
+			for (int boneIndex = 0; boneIndex < ragdollColliders.Count; boneIndex++)
+			{
+				Collider boneCollider = ragdollColliders[boneIndex];
+				Transform boneTransform = boneCollider.transform;
+				Bounds searchBounds = boneCollider.bounds;
+				searchBounds.Expand(0.2f);
+
+				foreach (Collider otherCollider in Physics.OverlapBox(searchBounds.center, searchBounds.extents, Quaternion.identity, Physics.AllLayers, QueryTriggerInteraction.Ignore))
+				{
+					bool otherIsRagdollBone = ragdollColliders.Contains(otherCollider);
+					if (otherCollider == boneCollider || otherIsRagdollBone
+					    || Physics.GetIgnoreCollision(boneCollider, otherCollider)
+					    || Physics.GetIgnoreLayerCollision(boneCollider.gameObject.layer, otherCollider.gameObject.layer))
+					{
+						continue;
+					}
+
+					if (Physics.ComputePenetration(boneCollider, boneTransform.position, boneTransform.rotation,
+						    otherCollider, otherCollider.transform.position, otherCollider.transform.rotation,
+						    out Vector3 separationDirection, out float penetrationDistance))
+					{
+						deepestPenetration = Mathf.Max(deepestPenetration, penetrationDistance);
+						string otherOwner = otherCollider.transform.IsChildOf(player.transform) ? "own" : otherCollider.transform.root.name;
+						overlapDescriptions.Add($"{boneCollider.name} vs {otherCollider.name} ({LayerMask.LayerToName(otherCollider.gameObject.layer)}, {otherOwner}) " +
+						                        $"{penetrationDistance:F3} m along {toParentFrame * separationDirection:F2}");
+					}
+				}
+
+				for (int otherBoneIndex = boneIndex + 1; otherBoneIndex < ragdollColliders.Count; otherBoneIndex++)
+				{
+					Collider otherBoneCollider = ragdollColliders[otherBoneIndex];
+					bool jointedWithoutCollision =
+						(boneCollider.TryGetComponent(out Joint boneJoint) && boneJoint.connectedBody == otherBoneCollider.attachedRigidbody && !boneJoint.enableCollision)
+						|| (otherBoneCollider.TryGetComponent(out Joint otherBoneJoint) && otherBoneJoint.connectedBody == boneCollider.attachedRigidbody && !otherBoneJoint.enableCollision);
+					if (jointedWithoutCollision || Physics.GetIgnoreCollision(boneCollider, otherBoneCollider))
+					{
+						continue;
+					}
+
+					if (Physics.ComputePenetration(boneCollider, boneTransform.position, boneTransform.rotation,
+						    otherBoneCollider, otherBoneCollider.transform.position, otherBoneCollider.transform.rotation,
+						    out Vector3 separationDirection, out float penetrationDistance))
+					{
+						deepestPenetration = Mathf.Max(deepestPenetration, penetrationDistance);
+						overlapDescriptions.Add($"{boneCollider.name} vs own bone {otherBoneCollider.name} {penetrationDistance:F3} m along {toParentFrame * separationDirection:F2}");
+					}
+				}
+			}
+
+			DiagnosticsLog.Write($"ragdoll start overlaps: {overlapDescriptions.Count}, deepest {deepestPenetration:F3} m | {string.Join("; ", overlapDescriptions)}");
+		}
+
 		private static string DescribeGravityChange(MyPlayer player)
 		{
 			MyCharacterController controller = player.FpsController;
@@ -318,6 +379,9 @@ namespace OpenHellion.Diagnostics
 			RagdollHelper ragdollHelper = player.RagdollComponent;
 			Animator animator = player.animHelper.MainAnimator;
 			Quaternion toParentFrame = player.Parent != null ? Quaternion.Inverse(player.Parent.transform.rotation) : Quaternion.identity;
+			Transform movementReportFrame = player.Parent != null ? player.Parent.TransferableObjectsRoot.transform : null;
+			Transform hips = player.animHelper.GetBone(AnimatorHelper.HumanBones.Hips);
+			Rigidbody fastestBone = ragdollHelper.RagdollRigidBodies.OrderByDescending(bone => bone.linearVelocity.sqrMagnitude).First();
 			AnimatorStateInfo baseLayerState = animator.GetCurrentAnimatorStateInfo(0);
 			string baseLayerClips = string.Join("+", animator.GetCurrentAnimatorClipInfo(0).Select(clipInfo => clipInfo.clip.name));
 			string nextBaseLayerClips = string.Join("+", animator.GetNextAnimatorClipInfo(0).Select(clipInfo => clipInfo.clip.name));
@@ -332,6 +396,10 @@ namespace OpenHellion.Diagnostics
 			       $"up vs gravity {Vector3.Angle(controller.transform.up, -player.Gravity):F0} deg, rotation vs ending rotation {Quaternion.Angle(controller.transform.rotation, controller.GravityChangeEndingRotation):F0} deg, " +
 			       $"gravity {toParentFrame * player.Gravity:F2} old {toParentFrame * player.OldGravity:F2} in parent frame, " +
 			       $"chest velocity {controller.RagdollChestRigidbody.linearVelocity.magnitude:F2}, " +
+			       $"fastest bone {fastestBone.name} velocity {toParentFrame * fastestBone.linearVelocity:F2} in parent frame, " +
+			       (movementReportFrame != null
+				       ? $"controller {movementReportFrame.InverseTransformPoint(controller.transform.position):F2} hips {movementReportFrame.InverseTransformPoint(hips.position):F2} in reported frame, "
+				       : "") +
 			       $"base layer {baseLayerClips} t {baseLayerState.normalizedTime:F2} in transition {animator.IsInTransition(0)} to {nextBaseLayerClips}, " +
 			       $"parent {Describe(player.Parent)}";
 		}
