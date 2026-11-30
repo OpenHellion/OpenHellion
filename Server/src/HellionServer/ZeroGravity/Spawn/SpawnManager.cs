@@ -36,6 +36,8 @@ public static class SpawnManager
 
 	public static List<SpawnRule> spawnRules;
 
+	private static Dictionary<string, SpawnRule> stationSpawnRulesByQuestStationName;
+
 	private static readonly List<SpawnRule> startingSceneSpawnRules = [];
 
 	private static readonly List<SpawnRule> questSpawnRules = [];
@@ -52,6 +54,26 @@ public static class SpawnManager
 	{
 		lootCategories = SpawnSerialization.LoadLootData();
 		spawnRules = SpawnSerialization.LoadSpawnRuleData();
+		Dictionary<SpawnRule, string[]> assembledStationNamesBySpawnRule = spawnRules
+			.Where((SpawnRule rule) => rule.LocationType == SpawnRuleLocationType.Station)
+			.ToDictionary((SpawnRule rule) => rule, (SpawnRule rule) => StationBlueprint.LoadStationNames(rule.StationBlueprint, rule.StationName));
+		stationSpawnRulesByQuestStationName = [];
+		foreach (string questStationName in StaticData.QuestsData
+			         .SelectMany((QuestData quest) => quest.QuestTriggers ?? [])
+			         .Select((QuestTriggerData trigger) => trigger.Station)
+			         .Where((string station) => !station.IsNullOrEmpty())
+			         .Distinct())
+		{
+			List<SpawnRule> assemblingSpawnRules = assembledStationNamesBySpawnRule
+				.Where((KeyValuePair<SpawnRule, string[]> pair) => pair.Value.Contains(questStationName))
+				.Select((KeyValuePair<SpawnRule, string[]> pair) => pair.Key)
+				.ToList();
+			if (assemblingSpawnRules.Count != 1)
+			{
+				throw new Exception($"SPAWN MANAGER - Quest station \"{questStationName}\" must be assembled by exactly one station spawn rule, found [{string.Join(", ", assemblingSpawnRules.Select((SpawnRule rule) => rule.Name))}]");
+			}
+			stationSpawnRulesByQuestStationName[questStationName] = assemblingSpawnRules[0];
+		}
 		for (int i = 0; i < spawnRules.Count; i++)
 		{
 			if (spawnRules[i].LocationType == SpawnRuleLocationType.StartingScene)
@@ -745,30 +767,10 @@ public static class SpawnManager
 		}
 	}
 
-	public static long GetStationMainVesselGUID(string stationName, CelestialBodyGUID? celestial = null)
+	public static SpaceObjectVessel GetQuestStationMainVessel(string questStationName)
 	{
-		if (stationName != null && stationName != "")
-		{
-			SpawnRule sr = spawnRules.FirstOrDefault((SpawnRule m) => m.StationName == stationName && (!celestial.HasValue || (celestial.HasValue && m.Orbit.CelestialBody == celestial.Value)));
-			if (sr != null)
-			{
-				SpaceObjectVessel ves2 = sr.SpawnedVessels.FirstOrDefault((SpaceObjectVessel m) => m.IsMainVessel);
-				if (ves2 != null)
-				{
-					return ves2.Guid;
-				}
-			}
-			else
-			{
-				SpaceObjectVessel ves = null;
-				sr = spawnRules.FirstOrDefault((SpawnRule m) => (ves = m.SpawnedVessels.FirstOrDefault((SpaceObjectVessel n) => n.IsMainVessel && n.VesselRegistration == stationName)) != null && (!celestial.HasValue || (celestial.HasValue && m.Orbit.CelestialBody == celestial.Value)));
-				if (ves != null)
-				{
-					return ves.Guid;
-				}
-			}
-		}
-		return 0L;
+		return stationSpawnRulesByQuestStationName[questStationName].SpawnedVessels
+			.FirstOrDefault((SpaceObjectVessel vessel) => vessel.IsMainVessel && vessel.VesselRegistration == questStationName);
 	}
 
 	public static async Task<bool> RespawnBlueprintRule(string name)

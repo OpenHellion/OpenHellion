@@ -60,7 +60,7 @@ Movement:
 [x] Send faraway "known" vessels to client, but only on map and radar position (subscibe objects and known vessels rewrite)
 [x] Fix stabilising on hull of ship causing jumping around
 [x] Fix vessels jump along their orbit (position discontinuity) as quest ships around Haven moved 80,000 km (surfaced after save and load)
-[x] Fix moving from 0g to 1g fast making you fall out of the world
+[x] Fix moving from 0g to 1g fast triggering infinite falling bug
 [x] Fix items, corpses and other players sliding when the anchor changes
 [ ] Fix moving from 0g to 1g with ragdoll making you stand sideways/upside down
 [ ] Landing on asteroid is impossible (because object spins)
@@ -94,6 +94,10 @@ Graphics:
 [ ] Enable helmet shader
 [ ] Fix health shader in UI
 [ ] NavMapObject draws below planets (or planets draw above)
+[ ] Fix quests having no fade-in animation
+[ ] Fix very slow compile times on many shaders
+[ ] Fix blocky pressure particles
+[x] Fix quest indicators not showing on map
 
 Short-term:
 [x] Update to Unity 6.3
@@ -110,7 +114,7 @@ Short-term:
 [x] Fix picking up suit in fresh start failing
 [x] Fix circular reference breaking ClassHasher
 [x] Fix vessel destruction crashing the server
-[x] Fix spawn setup station falling into planet ejects player and crashes server on disconnect
+[x] Fix spawn setup station crashing into planet ejects player and crashes server on disconnect
 [x] Fix dropped items disappearing
 [x] Readd server list menu, spawn and start point selection
 [x] Make it possible to favourite, sort and search for servers
@@ -208,3 +212,4 @@ Later:
 [ ] Delete ControlsSubsystem.cs and create a new OpenHellion.Input assembly for default bindings and game input handling
 [ ] Add a noclip camera
 [ ] Make error handling in the game transports consistent
+[ ] Review nanite and radiation damage

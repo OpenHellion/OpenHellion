@@ -317,7 +317,7 @@ public class SpawnRule
 	{
 		try
 		{
-			List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, AsteroidResourcesMultiplier);
+			List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, mainVesselGuidsToReuseByStationName: null, AsteroidResourcesMultiplier);
 			if (mainVessels != null)
 			{
 				Debug.State($"player {questTrigger.Quest.Player.Guid} quest {questTrigger.Quest.ID} trigger {questTrigger.ID} spawned '{StationName}' main vessels [{string.Join(", ", mainVessels.Select(m => $"{m.Guid} '{m.VesselName}'"))}]");
@@ -373,10 +373,15 @@ public class SpawnRule
 				}
 			}
 		}
+		Dictionary<string, long> destroyedMainVesselGuidsByStationName = [];
 		if (vesselsRemoved || ForceRespawn || force)
 		{
 			foreach (SpaceObjectVessel ves2 in new List<SpaceObjectVessel>(SpawnedVessels.Where((SpaceObjectVessel m) => m is Asteroid || (m.Health > 0f && m.IsMainVessel))))
 			{
+				if (ves2.IsMainVessel)
+				{
+					destroyedMainVesselGuidsByStationName[ves2.VesselRegistration] = ves2.Guid;
+				}
 				await Server.Instance.DestroyArtificialBody(ves2);
 			}
 			SpawnedVessels.Clear();
@@ -388,7 +393,8 @@ public class SpawnRule
 		}
 		try
 		{
-			List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, AsteroidResourcesMultiplier);
+			List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, destroyedMainVesselGuidsByStationName, AsteroidResourcesMultiplier);
+			Debug.State($"spawn rule '{Name}' assembled main vessels [{string.Join(", ", mainVessels.Select(m => $"{m.Guid} '{m.VesselRegistration}'"))}] in place of destroyed [{string.Join(", ", destroyedMainVesselGuidsByStationName.Select(pair => $"{pair.Value} '{pair.Key}'"))}]");
 			int count = 0;
 			foreach (SpaceObjectVessel mainVessel in mainVessels)
 			{
@@ -426,7 +432,7 @@ public class SpawnRule
 			return null;
 		}
 		long startingSetId = GUIDFactory.NextLongRandom(1L, long.MaxValue);
-		List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, 1f);
+		List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, mainVesselGuidsToReuseByStationName: null, 1f);
 		List<SpaceObjectVessel> vessels = mainVessels.SelectMany((SpaceObjectVessel m) => m.AllVessels).ToList();
 		foreach (SpaceObjectVessel mainVessel in vessels)
 		{

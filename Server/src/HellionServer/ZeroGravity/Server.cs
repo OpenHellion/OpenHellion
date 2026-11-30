@@ -1352,7 +1352,7 @@ public sealed class Server
 				}
 
 				_manualSave = true;
-				return Ok("save: queued for the next save check.");
+				return Ok("save: saving world...");
 			}
 			case "refill":
 			{
@@ -1724,7 +1724,7 @@ public sealed class Server
 					return Error("station: expected <name of a json in Data/Stations>.");
 				}
 
-				var vessels = await StationBlueprint.AssembleStation(parts[1], "JsonStation", "JsonStation", null, parent.Guid);
+				var vessels = await StationBlueprint.AssembleStation(parts[1], "JsonStation", "JsonStation", null, parent.Guid, mainVesselGuidsToReuseByStationName: null);
 				vessels[0].MainVessel.AddPlayerToCrew(player);
 				return Ok("station: assembled '" + parts[1] + "'.");
 			}

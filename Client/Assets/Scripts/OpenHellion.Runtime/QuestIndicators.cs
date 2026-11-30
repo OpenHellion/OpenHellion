@@ -14,6 +14,8 @@ public class QuestIndicators : MonoBehaviour
 {
 	public RectTransform IndicatorParent;
 
+	public RectTransform MapIndicatorParent;
+
 	public GameObject IndicatorPrefab;
 
 	public GameObject NewQuestIndicatorPrefab;
@@ -48,7 +50,7 @@ public class QuestIndicators : MonoBehaviour
 			Debug.LogWarning("QuestIndicators.IndicatorPrefab is not assigned; skipping quest indicator.");
 			return;
 		}
-		
+
 		if (!SceneQuestTriggers.ContainsKey(sceneQuestTrigger) && sceneQuestTrigger.Visibility != 0 &&
 		    sceneQuestTrigger.gameObject.activeInHierarchy)
 		{
@@ -127,6 +129,12 @@ public class QuestIndicators : MonoBehaviour
 		SceneQuestTriggers.Clear();
 	}
 
+	public void ToggleMapIndicators(bool mapIsOpen)
+	{
+		IndicatorParent.gameObject.SetActive(!mapIsOpen);
+		MapIndicatorParent.gameObject.SetActive(mapIsOpen);
+	}
+
 	public void AddMarkersOnMap()
 	{
 		Quest currentTrackingQuest = _world.InGameGUI.CurrentTrackingQuest;
@@ -151,7 +159,7 @@ public class QuestIndicators : MonoBehaviour
 				DiagnosticsLog.Write($"quest map marker: quest {trigger.Quest.ID} trigger {trigger.ID} target {trigger.StationMainVesselGUID} map object {(value != null ? value.name + " at " + value.Position.transform.position : "none")} map open {_world.Map.gameObject.activeInHierarchy} existing {MapQuestIndicators.ContainsKey(trigger)}");
 				if (value != null && !MapQuestIndicators.ContainsKey(trigger))
 				{
-					QuestIndicatorUI component = Instantiate(MapQuestIndicatorPrefab, IndicatorParent)
+					QuestIndicatorUI component = Instantiate(MapQuestIndicatorPrefab, MapIndicatorParent)
 						.GetComponent<QuestIndicatorUI>();
 					component.TaskName.text = trigger.Name;
 					ZeroGravity.Helpers.Tuple<MapObject, QuestIndicatorUI> value2 =
@@ -166,7 +174,7 @@ public class QuestIndicators : MonoBehaviour
 						(m.Key as CelestialBody).Guid == (long)trigger.TaskObject.Celestial).Value;
 				if (value3 != null && !MapQuestIndicators.ContainsKey(trigger))
 				{
-					QuestIndicatorUI component2 = Instantiate(MapQuestIndicatorPrefab, IndicatorParent)
+					QuestIndicatorUI component2 = Instantiate(MapQuestIndicatorPrefab, MapIndicatorParent)
 						.GetComponent<QuestIndicatorUI>();
 					component2.TaskName.text = trigger.Name;
 					ZeroGravity.Helpers.Tuple<MapObject, QuestIndicatorUI> value4 =
@@ -198,7 +206,7 @@ public class QuestIndicators : MonoBehaviour
 
 	private void Update()
 	{
-		if (SceneQuestTriggers.Count > 0 && MyPlayer.Instance.IsAlive &&
+		if (IndicatorParent.gameObject.activeSelf && SceneQuestTriggers.Count > 0 && MyPlayer.Instance.IsAlive &&
 		    MyPlayer.Instance.FpsController.MainCamera != null)
 		{
 			foreach (SceneQuestTrigger key in SceneQuestTriggers.Keys)
@@ -288,36 +296,36 @@ public class QuestIndicators : MonoBehaviour
 			Vector3 vector2 =
 				_world.Map.MapCamera.WorldToScreenPoint(MapQuestIndicators[key2].Item1.Position.transform
 					.position);
-			RectTransformUtility.ScreenPointToLocalPointInRectangle(IndicatorParent, vector2, _uiCamera,
+			RectTransformUtility.ScreenPointToLocalPointInRectangle(MapIndicatorParent, vector2, _uiCamera,
 				out var localPoint2);
 			bool flag2 = false;
 			if (vector2.z < 0f)
 			{
-				localPoint2 = -localPoint2.normalized * IndicatorParent.rect.size.magnitude;
+				localPoint2 = -localPoint2.normalized * MapIndicatorParent.rect.size.magnitude;
 				flag2 = true;
 			}
 
-			if (localPoint2.x > IndicatorParent.rect.size.x * 0.5f - EdgeOffset)
+			if (localPoint2.x > MapIndicatorParent.rect.size.x * 0.5f - EdgeOffset)
 			{
-				localPoint2.x = IndicatorParent.rect.size.x * 0.5f - EdgeOffset;
+				localPoint2.x = MapIndicatorParent.rect.size.x * 0.5f - EdgeOffset;
 				flag2 = true;
 			}
 
-			if (localPoint2.x < (0f - IndicatorParent.rect.size.x) * 0.5f + EdgeOffset)
+			if (localPoint2.x < (0f - MapIndicatorParent.rect.size.x) * 0.5f + EdgeOffset)
 			{
-				localPoint2.x = (0f - IndicatorParent.rect.size.x) * 0.5f + EdgeOffset;
+				localPoint2.x = (0f - MapIndicatorParent.rect.size.x) * 0.5f + EdgeOffset;
 				flag2 = true;
 			}
 
-			if (localPoint2.y > IndicatorParent.rect.size.y * 0.5f - EdgeOffset)
+			if (localPoint2.y > MapIndicatorParent.rect.size.y * 0.5f - EdgeOffset)
 			{
-				localPoint2.y = IndicatorParent.rect.size.y * 0.5f - EdgeOffset;
+				localPoint2.y = MapIndicatorParent.rect.size.y * 0.5f - EdgeOffset;
 				flag2 = true;
 			}
 
-			if (localPoint2.y < (0f - IndicatorParent.rect.size.y) * 0.5f + EdgeOffset)
+			if (localPoint2.y < (0f - MapIndicatorParent.rect.size.y) * 0.5f + EdgeOffset)
 			{
-				localPoint2.y = (0f - IndicatorParent.rect.size.y) * 0.5f + EdgeOffset;
+				localPoint2.y = (0f - MapIndicatorParent.rect.size.y) * 0.5f + EdgeOffset;
 				flag2 = true;
 			}
 

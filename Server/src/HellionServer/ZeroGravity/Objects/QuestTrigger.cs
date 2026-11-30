@@ -151,7 +151,7 @@ public class QuestTrigger
 	public QuestTriggerDetails GetDetails()
 	{
 		SpaceObjectVessel target = !Station.IsNullOrEmpty()
-			? Server.Instance.GetVessel(SpawnManager.GetStationMainVesselGUID(Station))
+			? SpawnManager.GetQuestStationMainVessel(Station)
 			: !SpawnRuleName.IsNullOrEmpty()
 				? Server.Instance.GetVessel(SpawnedMainVesselGuid)
 				: !Tag.IsNullOrEmpty()
