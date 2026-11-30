@@ -1,6 +1,7 @@
 using System.Linq;
 using OpenHellion.Net;
 using UnityEngine;
+using ZeroGravity.CharacterMovement;
 using ZeroGravity.LevelDesign;
 using OpenHellion.Math;
 using ZeroGravity.Objects;
@@ -80,6 +81,8 @@ namespace OpenHellion.Diagnostics
 		private const float MaxUprightDeviationDegrees = 60f;
 
 		private const float ParentFlippingWindowSeconds = 2f;
+
+		private const float StuckGravityChangeSeconds = 5f;
 
 		private static (long Guid, Vector3 Offset, float RelativeSpeed)[] _rebaseSnapshot;
 
@@ -261,9 +264,14 @@ namespace OpenHellion.Diagnostics
 			float previousInvariantCheckUnscaledTime = _nextInvariantCheckUnscaledTime - InvariantCheckIntervalSeconds;
 			_nextInvariantCheckUnscaledTime = now + InvariantCheckIntervalSeconds;
 
+			bool recoveringFromGravityChange = player.FpsController.IsGravityChangeInProgress || !player.IsRagdollFinished;
+			float secondsSinceGravityChangeStart = Time.time - player.FpsController.GravityChangeStartTime;
+			DiagnosticsLog.Assert(!recoveringFromGravityChange || secondsSinceGravityChangeStart <= StuckGravityChangeSeconds,
+				$"gravity change not recovered after {secondsSinceGravityChangeStart:F1} s: {DescribeGravityChange(player)}");
+
 			bool playerStateSettled = FlightRecorder.CountSince(FlightRecorder.FlightEventKind.PlayerStateChanged, player.Guid, now - InvariantCheckIntervalSeconds) == 0;
-			if (playerStateSettled && !player.FpsController.IsZeroG && player.FpsController.IsGrounded && !player.IsRagdolled &&
-			    !player.FpsController.IsGravityChangeRagdolled && player.Gravity.sqrMagnitude > 0.0001f)
+			if (playerStateSettled && !player.FpsController.IsZeroG && player.FpsController.IsGrounded && !recoveringFromGravityChange &&
+			    player.Gravity.sqrMagnitude > 0.0001f)
 			{
 				float deviation = Vector3.Angle(player.transform.up, -player.Gravity);
 				DiagnosticsLog.Assert(deviation <= MaxUprightDeviationDegrees,
@@ -281,6 +289,51 @@ namespace OpenHellion.Diagnostics
 				DiagnosticsLog.Assert(!returnedToParentJustLeft || !returnedSincePreviousCheck || secondsAwayFromParent > ParentFlippingWindowSeconds,
 					$"player parent flipped from {Describe(player.Parent)} to {returningParentChange.OtherGuid} and back within {secondsAwayFromParent:F1} s");
 			}
+		}
+
+		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		public static void RecordGravityChange(MyPlayer player, string step)
+		{
+			string detail = $"{step} | {DescribeGravityChange(player)}";
+			DiagnosticsLog.Write("gravity change: " + detail);
+			FlightRecorder.Record(FlightRecorder.FlightEventKind.GravityChange, player.Guid, 0, detail);
+		}
+
+		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		public static void RecordGravityChangePhysicsStep(MyPlayer player)
+		{
+			float secondsSinceGravityChangeStart = Time.time - player.FpsController.GravityChangeStartTime;
+			bool loggingEveryPhysicsStep = secondsSinceGravityChangeStart <= StuckGravityChangeSeconds;
+			bool crossedWholeSecond = Mathf.FloorToInt(secondsSinceGravityChangeStart) != Mathf.FloorToInt(secondsSinceGravityChangeStart - Time.fixedDeltaTime);
+			if (loggingEveryPhysicsStep || crossedWholeSecond)
+			{
+				DiagnosticsLog.Write("gravity change: physics step | " + DescribeGravityChange(player));
+			}
+		}
+
+		private static string DescribeGravityChange(MyPlayer player)
+		{
+			MyCharacterController controller = player.FpsController;
+			CameraController cameraController = controller.CameraController;
+			RagdollHelper ragdollHelper = player.RagdollComponent;
+			Animator animator = player.animHelper.MainAnimator;
+			Quaternion toParentFrame = player.Parent != null ? Quaternion.Inverse(player.Parent.transform.rotation) : Quaternion.identity;
+			AnimatorStateInfo baseLayerState = animator.GetCurrentAnimatorStateInfo(0);
+			string baseLayerClips = string.Join("+", animator.GetCurrentAnimatorClipInfo(0).Select(clipInfo => clipInfo.clip.name));
+			string nextBaseLayerClips = string.Join("+", animator.GetNextAnimatorClipInfo(0).Select(clipInfo => clipInfo.clip.name));
+
+			return $"since start {Time.time - controller.GravityChangeStartTime:F2} s, " +
+			       $"in progress {controller.IsGravityChangeInProgress}, ragdoll path {controller.IsGravityChangeRagdolled}, " +
+			       $"lerp {controller.GravityChangeLerpProgress:F2}, ragdoll timer {controller.GravityChangeRagdollSeconds:F2}, tumbled {controller.HasTumbled}, " +
+			       $"zero-g {controller.IsZeroG}, grounded {controller.IsGrounded}, on ladder {controller.IsOnLadder}, interact layer {player.InIteractLayer}, " +
+			       $"player ragdolled {player.IsRagdolled}, ragdoll finished {player.IsRagdollFinished}, " +
+			       $"ragdoll helper {ragdollHelper.RagdollStateName} enabled {ragdollHelper.enabled} camera follows ragdoll {ragdollHelper.IsCameraFollowingRagdoll} was ragdolled {ragdollHelper.WasRagdolled}, " +
+			       $"movement {controller.IsMovementEnabled}, camera movement {cameraController.IsMovementEnabled}, camera on head bone {cameraController.IsCameraAttachedToHeadBone}, " +
+			       $"up vs gravity {Vector3.Angle(controller.transform.up, -player.Gravity):F0} deg, rotation vs ending rotation {Quaternion.Angle(controller.transform.rotation, controller.GravityChangeEndingRotation):F0} deg, " +
+			       $"gravity {toParentFrame * player.Gravity:F2} old {toParentFrame * player.OldGravity:F2} in parent frame, " +
+			       $"chest velocity {controller.RagdollChestRigidbody.linearVelocity.magnitude:F2}, " +
+			       $"base layer {baseLayerClips} t {baseLayerState.normalizedTime:F2} in transition {animator.IsInTransition(0)} to {nextBaseLayerClips}, " +
+			       $"parent {Describe(player.Parent)}";
 		}
 	}
 }

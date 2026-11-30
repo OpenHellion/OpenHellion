@@ -462,6 +462,8 @@ public class AnimatorHelper : MonoBehaviour
 
 	private bool _animatorIsZeroG;
 
+	public Animator MainAnimator => animMain;
+
 	public bool CanRun => animMain.GetInteger(PlayerStanceHash) < 3;
 
 	public bool CanSwitchState => !animMain.GetCurrentAnimatorStateInfo(12).IsName("Pickup") &&

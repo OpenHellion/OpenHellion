@@ -268,6 +268,10 @@ namespace ZeroGravity.Objects
 
 		private bool _isRagdollFinished = true;
 
+		public bool IsRagdollFinished => _isRagdollFinished;
+
+		public RagdollHelper RagdollComponent => ragdollComponent;
+
 		private bool _wasInStance;
 
 		private OcSector _currOcSector;
@@ -3018,6 +3022,7 @@ namespace ZeroGravity.Objects
 			bool? inStance = _wasInStance;
 			animatorHelper.SetParameter(null, null, null, null, null, null, null, null, inStance);
 			_wasInStance = false;
+			WorldDiagnostics.RecordGravityChange(this, "ragdoll finished, movement and camera restored, done");
 		}
 
 		public void ChangeCamerasFov(float fovVal)

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using OpenHellion.Diagnostics;
 using UnityEngine;
 using ZeroGravity.Objects;
 
@@ -32,7 +33,7 @@ namespace ZeroGravity.CharacterMovement
 
 		private Corpse objCorpse;
 
-		private bool cameraFollowRagdoll;
+		private bool _cameraFollowRagdoll;
 
 		private List<Rigidbody> ragdollRigidBodies = new List<Rigidbody>();
 
@@ -48,7 +49,13 @@ namespace ZeroGravity.CharacterMovement
 
 		private List<BodyPart> bodyParts = new List<BodyPart>();
 
-		private bool wasRagdolled;
+		private bool _wasRagdolled;
+
+		public bool WasRagdolled => _wasRagdolled;
+
+		public bool IsCameraFollowingRagdoll => _cameraFollowRagdoll;
+
+		public string RagdollStateName => ragdollState.ToString();
 
 		private bool Ragdolled
 		{
@@ -188,14 +195,14 @@ namespace ZeroGravity.CharacterMovement
 
 		private void Update()
 		{
-			if (objMyPlayer != null && !cameraFollowRagdoll && wasRagdolled)
+			if (objMyPlayer != null && !_cameraFollowRagdoll && _wasRagdolled)
 			{
 				if (objMyPlayer != null)
 				{
 					objMyPlayer.RagdollFinished();
 				}
 
-				wasRagdolled = false;
+				_wasRagdolled = false;
 				enabled = false;
 			}
 		}
@@ -218,7 +225,11 @@ namespace ZeroGravity.CharacterMovement
 
 		public void OnRagdollStateExit()
 		{
-			cameraFollowRagdoll = false;
+			_cameraFollowRagdoll = false;
+			if (objMyPlayer != null)
+			{
+				WorldDiagnostics.RecordGravityChange(objMyPlayer, "get-up animation state exited");
+			}
 		}
 
 		public void ToggleRagdoll(bool enabled, SpaceObject spaceObj, Vector3 force = default(Vector3))
@@ -226,8 +237,8 @@ namespace ZeroGravity.CharacterMovement
 			if (enabled)
 			{
 				base.enabled = true;
-				cameraFollowRagdoll = true;
-				wasRagdolled = true;
+				_cameraFollowRagdoll = true;
+				_wasRagdolled = true;
 				Ragdolled = true;
 				if (spaceObj is MyPlayer)
 				{
@@ -315,7 +326,7 @@ namespace ZeroGravity.CharacterMovement
 			}
 
 			animHelper.ToggleMainAnimator(true);
-			wasRagdolled = false;
+			_wasRagdolled = false;
 			enabled = false;
 		}
 
