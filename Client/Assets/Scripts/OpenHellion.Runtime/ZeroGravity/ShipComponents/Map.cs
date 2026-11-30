@@ -541,6 +541,7 @@ namespace ZeroGravity.ShipComponents
 			MyPlayer.Instance.FpsController.FarCamera.enabled = false;
 			MyPlayer.Instance.PlanetsCameraRoot.gameObject.SetActive(value: false);
 			MyPlayer.Instance.SunCameraRoot.gameObject.SetActive(value: false);
+			_world.InGameGUI.QuestIndicators.ToggleMapIndicators(mapIsOpen: true);
 			_world.InGameGUI.QuestIndicators.AddMarkersOnMap();
 
 			foreach (MapObject value2 in AllMapObjects.Values)
@@ -669,6 +670,7 @@ namespace ZeroGravity.ShipComponents
 			Globals.ToggleCursor(false);
 			_world.InGameGUI.OverlayCanvasIsOn = false;
 			_world.InGameGUI.QuestIndicators.RemoveMarkersOnMap();
+			_world.InGameGUI.QuestIndicators.ToggleMapIndicators(mapIsOpen: false);
 		}
 
 		public void InitialiseMapObject(IMapMainObject obj, CelestialBodyData cbd = null)
