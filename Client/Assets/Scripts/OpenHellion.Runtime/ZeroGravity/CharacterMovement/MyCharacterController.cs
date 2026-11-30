@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Linq;
+using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -331,6 +332,16 @@ namespace ZeroGravity.CharacterMovement
 
 		public bool IsGravityChangeRagdolled => _gravityChangedRagdoll;
 
+		public bool IsGravityChangeInProgress => _gravityChanged;
+
+		public float GravityChangeStartTime => _gravityChangeStartTime;
+
+		public float GravityChangeLerpProgress => _gravityChangeLerpHelper;
+
+		public float GravityChangeRagdollSeconds => _gravityChangeRagdollTimer;
+
+		public Quaternion GravityChangeEndingRotation => _gravityChangeEndingRotation;
+
 		public bool IsFreeLook => _cameraController.IsFreeLook;
 
 		public bool MeleeTriggered { get; set; }
@@ -460,6 +471,11 @@ namespace ZeroGravity.CharacterMovement
 				}
 
 				Update1GMovement();
+			}
+
+			if (_gravityChanged || !_myPlayer.IsRagdollFinished)
+			{
+				WorldDiagnostics.RecordGravityChangePhysicsStep(_myPlayer);
 			}
 
 			_canGrabWall = Physics.CheckSphere(_centerOfMass.position, 0.8f, _collisionLayerMask,
@@ -797,6 +813,7 @@ namespace ZeroGravity.CharacterMovement
 					_gravityChangeLerpHelper = 0f;
 					transform.rotation = _gravityChangeEndingRotation;
 					_cameraController.ResetLookAt();
+					WorldDiagnostics.RecordGravityChange(_myPlayer, "turned upright in 1g, done");
 					return;
 				}
 
@@ -806,6 +823,7 @@ namespace ZeroGravity.CharacterMovement
 					_gravityChangeLerpHelper = 0f;
 					_gravityChanged = false;
 					HasTumbled = false;
+					WorldDiagnostics.RecordGravityChange(_myPlayer, "ragdoll ended in 1g, waiting for get-up animation");
 					return;
 				}
 			}
@@ -1143,6 +1161,7 @@ namespace ZeroGravity.CharacterMovement
 					_myPlayer.ToggleRagdoll(false);
 					_gravityChangeLerpHelper = 0f;
 					_gravityChanged = false;
+					WorldDiagnostics.RecordGravityChange(_myPlayer, "ragdoll ended in zero-g, waiting for get-up animation");
 				}
 			}
 			else
@@ -1303,6 +1322,7 @@ namespace ZeroGravity.CharacterMovement
 		{
 			if (!isActiveAndEnabled && !_gravityChangedRagdoll)
 			{
+				WorldDiagnostics.RecordGravityChange(_myPlayer, $"set gravity {newGravity:F2} ignored, controller inactive");
 				return;
 			}
 
@@ -1341,6 +1361,7 @@ namespace ZeroGravity.CharacterMovement
 				}
 
 				LockedToLadder.LadderAttach(_myPlayer, checkGravity: false);
+				WorldDiagnostics.RecordGravityChange(_myPlayer, "set gravity on ladder, reattached to ladder without gravity change");
 				_myPlayer.OldGravity = _myPlayer.Gravity;
 				return;
 			}
@@ -1408,6 +1429,7 @@ namespace ZeroGravity.CharacterMovement
 				_gravityChangedRagdoll = false;
 				_gravityChangeLerpHelper = 0f;
 				_gravityChangeRagdollTimer = 0f;
+				_gravityChangeStartTime = Time.time;
 				_cameraController.ToggleCameraMovement(false);
 				Vector3 vector = Vector3.ProjectOnPlane(transform.forward, -_myPlayer.GravityDirection).normalized;
 				if (!vector.IsNotEpsilonZero())
@@ -1416,6 +1438,7 @@ namespace ZeroGravity.CharacterMovement
 				}
 
 				_gravityChangeEndingRotation = Quaternion.LookRotation(vector, -_myPlayer.GravityDirection);
+				WorldDiagnostics.RecordGravityChange(_myPlayer, "start");
 				if (Vector3.Angle(transform.up, -_myPlayer.GravityDirection) > 40f || CheckGravityRagdollDistance())
 				{
 					_gravityChangedRagdoll = true;
@@ -1444,6 +1467,13 @@ namespace ZeroGravity.CharacterMovement
 						_collider1G.center = Vector3.zero;
 					}
 				}
+
+				WorldDiagnostics.RecordGravityChange(_myPlayer, _gravityChangedRagdoll ? "started as ragdoll"
+					: _gravityChanged ? "started as turn upright" : "snapped upright crouched, done");
+			}
+			else if (!_myPlayer.OldGravity.IsEpsilonEqual(newGravity))
+			{
+				WorldDiagnostics.RecordGravityChange(_myPlayer, "set gravity without starting a gravity change");
 			}
 
 			_myPlayer.OldGravity = _myPlayer.Gravity;
@@ -1787,9 +1817,11 @@ namespace ZeroGravity.CharacterMovement
 			_gravityChangedRagdoll = true;
 			_gravityChangeLerpHelper = 0f;
 			_gravityChangeRagdollTimer = 0f;
+			_gravityChangeStartTime = Time.time;
 			_cameraController.ToggleCameraMovement(false);
 			_myPlayer.ToggleRagdoll(true);
 			RagdollChestRigidbody.linearVelocity = _myPlayer.GravityDirection * 0.1f;
+			WorldDiagnostics.RecordGravityChange(_myPlayer, "tumble, started as ragdoll");
 		}
 
 		public void SetHandsBoxCollider(BoxCollider collider)
