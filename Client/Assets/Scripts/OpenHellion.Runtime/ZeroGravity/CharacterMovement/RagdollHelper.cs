@@ -57,6 +57,10 @@ namespace ZeroGravity.CharacterMovement
 
 		public string RagdollStateName => ragdollState.ToString();
 
+		public IReadOnlyList<Collider> RagdollColliders => ragdollColliders;
+
+		public IReadOnlyList<Rigidbody> RagdollRigidBodies => ragdollRigidBodies;
+
 		private bool Ragdolled
 		{
 			get { return ragdollState != RagdollState.Animated; }
