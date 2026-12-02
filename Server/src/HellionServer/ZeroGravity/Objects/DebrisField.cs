@@ -210,7 +210,7 @@ public class DebrisField
 
 	private async Task SpawnFragment(ArtificialBody ab, Vector3D velocityDirection, Vector3D offset)
 	{
-		Ship ship = await Ship.CreateNewShip(LargeFragmentsScenes.OrderBy((GameScenes.SceneId m) => MathHelper.RandomNextDouble()).FirstOrDefault(), "", -1L, new List<long> { ab.Guid }, null, offset, null, null, Data.LargeFragmentsTag, checkPosition: false, 0.03, 0.3, null, 1.5, 100.0, MathHelper.RandomRange(Data.LargeFragmentsHealth.Min, Data.LargeFragmentsHealth.Max), isDebrisFragment: true);
+		Ship ship = await Ship.CreateNewShip(LargeFragmentsScenes.OrderBy((GameScenes.SceneId m) => MathHelper.RandomNextDouble()).FirstOrDefault(), "", new List<long> { ab.Guid }, null, offset, null, null, Data.LargeFragmentsTag, checkPosition: false, 0.03, 0.3, null, 1.5, 100.0, MathHelper.RandomRange(Data.LargeFragmentsHealth.Min, Data.LargeFragmentsHealth.Max), isDebrisFragment: true);
 		float ttl = MathHelper.RandomRange(Data.LargeFragmentsTimeToLive.Min, Data.LargeFragmentsTimeToLive.Max);
 		await ship.SetHealthAsync(ship.MaxHealth);
 		foreach (VesselRepairPoint vrp in ship.RepairPoints)

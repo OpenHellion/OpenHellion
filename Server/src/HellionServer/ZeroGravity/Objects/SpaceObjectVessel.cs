@@ -1535,14 +1535,14 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		relativePosition = parentPort.Position - relativeRotation * childPort.Position;
 	}
 
-	public static async Task<SpaceObjectVessel> CreateNew(GameScenes.SceneId sceneID, string registration = "", long GUID = -1L, List<long> nearArtificialBodyGUIDs = null, List<long> celestialBodyGUIDs = null, Vector3D? positionOffset = null, Vector3D? velocityAtPosition = null, QuaternionD? localRotation = null, string vesselTag = "", bool checkPosition = true, float? AsteroidResourcesMultiplier = null, double distanceFromSurfacePercMin = 0.03, double distanceFromSurfacePercMax = 0.3, SpawnRuleOrbit spawnRuleOrbit = null, double celestialBodyDeathDistanceMultiplier = 1.5, double artificialBodyDistanceCheck = 100.0)
+	public static async Task<SpaceObjectVessel> CreateNew(GameScenes.SceneId sceneID, string registration = "", List<long> nearArtificialBodyGUIDs = null, List<long> celestialBodyGUIDs = null, Vector3D? positionOffset = null, Vector3D? velocityAtPosition = null, QuaternionD? localRotation = null, string vesselTag = "", bool checkPosition = true, float? AsteroidResourcesMultiplier = null, double distanceFromSurfacePercMin = 0.03, double distanceFromSurfacePercMax = 0.3, SpawnRuleOrbit spawnRuleOrbit = null, double celestialBodyDeathDistanceMultiplier = 1.5, double artificialBodyDistanceCheck = 100.0)
 	{
 		if (GameScenes.Ranges.IsAsteroid(sceneID))
 		{
 			float? asteroidResourcesMultiplier = AsteroidResourcesMultiplier;
-			return Asteroid.CreateNewAsteroid(sceneID, registration, GUID, nearArtificialBodyGUIDs, celestialBodyGUIDs, positionOffset, velocityAtPosition, localRotation, vesselTag, checkPosition, asteroidResourcesMultiplier, distanceFromSurfacePercMin, distanceFromSurfacePercMax, spawnRuleOrbit, celestialBodyDeathDistanceMultiplier, artificialBodyDistanceCheck);
+			return Asteroid.CreateNewAsteroid(sceneID, registration, nearArtificialBodyGUIDs, celestialBodyGUIDs, positionOffset, velocityAtPosition, localRotation, vesselTag, checkPosition, asteroidResourcesMultiplier, distanceFromSurfacePercMin, distanceFromSurfacePercMax, spawnRuleOrbit, celestialBodyDeathDistanceMultiplier, artificialBodyDistanceCheck);
 		}
-		return await Ship.CreateNewShip(sceneID, registration, GUID, nearArtificialBodyGUIDs, celestialBodyGUIDs, positionOffset, velocityAtPosition, localRotation, vesselTag, checkPosition, distanceFromSurfacePercMin, distanceFromSurfacePercMax, spawnRuleOrbit, celestialBodyDeathDistanceMultiplier, artificialBodyDistanceCheck);
+		return await Ship.CreateNewShip(sceneID, registration, nearArtificialBodyGUIDs, celestialBodyGUIDs, positionOffset, velocityAtPosition, localRotation, vesselTag, checkPosition, distanceFromSurfacePercMin, distanceFromSurfacePercMax, spawnRuleOrbit, celestialBodyDeathDistanceMultiplier, artificialBodyDistanceCheck);
 	}
 
 	public double GetDistanceFromPlayer(Player pl)

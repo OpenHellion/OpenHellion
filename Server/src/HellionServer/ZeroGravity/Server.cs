@@ -594,6 +594,10 @@ public sealed class Server
 			Debug.LogError("Tried to add null vessel to vessels and objects list.");
 			return;
 		}
+		if (_vessels.TryGetValue(vessel.Guid, out SpaceObjectVessel registeredVessel) && !ReferenceEquals(registeredVessel, vessel))
+		{
+			throw new InvalidOperationException($"Vessel '{vessel.VesselRegistration}' cannot be added with GUID {vessel.Guid}, it already belongs to vessel '{registeredVessel.VesselRegistration}'.");
+		}
 
 		_vessels[vessel.Guid] = vessel;
 		_artificialBodies[vessel.Guid] = vessel;
@@ -1518,12 +1522,12 @@ public sealed class Server
 							}
 							if (GameScenes.Ranges.IsAsteroid(v6))
 							{
-								Asteroid asteroid = Asteroid.CreateNewAsteroid(v6, "", -1L, [parent is SpaceObjectVessel vessel ? vessel.MainVessel.Guid : parent.Guid], null, offset * 10.0, null, null, tag, checkPosition: false);
+								Asteroid asteroid = Asteroid.CreateNewAsteroid(v6, "", [parent is SpaceObjectVessel vessel ? vessel.MainVessel.Guid : parent.Guid], null, offset * 10.0, null, null, tag, checkPosition: false);
 								asteroid.AngularVelocity = new Vector3D(MathHelper.RandomNextDouble(), MathHelper.RandomNextDouble(), MathHelper.RandomNextDouble()).Normalized * 6.0;
 							}
 							else
 							{
-								Ship ship2 = await Ship.CreateNewShip(v6, "", -1L, new List<long> { parent is SpaceObjectVessel vessel ? vessel.MainVessel.Guid : parent.Guid }, null, offset, null, null, tag, checkPosition: false);
+								Ship ship2 = await Ship.CreateNewShip(v6, "", new List<long> { parent is SpaceObjectVessel vessel ? vessel.MainVessel.Guid : parent.Guid }, null, offset, null, null, tag, checkPosition: false);
 								ship2.AngularVelocity = new Vector3D(MathHelper.RandomNextDouble(), MathHelper.RandomNextDouble(), MathHelper.RandomNextDouble()).Normalized * 1.0;
 							}
 							return Ok("spawn: spawned " + v6 + ".");
@@ -1557,7 +1561,7 @@ public sealed class Server
 				double velocity = 50.0;
 				double radius2 = 10.0;
 				Vector3D offset3 = parent is not SpaceObjectVessel vessel ? player.LocalRotation * Vector3D.Forward * distance : vessel.Rotation * player.LocalRotation * Vector3D.Forward * distance;
-				Ship ship3 = await Ship.CreateNewShip(GameScenes.SceneId.AltCorp_CorridorModule, "", -1L, [parent.Guid], null, offset3, null, null, checkPosition: false);
+				Ship ship3 = await Ship.CreateNewShip(GameScenes.SceneId.AltCorp_CorridorModule, "", [parent.Guid], null, offset3, null, null, checkPosition: false);
 				Vector3D thrust2 = -offset3.Normalized * velocity;
 				Vector3D offset4 = new Vector3D(MathHelper.RandomNextDouble() - 0.5, MathHelper.RandomNextDouble() - 0.5, MathHelper.RandomNextDouble() - 0.5) * radius2 * 2.0;
 				ship3.AngularVelocity = new Vector3D(MathHelper.RandomNextDouble(), MathHelper.RandomNextDouble(), MathHelper.RandomNextDouble()) * 50.0;
@@ -1631,7 +1635,7 @@ public sealed class Server
 				Vector3D direction = (player.Rotation * QuaternionD.Euler(0f - player.MouseLook, 0.0, 0.0) * Vector3D.Forward).Normalized;
 				SpaceObject launcher = parent is SpaceObjectVessel vessel7 ? vessel7.MainVessel : player.Parent;
 				Vector3D offset2 = player.Position - launcher.Position + direction * 25.0;
-				Ship ship = await Ship.CreateNewShip(GameScenes.SceneId.AltCorp_DockableContainer, "PHTORP MK4", -1L, new List<long> { launcher.Guid }, null, offset2, null, null, checkPosition: false);
+				Ship ship = await Ship.CreateNewShip(GameScenes.SceneId.AltCorp_DockableContainer, "PHTORP MK4", new List<long> { launcher.Guid }, null, offset2, null, null, checkPosition: false);
 				ship.Rotation = QuaternionD.LookRotation(direction);
 				Vector3D thrust = direction * 80.0;
 				ship.Orbit.InitFromStateVectors(ship.Orbit.Parent, ship.Orbit.Position, ship.Orbit.Velocity + thrust, Instance.SolarSystem.CurrentTime, areValuesRelative: false);
@@ -1724,7 +1728,7 @@ public sealed class Server
 					return Error("station: expected <name of a json in Data/Stations>.");
 				}
 
-				var vessels = await StationBlueprint.AssembleStation(parts[1], "JsonStation", "JsonStation", null, parent.Guid, mainVesselGuidsToReuseByStationName: null);
+				var vessels = await StationBlueprint.AssembleStation(parts[1], "JsonStation", "JsonStation", null, parent.Guid);
 				vessels[0].MainVessel.AddPlayerToCrew(player);
 				return Ok("station: assembled '" + parts[1] + "'.");
 			}
