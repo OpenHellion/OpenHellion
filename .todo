@@ -98,6 +98,7 @@ Graphics:
 [ ] Fix very slow compile times on many shaders
 [ ] Fix blocky pressure particles
 [x] Fix quest indicators not showing on map
+[ ] Fix fire extinguisher not having icon or picked up model
 
 Short-term:
 [x] Update to Unity 6.3

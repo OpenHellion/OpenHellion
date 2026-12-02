@@ -1162,12 +1162,12 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		}
 	}
 
-	public static async Task<Ship> CreateNewShip(GameScenes.SceneId sceneID, string registration = "", long shipID = -1L, List<long> nearArtificialBodyGUIDs = null, List<long> celestialBodyGUIDs = null, Vector3D? positionOffset = null, Vector3D? velocityAtPosition = null, QuaternionD? localRotation = null, string vesselTag = "", bool checkPosition = true, double distanceFromSurfacePercMin = 0.03, double distanceFromSurfacePercMax = 0.3, SpawnRuleOrbit spawnRuleOrbit = null, double celestialBodyDeathDistanceMultiplier = 1.5, double artificialBodyDistanceCheck = 100.0, float? health = null, bool isDebrisFragment = false)
+	public static async Task<Ship> CreateNewShip(GameScenes.SceneId sceneID, string registration = "", List<long> nearArtificialBodyGUIDs = null, List<long> celestialBodyGUIDs = null, Vector3D? positionOffset = null, Vector3D? velocityAtPosition = null, QuaternionD? localRotation = null, string vesselTag = "", bool checkPosition = true, double distanceFromSurfacePercMin = 0.03, double distanceFromSurfacePercMax = 0.3, SpawnRuleOrbit spawnRuleOrbit = null, double celestialBodyDeathDistanceMultiplier = 1.5, double artificialBodyDistanceCheck = 100.0, float? health = null, bool isDebrisFragment = false)
 	{
 		Vector3D shipPos = Vector3D.Zero;
 		Vector3D shipVel = Vector3D.Zero;
 		QuaternionD shipRotation = QuaternionD.Identity;
-		Ship newShip = new Ship(shipID < 0 ? GUIDFactory.NextVesselGUID() : shipID, initializeOrbit: false, shipPos, shipVel, shipRotation)
+		Ship newShip = new Ship(GUIDFactory.NextVesselGUID(), initializeOrbit: false, shipPos, shipVel, shipRotation)
 		{
 			IsDebrisFragment = isDebrisFragment
 		};
@@ -1704,7 +1704,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 
 			Vector3D newPos = r * new Vector3D(System.Math.Cos(a) * System.Math.Sin(b), System.Math.Sin(a) * System.Math.Sin(b), System.Math.Cos(b));
 
-			Ship rescueShip = await CreateNewShip(_rescueShipSceneID, "", -1L, [Guid], null, newPos, null, MathHelper.RandomRotation(), RescueShipTag + (RescueShipTag == "" || RescueShipTag.EndsWith(";") ? "" : ";") + "_RescueVessel");
+			Ship rescueShip = await CreateNewShip(_rescueShipSceneID, "", [Guid], null, newPos, null, MathHelper.RandomRotation(), RescueShipTag + (RescueShipTag == "" || RescueShipTag.EndsWith(";") ? "" : ";") + "_RescueVessel");
 			rescueShip.StabilizeToTarget(this, forceStabilize: true);
 
 			Server.Instance.UnsubscribeFromTimer(UpdateTimer.TimerStep.Step_1_0_sec, SpawnShipCallback);

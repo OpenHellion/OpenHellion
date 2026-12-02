@@ -4,6 +4,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using OpenHellion.Data;
 using OpenHellion.Math;
+using OpenHellion.Net;
+using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
 
@@ -243,7 +245,7 @@ public class SpawnRule
 					createdNewCluster = true;
 					if (firstVessel == null)
 					{
-						firstVessel = await SpaceObjectVessel.CreateNew(sc.SceneID, "", -1L, null, null, null, null, MathHelper.RandomRotation(), LocationTag, checkPosition: true, spawnRuleOrbit: Orbit, artificialBodyDistanceCheck: SpawnManager.Settings.RandomLocationCheckDistance, AsteroidResourcesMultiplier: AsteroidResourcesMultiplier.HasValue ? AsteroidResourcesMultiplier.Value : 1f);
+						firstVessel = await SpaceObjectVessel.CreateNew(sc.SceneID, "", null, null, null, null, MathHelper.RandomRotation(), LocationTag, checkPosition: true, spawnRuleOrbit: Orbit, artificialBodyDistanceCheck: SpawnManager.Settings.RandomLocationCheckDistance, AsteroidResourcesMultiplier: AsteroidResourcesMultiplier.HasValue ? AsteroidResourcesMultiplier.Value : 1f);
 						if (firstVessel is Ship ship && IsVisibleOnRadar)
 						{
 							ship.IsAlwaysVisible = true;
@@ -264,7 +266,7 @@ public class SpawnRule
 					}
 					for (int k = startIndex; k < scenesToSpawn; k++)
 					{
-						SpaceObjectVessel currVessel = await SpaceObjectVessel.CreateNew(sc.SceneID, "", -1L, localRotation: MathHelper.RandomRotation(), vesselTag: LocationTag, nearArtificialBodyGUIDs: new List<long> { firstVessel.Guid }, celestialBodyGUIDs: null, positionOffset: null, velocityAtPosition: null, checkPosition: false, AsteroidResourcesMultiplier: AsteroidResourcesMultiplier.HasValue ? AsteroidResourcesMultiplier.Value : 1f);
+						SpaceObjectVessel currVessel = await SpaceObjectVessel.CreateNew(sc.SceneID, "", localRotation: MathHelper.RandomRotation(), vesselTag: LocationTag, nearArtificialBodyGUIDs: new List<long> { firstVessel.Guid }, celestialBodyGUIDs: null, positionOffset: null, velocityAtPosition: null, checkPosition: false, AsteroidResourcesMultiplier: AsteroidResourcesMultiplier.HasValue ? AsteroidResourcesMultiplier.Value : 1f);
 						Vector3D relativePos = FindEmptyRelativePosition(currVessel, ref clusterVessels);
 						if (relativePos.IsEpsilonZero())
 						{
@@ -317,7 +319,7 @@ public class SpawnRule
 	{
 		try
 		{
-			List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, mainVesselGuidsToReuseByStationName: null, AsteroidResourcesMultiplier);
+			List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, AsteroidResourcesMultiplier);
 			if (mainVessels != null)
 			{
 				Debug.State($"player {questTrigger.Quest.Player.Guid} quest {questTrigger.Quest.ID} trigger {questTrigger.ID} spawned '{StationName}' main vessels [{string.Join(", ", mainVessels.Select(m => $"{m.Guid} '{m.VesselName}'"))}]");
@@ -373,15 +375,10 @@ public class SpawnRule
 				}
 			}
 		}
-		Dictionary<string, long> destroyedMainVesselGuidsByStationName = [];
 		if (vesselsRemoved || ForceRespawn || force)
 		{
 			foreach (SpaceObjectVessel ves2 in new List<SpaceObjectVessel>(SpawnedVessels.Where((SpaceObjectVessel m) => m is Asteroid || (m.Health > 0f && m.IsMainVessel))))
 			{
-				if (ves2.IsMainVessel)
-				{
-					destroyedMainVesselGuidsByStationName[ves2.VesselRegistration] = ves2.Guid;
-				}
 				await Server.Instance.DestroyArtificialBody(ves2);
 			}
 			SpawnedVessels.Clear();
@@ -393,8 +390,7 @@ public class SpawnRule
 		}
 		try
 		{
-			List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, destroyedMainVesselGuidsByStationName, AsteroidResourcesMultiplier);
-			Debug.State($"spawn rule '{Name}' assembled main vessels [{string.Join(", ", mainVessels.Select(m => $"{m.Guid} '{m.VesselRegistration}'"))}] in place of destroyed [{string.Join(", ", destroyedMainVesselGuidsByStationName.Select(pair => $"{pair.Value} '{pair.Key}'"))}]");
+			List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, AsteroidResourcesMultiplier);
 			int count = 0;
 			foreach (SpaceObjectVessel mainVessel in mainVessels)
 			{
@@ -415,6 +411,16 @@ public class SpawnRule
 			}
 			await DistributeLoot(SpawnedVessels);
 			vesselsRemoved = false;
+			foreach (Player player in Server.Instance.AllPlayers.Where((Player player) => player.EnvironmentReady && player.IsAlive))
+			{
+				foreach (Quest questTargetingAssembledStation in player.Quests.Where((Quest quest) => quest.Status == QuestStatus.Active && quest.QuestTriggers?.Any((QuestTrigger trigger) => !trigger.Station.IsNullOrEmpty() && mainVessels.Contains(SpawnManager.GetQuestStationMainVessel(trigger.Station))) == true))
+				{
+					await NetworkController.SendAsync(player.Guid, new QuestStatsMessage
+					{
+						QuestDetails = questTargetingAssembledStation.GetDetails()
+					});
+				}
+			}
 			return mainVessels[0];
 		}
 		catch (Exception ex)
@@ -432,7 +438,7 @@ public class SpawnRule
 			return null;
 		}
 		long startingSetId = GUIDFactory.NextLongRandom(1L, long.MaxValue);
-		List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, mainVesselGuidsToReuseByStationName: null, 1f);
+		List<SpaceObjectVessel> mainVessels = await ZeroGravity.Spawn.StationBlueprint.AssembleStation(StationBlueprint, StationName, LocationTag, Orbit, null, 1f);
 		List<SpaceObjectVessel> vessels = mainVessels.SelectMany((SpaceObjectVessel m) => m.AllVessels).ToList();
 		foreach (SpaceObjectVessel mainVessel in vessels)
 		{

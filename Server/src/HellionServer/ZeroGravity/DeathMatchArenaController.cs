@@ -41,7 +41,7 @@ public class DeathMatchArenaController : IPersistantObject
 
 	public static async Task<Ship> SpawnSara(SpaceObjectVessel mainShip, Vector3D pos, long arenaAsteroidID)
 	{
-		Ship sara = await Ship.CreateNewShip(GameScenes.SceneId.AltCorp_Shuttle_SARA, "", -1L, new List<long> { mainShip.Guid }, null, pos, null, MathHelper.RandomRotation());
+		Ship sara = await Ship.CreateNewShip(GameScenes.SceneId.AltCorp_Shuttle_SARA, "", new List<long> { mainShip.Guid }, null, pos, null, MathHelper.RandomRotation());
 		sara.StabilizeToTarget(Server.Instance.GetVessel(arenaAsteroidID), forceStabilize: true);
 		return sara;
 	}

@@ -58,6 +58,11 @@ public class SolarSystem
 
 	public void AddArtificialBody(ArtificialBody body)
 	{
+		bool pivotTakesOverItsChildsGuid = body is Pivot;
+		if (!pivotTakesOverItsChildsGuid && Server.Instance.SpaceObjects.TryGet(body.Guid, out SpaceObject registered) && !ReferenceEquals(registered, body))
+		{
+			throw new System.InvalidOperationException($"{body.GetType().Name} cannot be added with GUID {body.Guid}, it already belongs to a {registered.GetType().Name}.");
+		}
 		Server.Instance.SpaceObjects.TryRemove(body.Guid, out _);
 		Server.Instance.SpaceObjects.TryAdd(body.Guid, body, body.Position);
 		Server.Instance.TrackArtificialBody(body);

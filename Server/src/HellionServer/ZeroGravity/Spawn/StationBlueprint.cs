@@ -105,7 +105,7 @@ public class StationBlueprint
 		}
 	}
 
-	public async Task<SpaceObjectVessel> AssembleStation(string name, string tag, SpawnRuleOrbit spawnRuleOrbit, long? nearArtificialBodyGUID, float? AsteroidResourcesMultiplier, long mainVesselGuidOrNewGuid)
+	public async Task<SpaceObjectVessel> AssembleStation(string name, string tag, SpawnRuleOrbit spawnRuleOrbit, long? nearArtificialBodyGUID, float? AsteroidResourcesMultiplier, List<SpaceObjectVessel> createdVessels)
 	{
 		Dictionary<Structure, GameScenes.SceneId> structures = new Dictionary<Structure, GameScenes.SceneId>();
 		foreach (Structure str2 in Structures)
@@ -124,7 +124,8 @@ public class StationBlueprint
 			if (!spawnedVessels.TryGetValue(str.Key, out var vessel))
 			{
 				string vesselTag2 = tag != "" && str.Key.Tag != "" ? tag + ";" + str.Key.Tag : tag + str.Key.Tag;
-				vessel = mainVessel != null ? await SpaceObjectVessel.CreateNew(str.Value, "", -1L, localRotation: MathHelper.RandomRotation(), vesselTag: vesselTag2, nearArtificialBodyGUIDs: new List<long> { mainVessel.Guid }, celestialBodyGUIDs: null, positionOffset: null, velocityAtPosition: null, checkPosition: false, AsteroidResourcesMultiplier: AsteroidResourcesMultiplier) : await SpaceObjectVessel.CreateNew(str.Value, "", mainVesselGuidOrNewGuid, localRotation: MathHelper.RandomRotation(), vesselTag: vesselTag2, spawnRuleOrbit: spawnRuleOrbit, nearArtificialBodyGUIDs: spawnRuleOrbit == null ? new List<long> { nearArtificialBodyGUID.Value } : null, celestialBodyGUIDs: null, positionOffset: null, velocityAtPosition: null, checkPosition: spawnRuleOrbit == null, AsteroidResourcesMultiplier: AsteroidResourcesMultiplier);
+				vessel = mainVessel != null ? await SpaceObjectVessel.CreateNew(str.Value, "", localRotation: MathHelper.RandomRotation(), vesselTag: vesselTag2, nearArtificialBodyGUIDs: new List<long> { mainVessel.Guid }, celestialBodyGUIDs: null, positionOffset: null, velocityAtPosition: null, checkPosition: false, AsteroidResourcesMultiplier: AsteroidResourcesMultiplier) : await SpaceObjectVessel.CreateNew(str.Value, "", localRotation: MathHelper.RandomRotation(), vesselTag: vesselTag2, spawnRuleOrbit: spawnRuleOrbit, nearArtificialBodyGUIDs: spawnRuleOrbit == null ? new List<long> { nearArtificialBodyGUID.Value } : null, celestialBodyGUIDs: null, positionOffset: null, velocityAtPosition: null, checkPosition: spawnRuleOrbit == null, AsteroidResourcesMultiplier: AsteroidResourcesMultiplier);
+				createdVessels.Add(vessel);
 				vessel.VesselRegistration = !name.IsNullOrEmpty() ? name : Server.NameGenerator.GenerateStationRegistration();
 				spawnedVessels[str.Key] = vessel;
 			}
@@ -148,7 +149,8 @@ public class StationBlueprint
 					string vesselTag = tag != "" && otherStr.Key.Tag != "" ? tag + ";" + otherStr.Key.Tag : tag + otherStr.Key.Tag;
 					if (!spawnedVessels.TryGetValue(otherStr.Key, out var otherVessel))
 					{
-						otherVessel = await SpaceObjectVessel.CreateNew(otherStr.Value, "", -1L, localRotation: MathHelper.RandomRotation(), vesselTag: vesselTag, nearArtificialBodyGUIDs: new List<long> { mainVessel.Guid }, celestialBodyGUIDs: null, positionOffset: null, velocityAtPosition: null, checkPosition: false, AsteroidResourcesMultiplier: AsteroidResourcesMultiplier);
+						otherVessel = await SpaceObjectVessel.CreateNew(otherStr.Value, "", localRotation: MathHelper.RandomRotation(), vesselTag: vesselTag, nearArtificialBodyGUIDs: new List<long> { mainVessel.Guid }, celestialBodyGUIDs: null, positionOffset: null, velocityAtPosition: null, checkPosition: false, AsteroidResourcesMultiplier: AsteroidResourcesMultiplier);
+						createdVessels.Add(otherVessel);
 						spawnedVessels[otherStr.Key] = otherVessel;
 					}
 					else
@@ -295,9 +297,10 @@ public class StationBlueprint
 			.ToArray();
 	}
 
-	public static async Task<List<SpaceObjectVessel>> AssembleStation(string blueprintName, string name, string tag, SpawnRuleOrbit spawnRuleOrbit, long? nearArtificialBodyGUID, IReadOnlyDictionary<string, long> mainVesselGuidsToReuseByStationName, float? AsteroidResourcesMultiplier = 1f)
+	public static async Task<List<SpaceObjectVessel>> AssembleStation(string blueprintName, string name, string tag, SpawnRuleOrbit spawnRuleOrbit, long? nearArtificialBodyGUID, float? AsteroidResourcesMultiplier = 1f)
 	{
 		List<SpaceObjectVessel> list = [];
+		List<SpaceObjectVessel> createdVessels = [];
 		string fileName = configDir + "Data/Stations/" + blueprintName + ".json";
 		try
 		{
@@ -305,7 +308,7 @@ public class StationBlueprint
 
 			var mainVesselBlueprint = stationBlueprints.Dequeue();
 			string mainStationName = name.IsNullOrEmpty() ? mainVesselBlueprint.Name : name;
-			SpaceObjectVessel mainVessel = await mainVesselBlueprint.AssembleStation(mainStationName, tag, spawnRuleOrbit, nearArtificialBodyGUID, AsteroidResourcesMultiplier, mainVesselGuidsToReuseByStationName?.GetValueOrDefault(mainStationName, -1L) ?? -1L);
+			SpaceObjectVessel mainVessel = await mainVesselBlueprint.AssembleStation(mainStationName, tag, spawnRuleOrbit, nearArtificialBodyGUID, AsteroidResourcesMultiplier, createdVessels);
 			mainVessel.UpdateVesselData();
 			list.Add(mainVessel);
 
@@ -313,7 +316,7 @@ public class StationBlueprint
 			{
 				foreach (StationBlueprint blueprint in stationBlueprints)
 				{
-					SpaceObjectVessel vessel = await blueprint.AssembleStation(blueprint.Name, tag, null, mainVessel.Guid, AsteroidResourcesMultiplier, mainVesselGuidsToReuseByStationName?.GetValueOrDefault(blueprint.Name ?? "", -1L) ?? -1L);
+					SpaceObjectVessel vessel = await blueprint.AssembleStation(blueprint.Name, tag, null, mainVessel.Guid, AsteroidResourcesMultiplier, createdVessels);
 					if (blueprint.MatchVelocity.HasValue && blueprint.MatchVelocity.Value)
 					{
 						vessel.StabilizeToTarget(mainVessel, forceStabilize: true);
@@ -328,6 +331,14 @@ public class StationBlueprint
 		catch (JsonSerializationException)
 		{
 			Debug.LogWarningFormat("Invalid JSON in bluprint {0}", fileName);
+		}
+		catch (Exception)
+		{
+			foreach (SpaceObjectVessel createdMainVessel in createdVessels.Where((SpaceObjectVessel vessel) => vessel.IsMainVessel).ToList())
+			{
+				await Server.Instance.DestroyArtificialBody(createdMainVessel);
+			}
+			throw;
 		}
 		return null;
 	}
