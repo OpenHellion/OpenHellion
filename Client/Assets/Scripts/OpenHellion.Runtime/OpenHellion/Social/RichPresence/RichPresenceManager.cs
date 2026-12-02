@@ -103,7 +103,7 @@ namespace OpenHellion.Social.RichPresence
 
 			if (HasDiscord)
 			{
-				_discord.Update();
+				HasDiscord = _discord.TryRunCallbacks();
 			}
 		}
 
