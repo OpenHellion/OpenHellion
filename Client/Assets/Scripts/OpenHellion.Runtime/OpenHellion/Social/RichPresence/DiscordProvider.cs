@@ -66,14 +66,22 @@ namespace OpenHellion.Social.RichPresence
 			_userManager = _discord.GetUserManager();
 			_overlayManager = _discord.GetOverlayManager();
 
-			_discord.RunCallbacks();
-
-			return true;
+			return TryRunCallbacks();
 		}
 
-		internal void Update()
+		internal bool TryRunCallbacks()
 		{
-			_discord.RunCallbacks();
+			try
+			{
+				_discord.RunCallbacks();
+				return true;
+			}
+			catch (ResultException exception)
+			{
+				Debug.LogWarning($"Discord rich presence stopped because Discord returned {exception.Message}.");
+				_discord.Dispose();
+				return false;
+			}
 		}
 
 		// When we are joining a game.
