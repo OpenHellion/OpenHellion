@@ -12,7 +12,6 @@ using OpenHellion;
 using OpenHellion.IO;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
-using OpenHellion.Social;
 using OpenHellion.Social.Message;
 using OpenHellion.State;
 using ZeroGravity.BulletPhysics;
@@ -317,7 +316,6 @@ public sealed class Server
 
 	public static int GamePort = 6004;
 
-	public static bool OfflineMode;
 
 	public static string ServerName = "Hellion Server";
 
@@ -679,7 +677,6 @@ public sealed class Server
 		PhysicsController = new BulletPhysicsController();
 		SolarSystem = new SolarSystem();
 		LoadServerSettings();
-		Console.Title = "(id: " + (NetworkController.ServerId == null ? "Not yet assigned" : string.Concat(NetworkController.ServerId)) + ")";
 		Stopwatch stopWatch = new Stopwatch();
 		stopWatch.Start();
 		Thread.Sleep(1);
@@ -791,13 +788,9 @@ public sealed class Server
 		Properties.TryGetPropertySafe("server_tick_count", ref _numberOfTicks);
 		Properties.TryGetPropertySafe("game_port", ref GamePort);
 		Properties.TryGetPropertySafe("status_port", ref StatusPort);
-		Properties.TryGetPropertySafe("offline_mode", ref OfflineMode);
 		Properties.TryGetPropertySafe("server_name", ref ServerName);
 		Properties.TryGetPropertySafe("server_description", ref ServerDescription);
 		Properties.TryGetPropertySafe("server_password", ref ServerPassword);
-		Properties.TryGetPropertySafe("http_key", ref SocialServerConnection.HttpKey);
-		Properties.TryGetPropertySafe("main_server_ip", ref SocialServerConnection.IpAddress);
-		Properties.TryGetPropertySafe("main_server_port", ref SocialServerConnection.Port);
 		if (Properties.TryGetProperty("server_admins", out string admins))
 		{
 			string[] adminsArray = admins.Split(',');
@@ -995,7 +988,7 @@ public sealed class Server
 		await NetworkController.SendAsync(data.Sender, data);
 	}
 
-	private async Task Start()
+	private void RegisterListeners()
 	{
 		EventSystem.AddSyncRequestListener<PlayerSpawnRequest>(PlayerSpawnRequestListener);
 		EventSystem.AddSyncRequestListener<AvailableSpawnPointsRequest>(AvailableSpawnPointsRequestListener);
@@ -1014,30 +1007,6 @@ public sealed class Server
 		EventSystem.AddListener<LatencyTestMessage>(LatencyTestListener);
 		EventSystem.AddListener<ServerShutDownMessage>(ServerShutDownMessageListener);
 		EventSystem.AddListener<NameTagMessage>(NameTagMessageListener);
-
-		if (!OfflineMode)
-		{
-			try
-			{
-				RegisterServerResponse response = await SocialServerConnection.Send<RegisterServerResponse>(new RegisterServerRequest
-				{
-					GamePort = GamePort,
-					StatusPort = StatusPort
-				});
-
-				NetworkController.ServerId = response.ServerId;
-				_adminIpAddressRanges = response.AdminIpAddressRanges;
-			}
-			catch
-			{
-				Debug.LogError("Could not connect to main server. Check if ip, port and auth key is correct.");
-				IsRunning = false;
-				return;
-			}
-		}
-
-		Console.Title = " (id: " + (NetworkController.ServerId == null ? "Not yet assigned" : string.Concat(NetworkController.ServerId)) + ")";
-		Debug.UnformattedMessage("r\n\tServer ID: " + NetworkController.ServerId + "\r\n");
 	}
 
 	public Task TransferResourcesMessageListener(NetworkData data)
@@ -2534,7 +2503,7 @@ public sealed class Server
 		{
 			WorldInitialized = true;
 		}
-		await Start();
+		RegisterListeners();
 		NetworkController.Start();
 		long tickPeriod = Stopwatch.Frequency / System.Math.Max(_numberOfTicks, 1L);
 		Volatile.Write(ref _lastTickTimestamp, Stopwatch.GetTimestamp());
@@ -2654,22 +2623,6 @@ public sealed class Server
 		if (Restart)
 		{
 			RestartServer(CleanRestart);
-		}
-		else if (!OfflineMode)
-		{
-			try
-			{
-				await SocialServerConnection.Send(new UnregisterServer()
-				{
-					GamePort = GamePort,
-					StatusPort = StatusPort,
-					ServerId = NetworkController.ServerId
-				});
-			}
-			catch
-			{
-				// Ignored
-			}
 		}
 	}
 

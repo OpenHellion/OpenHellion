@@ -132,10 +132,9 @@ namespace OpenHellion
 				LogInRequest logInRequest = new LogInRequest
 				{
 					ClientHash = Globals.CombinedHash,
-					IsOffline = Profile.OfflineMode,
 					PlayerId = Profile.PlayerId,
 					Password = _password,
-					CharacterData = _character ?? (Profile.OfflineMode ? null : await NakamaClient.GetCharacterData())
+					CharacterData = _character
 				};
 
 				var response = await NetworkController.SendReceiveAsync(logInRequest, 10000) as LogInResponse;

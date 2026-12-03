@@ -20,8 +20,6 @@ public static class NetworkController
 
 	private static StatusConnectionListener _statusPortConnectionListener;
 
-	public static string ServerId { get; set; }
-
 	public static int MaxPlayers = 100;
 
 	public static int ReceivedCount => _transport.ReceivedCount;
@@ -67,15 +65,6 @@ public static class NetworkController
 			if (loginData.ClientHash != Server.CombinedHash)
 			{
 				return await Reject($"client hash {loginData.ClientHash} does not match server hash {Server.CombinedHash}");
-			}
-
-			// Offline clients pick their own player id, so they must never reach a server that trusts main
-			// server identities, and vice versa.
-			if (loginData.IsOffline != Server.OfflineMode)
-			{
-				return await Reject(loginData.IsOffline
-					? "client is in offline mode but this server uses the main server"
-					: "client expects a main server but this server runs in offline mode");
 			}
 
 			if (!Server.ServerPassword.IsNullOrEmpty() && loginData.Password != Server.ServerPassword)

@@ -1,6 +1,8 @@
-// RegisterServerResponse.cs
+// ServerConnectionInfo.cs
 //
-// Copyright (C) 2025, OpenHellion contributors
+// Copyright (C) 2026, OpenHellion contributors
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -15,16 +17,14 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-using System;
-using Newtonsoft.Json;
-
-namespace OpenHellion.Social.Message;
-
-[Serializable]
-[JsonObject(ItemNullValueHandling = NullValueHandling.Ignore)]
-public class RegisterServerResponse : NakamaResponse
+namespace OpenHellion.Social
 {
-	public string ServerId;
+	public struct ServerConnectionInfo
+	{
+		public string IpAddress;
 
-	public IpAddressRange[] AdminIpAddressRanges;
+		public int GamePort;
+
+		public int StatusPort;
+	}
 }

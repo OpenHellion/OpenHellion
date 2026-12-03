@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
-using Nakama;
 using OpenHellion;
 using OpenHellion.Net;
 using OpenHellion.Social;
@@ -279,7 +278,7 @@ namespace ZeroGravity.LevelDesign
 			}
 		}
 
-		public async UniTaskVoid GetPlayersForInvite(bool getNakamaFriends, bool getPlayerFromServer,
+		public void GetPlayersForInvite(bool getFriends, bool getPlayerFromServer,
 			GetInvitedPlayersDelegate onPlayersLoaded)
 		{
 			if (SpawnType == SpawnPointType.SimpleSpawn || State == SpawnPointState.Authorized ||
@@ -288,25 +287,22 @@ namespace ZeroGravity.LevelDesign
 				return;
 			}
 
-			if (getNakamaFriends)
+			if (getFriends)
 			{
 				List<PlayerInviteData> list = new List<PlayerInviteData>();
 
-				// Loop through each friend and add them to the list.
-				IApiFriend[] nakamaFriends = Profile.OfflineMode ? null : await NakamaClient.GetFriends();
-				foreach (IApiFriend friend in nakamaFriends ?? Array.Empty<IApiFriend>())
+				// Pseudocode for when a social client exists:
+				// ISocialClient.Friend[] onlineFriends = await socialClient.GetOnlineFriends();
+				ISocialClient.Friend[] onlineFriends = Array.Empty<ISocialClient.Friend>();
+				foreach (ISocialClient.Friend friend in onlineFriends)
 				{
-					// If friend is online.
-					if (friend.User.Online)
+					list.Add(new PlayerInviteData
 					{
-						list.Add(new PlayerInviteData
-						{
-							PlayerId = friend.User.Id,
-							IsFriend = true,
-							Name = friend.User.DisplayName,
-							AlreadyHasInvite = false
-						});
-					}
+						PlayerId = friend.PlayerId,
+						IsFriend = true,
+						Name = friend.DisplayName,
+						AlreadyHasInvite = false
+					});
 				}
 
 				onPlayersLoaded(list);

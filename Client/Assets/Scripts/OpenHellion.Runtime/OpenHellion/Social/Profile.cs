@@ -24,17 +24,18 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using OpenHellion.IO;
+using OpenHellion.Social;
 using UnityEngine;
 using ZeroGravity;
 
 namespace OpenHellion
 {
 	/// <summary>
-	///		The player's local identity and their saved servers.
+	///		Lets players choose usernames and hash that username to create an id.
+	/// 	Also store saved servers.
 	/// </summary>
 	/// <remarks>
-	/// 	Essensially a abstraction for main server and offline mode to work together.
-	/// 	TODO: Maybe this can be made an interface in front of the main server/rich-presence?
+	///		Temporary for as long as we don't have a social server.
 	/// </remarks>
 	public static class Profile
 	{
@@ -64,27 +65,22 @@ namespace OpenHellion
 
 		public static readonly List<ServerConnectionInfo> Favourites = new();
 
-		/// <summary>
-		///		Raised during boot when offline mode needs the player to pick a username.
-		/// </summary>
 		public static Action OnRequireUsername;
 
-		public static readonly bool OfflineMode = Properties.GetProperty("offline_mode", false);
+		public static Action<Action> OnRequireSignIn;
 
 		public static bool HasUsername => !Username.IsNullOrEmpty();
 
 		public static bool HasIdentity => !PlayerId.IsNullOrEmpty();
 
 		/// <summary>
-		///		The id game servers know this player by. Resolved once during boot, from the username when
-		///		offline and from the main server account when online, so every caller can read it
-		///		synchronously.
+		///		The id game servers know us by.
 		/// </summary>
 		public static string PlayerId;
 
 		/// <summary>
 		///		Turn a username into a stable id, so that the same name always resolves to the same player
-		///		on every server. Game servers only require the id to parse as a guid.
+		///		on every server.
 		/// </summary>
 		public static string DeriveId(string username)
 		{
