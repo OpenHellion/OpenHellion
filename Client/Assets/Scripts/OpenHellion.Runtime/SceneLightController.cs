@@ -129,39 +129,60 @@ public class SceneLightController : MonoBehaviour
 		SwitchStateTo(State);
 	}
 
-	private IEnumerator OnOffLerp()
+	public void SwitchStateTo(LightState state)
 	{
-		float startIntensity = light.intensity;
+		State = state;
+
 		float endIntensity;
-		Color startColor = light.color;
-		Color endColor2;
+		Color endColor;
 		float emissionState = 0f;
 		if (OnOff)
 		{
 			if (State == LightState.Normal)
 			{
 				endIntensity = OnIntensity;
-				endColor2 = OnColor;
+				endColor = OnColor;
 				emissionState = 0f;
 			}
 			else if (State == LightState.ToxicAtmosphere)
 			{
 				endIntensity = ToxicIntensity;
-				endColor2 = ToxicColor;
+				endColor = ToxicColor;
 				emissionState = 1f;
 			}
 			else
 			{
 				endIntensity = PressureIntensity;
-				endColor2 = PressureColor;
+				endColor = PressureColor;
 				emissionState = 2f;
 			}
 		}
 		else
 		{
 			endIntensity = OffIntensity;
-			endColor2 = OffColor;
+			endColor = OffColor;
 		}
+
+		if (gameObject.activeInHierarchy)
+		{
+			StartCoroutine(LerpLightTo(endIntensity, endColor, emissionState));
+			return;
+		}
+
+		if (light == null)
+		{
+			light = GetComponent<Light>();
+		}
+
+		light.intensity = endIntensity;
+		light.color = endColor;
+		SetEmission(emissionState);
+	}
+
+	private IEnumerator LerpLightTo(float endIntensity, Color endColor, float emissionState)
+	{
+		float startIntensity = light.intensity;
+		Color startColor = light.color;
 
 		int curveIndex = 0;
 		if (CurveHelper != null)
@@ -176,14 +197,14 @@ public class SceneLightController : MonoBehaviour
 			{
 				light.intensity = Mathf.Lerp(startIntensity, endIntensity,
 					CurveHelper.Curves[curveIndex].Evaluate(1f - time / LightChangeDuration));
-				light.color = Color.Lerp(startColor, endColor2,
+				light.color = Color.Lerp(startColor, endColor,
 					CurveHelper.Curves[curveIndex].Evaluate(1f - time / LightChangeDuration));
 				previousOnOff = OnOff;
 			}
 			else
 			{
 				light.intensity = Mathf.Lerp(startIntensity, endIntensity, 1f - time / LightChangeDuration);
-				light.color = Color.Lerp(startColor, endColor2, 1f - time / LightChangeDuration);
+				light.color = Color.Lerp(startColor, endColor, 1f - time / LightChangeDuration);
 			}
 
 			time -= Time.deltaTime;
@@ -191,20 +212,18 @@ public class SceneLightController : MonoBehaviour
 		}
 
 		light.intensity = endIntensity;
+		SetEmission(emissionState);
+	}
+
+	private void SetEmission(float emissionState)
+	{
 		foreach (MeshRenderer emissionRenderer in EmissionRenderers)
 		{
-			Material[] materials = emissionRenderer.materials;
-			foreach (Material material in materials)
+			foreach (Material material in emissionRenderer.materials)
 			{
-				material.SetFloat("_EmissionControl", (!OnOff) ? 0f : 1f);
+				material.SetFloat("_EmissionControl", OnOff ? 1f : 0f);
 				material.SetFloat("_EmissionState", emissionState);
 			}
 		}
-	}
-
-	public void SwitchStateTo(LightState state)
-	{
-		State = state;
-		StartCoroutine(nameof(OnOffLerp));
 	}
 }
