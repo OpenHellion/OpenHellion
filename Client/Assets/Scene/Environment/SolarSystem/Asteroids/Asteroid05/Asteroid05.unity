@@ -46460,7 +46460,6 @@ GameObject:
   - component: {fileID: 8826}
   - component: {fileID: 7688}
   - component: {fileID: 11603}
-  - component: {fileID: 11602}
   m_Layer: 0
   m_Name: Asteroid_A008_MDL
   m_TagString: Untagged
@@ -1392676,17 +1392675,6 @@ MonoBehaviour:
   GasBurst: {fileID: 1601}
   PlayableDirector: {fileID: 10430}
   MiningPointVisual: {fileID: 11636}
---- !u!114 &11602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 2753}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3c540dc2b8baf542846089160d4ce1e, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
 --- !u!114 &11603
 MonoBehaviour:
   m_ObjectHideFlags: 0

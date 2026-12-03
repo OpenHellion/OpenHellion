@@ -13035,7 +13035,6 @@ GameObject:
   - component: {fileID: 4909}
   - component: {fileID: 4516}
   - component: {fileID: 6310}
-  - component: {fileID: 6309}
   m_Layer: 0
   m_Name: Asteroid_A005_MDL
   m_TagString: Untagged
@@ -741641,17 +741640,6 @@ MonoBehaviour:
   SoundEffects: []
   Animator: {fileID: 4908}
   Events: []
---- !u!114 &6309
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 770}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3c540dc2b8baf542846089160d4ce1e, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
 --- !u!114 &6310
 MonoBehaviour:
   m_ObjectHideFlags: 0
