@@ -7962,7 +7962,7 @@ MonoBehaviour:
       - ItemType: 402
         Point: {fileID: 0}
         HideAttachedObject: 1
-      - ItemType: 500
+      - ItemType: 502
         Point: {fileID: 0}
         HideAttachedObject: 1
   - Size: 0
