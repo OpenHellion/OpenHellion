@@ -2436,8 +2436,6 @@ namespace ZeroGravity.Objects
 			AkSoundEngine.SetRTPCValue(SoundManager.InGameVolume, 0f);
 			world.InGameGUI.Console.CheckIfGodAndUpdate();
 			DiagnosticsLog.Write("spawn my player: done");
-
-			Debug.Log("Successfully spawned player.");
 		}
 
 		public void SendPlayerRoomMessage()

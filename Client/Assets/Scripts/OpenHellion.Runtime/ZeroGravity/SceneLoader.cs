@@ -260,8 +260,6 @@ namespace ZeroGravity
 			}
 
 			_scenesCurrentlyLoading.Remove(sceneId);
-
-			Debug.LogFormat("Loaded scene {0} from disk.", ((GameScenes.SceneId)sceneId).ToString());
 		}
 	}
 }

@@ -214,7 +214,11 @@ namespace OpenHellion.Net
 			}
 			catch (Exception ex)
 			{
-				Debug.LogException(ex);
+				bool serverIsOfflineOrNotAnswering = ex is SocketException or OperationCanceledException;
+				if (!serverIsOfflineOrNotAnswering)
+				{
+					Debug.LogException(ex);
+				}
 			}
 
 			return null;

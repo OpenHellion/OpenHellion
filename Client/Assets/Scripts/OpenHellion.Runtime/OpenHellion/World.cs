@@ -1322,7 +1322,6 @@ namespace OpenHellion
 					MyPlayer.Instance.ActivatePlayer(spawnResponse);
 				});
 
-				Debug.Log("Started loading world.");
 				SolarSystemRoot.SetActive(true);
 				if (spawnResponse.HomeGuid.HasValue)
 				{

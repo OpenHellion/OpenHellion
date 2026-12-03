@@ -136,9 +136,6 @@ namespace ZeroGravity.LevelDesign
 				if (DockedToPort == dockedToPort && dockedToPort.DockedToPort == this &&
 				    ParentShip.MainVessel == ship.MainVessel)
 				{
-					Debug.LogWarningFormat("Docking Port: ignored a re-dock of an already docked pair. Child ship: {0}, port: {1}, Parent ship: {2}, port: {3}, Immediate: {4}",
-						ParentShip.Guid, InSceneID, ship.Guid, dockedToPort.InSceneID, details.IsImmediate is true);
-
 					dockedToPort.Locked = Locked;
 					if (details.RelativePosition != null && details.RelativeRotation != null)
 					{
