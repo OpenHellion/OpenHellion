@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Cysharp.Threading.Tasks;
 using OpenHellion;
 using OpenHellion.IO;
 using OpenHellion.Net;
@@ -193,7 +192,7 @@ namespace ZeroGravity.UI
 			}
 		}
 
-		private async UniTaskVoid ShowChat(bool show)
+		private void ShowChat(bool show)
 		{
 			if (Settings.SettingsData.DisableChat)
 			{
@@ -230,7 +229,7 @@ namespace ZeroGravity.UI
 
 		public void CloseChat()
 		{
-			ShowChat(false).Forget();
+			ShowChat(false);
 			if (MyPlayer.Instance.LockedToTrigger == null)
 			{
 				MyPlayer.Instance.FpsController.ToggleMovement(true);

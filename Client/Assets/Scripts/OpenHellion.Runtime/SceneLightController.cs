@@ -13,7 +13,7 @@ public class SceneLightController : MonoBehaviour
 		LowPressure = 2
 	}
 
-	private new Light light;
+	private Light light;
 
 	[Space(20f)] public LightState State;
 

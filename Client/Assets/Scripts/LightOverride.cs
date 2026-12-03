@@ -52,7 +52,7 @@ public abstract class LightOverride : MonoBehaviour
 		private set { }
 	}
 
-	public new Light light
+	public Light light
 	{
 		get
 		{

@@ -326,7 +326,7 @@ namespace ZeroGravity.LevelDesign
 			}
 		}
 
-		public async UniTaskVoid ParsePlayersOnServerResponse(PlayersOnServerResponse data)
+		public void ParsePlayersOnServerResponse(PlayersOnServerResponse data)
 		{
 			if (onPlayersLodedDelegate == null)
 			{
