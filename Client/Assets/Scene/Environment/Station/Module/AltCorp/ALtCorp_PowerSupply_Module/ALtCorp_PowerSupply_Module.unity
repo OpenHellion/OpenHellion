@@ -15346,7 +15346,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4014}
   - component: {fileID: 8249}
-  - component: {fileID: 9471}
   m_Layer: 0
   m_Name: AltCorp_Panels_ModularConsole02
   m_TagString: Untagged
@@ -457144,62 +457143,6 @@ MonoBehaviour:
   Executor: {fileID: 0}
   OnAttachExecute: 
   OnDetachExecute: 
---- !u!114 &9471
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 992}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56413247d7b0e194ca00f8edb0fc7c4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  objsToMesh:
-  - {fileID: 715}
-  - {fileID: 714}
-  - {fileID: 713}
-  - {fileID: 712}
-  - {fileID: 711}
-  useObjsToMeshFromTexBaker: 0
-  clearBuffersAfterBake: 1
-  bakeAssetsInPlaceFolderPath: 
-  resultPrefab: {fileID: 0}
-  _meshCombiner:
-    _LOG_LEVEL: 3
-    _validationLevel: 2
-    _name: 
-    _textureBakeResults: {fileID: 0}
-    _resultSceneObject: {fileID: 0}
-    _targetRenderer: {fileID: 0}
-    _renderType: 0
-    _outputOption: 2
-    _lightmapOption: 1
-    _doNorm: 1
-    _doTan: 1
-    _doCol: 0
-    _doUV: 1
-    _doUV3: 0
-    _doUV4: 0
-    _doBlendShapes: 0
-    uv2UnwrappingParamsHardAngle: 60
-    uv2UnwrappingParamsPackMargin: 0.005
-    objectsInCombinedMesh: []
-    lightmapIndex: -1
-    mbDynamicObjectsInCombinedMesh: []
-    verts: []
-    normals: []
-    tangents: []
-    uvs: []
-    uv2s: []
-    uv3s: []
-    uv4s: []
-    colors: []
-    bindPoses: []
-    bones: []
-    blendShapes: []
-    _mesh: {fileID: 0}
 --- !u!114 &9472
 MonoBehaviour:
   m_ObjectHideFlags: 0

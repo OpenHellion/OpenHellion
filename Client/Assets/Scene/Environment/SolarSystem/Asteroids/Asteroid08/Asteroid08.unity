@@ -8665,7 +8665,6 @@ GameObject:
   - component: {fileID: 5202}
   - component: {fileID: 5570}
   - component: {fileID: 7490}
-  - component: {fileID: 7489}
   m_Layer: 0
   m_Name: Asteroid_A017_MDL
   m_TagString: Untagged
@@ -1035829,17 +1035828,6 @@ MonoBehaviour:
   EnvironmentReverb: None
   EnvironmentReverbId: 748895195
   Ambience: Corridor_ambience
---- !u!114 &7489
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 511}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3c540dc2b8baf542846089160d4ce1e, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
 --- !u!114 &7490
 MonoBehaviour:
   m_ObjectHideFlags: 0

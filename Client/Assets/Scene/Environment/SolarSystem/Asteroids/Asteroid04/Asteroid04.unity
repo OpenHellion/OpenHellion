@@ -1596,7 +1596,6 @@ GameObject:
   - component: {fileID: 3412}
   - component: {fileID: 4730}
   - component: {fileID: 4516}
-  - component: {fileID: 6059}
   - component: {fileID: 6058}
   m_Layer: 0
   m_Name: Asteroid_A006_MDL
@@ -735611,17 +735610,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d00aad860055a134f89961881af4a03f, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
---- !u!114 &6059
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 92}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3c540dc2b8baf542846089160d4ce1e, type: 3}
   m_Name:
   m_EditorClassIdentifier:
 --- !u!114 &6060
