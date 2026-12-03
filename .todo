@@ -31,7 +31,7 @@ New central world state system:
 [ ] Split World.cs and Server.cs into correct classes
 [ ] Make saving simply writing and reading stored state on disk (server)
 [ ] Remove pivots
-[ ] Queue state update messages when loading, and apply after loading is done
+[ ] Queue state update messages when loading, and apply after loading is done (remove EnvironmentReadyMessage)
 [ ] Move collections of all space objects into SolarSystem.cs on the server and only allow access trough getters and setters
 [ ] Fix refused state request echoing back same request instead of sending actual state or error
 [ ] Make OrbitParameters and common math into a library and use state to keep ingame orbits in sync

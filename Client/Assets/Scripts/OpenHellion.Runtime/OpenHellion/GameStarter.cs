@@ -127,7 +127,6 @@ namespace OpenHellion
 				await NetworkController.ConnectToGame(server.IpAddress, server.GamePort, _world.OnDisconnectedFromServer);
 				Globals.LastConnectedServer = server;
 
-				Debug.Log("Successfully established connection with server.");
 				DiagnosticsLog.Write("login: connected");
 
 				LogInRequest logInRequest = new LogInRequest
@@ -144,8 +143,6 @@ namespace OpenHellion
 
 				if (response != null && response.Status == NetworkData.MessageStatus.Success)
 				{
-					Debug.Log("Received log in response.");
-
 					GlobalGUI.ShowLoadingScreen(GlobalGUI.LoadingScreenType.LoadWorld);
 
 					bool wasLoginSuccessful = await _world.OnLogin(response, _spawn, _inviteMessage?.SpawnPointId);

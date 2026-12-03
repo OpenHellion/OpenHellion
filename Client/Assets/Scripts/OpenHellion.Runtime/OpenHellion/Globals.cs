@@ -18,6 +18,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 using System;
+using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using OpenHellion.Net;
 using OpenHellion.Social.Message;
@@ -102,7 +103,7 @@ namespace OpenHellion
 				return;
 			}
 
-			Debug.LogFormat("Current combined hash: {0}", CombinedHash);
+			DiagnosticsLog.Write($"combined hash: {CombinedHash}");
 
 			Instance = this;
 			DontDestroyOnLoad(gameObject);
