@@ -57,7 +57,7 @@ namespace ZeroGravity.ShipComponents
 			get { return _Name; }
 		}
 
-		private new void Start()
+		private void Start()
 		{
 			_ParentVessel = GetComponentInParent<GeometryRoot>().MainObject as SpaceObjectVessel;
 			_Compartments = new List<ICargoCompartment> { CargoCompartment };

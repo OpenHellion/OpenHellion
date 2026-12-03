@@ -61,9 +61,8 @@ namespace ZeroGravity.Objects
 
 		public List<ICargoCompartment> Compartments => _Compartments;
 
-		protected override void Start()
+		private void Start()
 		{
-			base.Start();
 			_Compartments = new List<ICargoCompartment> { CargoResources };
 			CraftableItems = GetCraftableItems();
 		}

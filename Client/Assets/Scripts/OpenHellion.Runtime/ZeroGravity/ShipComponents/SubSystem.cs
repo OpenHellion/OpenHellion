@@ -106,11 +106,6 @@ namespace ZeroGravity.ShipComponents
 			return true;
 		}
 
-		public void SetParentVessel(SpaceObjectVessel vessel)
-		{
-			_ParentVessel = vessel;
-		}
-
 		public virtual void SetDetails(SystemStatus status, SystemSecondaryStatus secondaryStatus, float operationRate,
 			bool instant = false)
 		{

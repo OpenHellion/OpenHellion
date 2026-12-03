@@ -75,9 +75,8 @@ namespace ZeroGravity.ShipComponents
 			get { return _ResourceRequirements; }
 		}
 
-		protected override void Start()
+		private void Start()
 		{
-			base.Start();
 			_Compartments = new List<ICargoCompartment> { CargoResources };
 		}
 
