@@ -34,6 +34,8 @@ public class SoundEffect : AkGameObj
 
 	public Listener ListenerType;
 
+	private bool _startHasRun;
+
 	public bool IsPlaying
 	{
 		get
@@ -53,7 +55,7 @@ public class SoundEffect : AkGameObj
 
 	private void OnEnable()
 	{
-		if (IsPlaying)
+		if (!_startHasRun || IsPlaying)
 		{
 			return;
 		}
@@ -82,6 +84,7 @@ public class SoundEffect : AkGameObj
 
 	private void Start()
 	{
+		_startHasRun = true;
 		if (UseParticleEvents && ParticleSystem == null)
 		{
 			ParticleSystem = GetComponent<ParticleSystem>();
