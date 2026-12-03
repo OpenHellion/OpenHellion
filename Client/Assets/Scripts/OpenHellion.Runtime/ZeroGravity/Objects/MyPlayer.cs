@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Cysharp.Threading.Tasks;
 using OpenHellion;
 using OpenHellion.Diagnostics;
 using OpenHellion.IO;
@@ -2363,7 +2362,7 @@ namespace ZeroGravity.Objects
 		/// <summary>
 		/// 	Spawns a player owned by the local machine into the world.
 		/// </summary>
-		public static async UniTask SpawnMyPlayer(World world, LogInResponse res)
+		public static void SpawnMyPlayer(World world, LogInResponse res)
 		{
 			DiagnosticsLog.Write("spawn my player: instantiating character");
 			GameObject characterObject = Instantiate(Resources.Load("Models/Units/Characters/FirstPersonCharacter")) as GameObject;

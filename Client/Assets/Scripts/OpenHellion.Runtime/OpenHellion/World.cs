@@ -563,7 +563,7 @@ namespace OpenHellion
 				{
 					GetVessel(playersOnServerResponse.SpawnPointID.VesselGUID)
 						.GetStructureObject<SceneSpawnPoint>(playersOnServerResponse.SpawnPointID.InSceneID)
-						.ParsePlayersOnServerResponse(playersOnServerResponse).Forget();
+						.ParsePlayersOnServerResponse(playersOnServerResponse);
 				}
 				else if (playersOnServerResponse.SecuritySystemID != null)
 				{
@@ -1247,7 +1247,7 @@ namespace OpenHellion
 			_spawnInFlight.Clear();
 			_failedSpawnTimes.Clear();
 
-			await MyPlayer.SpawnMyPlayer(this, logInResponse);
+			MyPlayer.SpawnMyPlayer(this, logInResponse);
 			DiagnosticsLog.Write("login: my player spawned");
 
 			foreach (DebrisFieldDetails debrisField in logInResponse.DebrisFields)
