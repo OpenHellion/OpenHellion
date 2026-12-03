@@ -44,7 +44,7 @@ namespace ZeroGravity.LevelDesign
 
 		public override VesselComponentType ComponentType => VesselComponentType.CargoBay;
 
-		private new void Start()
+		private void Start()
 		{
 			_ParentVessel = GetComponentInParent<GeometryRoot>().MainObject as SpaceObjectVessel;
 			_Compartments = new List<ICargoCompartment> { CargoBayResources };

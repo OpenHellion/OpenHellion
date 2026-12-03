@@ -65,12 +65,12 @@ namespace ZeroGravity.ShipComponents
 			return num;
 		}
 
-		protected virtual void Start()
+		public void SetParentVessel(SpaceObjectVessel vessel)
 		{
-			SceneMachineryPartSlot[] machineryPartSlots = MachineryPartSlots;
-			foreach (SceneMachineryPartSlot sceneMachineryPartSlot in machineryPartSlots)
+			_ParentVessel = vessel;
+			foreach (SceneMachineryPartSlot machineryPartSlot in MachineryPartSlots)
 			{
-				sceneMachineryPartSlot.ParentVesselComponent = this;
+				machineryPartSlot.ParentVesselComponent = this;
 			}
 		}
 
