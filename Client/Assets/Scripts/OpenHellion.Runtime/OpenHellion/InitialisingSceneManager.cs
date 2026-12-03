@@ -43,11 +43,11 @@ namespace OpenHellion
 
 		public static SceneLoadTypeValue SceneLoadType = SceneLoadTypeValue.PreloadWithCopy;
 
-		private const int MainServerAttempts = 3;
+		private const int SocialServerAttempts = 3;
 
-		private const int MainServerRetryDelayMs = 2000;
+		private const int SocialServerRetryDelayMs = 2000;
 
-		private async UniTaskVoid Awake()
+		private void Awake()
 		{
 			Profile.Load();
 
@@ -70,40 +70,8 @@ namespace OpenHellion
 
 			Localization.LoadLanguage(Settings.SettingsData.LanguageCode);
 
-			if (!Profile.OfflineMode)
-			{
-				NakamaClient.OnNakamaError += HandleNakamaError;
-				for (int attempt = 1; !await NakamaClient.Initialise(); attempt++)
-				{
-					if (attempt >= MainServerAttempts)
-					{
-						Debug.LogWarning("Could not reach the main server.");
-
-						// UniTask wizardry to close game if the message box ok is clicked.
-						UniTaskCompletionSource<bool> retry = new();
-						GlobalGUI.ShowConfirmMessageBox(Localization.ConnectionError, Localization.NoNakamaConnection,
-							Localization.Retry, Localization.Quit, () => retry.TrySetResult(true),
-							() => retry.TrySetResult(false));
-						if (!await retry.Task)
-						{
-							Application.Quit();
-							return;
-						}
-
-						attempt = 0;
-					}
-
-					await UniTask.Delay(MainServerRetryDelayMs * attempt);
-				}
-			}
-
 			RichPresenceManager.Initialise();
 			RichPresenceManager.UpdateStatus();
-		}
-
-		private void OnDestroy()
-		{
-			NakamaClient.OnNakamaError -= HandleNakamaError;
 		}
 
 		private async UniTaskVoid Start()
@@ -127,16 +95,22 @@ namespace OpenHellion
 			}
 		}
 
-		// Fetch our identity from nakama if connected, derive from a local username if not.
+		// Fetch our identity from the social server if there is one, derive it from a local username if not.
 		private async UniTask ResolvePlayerIdentity()
 		{
-			if (!Profile.OfflineMode)
-			{
-				await UniTask.WaitWhile(() => !NakamaClient.HasAuthenticated);
-				Profile.Username = await NakamaClient.GetDisplayName();
-				Profile.PlayerId = await NakamaClient.GetUserId();
-				return;
-			}
+			// Pseudocode for when a social client exists:
+			// for attempt in 1..SocialServerAttempts:
+			//     try: hasSession = await socialClient.RestoreSession(); break
+			//     catch: Debug.LogWarning($"Could not reach the social server: {exception.Message}")
+			//     after the last attempt: ask Retry/Quit with Localization.NoSocialServerConnection, Quit ends the game
+			//     await UniTask.Delay(SocialServerRetryDelayMs * attempt)
+			// if !hasSession:
+			//     UniTaskCompletionSource signedIn = new();
+			//     Profile.OnRequireSignIn?.Invoke(() => signedIn.TrySetResult());
+			//     await signedIn.Task;
+			// the player's name and id now come from socialClient.GetDisplayName() and socialClient.GetPlayerId()
+			// return
+
 
 			if (!Profile.HasUsername)
 			{
@@ -146,11 +120,6 @@ namespace OpenHellion
 
 			Profile.PlayerId = Profile.DeriveId(Profile.Username);
 			Profile.Save();
-		}
-
-		private void HandleNakamaError(string text, Action action)
-		{
-			GlobalGUI.ShowErrorMessage(Localization.SystemError, text, action);
 		}
 	}
 }

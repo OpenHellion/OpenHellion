@@ -21,6 +21,7 @@ using System;
 using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using OpenHellion.Net;
+using OpenHellion.Social;
 using OpenHellion.Social.Message;
 using OpenHellion.Social.RichPresence;
 using OpenHellion.UI;

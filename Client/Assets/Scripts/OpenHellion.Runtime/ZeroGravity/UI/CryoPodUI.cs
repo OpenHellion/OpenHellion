@@ -240,7 +240,7 @@ namespace ZeroGravity.UI
 			}
 
 			AvailablePlayersForInvite.Clear();
-			SpawnPoint.GetPlayersForInvite(getNakamaFriends: true, getPlayerFromServer: true, OnInvitePlayersLoaded).Forget();
+			SpawnPoint.GetPlayersForInvite(getFriends: true, getPlayerFromServer: true, OnInvitePlayersLoaded);
 		}
 
 		public void InvitePlayer(SceneSpawnPoint.PlayerInviteData pl)

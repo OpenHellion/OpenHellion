@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
-using Nakama;
 using OpenHellion;
 using OpenHellion.Net;
 using OpenHellion.Social;
@@ -88,25 +87,24 @@ namespace ZeroGravity.ShipComponents
 			}
 		}
 
-		public async UniTask GetPlayersForAuthorization(bool getFriends, bool getPlayerFromServer,
+		public void GetPlayersForAuthorization(bool getFriends, bool getPlayerFromServer,
 			GetInvitedPlayersDelegate updatePlayerListUI)
 		{
 			if (getFriends)
 			{
 				List<AuthorizedPerson> list = new List<AuthorizedPerson>();
-				// TODO: Don't directly access nakama here.
-				IApiFriend[] nakamaFriends = Profile.OfflineMode ? null : await NakamaClient.GetFriends();
-				foreach (IApiFriend friend in nakamaFriends ?? Array.Empty<IApiFriend>())
+				// Pseudocode for when a social client exists:
+				// ISocialClient.Friend[] onlineFriends = await socialClient.GetOnlineFriends();
+				ISocialClient.Friend[] onlineFriends = Array.Empty<ISocialClient.Friend>();
+				foreach (ISocialClient.Friend friend in onlineFriends)
 				{
-					// If friend is online, and not already authorised.
-					if (friend.User.Online &&
-					    AuthorizedPlayers.Find((AuthorizedPerson m) => m.PlayerId == friend.User.Id) is null)
+					if (AuthorizedPlayers.Find((AuthorizedPerson m) => m.PlayerId == friend.PlayerId) is null)
 					{
 						list.Add(new AuthorizedPerson
 						{
-							PlayerId = friend.User.Id,
+							PlayerId = friend.PlayerId,
 							IsFriend = true,
-							Name = friend.User.DisplayName,
+							Name = friend.DisplayName,
 							Rank = AuthorizedPersonRank.None
 						});
 					}

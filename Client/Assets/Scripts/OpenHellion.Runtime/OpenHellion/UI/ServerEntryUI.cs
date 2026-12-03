@@ -19,6 +19,7 @@
 
 using System;
 using OpenHellion.Network.Messages;
+using OpenHellion.Social;
 using UnityEngine;
 using UnityEngine.UI;
 using ZeroGravity;
@@ -150,19 +151,13 @@ namespace OpenHellion.UI
 				Ping.text = Localization.Disabled.ToUpper();
 				Ping.color = Colors.Gray;
 			}
-			else if (status.IsOffline != Profile.OfflineMode)
-			{
-				Ping.text = (Localization.WrongMode ?? Localization.Disabled)?.ToUpper();
-				Ping.color = Colors.Gray;
-			}
 			else
 			{
 				Ping.text = ping + " ms";
 				Ping.color = Colors.White;
 			}
 
-			Connect.interactable = IsReachable && status.Hash == Globals.CombinedHash
-				&& status.IsOffline == Profile.OfflineMode;
+			Connect.interactable = IsReachable && status.Hash == Globals.CombinedHash;
 
 			if (DeleteCharacter is not null)
 			{

@@ -95,7 +95,7 @@ namespace OpenHellion.UI
 				SearchInputField.text = string.Empty;
 			}
 
-			Rebuild().Forget();
+			Rebuild();
 		}
 
 		public void Close()
@@ -114,8 +114,7 @@ namespace OpenHellion.UI
 			StopStatusUpdate();
 		}
 
-		// Clears all entries and build anew.
-		private async UniTaskVoid Rebuild()
+		private void Rebuild()
 		{
 			StopStatusUpdate();
 
@@ -128,10 +127,6 @@ namespace OpenHellion.UI
 
 			List<ServerConnectionInfo> servers = new(Profile.Servers);
 			List<ServerConnectionInfo> found = RichPresenceManager.GetFriendServers();
-			if (!Profile.OfflineMode)
-			{
-				found.AddRange(await NakamaClient.GetMatches());
-			}
 
 			foreach (ServerConnectionInfo server in found)
 			{
@@ -324,7 +319,7 @@ namespace OpenHellion.UI
 
 			AddAddress.text = string.Empty;
 
-			Rebuild().Forget();
+			Rebuild();
 		}
 
 		private void Remove(ServerEntryUI entry)
@@ -334,7 +329,7 @@ namespace OpenHellion.UI
 				{
 					Profile.Servers.Remove(entry.Server);
 					Profile.Save();
-					Rebuild().Forget();
+					Rebuild();
 				});
 		}
 

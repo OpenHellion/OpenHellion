@@ -8,6 +8,7 @@
     <Project Path="../Common/OpenHellion.Data/OpenHellion.Data.csproj" />
     <Project Path="../Common/OpenHellion.Math/OpenHellion.Math.csproj" />
     <Project Path="../Common/OpenHellion.Network/OpenHellion.Network.csproj" />
+    <Project Path="../Common/OpenHellion.Social/OpenHellion.Social.csproj" />
     <Project Path="../Common/OpenHellion.State/OpenHellion.State.csproj" />
   </Folder>
   <Folder Name="/src/">

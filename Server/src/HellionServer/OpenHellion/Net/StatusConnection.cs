@@ -87,7 +87,6 @@ public class StatusConnection
 						AlivePlayers = (short)Server.Instance.AllPlayers.Count(static (Player m) => m.IsAlive),
 						MaxPlayers = (short)NetworkController.MaxPlayers,
 						Hash = Server.CombinedHash,
-						IsOffline = Server.OfflineMode,
 						IsPrivate = isPrivate,
 						CharacterName = player?.Name
 					}));

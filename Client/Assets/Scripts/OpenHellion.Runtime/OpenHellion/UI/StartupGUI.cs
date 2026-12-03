@@ -17,6 +17,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,6 +66,8 @@ namespace OpenHellion.UI
 		private Button _createScreenBackButton;
 		private Button _createScreenButton;
 
+		private Action _onSignedIn;
+
 		private IEnumerator<string> _shuffledTexts;
 		private IEnumerator<Sprite> _shuffledImages;
 
@@ -72,7 +75,7 @@ namespace OpenHellion.UI
 
 		private void Awake()
 		{
-			NakamaClient.OnRequireAuthentication += OpenAuthenticationScreen;
+			Profile.OnRequireSignIn += RequireSignIn;
 			Profile.OnRequireUsername += OpenUsernameScreen;
 			_sceneLoader.OnStartPreload += OpenPreloading;
 			_sceneLoader.OnEndPreload += ClosePreloading;
@@ -113,7 +116,7 @@ namespace OpenHellion.UI
 			_preloadBackground.style.backgroundImage = new StyleBackground(_preloadImages[0]);
 
 			Debug.Assert(_authenticateButton is not null);
-			_authenticateButton.clicked += UniTask.Action(EnterGameCredentials);
+			_authenticateButton.clicked += EnterGameCredentials;
 
 			Debug.Assert(_createAccountScreenButton is not null);
 			_createAccountScreenButton.clicked += OpenCreateAccountScreen;
@@ -122,7 +125,7 @@ namespace OpenHellion.UI
 			_createScreenBackButton.clicked += OpenAuthenticationScreen;
 
 			Debug.Assert(_createScreenButton is not null);
-			_createScreenButton.clicked += UniTask.Action(CreateNewAccount);
+			_createScreenButton.clicked += CreateNewAccount;
 
 			Debug.Assert(_confirmUsernameButton is not null);
 			_confirmUsernameButton.clicked += ConfirmUsername;
@@ -134,7 +137,7 @@ namespace OpenHellion.UI
 			CloseCreateAccountScreen();
 			ClosePreloading();
 
-			NakamaClient.OnRequireAuthentication -= OpenAuthenticationScreen;
+			Profile.OnRequireSignIn -= RequireSignIn;
 			Profile.OnRequireUsername -= OpenUsernameScreen;
 		}
 
@@ -156,13 +159,19 @@ namespace OpenHellion.UI
 			_usernameScreen.visible = false;
 		}
 
+		private void RequireSignIn(Action onSignedIn)
+		{
+			_onSignedIn = onSignedIn;
+			OpenAuthenticationScreen();
+		}
+
 		private void OpenAuthenticationScreen()
 		{
 			_createAccountScreen.visible = false;
 			_authenticationScreen.visible = true;
 		}
 
-		private async UniTaskVoid EnterGameCredentials()
+		private void EnterGameCredentials()
 		{
 			string email = _authenticationEmail.value;
 			string password = _authenticationPassword.value;
@@ -173,17 +182,16 @@ namespace OpenHellion.UI
 				return;
 			}
 
-			bool success = await NakamaClient.Authenticate(email, password);
+			// Pseudocode for when a social client exists:
+			// try: await socialClient.SignIn(email, password)
+			// catch: GlobalGUI.ShowErrorMessage(Localization.Error, exception.Message, null), clear the fields, return
 
 			// Clear the contents for next time.
 			_authenticationEmail.value = string.Empty;
 			_authenticationPassword.value = string.Empty;
 
-			if (success)
-			{
-				Debug.Log("Successfully authenticated with Nakama.");
-				CloseAuthenticationScreen();
-			}
+			CloseAuthenticationScreen();
+			_onSignedIn();
 		}
 
 		private void CloseAuthenticationScreen()
@@ -197,7 +205,7 @@ namespace OpenHellion.UI
 			_createAccountScreen.visible = true;
 		}
 
-		private async UniTaskVoid CreateNewAccount()
+		private void CreateNewAccount()
 		{
 			if (!_createScreenConsent.value)
 			{
@@ -222,18 +230,17 @@ namespace OpenHellion.UI
 				return;
 			}
 
-			bool success = await NakamaClient.CreateAccount(email, password, username, displayName);
+			// Pseudocode for when a social client exists:
+			// try: await socialClient.CreateAccount(email, password, username, displayName)
+			// catch: GlobalGUI.ShowErrorMessage(Localization.Error, exception.Message, null), clear the fields, return
 
 			// Clear the contents for next time.
 			_createScreenUsername.value = string.Empty;
 			_createScreenEmail.value = string.Empty;
 			_createScreenPassword.value = string.Empty;
 
-			if (success)
-			{
-				Debug.Log("Successfully created a new Nakama account.");
-				CloseCreateAccountScreen();
-			}
+			CloseCreateAccountScreen();
+			_onSignedIn();
 		}
 
 		private void CloseCreateAccountScreen()

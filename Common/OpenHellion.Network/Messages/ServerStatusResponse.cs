@@ -39,8 +39,6 @@ namespace OpenHellion.Network.Messages
 
 		public uint Hash;
 
-		public bool IsOffline;
-
 		public bool IsPrivate;
 
 		public string CharacterName;

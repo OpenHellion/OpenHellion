@@ -1,6 +1,6 @@
-﻿// HellionNakamaLogger.cs
+// ISocialClient.cs
 //
-// Copyright (C) 2023, OpenHellion contributors
+// Copyright (C) 2026, OpenHellion contributors
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
@@ -17,34 +17,30 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-using UnityEngine;
-using ILogger = Nakama.ILogger;
+using System.Threading.Tasks;
 
 namespace OpenHellion.Social
 {
-	/// <summary>
-	///		Implementation of Nakama's ILogger that uses Hellion's own logger.
-	/// </summary>
-	public class HellionNakamaLogger : ILogger
+	public interface ISocialClient
 	{
-		public void DebugFormat(string format, params object[] args)
+		public struct Friend
 		{
-			Debug.LogFormat(format, args);
+			public string PlayerId;
+
+			public string DisplayName;
 		}
 
-		public void ErrorFormat(string format, params object[] args)
-		{
-			Debug.LogErrorFormat(format, args);
-		}
+		/// <returns>False when the player has to sign in.</returns>
+		Task<bool> RestoreSession();
 
-		public void InfoFormat(string format, params object[] args)
-		{
-			Debug.LogFormat(format, args);
-		}
+		Task SignIn(string email, string password);
 
-		public void WarnFormat(string format, params object[] args)
-		{
-			Debug.LogWarningFormat(format, args);
-		}
+		Task CreateAccount(string email, string password, string username, string displayName);
+
+		Task<string> GetPlayerId();
+
+		Task<string> GetDisplayName();
+
+		Task<Friend[]> GetOnlineFriends();
 	}
 }

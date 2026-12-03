@@ -1,6 +1,8 @@
-// NakamaMessage.cs
+// ISocialServer.cs
 //
-// Copyright (C) 2025, OpenHellion contributors
+// Copyright (C) 2026, OpenHellion contributors
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -15,17 +17,14 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+using System.Threading.Tasks;
 
-using OpenHellion.IO;
-
-namespace OpenHellion.Social.Message;
-
-public abstract class NakamaMessage
+namespace OpenHellion.Social
 {
-	public abstract string GetDestination();
-
-	public override string ToString()
+	public interface ISocialServer
 	{
-		return JsonSerialiser.Serialize(this, JsonSerialiser.Formatting.None);
+		Task Listen();
+
+		Task Disconnect();
 	}
 }

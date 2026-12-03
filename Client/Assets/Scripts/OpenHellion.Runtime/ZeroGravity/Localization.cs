@@ -408,8 +408,6 @@ namespace ZeroGravity
 
 		public static string Disabled;
 
-		public static string WrongMode;
-
 		public static string RemoveServer;
 
 		public static string AreYouSureRemoveServer;
@@ -1844,7 +1842,7 @@ namespace ZeroGravity
 
 		public static string SystemServerRestart;
 
-		public static string NoNakamaConnection;
+		public static string NoSocialServerConnection;
 
 		public static string Retry;
 

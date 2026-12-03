@@ -99,7 +99,7 @@ namespace ZeroGravity.UI
 			ResignButton.onClick.AddListener(delegate { Resign(); });
 			ChangeNameButton.onClick.AddListener(delegate { ChangeShipName(); });
 			ChangeEmblemButton.onClick.AddListener(delegate { ShowEmblemPanel(status: true); });
-			InviteButton.onClick.AddListener(delegate { GetPlayerList().Forget(); });
+			InviteButton.onClick.AddListener(delegate { GetPlayerList(); });
 			ShipCrewButton.onClick.AddListener(delegate { ShowShipCrew(status: true); });
 			SelfDestructButton.onClick.AddListener(delegate { SelfDestructAction(); });
 		}
@@ -259,10 +259,10 @@ namespace ZeroGravity.UI
 			}
 		}
 
-		private async UniTaskVoid GetPlayerList()
+		private void GetPlayerList()
 		{
 			PurgeList();
-			await SecuritySystem.GetPlayersForAuthorization(getFriends: true, getPlayerFromServer: true, UpdatePlayerList);
+			SecuritySystem.GetPlayersForAuthorization(getFriends: true, getPlayerFromServer: true, UpdatePlayerList);
 		}
 
 		public void UpdateSecurityList()
