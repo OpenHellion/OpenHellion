@@ -68,21 +68,7 @@ MonoBehaviour:
       - rid: 1082298261841904377
       - rid: 1082298261841904378
     m_RuntimeSettings:
-      m_List:
-      - rid: 1082298261841904346
-      - rid: 1082298261841904347
-      - rid: 1082298261841904350
-      - rid: 1082298261841904351
-      - rid: 1082298261841904356
-      - rid: 1082298261841904357
-      - rid: 1082298261841904358
-      - rid: 1082298261841904359
-      - rid: 1082298261841904363
-      - rid: 1082298261841904367
-      - rid: 1082298261841904368
-      - rid: 1082298261841904369
-      - rid: 1082298261841904373
-      - rid: 1082298261841904377
+      m_List: []
   m_AssetVersion: 10
   m_ObsoleteDefaultVolumeProfile: {fileID: 0}
   m_RenderingLayerNames:
@@ -180,7 +166,7 @@ MonoBehaviour:
       type: {class: URPTerrainShaderSetting, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
         m_Version: 0
-        m_IncludeTerrainShaders: 1
+        m_IncludeTerrainShaders: 0
     - rid: 1082298261841904354
       type: {class: Renderer2DResources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
