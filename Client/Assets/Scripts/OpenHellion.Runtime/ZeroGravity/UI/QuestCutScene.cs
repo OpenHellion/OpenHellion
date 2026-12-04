@@ -6,6 +6,12 @@ namespace ZeroGravity.UI
 {
 	public class QuestCutScene : MonoBehaviour
 	{
+		private const float OpeningAnimationSecondsUntilVoice = 1.75f;
+
+		private const float CharacterChangeAnimationSecondsUntilCharacterSwap = 0.25f;
+
+		private const float CharacterChangeAnimationSecondsUntilVoice = 0.26666668f;
+
 		public bool DontPlayCutScenes;
 
 		public QuestCollectionObject QuestCollection;
@@ -105,6 +111,7 @@ namespace ZeroGravity.UI
 				QuestName.text = Localization.GetLocalizedField(CurrentCutScene.QuestName, true);
 				DialogueText.Text = CurrentCutScene.Elements[_currentCutSceneElement].Dialogue;
 				gameObject.SetActive(true);
+				Invoke(nameof(PlayCutSceneSound), OpeningAnimationSecondsUntilVoice);
 			}
 			else
 			{
@@ -140,6 +147,8 @@ namespace ZeroGravity.UI
 				    CurrentCutScene.Elements[_currentCutSceneElement].Character.CharacterImage)
 				{
 					Animator.SetTrigger("ChangeCharacter");
+					Invoke(nameof(ChangeCharacter), CharacterChangeAnimationSecondsUntilCharacterSwap);
+					Invoke(nameof(PlayCutSceneSound), CharacterChangeAnimationSecondsUntilVoice);
 					return;
 				}
 
@@ -159,6 +168,8 @@ namespace ZeroGravity.UI
 				Animator.SetTrigger("Close");
 			}
 
+			CancelInvoke(nameof(ChangeCharacter));
+			CancelInvoke(nameof(PlayCutSceneSound));
 			QuestCutSceneSound.Stop();
 			IsPlaying = false;
 		}
