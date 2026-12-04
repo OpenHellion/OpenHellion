@@ -416,6 +416,10 @@ namespace ZeroGravity
 
 		public static string WrongServerPassword;
 
+		public static string NewsEmpty;
+
+		public static string NewsUnavailable;
+
 		public static string InvalidSystemSpesifications;
 
 		public static string ConnectionToGameBroken;
