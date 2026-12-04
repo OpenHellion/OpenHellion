@@ -113,6 +113,7 @@ GameObject:
   - component: {fileID: 95905607200011663}
   - component: {fileID: 114602393553008542}
   - component: {fileID: 114806357444203946}
+  - component: {fileID: 114613102328028545}
   m_Layer: 11
   m_Name: OutfitFemale
   m_TagString: Untagged
@@ -186,6 +187,23 @@ MonoBehaviour:
   aimIKController: {fileID: 0}
   defaultPickup: {fileID: 0}
   defaultThrow: {fileID: 0}
+--- !u!114 &114613102328028545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944250209567252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87299e263452a2b4f9c61451fddf6f80, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  Parameter:
+  Particles: []
+  SoundEffects: []
+  Animator: {fileID: 95905607200011663}
+  Events: []
 --- !u!1 &1319190510315248
 GameObject:
   serializedVersion: 6

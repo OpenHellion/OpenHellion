@@ -9570,6 +9570,7 @@ GameObject:
   - component: {fileID: 114122592794935254}
   - component: {fileID: 114295314350041879}
   - component: {fileID: 114364881640421538}
+  - component: {fileID: 114405388622960528}
   m_Layer: 11
   m_Name: OutfitFemale
   m_TagString: Untagged
@@ -9713,6 +9714,23 @@ MonoBehaviour:
   aimIK: {fileID: 114295314350041879}
   animHelper: {fileID: 114122592794935254}
   weightLerpSpeed: 4
+--- !u!114 &114405388622960528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1941634147131878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87299e263452a2b4f9c61451fddf6f80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Parameter: 
+  Particles: []
+  SoundEffects: []
+  Animator: {fileID: 95935479935389961}
+  Events: []
 --- !u!1 &1943857914138590
 GameObject:
   m_ObjectHideFlags: 0
