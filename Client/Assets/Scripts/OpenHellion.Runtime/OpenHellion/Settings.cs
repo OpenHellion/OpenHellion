@@ -86,7 +86,6 @@ namespace OpenHellion
 
 			QualitySettings.SetQualityLevel(settings.QualityIndex, applyExpensiveChanges: true);
 			QualitySettings.globalTextureMipmapLimit = settings.TextureIndex;
-			QualitySettings.shadows = (ShadowQuality)settings.ShadowIndex;
 			Resolution resolution = Screen.resolutions[settings.ResolutionIndex];
 			Screen.SetResolution(resolution.width, resolution.height, settings.Fullscreen);
 
