@@ -20,9 +20,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using OpenHellion.Data;
 using UnityEngine;
-using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.UIElements;
 using ZeroGravity;
 using OpenHellion.Math;
@@ -72,8 +70,6 @@ namespace OpenHellion.UI
 		private IEnumerator<string> _shuffledLoadingTexts;
 
 		private float _lastTimeLoadingTipsChanged;
-
-		[SerializeField] private List<PostProcessProfile> _postEffectProfiles;
 
 		private void Awake()
 		{
@@ -279,36 +275,6 @@ namespace OpenHellion.UI
 		public static void CloseSettingsScreen()
 		{
 			SettingsScreen.Close(_instance._settingsScreen);
-		}
-
-		public static void UpdatePostEffects(SettingsData settings)
-		{
-			foreach (PostProcessProfile postEffectProfile in _instance._postEffectProfiles)
-			{
-				foreach (PostProcessEffectSettings setting in postEffectProfile.settings)
-				{
-					if (setting.name == "AmbientOcclusion")
-					{
-						setting.active = settings.AmbientOcclusion;
-					}
-					else if (setting.name == "MotionBlur")
-					{
-						setting.active = settings.MotionBlur;
-					}
-					else if (setting.name == "AutoExposure")
-					{
-						setting.active = settings.EyeAdaptation;
-					}
-					else if (setting.name == "Bloom")
-					{
-						setting.active = settings.Bloom;
-					}
-					else if (setting.name == "ChromaticAberration")
-					{
-						setting.active = settings.ChromaticAberration;
-					}
-				}
-			}
 		}
 	}
 }

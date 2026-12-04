@@ -97,7 +97,7 @@ namespace OpenHellion.Data
 			Fullscreen = true;
 			AmbientOcclusion = true;
 			MotionBlur = false;
-			EyeAdaptation = true;
+			EyeAdaptation = false;
 			Bloom = true;
 			ChromaticAberration = true;
 

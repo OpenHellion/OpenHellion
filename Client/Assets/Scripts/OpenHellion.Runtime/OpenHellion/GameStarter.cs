@@ -150,7 +150,7 @@ namespace OpenHellion
 					if (wasLoginSuccessful)
 					{
 						AkSoundEngine.SetRTPCValue(SoundManager.InGameVolume, 1f);
-						MyPlayer.Instance.InitializeCameraEffects();
+						Settings.ApplyToMainCamera(MyPlayer.Instance.FpsController.MainCamera, Settings.SettingsData);
 						Globals.ToggleCursor(false);
 
 						_world.ActivatePlayerDelegate();

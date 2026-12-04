@@ -11,7 +11,6 @@ using OpenHellion.Social.RichPresence;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.PostProcessing;
 using ZeroGravity.CharacterMovement;
 using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
@@ -511,17 +510,10 @@ namespace ZeroGravity.Objects
 			CheckCameraShake();
 			CheckRoomTrigger(null);
 			FpsController.HeadBobStrength = Settings.SettingsData.HeadBobStrength;
-			InitializeCameraEffects();
+			Settings.ApplyToMainCamera(FpsController.MainCamera, Settings.SettingsData);
 			StartCoroutine(DebrisFieldCheckCoroutine());
 			World.Invoke(nameof(LatencyTestMessage), 1f);
 			Globals.SoundEffect.SwitchAmbience(SoundManager.SpaceAmbience);
-		}
-
-		public void InitializeCameraEffects()
-		{
-			PostProcessLayer.Antialiasing antialiasingOption =
-				(PostProcessLayer.Antialiasing)Settings.SettingsData.AntialiasingIndex;
-			FpsController.MainCamera.GetComponent<PostProcessLayer>().antialiasingMode = antialiasingOption;
 		}
 
 		public void ItemAddedToHands(Item item)
