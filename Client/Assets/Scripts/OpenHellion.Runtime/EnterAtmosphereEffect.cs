@@ -4,7 +4,6 @@ using UnityEngine;
 using OpenHellion.Math;
 using ZeroGravity.Objects;
 
-[ExecuteInEditMode]
 [ImageEffectAllowedInSceneView]
 public class EnterAtmosphereEffect : MonoBehaviour
 {
