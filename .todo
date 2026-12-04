@@ -102,6 +102,8 @@ Graphics:
 [ ] Readd eye adaptation, screen-space reflections and volumetric fog
 [ ] Fix ship pilot seat ui animations
 [ ] Find out why MainCamera needs Stop NaN
+[ ] Fix dimensions of all UI icons against vanilla
+[ ] Convert all StandardDD shaders into URP/Lit (by converting to standard and using URP converter)
 
 Short-term:
 [x] Update to Unity 6.3
@@ -152,6 +154,7 @@ Short-term:
 [x] Fix welder not working on repair points outside ship
 [ ] Add settings option for auto-stabilising using jetpack
 [ ] Search through each commit and find current features that may have been changed a lot from vanilla (especially graphics)
+[ ] Implement invites from Steam, Discord and social server, figure what to do with invite cancel menu, and create an inbox in main menu
 
 Server:
 [x] Remove VesselData

@@ -39,6 +39,8 @@ namespace OpenHellion.UI
 
 		public ServerListGUI ServerList;
 
+		public NewsPanel NewsPanel;
+
 		public GameObject MainMenu;
 
 		public GameObject Disclamer;
@@ -175,7 +177,11 @@ namespace OpenHellion.UI
 			// If esc is clicked.
 			if (Keyboard.current.escapeKey.wasPressedThisFrame)
 			{
-				if (StartingPointScreen.activeInHierarchy)
+				if (NewsPanel.gameObject.activeInHierarchy)
+				{
+					NewsPanel.Close();
+				}
+				else if (StartingPointScreen.activeInHierarchy)
 				{
 					ExitStartingPointScreen();
 				}

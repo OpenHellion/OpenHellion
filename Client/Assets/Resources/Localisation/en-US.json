@@ -171,6 +171,8 @@
   "Disabled": "Disabled",
   "EnterServerPassword": "This server requires a password",
   "WrongServerPassword": "Wrong server password",
+  "NewsEmpty": "No releases yet",
+  "NewsUnavailable": "Could not load news",
   "RemoveServer": "Remove server",
   "AreYouSureRemoveServer": "Are you sure you want to remove this server from your list?",
   "InvalidSystemSpesifications": "This computer has invalid system specifications. You need at least 4 gigabytes of RAM and a processor with at least a 2 GHz clock speed.",
