@@ -50,8 +50,6 @@ namespace OpenHellion.Data
 
 		public int TextureIndex;
 
-		public int ShadowIndex;
-
 		public int AntialiasingIndex;
 
 		public bool VolumetricLights;
@@ -94,7 +92,6 @@ namespace OpenHellion.Data
 			ResolutionIndex = 0;
 			QualityIndex = 2;
 			TextureIndex = 1;
-			ShadowIndex = 2;
 			AntialiasingIndex = 1;
 			VolumetricLights = false;
 			Fullscreen = true;
