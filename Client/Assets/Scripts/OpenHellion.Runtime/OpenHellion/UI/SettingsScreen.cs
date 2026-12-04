@@ -298,6 +298,9 @@ namespace OpenHellion.UI
 				tabContent.Add(rowElement);
 			}
 
+			settingsScreen.Q<Toggle>("EyeAdaptation").SetEnabled(false);
+			settingsScreen.Q<Toggle>("VolumetricLighting").SetEnabled(false);
+
 			ShowTab(settingsScreen, Tab.Game);
 			settingsScreen.visible = true;
 		}

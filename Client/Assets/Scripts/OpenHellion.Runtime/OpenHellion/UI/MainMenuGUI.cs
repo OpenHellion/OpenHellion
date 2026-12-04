@@ -43,7 +43,7 @@ namespace OpenHellion.UI
 
 		public GameObject Disclamer;
 
-		private static bool ShowDisclaimer = true;
+		public static bool ShowDisclaimer { get; private set; } = true;
 
 		public TextMeshProUGUI VersionText;
 

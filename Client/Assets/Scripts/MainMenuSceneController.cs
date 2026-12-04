@@ -1,10 +1,12 @@
 using System.Collections;
+using OpenHellion.UI;
 using UnityEngine;
-using UnityEngine.Rendering.PostProcessing;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class MainMenuSceneController : MonoBehaviour
 {
-	public PostProcessProfile PostProcessProfile;
+	public VolumeProfile PostProcessProfile;
 
 	public AnimationCurve FadeInCurve;
 
@@ -34,7 +36,7 @@ public class MainMenuSceneController : MonoBehaviour
 	{
 		StartCoroutine(FadeIn());
 		DepthOfField outSetting;
-		PostProcessProfile.TryGetSettings(out outSetting);
+		PostProcessProfile.TryGet(out outSetting);
 		if (FocusState)
 		{
 			outSetting.focusDistance.value = ChangeFocusCurve.Evaluate(0f);
@@ -72,7 +74,7 @@ public class MainMenuSceneController : MonoBehaviour
 	{
 		float focusTime = ChangeFocusTime;
 		DepthOfField dof;
-		PostProcessProfile.TryGetSettings(out dof);
+		PostProcessProfile.TryGet(out dof);
 		while (focusTime > 0f)
 		{
 			dof.focusDistance.value = ChangeFocusCurve.Evaluate(Mathf.Clamp01(focusTime / ChangeFocusTime));
@@ -87,7 +89,7 @@ public class MainMenuSceneController : MonoBehaviour
 	{
 		float focusTime = ChangeFocusTime;
 		DepthOfField dof;
-		PostProcessProfile.TryGetSettings(out dof);
+		PostProcessProfile.TryGet(out dof);
 		while (focusTime > 0f)
 		{
 			dof.focusDistance.value = ChangeFocusCurve.Evaluate(1f - Mathf.Clamp01(focusTime / ChangeFocusTime));
@@ -100,32 +102,35 @@ public class MainMenuSceneController : MonoBehaviour
 
 	public IEnumerator FadeIn()
 	{
+		ColorAdjustments colorAdjustments;
+		PostProcessProfile.TryGet(out colorAdjustments);
+		colorAdjustments.postExposure.value = FadeInCurve.Evaluate(0f);
+		yield return new WaitUntil(() => !MainMenuGUI.ShowDisclaimer);
+
 		float fadeTime = FadeInTime;
-		ColorGrading colorGrading;
-		PostProcessProfile.TryGetSettings(out colorGrading);
 		while (fadeTime > 0f)
 		{
-			colorGrading.postExposure.value = FadeInCurve.Evaluate(1f - Mathf.Clamp01(fadeTime / FadeInTime));
+			colorAdjustments.postExposure.value = FadeInCurve.Evaluate(1f - Mathf.Clamp01(fadeTime / FadeInTime));
 			fadeTime -= Time.deltaTime;
 			yield return new WaitForEndOfFrame();
 		}
 
-		colorGrading.postExposure.value = FadeInCurve.Evaluate(1f);
+		colorAdjustments.postExposure.value = FadeInCurve.Evaluate(1f);
 	}
 
 	public IEnumerator FadeOut()
 	{
 		float fadeTime = FadeOutTime;
-		ColorGrading colorGrading;
-		PostProcessProfile.TryGetSettings(out colorGrading);
+		ColorAdjustments colorAdjustments;
+		PostProcessProfile.TryGet(out colorAdjustments);
 		while (fadeTime > 0f)
 		{
-			colorGrading.postExposure.value = FadeOutCurve.Evaluate(1f - Mathf.Clamp01(fadeTime / FadeOutTime));
+			colorAdjustments.postExposure.value = FadeOutCurve.Evaluate(1f - Mathf.Clamp01(fadeTime / FadeOutTime));
 			fadeTime -= Time.deltaTime;
 			yield return new WaitForEndOfFrame();
 		}
 
-		colorGrading.postExposure.value = FadeOutCurve.Evaluate(1f);
+		colorAdjustments.postExposure.value = FadeOutCurve.Evaluate(1f);
 		gameObject.SetActive(false);
 	}
 }

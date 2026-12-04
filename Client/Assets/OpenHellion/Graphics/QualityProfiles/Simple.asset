@@ -19,6 +19,7 @@ MonoBehaviour:
   m_RendererDataList:
   - {fileID: 11400000, guid: adf9dbd0fe62f424db2dda2479da5325, type: 2}
   - {fileID: 11400000, guid: f6575a0bcaee1d74792d7abf9a806eef, type: 2}
+  - {fileID: 11400000, guid: 7d4ad218ebff01bd5fb3dfab781f930e, type: 2}
   m_DefaultRendererIndex: 0
   m_RequireDepthTexture: 1
   m_RequireOpaqueTexture: 0
@@ -78,7 +79,7 @@ MonoBehaviour:
   m_DebugLevel: 0
   m_StoreActionsOptimization: 0
   m_UseAdaptivePerformance: 1
-  m_ColorGradingMode: 0
+  m_ColorGradingMode: 1
   m_ColorGradingLutSize: 32
   m_AllowPostProcessAlphaOutput: 0
   m_UseFastSRGBLinearConversion: 0

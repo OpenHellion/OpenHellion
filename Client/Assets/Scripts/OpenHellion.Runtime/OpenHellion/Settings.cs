@@ -21,9 +21,11 @@ using System;
 using System.IO;
 using OpenHellion.Data;
 using OpenHellion.IO;
-using OpenHellion.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using ZeroGravity.Objects;
 
 namespace OpenHellion
 {
@@ -33,6 +35,10 @@ namespace OpenHellion
 	public static class Settings
 	{
 		private const string SettingsFileName = "Settings.json";
+
+		private const int MainRendererIndex = 0;
+
+		private const int MainRendererWithAmbientOcclusionIndex = 2;
 
 		public static SettingsData SettingsData = new SettingsData();
 
@@ -93,7 +99,30 @@ namespace OpenHellion
 			AkSoundEngine.SetRTPCValue(SoundManager.AmbienceVolume, settings.AmbienceVolume);
 			AudioListener.volume = settings.VoiceVolume / 100f;
 
-			GlobalGUI.UpdatePostEffects(settings);
+			if (MyPlayer.Instance != null)
+			{
+				ApplyToMainCamera(MyPlayer.Instance.FpsController.MainCamera, settings);
+			}
+		}
+
+		public static void ApplyToMainCamera(Camera mainCamera, SettingsData settings)
+		{
+			UniversalAdditionalCameraData cameraData = mainCamera.GetUniversalAdditionalCameraData();
+			cameraData.antialiasing = (AntialiasingMode)settings.AntialiasingIndex;
+			cameraData.SetRenderer(settings.AmbientOcclusion ? MainRendererWithAmbientOcclusionIndex : MainRendererIndex);
+
+			VolumeProfile mainCameraOwnProfileCopy = mainCamera.GetComponent<Volume>().profile;
+			if (!mainCameraOwnProfileCopy.TryGet(out Bloom bloom) ||
+				!mainCameraOwnProfileCopy.TryGet(out MotionBlur motionBlur) ||
+				!mainCameraOwnProfileCopy.TryGet(out ChromaticAberration chromaticAberration))
+			{
+				throw new InvalidOperationException(
+					$"The volume on {mainCamera.name} lacks an effect that the video settings toggle.");
+			}
+
+			bloom.active = settings.Bloom;
+			motionBlur.active = settings.MotionBlur;
+			chromaticAberration.active = settings.ChromaticAberration;
 		}
 
 		public static void SaveSettings()

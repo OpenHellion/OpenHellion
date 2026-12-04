@@ -87,18 +87,21 @@ Debugging/diagnostics:
 [ ] Find areas where risk of race conditions are high
 
 Graphics:
-[ ] Recreate post processing using URP volumes
+[x] Recreate post processing using URP volumes
 [ ] Fix flickering decals by adding support for LimitTo (or find a better solution)
-[ ] Implement a new volumetric fog solution replacing HxVolumetricFog
-[ ] Fix planets on map having no texture
+[x] Fix planets on map having no texture
 [ ] Enable helmet shader
 [ ] Fix health shader in UI
+[ ] Fix custom camera effects (HealthPostEffect, GlassPostEffect, EnterAtmosphereEffect, Lens, SunFlarePostEffect)
 [ ] NavMapObject draws below planets (or planets draw above)
 [ ] Fix quests having no fade-in animation
 [x] Fix very slow compile times on many shaders
 [ ] Fix blocky pressure particles
 [x] Fix quest indicators not showing on map
 [ ] Fix fire extinguisher not having icon or picked up model
+[ ] Readd eye adaptation, screen-space reflections and volumetric fog
+[ ] Fix ship pilot seat ui animations
+[ ] Find out why MainCamera needs Stop NaN
 
 Short-term:
 [x] Update to Unity 6.3
@@ -148,6 +151,7 @@ Short-term:
 [x] Fix FlexibleUIButton errors
 [x] Fix welder not working on repair points outside ship
 [ ] Add settings option for auto-stabilising using jetpack
+[ ] Search through each commit and find current features that may have been changed a lot from vanilla (especially graphics)
 
 Server:
 [x] Remove VesselData
