@@ -33,7 +33,6 @@ namespace OpenHellion.Social.RichPresence
 		private Discord.Discord _discord;
 		private ActivityManager _activityManager;
 		private UserManager _userManager;
-		private OverlayManager _overlayManager;
 
 		private Activity _activity;
 
@@ -54,8 +53,15 @@ namespace OpenHellion.Social.RichPresence
 			_activityManager = _discord.GetActivityManager();
 
 			// Required to work with Steam.
-			_activityManager.RegisterSteam(OptionalSteamId);
-			_activityManager.RegisterCommand();
+			try
+			{
+				_activityManager.RegisterSteam(OptionalSteamId);
+				_activityManager.RegisterCommand();
+			}
+			catch (ResultException)
+			{
+				Debug.Log("Failed to connect Discord provider to Steam.");
+			}
 
 			// Callbacks.
 			_activityManager.OnActivitySpectate += OnJoining;
@@ -64,12 +70,11 @@ namespace OpenHellion.Social.RichPresence
 			_activityManager.OnActivityJoinRequest += OnJoinRequestReceived;
 
 			_userManager = _discord.GetUserManager();
-			_overlayManager = _discord.GetOverlayManager();
 
-			return TryRunCallbacks();
+			return TryUpdate();
 		}
 
-		internal bool TryRunCallbacks()
+		internal bool TryUpdate()
 		{
 			try
 			{
@@ -109,13 +114,13 @@ namespace OpenHellion.Social.RichPresence
 		// When we get an ask to join request from another user.
 		private void OnJoinRequestReceived(ref User user)
 		{
-			Debug.Log($"Discord: Join request {user.Username}#{user.Discriminator}: {user.Id}");
+			Debug.Log($"Discord: Join request {user.Username}: {user.Id}");
 
 			_activityManager.SendRequestReply(user.Id, ActivityJoinRequestReply.Yes, res =>
 			{
 				if (res == Result.Ok)
 				{
-					Console.WriteLine("Responded successfully");
+					Debug.Log("Responded successfully");
 				}
 			});
 		}
@@ -165,7 +170,7 @@ namespace OpenHellion.Social.RichPresence
 			}
 			catch (ResultException ex)
 			{
-				Debug.LogError("Error when getting discord user." + ex.Message);
+				Debug.LogWarning("Error when getting discord user." + ex.Message);
 				return null;
 			}
 

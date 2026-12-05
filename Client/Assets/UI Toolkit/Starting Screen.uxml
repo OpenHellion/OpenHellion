@@ -1,50 +1,50 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI%20Toolkit/HellionStyle.uss?fileID=7433441132597879392&amp;guid=688b8c618fe8d98429bb44208d7b3fd0&amp;type=3#HellionStyle" />
-    <ui:VisualElement name="Background" style="justify-content: flex-end; align-items: center; width: 100%; height: 100%; background-image: url(&apos;project://database/Assets/Generic/Texture2D/Loading_art06.png?fileID=2800000&amp;guid=ec1aa9e88880f9c46a170f034b5312a6&amp;type=3#Loading_art06&apos;); display: flex;">
+    <Style src="project://database/Assets/UI%20Toolkit/HellionStyle.uss?fileID=7433441132597879392&amp;guid=688b8c618fe8d98429bb44208d7b3fd0&amp;type=3#HellionStyle"/>
+    <ui:VisualElement name="Background" style="justify-content: flex-end; align-items: center; width: 100%; height: 100%; background-image: url(&quot;project://database/Assets/Generic/Texture2D/Loading_art06.png?fileID=2800000&amp;guid=ec1aa9e88880f9c46a170f034b5312a6&amp;type=3#Loading_art06&quot;); display: flex;">
         <ui:VisualElement name="Bottom" style="justify-content: center; height: 20%; width: 100%; background-color: rgba(69, 79, 98, 0.78); align-items: center;">
-            <ui:Label text="LOADING" display-tooltip-when-elided="true" name="LoadingText" style="align-items: center; margin-bottom: 8px; width: 50%; -unity-font: resource(&apos;Fonts/MainMenuRegular&apos;); font-size: 30px; -unity-text-align: middle-center; color: rgb(255, 255, 255);" />
-            <ui:ProgressBar title="my-progress" name="ProgressBar" class="unity-label" style="height: 4%; width: 70%;" />
-            <ui:Label display-tooltip-when-elided="true" name="TipText" text="Quibusdam ducimus porro expedita esse est eius hic. Aliquam architecto et reiciendis facilis dolorem et a. Ipsam commodi laudantium distinctio praesentium optio nostrum cupiditate sit." style="-unity-font: resource(&apos;Fonts/MainMenuRegular&apos;); font-size: 16%; -unity-text-align: middle-center; white-space: normal; color: rgba(255, 255, 255, 0.71); margin-bottom: 0; width: 80%; margin-left: 0; margin-right: 0; margin-top: 0;" />
+            <ui:Label text="LOADING" display-tooltip-when-elided="true" name="LoadingText" style="align-items: center; margin-bottom: 8px; width: 50%; -unity-font: resource(&quot;Fonts/MainMenuRegular&quot;); font-size: 30px; -unity-text-align: middle-center; color: rgb(255, 255, 255);"/>
+            <ui:ProgressBar title="my-progress" name="ProgressBar" class="unity-label" style="height: 4%; width: 70%;"/>
+            <ui:Label display-tooltip-when-elided="true" name="TipText" text="Quibusdam ducimus porro expedita esse est eius hic. Aliquam architecto et reiciendis facilis dolorem et a. Ipsam commodi laudantium distinctio praesentium optio nostrum cupiditate sit." style="-unity-font: resource(&quot;Fonts/MainMenuRegular&quot;); font-size: 16%; -unity-text-align: middle-center; white-space: normal; color: rgba(255, 255, 255, 0.71); margin-bottom: 0; width: 80%; margin-left: 0; margin-right: 0; margin-top: 0;"/>
         </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="Popups" style="align-items: center; justify-content: center; width: 100%; height: 100%; display: flex; position: absolute;">
         <ui:VisualElement name="UsernameScreen" style="width: 30%; height: 60%; background-color: rgba(2, 2, 2, 0.94); padding-left: 1%; padding-right: 1%; padding-top: 5px; padding-bottom: 30px; justify-content: flex-start; align-items: stretch; flex-direction: column; position: absolute;">
-            <ui:VisualElement name="HellionLogo" style="background-image: url(&apos;project://database/Assets/Generic/Texture2D/hellionLogo.png?fileID=2800000&amp;guid=20a95a8955fdbb54e939df9610b109b1&amp;type=3#hellionLogo&apos;); -unity-background-scale-mode: scale-to-fit; width: 100%; height: 25%;" />
-            <ui:Label text="CHOOSE A USERNAME" display-tooltip-when-elided="true" class="main-menu-header" style="margin-bottom: 6%;" />
-            <ui:Label name="UsernameHint" text="Other players see this name. Servers identify you by it, so keep it the same to keep your characters." display-tooltip-when-elided="true" style="white-space: normal; margin-bottom: 6%;" />
-            <ui:TextField picking-mode="Ignore" label="Username" name="Username" max-length="32" style="margin-bottom: 6%;" />
+            <ui:VisualElement name="HellionLogo" style="background-image: url(&quot;project://database/Assets/Generic/Texture2D/hellionLogo.png?fileID=2800000&amp;guid=20a95a8955fdbb54e939df9610b109b1&amp;type=3#hellionLogo&quot;); -unity-background-scale-mode: scale-to-fit; width: 100%; height: 25%;"/>
+            <ui:Label text="CHOOSE A USERNAME" display-tooltip-when-elided="true" class="main-menu-header" style="margin-bottom: 6%;"/>
+            <ui:Label name="UsernameHint" text="Other players see this name. Servers identify you by it, so keep it the same to keep your characters." display-tooltip-when-elided="true" style="white-space: normal; margin-bottom: 6%;"/>
+            <ui:TextField picking-mode="Ignore" label="Username" name="Username" max-length="32" style="margin-bottom: 6%;"/>
             <ui:VisualElement focusable="true" style="justify-content: space-around; align-items: center; bottom: 5%; position: absolute; left: 0; right: 0; flex-direction: row;">
-                <OpenHellion.UI.HellionButton text="Continue" name="ConfirmUsernameButton" style="-unity-font: resource(&apos;Fonts/MainMenuRegular&apos;);" />
+                <OpenHellion.UI.HellionButton text="Continue" name="ConfirmUsernameButton" style="-unity-font: resource(&quot;Fonts/MainMenuRegular&quot;);"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="SignInScreen" style="width: 30%; height: 60%; background-color: rgba(2, 2, 2, 0.94); padding-left: 1%; padding-right: 1%; padding-top: 5px; padding-bottom: 30px; justify-content: flex-start; align-items: stretch; flex-direction: column; position: absolute;">
-            <ui:VisualElement name="HellionLogo" style="background-image: url(&apos;project://database/Assets/Generic/Texture2D/hellionLogo.png?fileID=2800000&amp;guid=20a95a8955fdbb54e939df9610b109b1&amp;type=3#hellionLogo&apos;); -unity-background-scale-mode: scale-to-fit; width: 100%; height: 25%;" />
-            <ui:Label text="ENTER USER ACCOUNT CREDENTIALS" display-tooltip-when-elided="true" class="main-menu-header" style="margin-bottom: 6%;" />
-            <ui:TextField picking-mode="Ignore" label="User Email" name="Email" max-length="256" style="margin-bottom: 6%;" />
-            <ui:TextField label="User Password" name="Password" mask-character="*" password="true" max-length="120" style="margin-bottom: 6%;" />
+        <ui:VisualElement name="SignInScreen" style="width: 30%; height: 60%; background-color: rgba(2, 2, 2, 0.94); padding-left: 1%; padding-right: 1%; padding-top: 5px; padding-bottom: 30px; justify-content: flex-start; align-items: stretch; flex-direction: column; position: absolute; display: none;">
+            <ui:VisualElement name="HellionLogo" style="background-image: url(&quot;project://database/Assets/Generic/Texture2D/hellionLogo.png?fileID=2800000&amp;guid=20a95a8955fdbb54e939df9610b109b1&amp;type=3#hellionLogo&quot;); -unity-background-scale-mode: scale-to-fit; width: 100%; height: 25%;"/>
+            <ui:Label text="ENTER USER ACCOUNT CREDENTIALS" display-tooltip-when-elided="true" class="main-menu-header" style="margin-bottom: 6%;"/>
+            <ui:TextField picking-mode="Ignore" label="User Email" name="Email" max-length="256" style="margin-bottom: 6%;"/>
+            <ui:TextField label="User Password" name="Password" mask-character="*" password="true" max-length="120" style="margin-bottom: 6%;"/>
             <ui:VisualElement focusable="true" style="justify-content: space-around; align-items: center; bottom: 5%; position: absolute; left: 0; right: 0; flex-direction: row;">
-                <OpenHellion.UI.HellionButton name="CreateAccountScreenButton" text="Create account" style="-unity-font: resource(&apos;Fonts/MainMenuRegular&apos;);" />
-                <OpenHellion.UI.HellionButton text="Sign In" name="AuthenticateButton" style="-unity-font: resource(&apos;Fonts/MainMenuRegular&apos;);" />
+                <OpenHellion.UI.HellionButton name="CreateAccountScreenButton" text="Create account" style="-unity-font: resource(&quot;Fonts/MainMenuRegular&quot;);"/>
+                <OpenHellion.UI.HellionButton text="Sign In" name="AuthenticateButton" style="-unity-font: resource(&quot;Fonts/MainMenuRegular&quot;);"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="CreateAccountScreen" style="width: 30%; height: 60%; background-color: rgba(2, 2, 2, 0.94); padding-left: 1%; padding-right: 1%; padding-top: 5px; padding-bottom: 30px; justify-content: flex-start; align-items: stretch; flex-direction: column; position: absolute;">
-            <ui:VisualElement name="HellionLogo" style="background-image: url(&apos;project://database/Assets/Generic/Texture2D/hellionLogo.png?fileID=2800000&amp;guid=20a95a8955fdbb54e939df9610b109b1&amp;type=3#hellionLogo&apos;); -unity-background-scale-mode: scale-to-fit; width: 100%; height: 25%;" />
-            <ui:Label text="CREATE USER ACCOUNT" display-tooltip-when-elided="true" class="main-menu-header" style="margin-bottom: 6%;" />
-            <ui:TextField picking-mode="Ignore" label="Username" name="Username" max-length="128" style="margin-bottom: 4%;" />
-            <ui:TextField picking-mode="Ignore" label="Display Name" name="DisplayName" max-length="128" style="margin-bottom: 4%;" />
-            <ui:TextField picking-mode="Ignore" label="User Email" name="Email" max-length="256" style="margin-bottom: 4%;" />
-            <ui:TextField label="User Password" name="Password" mask-character="*" password="true" max-length="120" style="margin-bottom: 3%;" />
-            <ui:Toggle label="Do you consent the storage of username, email, language, timezone, and region?" name="Consent" />
+        <ui:VisualElement name="CreateAccountScreen" style="width: 30%; height: 60%; background-color: rgba(2, 2, 2, 0.94); padding-left: 1%; padding-right: 1%; padding-top: 5px; padding-bottom: 30px; justify-content: flex-start; align-items: stretch; flex-direction: column; position: absolute; display: none;">
+            <ui:VisualElement name="HellionLogo" style="background-image: url(&quot;project://database/Assets/Generic/Texture2D/hellionLogo.png?fileID=2800000&amp;guid=20a95a8955fdbb54e939df9610b109b1&amp;type=3#hellionLogo&quot;); -unity-background-scale-mode: scale-to-fit; width: 100%; height: 25%;"/>
+            <ui:Label text="CREATE USER ACCOUNT" display-tooltip-when-elided="true" class="main-menu-header" style="margin-bottom: 6%;"/>
+            <ui:TextField picking-mode="Ignore" label="Username" name="Username" max-length="128" style="margin-bottom: 4%;"/>
+            <ui:TextField picking-mode="Ignore" label="Display Name" name="DisplayName" max-length="128" style="margin-bottom: 4%;"/>
+            <ui:TextField picking-mode="Ignore" label="User Email" name="Email" max-length="256" style="margin-bottom: 4%;"/>
+            <ui:TextField label="User Password" name="Password" mask-character="*" password="true" max-length="120" style="margin-bottom: 3%;"/>
+            <ui:Toggle label="Do you consent the storage of username, email, language, timezone, and region?" name="Consent"/>
             <ui:VisualElement focusable="true" style="justify-content: space-around; align-items: center; bottom: 5%; position: absolute; left: 0; right: 0; flex-direction: row;">
-                <OpenHellion.UI.HellionButton text="Back" name="BackButton" style="-unity-font: resource(&apos;Fonts/MainMenuRegular&apos;);" />
-                <OpenHellion.UI.HellionButton text="Create account" name="CreateAccount" style="-unity-font: resource(&apos;Fonts/MainMenuRegular&apos;);" />
+                <OpenHellion.UI.HellionButton text="Back" name="BackButton" style="-unity-font: resource(&quot;Fonts/MainMenuRegular&quot;);"/>
+                <OpenHellion.UI.HellionButton text="Create account" name="CreateAccount" style="-unity-font: resource(&quot;Fonts/MainMenuRegular&quot;);"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="ErrorBox" style="background-color: rgba(0, 0, 0, 0.8); width: 40%; height: 40%; padding-left: 1%; padding-right: 1%; padding-top: 2%; padding-bottom: 2%; position: absolute; visibility: hidden;">
-            <ui:Label text="Label" name="ErrorTitle" class="main-menu-header" style="margin-bottom: 2%;" />
-            <ui:Label text="Error text here" name="ErrorDescription" style="font-size: 20px; -unity-text-align: middle-center; color: rgb(255, 255, 255); -unity-font: resource(&apos;Fonts/MainMenuRegular&apos;); white-space: normal; height: 70%;" />
+        <ui:VisualElement name="ErrorBox" style="background-color: rgba(0, 0, 0, 0.8); width: 40%; height: 40%; padding-left: 1%; padding-right: 1%; padding-top: 2%; padding-bottom: 2%; position: absolute; visibility: hidden; display: flex;">
+            <ui:Label text="Label" name="ErrorTitle" class="main-menu-header" style="margin-bottom: 2%;"/>
+            <ui:Label text="Error text here" name="ErrorDescription" style="font-size: 20px; -unity-text-align: middle-center; color: rgb(255, 255, 255); -unity-font: resource(&quot;Fonts/MainMenuRegular&quot;); white-space: normal; height: 70%;"/>
             <ui:VisualElement style="align-items: center; justify-content: center; position: absolute; bottom: 10%; left: 0; right: 0;">
-                <OpenHellion.UI.HellionButton text="OK" name="ErrorBoxClose" />
+                <OpenHellion.UI.HellionButton text="OK" name="ErrorBoxClose"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

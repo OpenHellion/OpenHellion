@@ -70,8 +70,15 @@ namespace OpenHellion
 
 			Localization.LoadLanguage(Settings.SettingsData.LanguageCode);
 
-			RichPresenceManager.Initialise();
-			RichPresenceManager.UpdateStatus();
+			try
+			{
+				RichPresenceManager.Initialise();
+				RichPresenceManager.UpdateStatus();
+			}
+			catch (Exception ex)
+			{
+				Debug.LogWarning("Unhandled error when attempting to start rich presence. Exception: " + ex);
+			}
 		}
 
 		private async UniTaskVoid Start()
