@@ -71,6 +71,7 @@ Movement:
 [ ] Piloting on a laggy server is almost impossible (implement object borrowing first)
 [ ] Fix walls on some modules not having collisions
 [x] Fix bug with inverted y-axis on ship movement when docked
+[ ] Fix movement only on jump and slite like ice inside ship 1G
 
 Debugging/diagnostics:
 [x] Fix console (add errors and make player admin)
@@ -150,12 +151,14 @@ Short-term:
 [x] Use lever to deploy solar panels in A safe haven quest not registering lever pull
 [ ] Fix server player count not correct
 [ ] Fix undocking causing undocked ship's movement to be jittery
+[ ] Fix reanchoring to a moving object causing world to jitter (make reanchoring less frequent, this also makes the object move some)
 [x] Fix canisters only working once, not filling up oxygen more than 25%
 [x] Fix FlexibleUIButton errors
 [x] Fix welder not working on repair points outside ship
 [ ] Add settings option for auto-stabilising using jetpack
 [ ] Search through each commit and find current features that may have been changed a lot from vanilla (especially graphics)
-[ ] Add a semi-permanent invite log per player that lets players invite offline players, and is sent to in status messages, figure what to do with invite cancel menu
+[x] Make it possible to invite players waiting in "choose spawn point" menu, enabling invite screen when invite is received
+[x] Remove invite cancel menu
 [x] Fix connect -> create player -> choose starting point -> reconnect -> create player -> choose starting point empty
 [x] Fix invite box empty after invite received
 [ ] Fix respawn button opening loading screen, but never closing it (pressing a button exits it, must be done together with fixing respawn itself)

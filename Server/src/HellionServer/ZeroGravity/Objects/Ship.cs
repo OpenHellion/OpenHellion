@@ -1948,6 +1948,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 				sp.Player = null;
 				sp.State = SpawnPointState.Unlocked;
 				sp.IsPlayerInSpawnPoint = false;
+				await Server.Instance.PlayerInviteChanged(sp, "");
 				retMsg.VesselObjects.SpawnPoints.Add(new SpawnPointStats
 				{
 					InSceneID = sp.SpawnPointID,

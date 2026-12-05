@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using OpenHellion.Net;
 using OpenHellion.Social.RichPresence;
 using TMPro;
@@ -81,6 +82,8 @@ namespace OpenHellion.UI
 		public Transform SpawnPointsHolder;
 
 		public SpawnPointOptionUI SpawnPointOptionPrefab;
+
+		private const int InvitePollIntervalMs = 5000;
 
 		private Gender _currentGenderGUI;
 
@@ -284,12 +287,44 @@ namespace OpenHellion.UI
 			});
 		}
 
+		/// <param name="pollInvitesCallback">Polled while the screen is open. Null to never refresh the invites.</param>
 		public void ShowSpawnSelection(List<SpawnPointDetails> spawnPoints, bool canContinue,
-			Action<SpawnPointDetails> onChosen)
+			Func<UniTask<List<SpawnPointDetails>>> pollInvitesCallback, Action<SpawnPointDetails> onChosen)
 		{
 			_onSpawnChosen = onChosen;
 			SelectScreen(Screen.StartingPoint);
-			ShowStartingPoints(spawnPoints ?? new List<SpawnPointDetails>(), canContinue);
+			Button inviteOptionButton = ShowStartingPoints(canContinue);
+			ShowInvitedSpawnPoints(spawnPoints ?? new List<SpawnPointDetails>(), inviteOptionButton);
+			if (pollInvitesCallback is not null)
+			{
+				PollInvitedSpawnPoints(pollInvitesCallback, onChosen, inviteOptionButton).Forget();
+			}
+		}
+
+		private async UniTaskVoid PollInvitedSpawnPoints(Func<UniTask<List<SpawnPointDetails>>> pollInvitesCallback,
+			Action<SpawnPointDetails> spawnChoiceBeingPolled, Button inviteOptionButton)
+		{
+			CancellationToken destroyed = this.GetCancellationTokenOnDestroy();
+			while (true)
+			{
+				bool wasDestroyed = await UniTask.Delay(InvitePollIntervalMs, cancellationToken: destroyed)
+					.SuppressCancellationThrow();
+				if (wasDestroyed || _onSpawnChosen != spawnChoiceBeingPolled)
+				{
+					return;
+				}
+
+				List<SpawnPointDetails> invitedSpawnPoints = await pollInvitesCallback();
+				if (destroyed.IsCancellationRequested || _onSpawnChosen != spawnChoiceBeingPolled)
+				{
+					return;
+				}
+
+				if (invitedSpawnPoints is not null)
+				{
+					ShowInvitedSpawnPoints(invitedSpawnPoints, inviteOptionButton);
+				}
+			}
 		}
 
 		private void ChooseSpawn(SpawnPointDetails details)
@@ -317,27 +352,23 @@ namespace OpenHellion.UI
 				return;
 			}
 
-			ShowSpawnSelection(response.SpawnPoints, canContinue: false, static delegate(SpawnPointDetails details)
-			{
-				NetworkController.SendAndForget(new PlayerSpawnRequest
+			ShowSpawnSelection(response.SpawnPoints, canContinue: false, pollInvitesCallback: null,
+				static delegate(SpawnPointDetails details)
 				{
-					SpawnSetupType = details.SpawnSetupType,
-					SpawnPointParentId = details.SpawnPointParentID
+					NetworkController.SendAndForget(new PlayerSpawnRequest
+					{
+						SpawnSetupType = details.SpawnSetupType,
+						SpawnPointParentId = details.SpawnPointParentID
+					});
 				});
-			});
 		}
 
-		private void ShowStartingPoints(List<SpawnPointDetails> spawnPoints, bool canContinue)
+		private Button ShowStartingPoints(bool canContinue)
 		{
 			FreshStartSpawnOptions.gameObject.Activate(value: false);
 			SpawnOptions.DestroyAll<StartingPointOptionUI>();
 			SpawnOptions.gameObject.Activate(value: true);
 			SpawnPointScreen.SetActive(value: false);
-			SpawnPointsHolder.DestroyAll<SpawnPointOptionUI>();
-			foreach (SpawnPointDetails spawnPoint in spawnPoints)
-			{
-				CreateInviteSpawnPoints(spawnPoint);
-			}
 
 			// Show fresh start. canContinue determines if we're able to open the next menu with spawn points.
 			StartingPointOptionUI freshStartOptionUI = Instantiate(StartingPointUI, SpawnOptions);
@@ -371,12 +402,27 @@ namespace OpenHellion.UI
 			StartingPointOptionUI inviteCustomOptionUI = Instantiate(StartingPointUI, SpawnOptions);
 			inviteCustomOptionUI.Type = StartingPointOption.Invite;
 			inviteCustomOptionUI.Data = StartingPointData.FirstOrDefault(m => m.Type == StartingPointOption.Invite);
-			inviteCustomOptionUI.GetComponent<Button>().interactable = spawnPoints.Count > 0;
 			inviteCustomOptionUI.GetComponent<Button>().onClick.AddListener(delegate
 			{
 				SpawnPointScreen.SetActive(value: true);
 			});
 			InstantiateFreshStartOptions();
+			return inviteCustomOptionUI.GetComponent<Button>();
+		}
+
+		private void ShowInvitedSpawnPoints(List<SpawnPointDetails> invitedSpawnPoints, Button inviteOptionButton)
+		{
+			SpawnPointsHolder.DestroyAll<SpawnPointOptionUI>();
+			foreach (SpawnPointDetails spawnPoint in invitedSpawnPoints)
+			{
+				CreateInviteSpawnPoints(spawnPoint);
+			}
+
+			inviteOptionButton.interactable = invitedSpawnPoints.Count > 0;
+			if (invitedSpawnPoints.Count == 0)
+			{
+				SpawnPointScreen.SetActive(value: false);
+			}
 		}
 
 		private void CreateInviteSpawnPoints(SpawnPointDetails spawnPoint)

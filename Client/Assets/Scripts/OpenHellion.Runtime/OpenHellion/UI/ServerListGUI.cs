@@ -378,11 +378,30 @@ namespace OpenHellion.UI
 			if (joinInfo.CharacterData is null)
 			{
 				MainMenu.ShowCharacterCreation(Profile.Username,
-					character => ChooseSpawn(server, joinInfo, character, password));
+					character => CreateCharacter(server, character, password).Forget());
 				return;
 			}
 
-			ChooseSpawn(server, joinInfo, joinInfo.CharacterData, password);
+			ChooseSpawn(server, joinInfo, password);
+		}
+
+		private async UniTaskVoid CreateCharacter(ServerConnectionInfo server, CharacterData character, string password)
+		{
+			JoinInfoResponse joinInfo = await NetworkController.SendTcp(new CreateCharacterRequest
+			{
+				PlayerId = Profile.PlayerId,
+				Password = password,
+				CharacterData = character
+			}, server.IpAddress, server.StatusPort) as JoinInfoResponse;
+
+			if (joinInfo?.CharacterData is null)
+			{
+				GlobalGUI.ShowMessageBox(Localization.ConnectionError, Localization.NoServerConnection);
+				Open();
+				return;
+			}
+
+			ChooseSpawn(server, joinInfo, password);
 		}
 
 		private void AskForPassword(ServerConnectionInfo server, string message)
@@ -422,25 +441,43 @@ namespace OpenHellion.UI
 			StartStatusUpdate().Forget();
 		}
 
-		private void ChooseSpawn(ServerConnectionInfo server, JoinInfoResponse joinInfo, CharacterData character,
-			string password)
+		private void ChooseSpawn(ServerConnectionInfo server, JoinInfoResponse joinInfo, string password)
 		{
 			// Already alive out there, so there is nothing to choose: the server puts us back where we were.
 			if (joinInfo.IsAlive)
 			{
-				BeginGame(server, character, null, password);
+				BeginGame(server, null, password);
 				return;
 			}
 
 			MainMenu.ShowSpawnSelection(joinInfo.SpawnPointsList, joinInfo.CanContinue,
-				spawn => BeginGame(server, character, spawn, password));
+				() => FetchInvites(server, password),
+				spawn => BeginGame(server, spawn, password));
 		}
 
-		private void BeginGame(ServerConnectionInfo server, CharacterData character, SpawnPointDetails spawn,
+		/// <returns>Null when the server didn't answer, so a missed poll keeps the invites already shown.</returns>
+		private static async UniTask<List<SpawnPointDetails>> FetchInvites(ServerConnectionInfo server,
 			string password)
 		{
+			JoinInfoResponse joinInfo = await NetworkController.SendTcp(new JoinInfoRequest
+			{
+				PlayerId = Profile.PlayerId,
+				Password = password
+			}, server.IpAddress, server.StatusPort) as JoinInfoResponse;
+
+			if (joinInfo is null)
+			{
+				return null;
+			}
+
+			// Protobuf sends an empty list as no list at all.
+			return joinInfo.SpawnPointsList ?? new List<SpawnPointDetails>();
+		}
+
+		private void BeginGame(ServerConnectionInfo server, SpawnPointDetails spawn, string password)
+		{
 			Close();
-			GameStarter.Create(server, character, spawn, password).FindServerAndConnect().Forget();
+			GameStarter.Create(server, spawn, password).FindServerAndConnect().Forget();
 		}
 	}
 }

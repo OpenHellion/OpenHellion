@@ -86,7 +86,7 @@ public class ShipSpawnPoint
 			}
 			State = SpawnPointState.Locked;
 			Player = sender;
-			if (!await Server.Instance.PlayerInviteChanged(this, stats.InvitedPlayerId, stats.InvitedPlayerName, sender))
+			if (!await Server.Instance.PlayerInviteChanged(this, stats.InvitedPlayerId))
 			{
 				return new SpawnPointStats
 				{
@@ -118,7 +118,7 @@ public class ShipSpawnPoint
 					PlayerGUID = -1L
 				};
 			}
-			await Server.Instance.PlayerInviteChanged(this, "", "", sender);
+			await Server.Instance.PlayerInviteChanged(this, "");
 		}
 		else if (stats.HackUnlock.HasValue && stats.HackUnlock.Value && stats.NewState == SpawnPointState.Unlocked && State == SpawnPointState.Locked && sender != Player && sender.ItemInHands != null && ItemTypeRange.IsHackingTool(sender.ItemInHands.Type))
 		{
@@ -134,7 +134,7 @@ public class ShipSpawnPoint
 					PlayerGUID = -1L
 				};
 			}
-			await Server.Instance.PlayerInviteChanged(this, "", "", sender);
+			await Server.Instance.PlayerInviteChanged(this, "");
 		}
 		else
 		{

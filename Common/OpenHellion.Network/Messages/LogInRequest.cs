@@ -10,7 +10,5 @@ namespace OpenHellion.Network.Messages
 		public string PlayerId;
 
 		public string Password;
-
-		public CharacterData CharacterData;
 	}
 }

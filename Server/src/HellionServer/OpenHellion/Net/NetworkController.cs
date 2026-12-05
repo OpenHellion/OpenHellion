@@ -59,8 +59,7 @@ public static class NetworkController
 				return -1;
 			}
 
-			Debug.LogInfoFormat("Received login request for player {0} with id {1}.", loginData.CharacterData?.Name,
-				loginData.PlayerId);
+			Debug.LogInfo("Received login request.", loginData.PlayerId);
 
 			if (loginData.ClientHash != Server.CombinedHash)
 			{
@@ -83,10 +82,10 @@ public static class NetworkController
 				return await Reject($"client with guid {guid} is already connected");
 			}
 
-			var player = await Server.Instance.GetOrCreateConnectedPlayerAsync(guid, loginData.PlayerId, loginData.CharacterData);
+			var player = await Server.Instance.GetConnectingPlayerAsync(guid);
 			if (player is null)
 			{
-				return await Reject($"could not create a player for id {loginData.PlayerId}");
+				return await Reject($"no character exists for id {loginData.PlayerId}");
 			}
 
 			if (!player.PlayerReady || !player.EnvironmentReady)

@@ -81,6 +81,7 @@ namespace OpenHellion.Network.Messages
 	[ProtoInclude(1031, typeof(ServerStatusResponse))]
 	[ProtoInclude(1032, typeof(JoinInfoRequest))]
 	[ProtoInclude(1033, typeof(JoinInfoResponse))]
+	[ProtoInclude(1034, typeof(CreateCharacterRequest))]
 	[ProtoInclude(1040, typeof(ChatMessage))]
 	[ProtoInclude(1041, typeof(ServerRestartWarningMessage))]
 	public abstract class NetworkData

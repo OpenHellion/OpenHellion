@@ -3,6 +3,7 @@ using System.Linq;
 using System.Net.Sockets;
 using System.Threading;
 using OpenHellion.IO;
+using OpenHellion.Math;
 using OpenHellion.Network.Messages;
 using ZeroGravity;
 using ZeroGravity.Objects;
@@ -99,22 +100,26 @@ public class StatusConnection
 						? Server.Instance.GetPlayerFromPlayerId(jir.PlayerId)
 						: null;
 
-					_socket.Send(await ProtoSerialiser.Pack(new JoinInfoResponse
+					_socket.Send(await ProtoSerialiser.Pack(CreateJoinInfoResponse(passwordAccepted, player)));
+					return;
+				}
+				case CreateCharacterRequest ccr:
+				{
+					bool passwordAccepted = Server.ServerPassword.IsNullOrEmpty() || ccr.Password == Server.ServerPassword;
+					Player player = null;
+					if (passwordAccepted && Guid.TryParse(ccr.PlayerId, out _) && ccr.CharacterData is not null && !ccr.CharacterData.Name.IsNullOrEmpty())
 					{
-						PasswordAccepted = passwordAccepted,
-						CharacterData = player is null
-							? null
-							: new CharacterData
-							{
-								Name = player.Name,
-								Gender = player.Gender,
-								HeadType = player.HeadType,
-								HairType = player.HairType
-							},
-						IsAlive = player is { IsAlive: true },
-						CanContinue = player?.AuthorizedSpawnPoint is not null,
-						SpawnPointsList = player is null ? null : Server.Instance.GetAvailableSpawnPoints(player)
-					}));
+						player = Server.Instance.GetPlayerFromPlayerId(ccr.PlayerId);
+						if (player is null)
+						{
+							long guid = GUIDFactory.PlayerIdToGuid(ccr.PlayerId);
+							Debug.Log("Creating character.", guid, ccr.CharacterData.Name);
+							player = await Player.CreatePlayerAsync(guid, Vector3D.Zero, QuaternionD.Identity, ccr.CharacterData.Name, ccr.PlayerId,
+								ccr.CharacterData.Gender, ccr.CharacterData.HeadType, ccr.CharacterData.HairType);
+						}
+					}
+
+					_socket.Send(await ProtoSerialiser.Pack(CreateJoinInfoResponse(passwordAccepted, player)));
 					return;
 				}
 				case LatencyTestMessage:
@@ -134,5 +139,25 @@ public class StatusConnection
 		{
 			Stop();
 		}
+	}
+
+	private static JoinInfoResponse CreateJoinInfoResponse(bool passwordAccepted, Player player)
+	{
+		return new JoinInfoResponse
+		{
+			PasswordAccepted = passwordAccepted,
+			CharacterData = player is null
+				? null
+				: new CharacterData
+				{
+					Name = player.Name,
+					Gender = player.Gender,
+					HeadType = player.HeadType,
+					HairType = player.HairType
+				},
+			IsAlive = player is { IsAlive: true },
+			CanContinue = player?.AuthorizedSpawnPoint is not null,
+			SpawnPointsList = player is null ? null : Server.Instance.GetAvailableSpawnPoints(player)
+		};
 	}
 }
