@@ -21,8 +21,6 @@ namespace ZeroGravity
 		private static Dictionary<SpaceObjectVessel, ZeroOcclusionObject> zeroOccluders =
 			new Dictionary<SpaceObjectVessel, ZeroOcclusionObject>();
 
-		public static GameObject BlackHole = null;
-
 		public static bool UseOcclusion
 		{
 			get { return useOcclusion; }

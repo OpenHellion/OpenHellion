@@ -2924,6 +2924,7 @@ GameObject:
   - component: {fileID: 4953693310769371}
   - component: {fileID: 136868115365068000}
   - component: {fileID: 135722000439028897}
+  - component: {fileID: 114604312937410520}
   - component: {fileID: 114254504835634972}
   m_Layer: 11
   m_Name: ThirdPersonCharacter
@@ -2983,6 +2984,42 @@ SphereCollider:
   serializedVersion: 2
   m_Radius: 0.5
   m_Center: {x: 0, y: 0.05, z: 0}
+--- !u!114 &114604312937410520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1301606530958529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8d636a3fed662e4f93e45ad4c575c55, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  TargetFreeLookUpPos: 0
+  TargetFreeLookRightPos: 0
+  TargetMouseLookUpPos: 0
+  TPSAnimator: {fileID: 0}
+  inPlayerColliders: 0
+  CurrentOutfit: {fileID: 0}
+  Outfit: {fileID: 4336801855446295}
+  BasicOutfitHolder: {fileID: 4978193892345571}
+  HeadSkin: {fileID: 0}
+  ReferenceHead: {fileID: 137296666311827488}
+  LerpFreeLookUpAnimationRate: 5
+  LerpFreeLookRightAnimationRate: 5
+  LerpMouseLookUpAnimationRate: 5
+  TransitionHelperGO: {fileID: 1702260347651274}
+  RagdollComponent: {fileID: 114322962369120714}
+  animHelper: {fileID: 114695658152599336}
+  targetHelperParent: {fileID: 4501936515818988}
+  hips: {fileID: 4653446183027745}
+  spine2: {fileID: 4010103878540176}
+  player: {fileID: 0}
+  collider1G: {fileID: 136868115365068000}
+  collider0G: {fileID: 135722000439028897}
+  ImpactSounds: {fileID: 114857906722264505}
+  HealthSounds: {fileID: 114024412093246369}
 --- !u!114 &114254504835634972
 MonoBehaviour:
   m_ObjectHideFlags: 0
