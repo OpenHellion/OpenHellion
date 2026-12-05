@@ -333,7 +333,7 @@ namespace OpenHellion.UI
 			SpawnOptions.DestroyAll<StartingPointOptionUI>();
 			SpawnOptions.gameObject.Activate(value: true);
 			SpawnPointScreen.SetActive(value: false);
-			SpawnPointsHolder.DestroyAll();
+			SpawnPointsHolder.DestroyAll<SpawnPointOptionUI>();
 			foreach (SpawnPointDetails spawnPoint in spawnPoints)
 			{
 				CreateInviteSpawnPoints(spawnPoint);

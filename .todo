@@ -155,8 +155,8 @@ Short-term:
 [ ] Add settings option for auto-stabilising using jetpack
 [ ] Search through each commit and find current features that may have been changed a lot from vanilla (especially graphics)
 [ ] Add a semi-permanent invite log per player that lets players invite offline players, and is sent to in status messages, figure what to do with invite cancel menu
-[ ] Fix connect -> create player -> choose starting point -> reconnect -> create player -> choose starting point empty
-[ ] Fix invite box empty after invite received
+[x] Fix connect -> create player -> choose starting point -> reconnect -> create player -> choose starting point empty
+[x] Fix invite box empty after invite received
 [ ] Fix respawn button opening loading screen, but never closing it (pressing a button exits it)
 
 Server:
