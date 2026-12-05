@@ -1346,8 +1346,6 @@ namespace ZeroGravity
 
 		public static string Activate;
 
-		public static string ConnectingToInvite;
-
 		public static string ShutDown;
 
 		public static string Deploy;
@@ -2297,7 +2295,6 @@ namespace ZeroGravity
 				{ "LatestNewsText", LatestNews?.ToUpper() },
 				{ "DisconnectedText", Disconnected?.ToUpper() },
 				{ "ConnectionErrorText", ConnectionError?.ToUpper() },
-				{ "ConnectingToInviteText", ConnectingToInvite?.ToUpper() },
 			};
 
 			InGameGUILocalisation = new Dictionary<string, string>

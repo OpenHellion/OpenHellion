@@ -43,13 +43,6 @@ public sealed class Server
 		public float MinHealth = -1f;
 	}
 
-	public class SpawnPointInviteData
-	{
-		public ShipSpawnPoint SpawnPoint;
-
-		public double InviteTimer = 300.0;
-	}
-
 	public static class NameGenerator
 	{
 		private static DateTime _lastClearDate = DateTime.UtcNow;
@@ -337,8 +330,6 @@ public sealed class Server
 
 	private IpAddressRange[] _adminIpAddressRanges = [];
 
-	private readonly Dictionary<string, SpawnPointInviteData> _spawnPointInvites = [];
-
 	public static readonly AutoResetEvent MainLoopEnded = new AutoResetEvent(initialState: false);
 
 	private bool _mainLoopStarted;
@@ -446,8 +437,6 @@ public sealed class Server
 	public double DeltaTime;
 
 	private long _lastTickTimestamp;
-
-	public const double SpawnPointInviteTimer = 300.0;
 
 	private static string _loadPersistenceFromFile;
 
@@ -833,7 +822,7 @@ public sealed class Server
 		Properties.TryGetPropertySafe("spawn_manager_print_item_type_ids", ref SpawnManager.Settings.PrintItemTypeIDs);
 	}
 
-	public async Task<Player> GetOrCreateConnectedPlayerAsync(long guid, string playerId, CharacterData characterData)
+	public async Task<Player> GetConnectingPlayerAsync(long guid)
 	{
 		if (!WorldInitialized)
 		{
@@ -843,16 +832,7 @@ public sealed class Server
 		Player player = GetPlayer(guid);
 		if (player is null)
 		{
-			Debug.Log("Creating new player for client with guid:", guid);
-
-			if (characterData is null)
-			{
-				Debug.LogError("Cannot create a player without character data.", playerId);
-				return null;
-			}
-
-			player = await Player.CreatePlayerAsync(guid, Vector3D.Zero, QuaternionD.Identity, characterData.Name, playerId, characterData.Gender, characterData.HeadType, characterData.HairType);
-			Add(player);
+			return null;
 		}
 
 #if DEBUG
@@ -866,10 +846,7 @@ public sealed class Server
 
 	private async Task ResetSpawnPointsForPlayerAsync(Player pl, Ship skipShip)
 	{
-		if (!pl.PlayerId.IsNullOrEmpty() && _spawnPointInvites.ContainsKey(pl.PlayerId))
-		{
-			await ClearSpawnPointInvitation(pl.PlayerId);
-		}
+		await ClearSpawnPointInvites(pl);
 		foreach (SpaceObjectVessel ves in _vessels.Values)
 		{
 			if (ves is Ship ship && ship != skipShip)
@@ -904,14 +881,11 @@ public sealed class Server
 				foundSpawnPoint = pl.AuthorizedSpawnPoint;
 				break;
 			case SpawnSetupType.None:
-				if (shipId > 0 && _spawnPointInvites.TryGetValue(pl.PlayerId, out SpawnPointInviteData inviteData) && inviteData.SpawnPoint.Ship.Guid == shipId)
+				foundSpawnPoint = pl.SpawnPointInvites.FirstOrDefault(invite => invite.Ship.Guid == shipId);
+				foundShip = foundSpawnPoint?.Ship;
+				if (foundSpawnPoint != null)
 				{
-					foundShip = GetVessel(shipId) as Ship;
-					foundSpawnPoint = foundShip != null ? inviteData.SpawnPoint : null;
-					if (foundSpawnPoint != null)
-					{
-						await ResetSpawnPointsForPlayerAsync(pl, null);
-					}
+					await ResetSpawnPointsForPlayerAsync(pl, null);
 				}
 				break;
 			default:
@@ -970,9 +944,8 @@ public sealed class Server
 	public List<SpawnPointDetails> GetAvailableSpawnPoints(Player pl)
 	{
 		List<SpawnPointDetails> retVal = new();
-		if (pl.PlayerId != null && _spawnPointInvites.TryGetValue(pl.PlayerId, out var invite))
+		foreach (ShipSpawnPoint sp in pl.SpawnPointInvites)
 		{
-			ShipSpawnPoint sp = invite.SpawnPoint;
 			SpawnPointDetails spd = new SpawnPointDetails
 			{
 				Name = sp.Ship.FullName,
@@ -2272,8 +2245,6 @@ public sealed class Server
 
 		await UpdateObjectTimers(deltaTime);
 
-		await UpdatePlayerInvitationTimers(deltaTime);
-
 		// Tick ships over several updates instead of one singular tick.
 		_shipSystemSweepTime += deltaTime;
 		int sweepTarget = (int)(_shipSystemSweep.Length * _shipSystemSweepTime / ShipSystemSweepSeconds);
@@ -2659,6 +2630,7 @@ public sealed class Server
 			Player player = GetPlayerFromPlayerId(playerId);
 			if (player is not null && !NetworkController.IsPlayerConnected(player.Guid))
 			{
+				await ClearSpawnPointInvites(player);
 				await player.Destroy();
 			}
 		}
@@ -2748,15 +2720,14 @@ public sealed class Server
 			res.SpawnPointID = new VesselObjectID(req.SpawnPointID.VesselGUID, req.SpawnPointID.InSceneID);
 
 			res.PlayersOnServer = new List<PlayerOnServerData>();
-			foreach (Player pl in NetworkController.GetAllConnectedPlayers())
+			foreach (Player pl in AllPlayers)
 			{
 				if (!pl.PlayerId.IsNullOrEmpty())
 				{
 					res.PlayersOnServer.Add(new PlayerOnServerData
 					{
 						PlayerId = pl.PlayerId,
-						Name = pl.Name,
-						AlreadyHasInvite = _spawnPointInvites.ContainsKey(pl.PlayerId)
+						Name = pl.Name
 					});
 				}
 				if (pl.PlayerId.IsNullOrEmpty())
@@ -2782,8 +2753,7 @@ public sealed class Server
 					res.PlayersOnServer.Add(new PlayerOnServerData
 					{
 						PlayerId = pl.PlayerId,
-						Name = pl.Name,
-						AlreadyHasInvite = false
+						Name = pl.Name
 					});
 				}
 				if (pl.PlayerId.IsNullOrEmpty())
@@ -2862,86 +2832,45 @@ public sealed class Server
 		return false;
 	}
 
-	public async Task UpdatePlayerInvitationTimers(double deltaTime)
+	public async Task ClearSpawnPointInvites(Player player)
 	{
-		if (_spawnPointInvites.Count == 0)
+		ShipSpawnPoint[] invites = player.SpawnPointInvites;
+		player.SpawnPointInvites = [];
+		foreach (ShipSpawnPoint invite in invites)
 		{
-			return;
-		}
-		List<string> removedKeys = null;
-		foreach (KeyValuePair<string, SpawnPointInviteData> item in _spawnPointInvites)
-		{
-			item.Value.InviteTimer -= deltaTime;
-			if (item.Value.InviteTimer <= 0.0)
-			{
-				if (removedKeys == null)
-				{
-					removedKeys = new List<string>();
-				}
-				removedKeys.Add(item.Key);
-			}
-		}
-		if (removedKeys is not { Count: > 0 })
-		{
-			return;
-		}
-		foreach (string key in removedKeys)
-		{
-			await ClearSpawnPointInvitation(key);
+			await invite.SetInvitation("", "", sendMessage: true);
 		}
 	}
 
-	public async Task ClearSpawnPointInvitation(string playerId)
+	/// <summary>
+	/// 	Invite a character to a spawn point, replacing whoever it invited before. An empty id withdraws the invite.
+	/// </summary>
+	public async Task<bool> PlayerInviteChanged(ShipSpawnPoint sp, string invitedPlayerId)
 	{
-		if (_spawnPointInvites.ContainsKey(playerId))
-		{
-			await _spawnPointInvites[playerId].SpawnPoint.SetInvitation("", "", true);
-			_spawnPointInvites.Remove(playerId);
-		}
-	}
-
-	public async Task CreateSpawnPointInvitation(ShipSpawnPoint sp, string playerId, string playerName)
-	{
-		_spawnPointInvites.Add(playerId, new SpawnPointInviteData
-		{
-			SpawnPoint = sp,
-			InviteTimer = SpawnPointInviteTimer
-		});
-		await sp.SetInvitation(playerId, playerName, true);
-	}
-
-	public async Task<bool> PlayerInviteChanged(ShipSpawnPoint sp, string invitedPlayerId, string invitedPlayerName, Player sender)
-	{
+		Player invitedPlayer = null;
 		if (!invitedPlayerId.IsNullOrEmpty())
 		{
-			if (_spawnPointInvites.ContainsKey(invitedPlayerId) && _spawnPointInvites[invitedPlayerId].SpawnPoint == sp && sp.InvitedPlayerId == invitedPlayerId)
+			invitedPlayer = GetPlayerFromPlayerId(invitedPlayerId);
+			if (invitedPlayer is null || invitedPlayer.PlayerId == sp.InvitedPlayerId)
 			{
 				return false;
 			}
-			if (_spawnPointInvites.ContainsKey(invitedPlayerId))
-			{
-				await ClearSpawnPointInvitation(invitedPlayerId);
-			}
-			if (!sp.InvitedPlayerId.IsNullOrEmpty() && _spawnPointInvites.ContainsKey(sp.InvitedPlayerId))
-			{
-				await ClearSpawnPointInvitation(sp.InvitedPlayerId);
-			}
-			await CreateSpawnPointInvitation(sp, invitedPlayerId, invitedPlayerName);
-			return true;
 		}
-		if (!sp.InvitedPlayerId.IsNullOrEmpty())
+		else if (sp.InvitedPlayerId.IsNullOrEmpty())
 		{
-			if (_spawnPointInvites.ContainsKey(sp.InvitedPlayerId))
-			{
-				await ClearSpawnPointInvitation(sp.InvitedPlayerId);
-			}
-			else
-			{
-				await sp.SetInvitation("", "", sendMessage: true);
-			}
-			return true;
+			return false;
 		}
-		return false;
+
+		if (!sp.InvitedPlayerId.IsNullOrEmpty() && GetPlayerFromPlayerId(sp.InvitedPlayerId) is { } previouslyInvitedPlayer)
+		{
+			previouslyInvitedPlayer.SpawnPointInvites = [.. previouslyInvitedPlayer.SpawnPointInvites.Where(invite => invite != sp)];
+		}
+		if (invitedPlayer is not null)
+		{
+			invitedPlayer.SpawnPointInvites = [.. invitedPlayer.SpawnPointInvites, sp];
+		}
+		await sp.SetInvitation(invitedPlayer?.PlayerId ?? "", invitedPlayer?.Name ?? "", sendMessage: true);
+		return true;
 	}
 
 	private async Task ServerAutoRestartTimer(double time)

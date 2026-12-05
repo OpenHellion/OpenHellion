@@ -156,6 +156,7 @@ public class ArtificialBody : SpaceObject
 			{
 				pl.ClearAuthorizedSpawnPoint();
 			}
+			pl.SpawnPointInvites = [.. pl.SpawnPointInvites.Where(invite => invite.Ship != this)];
 		}
 		Server.Instance.SolarSystem.RemoveArtificialBody(this);
 	}

@@ -46,8 +46,6 @@ namespace OpenHellion
 
 		private ServerConnectionInfo? _server;
 
-		private CharacterData _character;
-
 		private SpawnPointDetails _spawn;
 
 		private string _password;
@@ -58,13 +56,12 @@ namespace OpenHellion
 		///		Creates a GameStarter instance.
 		/// </summary>
 		/// <returns>An instance of GameStarter.</returns>
-		public static GameStarter Create(ServerConnectionInfo? server = null, CharacterData character = null,
-			SpawnPointDetails spawn = null, string password = null, InviteMessage inviteMessage = null)
+		public static GameStarter Create(ServerConnectionInfo? server = null, SpawnPointDetails spawn = null,
+			string password = null, InviteMessage inviteMessage = null)
 		{
 			var gameObject = new GameObject();
 			var gameStarter = gameObject.AddComponent<GameStarter>();
 			gameStarter._server = server;
-			gameStarter._character = character;
 			gameStarter._spawn = spawn;
 			gameStarter._password = password;
 			gameStarter._inviteMessage = inviteMessage;
@@ -133,8 +130,7 @@ namespace OpenHellion
 				{
 					ClientHash = Globals.CombinedHash,
 					PlayerId = Profile.PlayerId,
-					Password = _password,
-					CharacterData = _character
+					Password = _password
 				};
 
 				var response = await NetworkController.SendReceiveAsync(logInRequest, 10000) as LogInResponse;

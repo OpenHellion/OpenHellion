@@ -143,6 +143,9 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 
 	public bool IsInsideSpawnPoint;
 
+	// Replace instead of modifying, the status port reads it from its own thread.
+	public ShipSpawnPoint[] SpawnPointInvites = [];
+
 	private PlayerStatsMessage lastPlayerStatsMessage;
 
 	public VesselObjectID LockedToTriggerID;

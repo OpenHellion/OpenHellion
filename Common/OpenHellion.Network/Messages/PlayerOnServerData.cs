@@ -8,7 +8,5 @@ namespace OpenHellion.Network.Messages
 		public string PlayerId;
 
 		public string Name;
-
-		public bool AlreadyHasInvite;
 	}
 }

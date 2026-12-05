@@ -85,7 +85,7 @@ namespace ZeroGravity.UI
 				{
 					AvailablePlayersForInvite[availablePlayer.PlayerId].InGameName.text = availablePlayer.Name;
 					AvailablePlayersForInvite[availablePlayer.PlayerId].InvitePlayerButton.interactable =
-						!availablePlayer.AlreadyHasInvite;
+						availablePlayer.PlayerId != SpawnPoint.InvitedPlayerId;
 					continue;
 				}
 
@@ -93,7 +93,7 @@ namespace ZeroGravity.UI
 				gameObject.SetActive(value: true);
 				InvitePlayerToPod component = gameObject.GetComponent<InvitePlayerToPod>();
 				component.PlayerName.text = availablePlayer.Name;
-				component.InvitePlayerButton.interactable = !availablePlayer.AlreadyHasInvite;
+				component.InvitePlayerButton.interactable = availablePlayer.PlayerId != SpawnPoint.InvitedPlayerId;
 				if (availablePlayer.IsFriend)
 				{
 					component.IsFriend.SetActive(value: false);

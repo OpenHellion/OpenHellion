@@ -22,8 +22,6 @@ namespace ZeroGravity.LevelDesign
 			public string Name;
 
 			public bool IsFriend;
-
-			public bool AlreadyHasInvite;
 		}
 
 		public delegate void GetInvitedPlayersDelegate(List<PlayerInviteData> availablePlayers);
@@ -300,8 +298,7 @@ namespace ZeroGravity.LevelDesign
 					{
 						PlayerId = friend.PlayerId,
 						IsFriend = true,
-						Name = friend.DisplayName,
-						AlreadyHasInvite = false
+						Name = friend.DisplayName
 					});
 				}
 
@@ -340,8 +337,7 @@ namespace ZeroGravity.LevelDesign
 						{
 							IsFriend = false,
 							PlayerId = item.PlayerId,
-							Name = item.Name,
-							AlreadyHasInvite = item.AlreadyHasInvite
+							Name = item.Name
 						});
 					}
 				}
