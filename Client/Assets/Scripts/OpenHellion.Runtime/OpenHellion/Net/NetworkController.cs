@@ -18,17 +18,13 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
-using Steamworks;
 using System;
-using System.Runtime.InteropServices;
 using System.Collections.Concurrent;
 using System.Net.Sockets;
 using System.Threading;
 using OpenHellion.Diagnostics;
 using OpenHellion.IO;
-using OpenHellion.Social.RichPresence;
 using OpenHellion.Network.Messages;
 using Cysharp.Threading.Tasks;
 using OpenHellion.Network.Serialisation;
@@ -43,8 +39,6 @@ namespace OpenHellion.Net
 	public class NetworkController : MonoBehaviour
 	{
 		private static ClientTransport _gameTransport;
-
-		private bool _getP2PPacketsThreadActive;
 
 		private static NetworkController _instance;
 
@@ -80,12 +74,6 @@ namespace OpenHellion.Net
 		private void Update()
 		{
 			_gameTransport?.Tick(EventSystem.Dispatch, OnExpiredMessage, OnMalformedMessage, OnInvalidSyncResponseMessage);
-
-			// Handle Steam P2P packets.
-			if (RichPresenceManager.HasSteam && !_getP2PPacketsThreadActive)
-			{
-				//UniTask.Void(P2PPacketListener);
-			}
 		}
 
 		public async static UniTask ConnectToGame(string ipAddress, int port, Action onDisconnected)
@@ -235,47 +223,6 @@ namespace OpenHellion.Net
 		public static void Disconnect()
 		{
 			_gameTransport?.Disconnect();
-		}
-
-		/// <summary>
-		/// 	Read and invoke P2P packets sent though Steam.<br/>
-		/// </summary>
-		private async UniTaskVoid P2PPacketListener()
-		{
-			_getP2PPacketsThreadActive = true;
-
-			// Create pointer array and put data in it.
-			IntPtr[] ptr = new IntPtr[1];
-			int msgSize = SteamNetworkingMessages.ReceiveMessagesOnChannel(0, ptr, 1);
-			if (msgSize == 0)
-			{
-				return;
-			}
-
-			try
-			{
-				SteamNetworkingMessage_t netMessage = Marshal.PtrToStructure<SteamNetworkingMessage_t>(ptr[0]);
-				if (netMessage.m_cbSize != 0)
-				{
-					// Copy payload of the message and put it in a byte array.
-					byte[] message = new byte[netMessage.m_cbSize];
-					Marshal.Copy(netMessage.m_pData, message, 0, message.Length);
-
-					// Deseralise data and invoke code.
-					NetworkData networkData = await ProtoSerialiser.Unpack(new MemoryStream(message), 1000000);
-					Debug.Log(networkData);
-					if (networkData is ISteamP2PMessage)
-					{
-						EventSystem.Dispatch(networkData);
-					}
-				}
-			}
-			finally
-			{
-				Marshal.DestroyStructure<SteamNetworkingMessage_t>(ptr[0]);
-			}
-
-			_getP2PPacketsThreadActive = false;
 		}
 	}
 }

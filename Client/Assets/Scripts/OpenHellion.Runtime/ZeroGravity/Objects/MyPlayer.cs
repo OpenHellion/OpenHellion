@@ -234,8 +234,6 @@ namespace ZeroGravity.Objects
 
 		private float _healthLerpHelper;
 
-		public static bool IsAudioDebug;
-
 		private Item _newReloadingItem;
 
 		private Item _currentReloadingItem;
@@ -479,24 +477,9 @@ namespace ZeroGravity.Objects
 
 			EventSystem.AddListener(typeof(PlayerShootingMessage), PlayerShootingMessageListener);
 			EventSystem.AddListener(typeof(PlayerStatsMessage), PlayerStatMessageListener);
-			EventSystem.AddListener(typeof(TextChatMessage), TextChatMessageListener);
 			EventSystem.AddListener(typeof(LockToTriggerMessage), LockToTriggerMessageListener);
 			EventSystem.AddListener(typeof(QuestStatsMessage), QuestStatsMessageListener);
 			EventSystem.AddListener(typeof(UpdateBlueprintsMessage), UpdateBlueprintsMessageListener);
-		}
-
-		private void TextChatMessageListener(NetworkData data)
-		{
-			TextChatMessage textChatMessage = data as TextChatMessage;
-			if (textChatMessage.GUID == -1 && textChatMessage.MessageType.HasValue)
-			{
-				World.InGameGUI.TextChat.CreateSystemMessage(textChatMessage.MessageType.Value,
-					textChatMessage.MessageParam);
-			}
-			else
-			{
-				World.InGameGUI.TextChat.CreateMessageElement(textChatMessage.Name, textChatMessage.MessageText);
-			}
 		}
 
 		protected void Start()
@@ -1051,11 +1034,6 @@ namespace ZeroGravity.Objects
 
 		private void Update()
 		{
-			if (Keyboard.current.leftShiftKey.isPressed && Keyboard.current.iKey.isPressed)
-			{
-				IsAudioDebug = !IsAudioDebug;
-			}
-
 			TriggerRaycast();
 			UpdateInput();
 			UpdateShipInput();
@@ -2453,7 +2431,6 @@ namespace ZeroGravity.Objects
 			_instance = null;
 			EventSystem.RemoveListener(typeof(PlayerShootingMessage), PlayerShootingMessageListener);
 			EventSystem.RemoveListener(typeof(PlayerStatsMessage), PlayerStatMessageListener);
-			EventSystem.RemoveListener(typeof(TextChatMessage), TextChatMessageListener);
 			EventSystem.RemoveListener(typeof(LockToTriggerMessage), LockToTriggerMessageListener);
 			EventSystem.RemoveListener(typeof(QuestStatsMessage), QuestStatsMessageListener);
 			EventSystem.RemoveListener(typeof(UpdateBlueprintsMessage), UpdateBlueprintsMessageListener);
@@ -3315,159 +3292,6 @@ namespace ZeroGravity.Objects
 				}, isInstant: false, checkCurrentState: false);
 				cryoExecutor.CharacterUnlock();
 			}
-		}
-
-		public float? GetDistance(ISoundOccludable otherObject, out bool throughBulkhead)
-		{
-			throughBulkhead = false;
-			if (otherObject is SpaceObjectTransferable)
-			{
-				return GetDistance(otherObject as SpaceObjectTransferable, out throughBulkhead);
-			}
-
-			if (otherObject is VesselSystem)
-			{
-				return GetDistance(otherObject as VesselSystem, out throughBulkhead);
-			}
-
-			if (otherObject is SceneDoor)
-			{
-				return GetDistance(otherObject as SceneDoor, out throughBulkhead);
-			}
-
-			return null;
-		}
-
-		public float? GetDistance(SpaceObjectTransferable otherObject, out bool throughBulkhead)
-		{
-			if (otherObject.Parent is Player)
-			{
-				return GetDistance(otherObject.Parent.transform.position,
-					(otherObject.Parent as Player).CurrentRoomTrigger, out throughBulkhead);
-			}
-
-			return GetDistance(otherObject.transform.position, otherObject.CurrentRoomTrigger, out throughBulkhead);
-		}
-
-		public float? GetDistance(VesselSystem vesselComponent, out bool throughBulkhead)
-		{
-			return GetDistance(vesselComponent.transform.position, vesselComponent.Room, out throughBulkhead);
-		}
-
-		public float? GetDistance(SceneDoor door, out bool throughBulkhead)
-		{
-			return GetDistance(door.DoorPassageTrigger.bounds.center, !(door.Room1 != null) ? door.Room2 : door.Room1,
-				out throughBulkhead, door);
-		}
-
-		public float? GetDistance(Vector3 position, SceneTriggerRoom room, out bool throughBulkhead,
-			SceneDoor ignoreDoor = null)
-		{
-			throughBulkhead = false;
-			if (!IsInsideSpaceObject || room == null || CurrentRoomTrigger == null)
-			{
-				return null;
-			}
-
-			if (CurrentRoomTrigger == room || (ignoreDoor != null && ignoreDoor.Room1 == room) ||
-				(ignoreDoor != null && ignoreDoor.Room2 == room))
-			{
-				return (transform.position - position).magnitude;
-			}
-
-			if (CurrentRoomTrigger.CompoundRoomID == room.CompoundRoomID ||
-				(ignoreDoor != null && ignoreDoor.Room1 != null &&
-				 ignoreDoor.Room1.CompoundRoomID == CurrentRoomTrigger.CompoundRoomID) || (ignoreDoor != null &&
-					ignoreDoor.Room2 != null &&
-					ignoreDoor.Room2.CompoundRoomID == CurrentRoomTrigger.CompoundRoomID))
-			{
-				SceneTriggerRoom currentRoomTrigger = CurrentRoomTrigger;
-				List<SceneTriggerRoom> list = FindPath(currentRoomTrigger, room, null, ignoreDoor);
-				if (list != null)
-				{
-					List<Vector3> list2 = new List<Vector3>();
-					SceneTriggerRoom sceneTriggerRoom = list[0];
-					list.RemoveAt(0);
-					foreach (SceneTriggerRoom item in list)
-					{
-						foreach (SceneDoor item2 in sceneTriggerRoom.Doors.FindAll((SceneDoor m) =>
-									 m.IsOpen || !m.IsSealable))
-						{
-							if ((item2.Room1 == sceneTriggerRoom && item2.Room2 == item) ||
-								(item2.Room2 == sceneTriggerRoom && item2.Room1 == item))
-							{
-								list2.Add(item2.DoorPassageTrigger.bounds.center);
-								break;
-							}
-						}
-
-						if (sceneTriggerRoom.ParentVessel != item.ParentVessel)
-						{
-							foreach (SceneDoor item3 in item.Doors.FindAll((SceneDoor m) => m.IsOpen || !m.IsSealable))
-							{
-								if ((item3.Room1 == sceneTriggerRoom && item3.Room2 == item) ||
-									(item3.Room2 == sceneTriggerRoom && item3.Room1 == item))
-								{
-									list2.Add(item3.DoorPassageTrigger.bounds.center);
-									break;
-								}
-							}
-						}
-
-						sceneTriggerRoom = item;
-					}
-
-					list2.Add(position);
-					float num = 0f;
-					Vector3 vector = transform.position;
-					foreach (Vector3 item4 in list2)
-					{
-						num += (vector - item4).magnitude;
-						vector = item4;
-					}
-
-					return num;
-				}
-			}
-
-			throughBulkhead = true;
-			return (transform.position - position).magnitude;
-		}
-
-		private List<SceneTriggerRoom> FindPath(SceneTriggerRoom current, SceneTriggerRoom target,
-			HashSet<SceneTriggerRoom> traversedRooms = null, SceneDoor ignoreDoor = null)
-		{
-			if (traversedRooms == null)
-			{
-				traversedRooms = new HashSet<SceneTriggerRoom>();
-			}
-
-			if (current == target)
-			{
-				List<SceneTriggerRoom> list = new List<SceneTriggerRoom>();
-				list.Add(target);
-				return list;
-			}
-
-			if (current == null || !traversedRooms.Add(current))
-			{
-				return null;
-			}
-
-			List<SceneDoor> list2 =
-				current.Doors.FindAll((SceneDoor m) => m.IsOpen || !m.IsSealable || m == ignoreDoor);
-			foreach (SceneDoor item in list2)
-			{
-				List<SceneTriggerRoom> list3 = FindPath(!(item.Room1 == current) ? item.Room1 : item.Room2, target,
-					traversedRooms);
-				if (list3 != null)
-				{
-					list3.Insert(0, current);
-					return list3;
-				}
-			}
-
-			return null;
 		}
 
 		public void EnableTransitionTrigger()

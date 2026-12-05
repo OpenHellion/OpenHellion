@@ -159,8 +159,6 @@ namespace OpenHellion.UI
 			KeyBindingRow(ConfigAction.FilterRight, null, () => Localization.FilterRight),
 			HeaderRow(Tab.Controls, () => Localization.Communications),
 			KeyBindingRow(ConfigAction.Chat, null, () => Localization.Chat),
-			KeyBindingRow(ConfigAction.Talk, null, () => Localization.Talk),
-			KeyBindingRow(ConfigAction.Radio, null, () => Localization.Radio),
 			HeaderRow(Tab.Controls, () => Localization.QuickActions),
 			KeyBindingRow(ConfigAction.Quick1, null, () => Localization.Quick1),
 			KeyBindingRow(ConfigAction.Quick2, null, () => Localization.Quick2),
@@ -215,10 +213,7 @@ namespace OpenHellion.UI
 				(settings, value) => settings.MasterVolume = value),
 			SliderRow(Tab.Audio, "AmbienceVolume", () => Localization.AmbienceVolume, 1f, 100f,
 				settings => settings.AmbienceVolume,
-				(settings, value) => settings.AmbienceVolume = value),
-			SliderRow(Tab.Audio, "VoiceVolume", () => Localization.VoiceVolume, 1f, 100f,
-				settings => settings.VoiceVolume,
-				(settings, value) => settings.VoiceVolume = value)
+				(settings, value) => settings.AmbienceVolume = value)
 		};
 
 		/// <summary>

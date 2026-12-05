@@ -1482,60 +1482,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!1 &1106268827334622
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4679456879226101}
-  - component: {fileID: 81453015355066806}
-  - component: {fileID: 114397692255743651}
-  m_Layer: 0
-  m_Name: VoiceCommBase
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4679456879226101
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1106268827334622}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.3399999, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4433531095123752}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!81 &81453015355066806
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1106268827334622}
-  m_Enabled: 1
---- !u!114 &114397692255743651
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1106268827334622}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2237a560c848b70418ec5d3f7badc010, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _maxRadioDistance: 1000
 --- !u!1 &1113462175292821
 GameObject:
   m_ObjectHideFlags: 0
@@ -21738,7 +21684,6 @@ Transform:
   - {fileID: 4075900128589585}
   - {fileID: 4939463777253081}
   - {fileID: 4886947534215505}
-  - {fileID: 4679456879226101}
   - {fileID: 4964112769884092}
   - {fileID: 4136948393391667}
   - {fileID: 4827160775239272}

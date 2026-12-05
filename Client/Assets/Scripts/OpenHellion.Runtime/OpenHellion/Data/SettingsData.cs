@@ -68,8 +68,6 @@ namespace OpenHellion.Data
 
 		public float MasterVolume;
 
-		public float VoiceVolume;
-
 		public float AmbienceVolume;
 
 		public SettingsData()
@@ -102,7 +100,6 @@ namespace OpenHellion.Data
 			ChromaticAberration = true;
 
 			MasterVolume = 80f;
-			VoiceVolume = 100f;
 			AmbienceVolume = 100f;
 		}
 	}

@@ -23,6 +23,7 @@ using System.Collections.Generic;
 using System.Linq;
 using OpenHellion.Diagnostics;
 using OpenHellion.IO;
+using OpenHellion.Net;
 using Steamworks;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -129,9 +130,7 @@ namespace OpenHellion.UI
 
 		public InteractionCanvas InteractionCanvas;
 
-		public Chat TextChat;
-
-		public GameObject TextChatCanvas;
+		public ChatPanel TextChat;
 
 		public GameObject HitCanvas;
 
@@ -187,6 +186,7 @@ namespace OpenHellion.UI
 		{
 			Settings.OnSaveAction += () => ToggleCrosshair(Settings.SettingsData.ShowCrosshair);
 			ToggleCroshair(true);
+			EventSystem.AddListener<ServerRestartWarningMessage>(ServerRestartWarningMessageListener);
 		}
 
 		private void Start()
@@ -194,6 +194,11 @@ namespace OpenHellion.UI
 			ScreenShootMod.Activate(value: false);
 			UpdateTooltipKeys();
 			UpdateQuestObjects();
+		}
+
+		private void OnDestroy()
+		{
+			EventSystem.RemoveListener<ServerRestartWarningMessage>(ServerRestartWarningMessageListener);
 		}
 
 		private void Update()
@@ -315,16 +320,16 @@ namespace OpenHellion.UI
 		/// </summary>
 		public void Open()
 		{
+			if (_world.IsChatOpened)
+			{
+				TextChat.Close();
+			}
+
 			ToggleCanvas(true);
 			Globals.ToggleCursor(true);
 			MyPlayer.Instance.FpsController.ToggleCameraController(false);
 			MyPlayer.Instance.FpsController.ToggleCameraMovement(false);
 			MyPlayer.Instance.FpsController.ToggleMovement(false);
-			if (_world.IsChatOpened)
-			{
-				TextChat.CloseChat();
-			}
-
 			if (!MyPlayer.Instance.FpsController.IsZeroG)
 			{
 				MyPlayer.Instance.FpsController.ResetVelocity();
@@ -367,15 +372,15 @@ namespace OpenHellion.UI
 				_world.InWorldPanels.Detach();
 				_showDeadMsgTime = Time.time;
 				DeadScreen.SetActive(value: true);
+				if (_world.IsChatOpened)
+				{
+					TextChat.Close();
+				}
+
 				if (MyPlayer.Instance != null)
 				{
 					MyPlayer.Instance.FpsController.ToggleMovement(false);
 					MyPlayer.Instance.FpsController.ToggleCameraMovement(false);
-				}
-
-				if (_world.IsChatOpened)
-				{
-					TextChat.CloseChat();
 				}
 
 				if (IsPlayerOverviewOpen)
@@ -432,11 +437,6 @@ namespace OpenHellion.UI
 
 			SteamScreenshots.WriteScreenshot(flipped, (uint)flipped.Length, tex.width, tex.height);
 			ScreenShootMod.Activate(value: true);
-		}
-
-		public void ToggleTextChatCanvas(bool val)
-		{
-			TextChatCanvas.SetActive(val);
 		}
 
 		public void ShowInteractionCanvasMessage(string text, float hideTime = 1f)
@@ -669,6 +669,15 @@ namespace OpenHellion.UI
 		{
 			AlertMessage.text = msg;
 			AlertObject.SetActive(value: true);
+		}
+
+		private void ServerRestartWarningMessageListener(NetworkData data)
+		{
+			int secondsUntilRestart = ((ServerRestartWarningMessage)data).SecondsUntilRestart;
+			Notification(secondsUntilRestart <= 10
+					? string.Format(Localization.SystemServerRestart, secondsUntilRestart, Localization.Seconds)
+					: string.Format(Localization.SystemServerRestart, secondsUntilRestart / 60, Localization.Minutes),
+				NotificationType.Alert);
 		}
 
 		public void Notification(string msg, NotificationType tip)

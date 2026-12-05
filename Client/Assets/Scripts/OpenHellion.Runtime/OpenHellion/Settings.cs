@@ -97,7 +97,6 @@ namespace OpenHellion
 
 			AkSoundEngine.SetRTPCValue(SoundManager.MasterVolume, settings.MasterVolume);
 			AkSoundEngine.SetRTPCValue(SoundManager.AmbienceVolume, settings.AmbienceVolume);
-			AudioListener.volume = settings.VoiceVolume / 100f;
 
 			if (MyPlayer.Instance != null)
 			{

@@ -10,7 +10,7 @@ using ZeroGravity.UI;
 
 namespace ZeroGravity.LevelDesign
 {
-	public class SceneDoor : MonoBehaviour, ISceneObject, ISoundOccludable
+	public class SceneDoor : MonoBehaviour, ISceneObject
 	{
 		[SerializeField] private int _inSceneID;
 

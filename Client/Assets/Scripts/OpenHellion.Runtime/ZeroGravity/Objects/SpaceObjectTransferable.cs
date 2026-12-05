@@ -6,7 +6,7 @@ using ZeroGravity.LevelDesign;
 
 namespace ZeroGravity.Objects
 {
-	public abstract class SpaceObjectTransferable : SpaceObject, ISoundOccludable
+	public abstract class SpaceObjectTransferable : SpaceObject
 	{
 		[HideInInspector] public SceneMoveablePlatform OnPlatform;
 
