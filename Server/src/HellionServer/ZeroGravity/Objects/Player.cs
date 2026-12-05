@@ -63,6 +63,8 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 
 	public long FakeGuid;
 
+	public double ChatLimitRefreshTime;
+
 	public CharacterAnimationData AnimationData;
 
 	public sbyte[] JetpackDirection;

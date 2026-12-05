@@ -159,24 +159,6 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Talk",
-                    "type": "Button",
-                    "id": "92b9cd43-a5a8-4cff-a70f-fe4910f1a2f3",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Radio",
-                    "type": "Button",
-                    "id": "cc7aca4e-5ac7-4548-a644-3973c432a7e9",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "TargetUp",
                     "type": "Button",
                     "id": "a9d88535-b9ab-464d-be79-ed6cf606064e",
@@ -552,28 +534,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "Chat",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "52e5c51c-869a-4dfd-87f8-ab4945e87517",
-                    "path": "<Keyboard>/capsLock",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Talk",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "3b46b258-1720-469c-8276-cd66839669b6",
-                    "path": "<Keyboard>/backquote",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Radio",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

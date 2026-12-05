@@ -36,13 +36,11 @@ namespace OpenHellion.Network.Messages
 	[ProtoInclude(317, typeof(TurretShootingMessage))]
 	[ProtoInclude(318, typeof(DestroyVesselMessage))]
 	[ProtoInclude(319, typeof(ResetServer))]
-	[ProtoInclude(320, typeof(TextChatMessage))]
 	[ProtoInclude(321, typeof(PlayerDrillingMessage))]
 	[ProtoInclude(325, typeof(TransferResourceMessage))]
 	[ProtoInclude(326, typeof(RefineResourceMessage))]
 	[ProtoInclude(327, typeof(ShipCollisionMessage))]
 	[ProtoInclude(328, typeof(ResetBaseBuilding))]
-	[ProtoInclude(330, typeof(VoiceCommDataMessage))]
 	[ProtoInclude(332, typeof(ServerShutDownMessage))]
 	[ProtoInclude(333, typeof(LatencyTestMessage))]
 	[ProtoInclude(334, typeof(ServerUpdateMessage))]
@@ -66,7 +64,7 @@ namespace OpenHellion.Network.Messages
 	[ProtoInclude(354, typeof(UpdateVesselDataMessage))]
 	[ProtoInclude(406, typeof(DeleteCharacterRequest))]
 	[ProtoInclude(506, typeof(DeleteCharacterResponse))]
-	// OpenHellion messages below this line. (100x, state inform; 101x, movement; 102x, map; 103x, status messages)
+	// OpenHellion messages below this line. (100x, state inform; 101x, movement; 102x, map; 103x, status messages; 104x, chat/system)
 	[ProtoInclude(1000, typeof(ObjectsInfoRequest))]
 	[ProtoInclude(1001, typeof(ObjectsInfoResponse))]
 	[ProtoInclude(1002, typeof(StateUpdateMessage))]
@@ -83,6 +81,8 @@ namespace OpenHellion.Network.Messages
 	[ProtoInclude(1031, typeof(ServerStatusResponse))]
 	[ProtoInclude(1032, typeof(JoinInfoRequest))]
 	[ProtoInclude(1033, typeof(JoinInfoResponse))]
+	[ProtoInclude(1040, typeof(ChatMessage))]
+	[ProtoInclude(1041, typeof(ServerRestartWarningMessage))]
 	public abstract class NetworkData
 	{
 		public enum MessageStatus : byte

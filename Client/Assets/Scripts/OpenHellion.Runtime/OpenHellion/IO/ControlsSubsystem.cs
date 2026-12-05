@@ -31,8 +31,6 @@ namespace OpenHellion.IO
 			ThrustUp,
 			ThrustDown,
 			Chat,
-			Talk,
-			Radio,
 			TargetUp,
 			TargetDown,
 			FilterLeft,

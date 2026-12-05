@@ -297,8 +297,6 @@ namespace ZeroGravity
 
 		public static string Video;
 
-		public static string VoiceVolume;
-
 		public static string ChooseLanguage;
 
 		public static string PlayerSettings;
@@ -480,21 +478,25 @@ namespace ZeroGravity
 
 		public static string Chat;
 
+		public static string ChatPrivacyNotice;
+
+		public static string ChatRateLimited;
+
+		public static string ChatLocalHint;
+
+		public static string ChatGlobalHint;
+
 		public static string HoldToLoot;
 
 		public static string PressToInteract;
 
 		public static string HoldToEquip;
 
-		public static string Talk;
-
 		public static string Active;
 
 		public static string Missing;
 
 		public static string Ready;
-
-		public static string Radio;
 
 		public static string Scanning;
 
@@ -918,13 +920,7 @@ namespace ZeroGravity
 
 		public static Dictionary<int, string> TutorialText;
 
-		public static string[] SystemChatName;
-
-		public static string[] SystemChat;
-
 		public static string System;
-
-		public static string AutomatedDistress;
 
 		public static string AltairRifle;
 
@@ -1834,17 +1830,11 @@ namespace ZeroGravity
 
 		public static string QuestLog;
 
-		public static string SystemNothing;
-
-		public static string SystemUnstable;
-
-		public static string SystemShipCalled;
-
-		public static string SystemShipInRange;
-
-		public static string SystemShipArrive;
-
 		public static string SystemServerRestart;
+
+		public static string Minutes;
+
+		public static string Seconds;
 
 		public static string NoSocialServerConnection;
 
@@ -1912,8 +1902,6 @@ namespace ZeroGravity
 				Preload40,
 				Preload41, Preload42, Preload43, Preload44, Preload45, Preload46, Preload47, Preload48
 			};
-
-			SystemChatName = new[] { AutomatedDistress, System, System, System, System, System };
 
 			GenericItemsDescriptions = new Dictionary<GenericItemSubType, string>
 			{
@@ -2018,12 +2006,6 @@ namespace ZeroGravity
 				{ ItemType.SoePressurisedJetpack, SoeJetpackDescription },
 				{ ItemType.SoePressurisedHelmet, SoeHelmetDescription },
 				{ ItemType.AegisAssaultRifle, AegisAssaultRifleDescription }
-			};
-
-			SystemChat = new[]
-			{
-				SystemNothing, SystemUnstable, SystemShipCalled, SystemShipInRange, SystemShipArrive,
-				SystemServerRestart
 			};
 
 			Enums = new Dictionary<Enum, string>
@@ -2373,7 +2355,6 @@ namespace ZeroGravity
 				{ "UseText", Use },
 				{ "UsernameText", Username },
 				{ "VideoText", Video?.ToUpper() },
-				{ "VoiceVolumeText", VoiceVolume?.ToUpper() },
 				{ "PressAnyKeyText", PressAnyKeyToContinue?.ToUpper() },
 				{ "KeyboardSettingsText", KeyboardSettings?.ToUpper() },
 				{ "ChooseLanguageText", ChooseLanguage?.ToUpper() },

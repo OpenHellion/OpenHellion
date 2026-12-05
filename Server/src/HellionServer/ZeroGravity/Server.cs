@@ -403,6 +403,12 @@ public sealed class Server
 
 	private const double ActiveVesselKeepRadius = SolarSystem.ViewRadius * 1.5;
 
+	private const double LocalChatRangeMetres = 10000.0;
+
+	private const int ChatLimitBurstMessageCount = 5;
+
+	private const double ChatLimitSecondsPerMessage = 2.0;
+
 	private static double _pilotStateTimer;
 
 	private static double _movementMessageTimer;
@@ -994,7 +1000,7 @@ public sealed class Server
 		EventSystem.AddSyncRequestListener<AvailableSpawnPointsRequest>(AvailableSpawnPointsRequestListener);
 		EventSystem.AddSyncRequestListener<ObjectsInfoRequest>(ObjectsInfoRequestListener);
 		EventSystem.AddListener<StateUpdateRequest>(SolarSystem.StateUpdateRequestListener);
-		EventSystem.AddListener<TextChatMessage>(TextChatMessageListener);
+		EventSystem.AddSyncRequestListener<ChatMessage>(ChatMessageListener);
 		EventSystem.AddListener<TransferResourceMessage>(TransferResourcesMessageListener);
 		EventSystem.AddListener<FabricateItemMessage>(FabricateItemMessageListener);
 		EventSystem.AddListener<CancelFabricationMessage>(CancelFabricationMessageListener);
@@ -1214,6 +1220,59 @@ public sealed class Server
 		await pl.TakeDamage(message.Duration, "hurt-trigger", message.Damage);
 	}
 
+	// Relays chat to its recipients, the sender included, and answers the sender with whether it was relayed. Chat is never logged or saved.
+	private async Task<NetworkData> ChatMessageListener(NetworkData data)
+	{
+		var receivedMessage = (ChatMessage)data;
+		Player sender = GetPlayer(receivedMessage.Sender);
+		if (sender == null || string.IsNullOrWhiteSpace(receivedMessage.Text))
+		{
+			return new ChatMessage { Status = NetworkData.MessageStatus.Failure };
+		}
+
+		// Bursts of ChatLimitBurstMessageCount messages, refilled by one every ChatLimitSecondsPerMessage.
+		double currentTime = HiResTime.Milliseconds / 1000.0;
+		double chatLimitRefreshTimeAfterThisMessage = System.Math.Max(sender.ChatLimitRefreshTime, currentTime) + ChatLimitSecondsPerMessage;
+		if (chatLimitRefreshTimeAfterThisMessage - currentTime > ChatLimitBurstMessageCount * ChatLimitSecondsPerMessage)
+		{
+			return new ChatMessage { Status = NetworkData.MessageStatus.Failure };
+		}
+
+		sender.ChatLimitRefreshTime = chatLimitRefreshTimeAfterThisMessage;
+
+		var relayedMessage = new ChatMessage
+		{
+			Channel = receivedMessage.Channel,
+			SenderName = sender.Name,
+			Text = receivedMessage.Text.Length > ChatMessage.MaximumTextLength
+				? receivedMessage.Text.Substring(0, ChatMessage.MaximumTextLength)
+				: receivedMessage.Text
+		};
+
+		switch (receivedMessage.Channel)
+		{
+		case ChatMessage.ChatChannel.Global:
+			await NetworkController.SendToAllAsync(relayedMessage);
+			break;
+		case ChatMessage.ChatChannel.Local:
+			// A player's position is only defined while they are alive and spawned.
+			if (sender.IsAlive && sender.EnvironmentReady)
+			{
+				foreach (Player recipient in NetworkController.GetAllConnectedPlayers())
+				{
+					if (recipient != null && recipient.IsAlive && recipient.EnvironmentReady
+						&& (recipient.Position - sender.Position).SqrMagnitude <= LocalChatRangeMetres * LocalChatRangeMetres)
+					{
+						await NetworkController.SendAsync(recipient.Guid, relayedMessage);
+					}
+				}
+			}
+			break;
+		}
+
+		return new ChatMessage { Status = NetworkData.MessageStatus.Success };
+	}
+
 	private async Task<NetworkData> ConsoleMessageListener(NetworkData data)
 	{
 		var message = data as ConsoleMessage;
@@ -1234,32 +1293,6 @@ public sealed class Server
 		}
 
 		return await ProcessConsoleCommand(message.Text, player);
-	}
-
-	private async Task TextChatMessageListener(NetworkData data)
-	{
-		var message = data as TextChatMessage;
-		Player player = _players[message.Sender];
-		message.GUID = player.FakeGuid;
-		message.Name = player.Name;
-		if (message.MessageText.Length > 250)
-		{
-			message.MessageText = message.MessageText.Substring(0, 250);
-		}
-		if (message.Local)
-		{
-			{
-				foreach (Player pl in _players.Values)
-				{
-					if ((pl.Position - player.Position).SqrMagnitude < 1000000.0 && pl != player)
-					{
-						await NetworkController.SendAsync(pl.Guid, message);
-					}
-				}
-				return;
-			}
-		}
-		await NetworkController.SendToAllAsync(message, message.Sender);
 	}
 
 	private async Task<ConsoleMessage> ProcessConsoleCommand(string cmd, Player player)
@@ -2002,44 +2035,6 @@ public sealed class Server
 			Debug.LogException(ex);
 			return Error(ex.Message);
 		}
-	}
-
-	public TextChatMessage SendSystemMessage(SystemMessagesTypes type, Ship sh)
-	{
-		TextChatMessage tcm = new TextChatMessage
-		{
-			GUID = -1L,
-			Name = "System",
-			MessageType = type,
-			MessageText = ""
-		};
-		switch (type)
-		{
-		case SystemMessagesTypes.DoomedOutpostSpawned:
-			if (sh.Orbit.Parent is { CelestialBody: not null })
-			{
-				TimeSpan t = new TimeSpan(0, 0, (int)sh.TimeToLive);
-				tcm.MessageParam = new string[3]
-				{
-					sh.VesselRegistration,
-					((CelestialBodyGUID)sh.Orbit.Parent.CelestialBody.GUID).ToString(),
-					t.ToString()
-				};
-			}
-			break;
-		case SystemMessagesTypes.RestartServerTime:
-		{
-					string timeLeftToRestart = !(_timeToRestart <= 10.0) ? (_timeToRestart / 60.0).ToString() : _timeToRestart.ToString();
-					tcm.MessageParam = new string[2]
-			{
-				timeLeftToRestart,
-				_timeToRestart <= 10.0 ? "seconds" : "minutes"
-			};
-			break;
-		}
-		}
-		tcm.Local = false;
-		return tcm;
 	}
 
 	private async Task<NetworkData> PlayerSpawnRequestListener(NetworkData data)
@@ -2956,7 +2951,7 @@ public sealed class Server
 		{
 			if ((RestartTime - currentTime).TotalSeconds >= _timeToRestart - 2.0)
 			{
-				await NetworkController.SendToAllAsync(SendSystemMessage(SystemMessagesTypes.RestartServerTime, null), -1L);
+				await NetworkController.SendToAllAsync(new ServerRestartWarningMessage { SecondsUntilRestart = (int)_timeToRestart });
 			}
 			if (_timeToRestart == 1800.0)
 			{

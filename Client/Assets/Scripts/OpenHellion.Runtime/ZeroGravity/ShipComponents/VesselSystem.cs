@@ -8,7 +8,7 @@ using OpenHellion.Data;
 
 namespace ZeroGravity.ShipComponents
 {
-	public abstract class VesselSystem : VesselComponent, ISoundOccludable
+	public abstract class VesselSystem : VesselComponent
 	{
 		public SceneTriggerRoom Room;
 

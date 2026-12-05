@@ -195,7 +195,7 @@ Later:
 [ ] See if auto sync transforms in physics settings can be turned off
 [ ] New space object hirearchy
 [ ] Inventory should not rely on dynamic objects
-[ ] Remove VoiceCommTransmitter and linked files and add github issue about voice chat in the future
+[x] Remove VoiceCommTransmitter and linked files and add github issue about voice chat in the future
 [ ] Finish StructureDataGenerator for all types of scene data
 [ ] Remove lineEdit.cs
 [ ] Remove FakeGuid on player
