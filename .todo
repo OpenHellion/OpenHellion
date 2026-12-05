@@ -66,6 +66,7 @@ Movement:
 [ ] Landing on asteroid is impossible (because object spins)
 [ ] Fix parent flipping on border between two ships
 [ ] Harden collision damage
+[ ] Fix running into walls causing collision damage
 [ ] Make sure stabilisation doesn't make you immune to depressurisation movement
 [ ] Piloting on a laggy server is almost impossible (implement object borrowing first)
 [ ] Fix walls on some modules not having collisions
@@ -157,7 +158,9 @@ Short-term:
 [ ] Add a semi-permanent invite log per player that lets players invite offline players, and is sent to in status messages, figure what to do with invite cancel menu
 [x] Fix connect -> create player -> choose starting point -> reconnect -> create player -> choose starting point empty
 [x] Fix invite box empty after invite received
-[ ] Fix respawn button opening loading screen, but never closing it (pressing a button exits it)
+[ ] Fix respawn button opening loading screen, but never closing it (pressing a button exits it, must be done together with fixing respawn itself)
+[ ] Fix invited player getting quests the inviter has completed on a ship that was spawned by a quest (Haven)
+[x] Fix invited player not spawning in cryopod (on inviter side, the player spawn fails, and on the invitee spawning at anchor (logging out and in works))
 
 Server:
 [x] Remove VesselData
@@ -202,7 +205,6 @@ Later:
 [ ] Finish StructureDataGenerator for all types of scene data
 [ ] Remove lineEdit.cs
 [ ] Remove FakeGuid on player
-[ ] Fix no external collision on AltCorp_Corridor45Turn (and probably others)
 [x] Fix space particles moving when selecting new object
 [ ] Find other ways than hashing username to get a player id when in offline mode
 [ ] Fix server accepting unauthenticated character deletion

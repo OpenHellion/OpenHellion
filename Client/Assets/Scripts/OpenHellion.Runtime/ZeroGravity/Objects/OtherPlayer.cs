@@ -106,15 +106,7 @@ namespace ZeroGravity.Objects
 				return null;
 			}
 
-			ArtificialBody parent;
-			if (parentId == MyPlayer.Instance.Parent.Guid)
-			{
-				parent = MyPlayer.Instance.Parent as ArtificialBody;
-			}
-			else
-			{
-				world.TryGetSpaceObject(parentId, out parent);
-			}
+			world.TryGetSpaceObject(parentId, out ArtificialBody parent);
 
 			GameObject gameObject =
 				Instantiate(Resources.Load("Models/Units/Characters/ThirdPersonCharacter"),
@@ -123,9 +115,9 @@ namespace ZeroGravity.Objects
 			OtherPlayer otherPlayer = gameObject.AddComponent<OtherPlayer>();
 			otherPlayer.World = world;
 			otherPlayer.tpsController = otherPlayer.GetComponent<OtherCharacterController>();
-			GenderSettings component = gameObject.GetComponent<GenderSettings>();
+			GenderSettings genderSettings = gameObject.GetComponent<GenderSettings>();
 			GenderSettings.GenderItem genderItem = null;
-			foreach (GenderSettings.GenderItem setting in component.settings)
+			foreach (GenderSettings.GenderItem setting in genderSettings.settings)
 			{
 				if (setting.Gender != gender)
 				{
@@ -139,7 +131,7 @@ namespace ZeroGravity.Objects
 
 			if (genderItem == null)
 			{
-				throw new ArgumentNullException();
+				throw new ArgumentNullException(nameof(genderItem), string.Format("Gender for player ({0}, {1}) cannot be null.", name, guid));
 			}
 
 			otherPlayer.AnimatorHelperHair = genderItem.Outfit.GetComponent<AnimatorHelper>();

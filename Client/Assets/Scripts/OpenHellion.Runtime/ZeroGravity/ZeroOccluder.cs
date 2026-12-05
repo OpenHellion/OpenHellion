@@ -175,32 +175,10 @@ namespace ZeroGravity
 				return;
 			}
 
-			if (ZeroOcclusion.BlackHole == null)
-			{
-				ZeroOcclusion.BlackHole = new GameObject("BlackHole");
-				ZeroOcclusion.BlackHole.transform.parent = transform.root;
-				ZeroOcclusion.BlackHole.SetActive(false);
-			}
-
 			foreach (WholeObject @object in objects)
 			{
 				if (@object != null && @object.Obj != null)
 				{
-					Vector3 localPosition = @object.Obj.transform.localPosition;
-					Quaternion localRotation = @object.Obj.transform.localRotation;
-					Vector3 localScale = @object.Obj.transform.localScale;
-					if (!areObjectsVisible)
-					{
-						@object.Obj.transform.SetParent(ZeroOcclusion.BlackHole.transform);
-					}
-					else
-					{
-						@object.Obj.transform.SetParent(@object.Parent);
-					}
-
-					@object.Obj.transform.localPosition = localPosition;
-					@object.Obj.transform.localRotation = localRotation;
-					@object.Obj.transform.localScale = localScale;
 					@object.Obj.SetActive(areObjectsVisible);
 				}
 			}

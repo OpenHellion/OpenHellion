@@ -1334,6 +1334,14 @@ namespace OpenHellion
 				if (TryGetSpaceObject(spawnResponse.ParentGuid, out SpaceObject parent))
 				{
 					MyPlayer.Instance.Parent = parent;
+					if (parent is SpaceObjectVessel parentVessel)
+					{
+						ZeroOcclusion.CheckOcclusionFor(parentVessel.MainVessel, onlyCheckDistance: false);
+						foreach (SpaceObjectVessel dockedVessel in parentVessel.MainVessel.AllDockedVessels)
+						{
+							ZeroOcclusion.CheckOcclusionFor(dockedVessel, onlyCheckDistance: false);
+						}
+					}
 				}
 				else
 				{
