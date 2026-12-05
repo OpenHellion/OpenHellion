@@ -76,14 +76,20 @@ namespace OpenHellion.Network.Transport
 		/// <summary>
 		/// 	Establish a connection to a specified game server.
 		/// </summary>
-		public async Task Connect(string ip, int port)
+		public async Task Connect(string host, int port)
 		{
+			IPAddress[] hostAddresses = Array.FindAll(await Dns.GetHostAddressesAsync(host), address => address.AddressFamily == AddressFamily.InterNetwork);
+			if (hostAddresses.Length == 0)
+			{
+				throw new SocketException((int)SocketError.HostNotFound);
+			}
+
 			_client = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp)
 			{
 				Blocking = true
 			};
 
-			await _client.ConnectAsync(new IPEndPoint(IPAddress.Parse(ip), port));
+			await _client.ConnectAsync(hostAddresses, port);
 
 			_connectionStream = new NetworkStream(_client, true);
 			_isConnectionOpen = true;
