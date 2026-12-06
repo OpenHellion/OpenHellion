@@ -46,6 +46,8 @@ namespace ZeroGravity
 			Docking = 25
 		}
 
+		private const string FallbackLanguageCode = "en-GB";
+
 		public static readonly (string Code, string NativeName)[] Languages =
 		{
 			("en-GB", "English (UK)"),
@@ -2669,24 +2671,47 @@ namespace ZeroGravity
 
 		public static void LoadLanguage(string languageCode)
 		{
-			TextAsset languageFile = Resources.Load<TextAsset>("Localisation/" + languageCode);
-			if (languageFile == null)
+			TextAsset fallbackLanguageFile = Resources.Load<TextAsset>("Localisation/" + FallbackLanguageCode);
+			if (fallbackLanguageFile == null)
 			{
-				Debug.LogWarning($"Could not find a localisation file for language {languageCode}.");
-				return;
+				throw new FileNotFoundException($"The fallback localisation file Resources/Localisation/{FallbackLanguageCode} is missing.");
 			}
 
-			ImportFromJson(languageFile.text);
+			Dictionary<string, string> localisation = JsonConvert.DeserializeObject<Dictionary<string, string>>(fallbackLanguageFile.text);
+
+			if (languageCode != FallbackLanguageCode)
+			{
+				TextAsset languageFile = Resources.Load<TextAsset>("Localisation/" + languageCode);
+				if (languageFile == null)
+				{
+					Debug.LogWarning($"Could not find a localisation file for language {languageCode}, using {FallbackLanguageCode}.");
+				}
+				else
+				{
+					Dictionary<string, string> chosenLanguageLocalisation = JsonConvert.DeserializeObject<Dictionary<string, string>>(languageFile.text);
+					string[] keysMissingFromChosenLanguage = localisation.Keys.Where(key => !chosenLanguageLocalisation.ContainsKey(key)).ToArray();
+					if (keysMissingFromChosenLanguage.Length > 0)
+					{
+						Debug.LogWarning($"Localisation {languageCode} is missing {keysMissingFromChosenLanguage.Length} keys, using {FallbackLanguageCode} for them: {string.Join(", ", keysMissingFromChosenLanguage)}");
+					}
+
+					foreach (KeyValuePair<string, string> translation in chosenLanguageLocalisation)
+					{
+						localisation[translation.Key] = translation.Value;
+					}
+				}
+			}
+
+			ImportLocalisation(localisation);
 		}
 
-		public static void ImportFromJson(string jsonObject)
+		private static void ImportLocalisation(Dictionary<string, string> localisation)
 		{
-			Dictionary<string, string> dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(jsonObject);
 			FieldInfo[] fields = typeof(Localization).GetFields(BindingFlags.Static | BindingFlags.Public);
 			string value;
 			foreach (FieldInfo fieldInfo in fields)
 			{
-				if (fieldInfo.FieldType == typeof(string) && dict.TryGetValue(fieldInfo.Name, out value))
+				if (fieldInfo.FieldType == typeof(string) && localisation.TryGetValue(fieldInfo.Name, out value))
 				{
 					fieldInfo.SetValue(null, value);
 				}
@@ -2699,7 +2724,7 @@ namespace ZeroGravity
 				FieldInfo[] fields2 = scriptableObject.GetType().GetFields();
 				foreach (FieldInfo fieldInfo2 in fields2)
 				{
-					if (fieldInfo2.FieldType == typeof(string) && dict.TryGetValue(
+					if (fieldInfo2.FieldType == typeof(string) && localisation.TryGetValue(
 						    "SO_" + scriptableObject.GetType().Name + "." + scriptableObject.name + "." +
 						    fieldInfo2.Name, out value))
 					{
