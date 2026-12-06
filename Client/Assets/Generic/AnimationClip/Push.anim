@@ -50,7 +50,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: material.1487100290
-    path: path_3638584326
+    path: Screen
     classID: 23
     script: {fileID: 0}
   - curve:
@@ -78,7 +78,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: material.1218664834
-    path: path_3638584326
+    path: Screen
     classID: 23
     script: {fileID: 0}
   - curve:
@@ -106,7 +106,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: material.1755535746
-    path: path_3638584326
+    path: Screen
     classID: 23
     script: {fileID: 0}
   - curve:
@@ -134,7 +134,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: material.2023971202
-    path: path_3638584326
+    path: Screen
     classID: 23
     script: {fileID: 0}
   m_PPtrCurves: []

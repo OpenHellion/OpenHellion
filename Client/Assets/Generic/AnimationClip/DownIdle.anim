@@ -38,7 +38,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: path_3726546000
+    path: AltCorp_Sara_Elevator01_ANIM/AltCorp_Shuttle01_Elevator01_MDL
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -63,7 +63,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: path_2819513726
+    path: AltCorp_SmallDoor01_StandardDoor01_D (1)/d_LP1
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -88,7 +88,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: path_2507044046
+    path: AltCorp_SmallDoor01_StandardDoor01_D (1)/e_LP1
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -113,7 +113,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: path_1818705554
+    path: AltCorp_SmallDoor01_StandardDoor01_D/d_LP1
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -138,7 +138,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: path_1359419170
+    path: AltCorp_SmallDoor01_StandardDoor01_D/e_LP1
   m_ScaleCurves: []
   m_FloatCurves: []
   m_PPtrCurves: []

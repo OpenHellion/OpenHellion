@@ -79,7 +79,7 @@ namespace OpenHellion.Diagnostics
 
 		private const float SlowFrameSeconds = 0.1f;
 
-		private const float MaxUprightDeviationDegrees = 60f;
+		private const float MaxUprightDeviationDegrees = 10f;
 
 		private const float ParentFlippingWindowSeconds = 2f;
 
@@ -393,7 +393,7 @@ namespace OpenHellion.Diagnostics
 			       $"player ragdolled {player.IsRagdolled}, ragdoll finished {player.IsRagdollFinished}, " +
 			       $"ragdoll helper {ragdollHelper.RagdollStateName} enabled {ragdollHelper.enabled} camera follows ragdoll {ragdollHelper.IsCameraFollowingRagdoll} was ragdolled {ragdollHelper.WasRagdolled}, " +
 			       $"movement {controller.IsMovementEnabled}, camera movement {cameraController.IsMovementEnabled}, camera on head bone {cameraController.IsCameraAttachedToHeadBone}, " +
-			       $"up vs gravity {Vector3.Angle(controller.transform.up, -player.Gravity):F0} deg, rotation vs ending rotation {Quaternion.Angle(controller.transform.rotation, controller.GravityChangeEndingRotation):F0} deg, " +
+			       $"up vs gravity {Vector3.Angle(controller.transform.up, -player.Gravity):F0} deg, " +
 			       $"gravity {toParentFrame * player.Gravity:F2} old {toParentFrame * player.OldGravity:F2} in parent frame, " +
 			       $"chest velocity {controller.RagdollChestRigidbody.linearVelocity.magnitude:F2}, " +
 			       $"fastest bone {fastestBone.name} velocity {toParentFrame * fastestBone.linearVelocity:F2} in parent frame, " +
