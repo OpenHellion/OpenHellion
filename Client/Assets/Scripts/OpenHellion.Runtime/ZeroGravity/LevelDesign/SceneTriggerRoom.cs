@@ -281,9 +281,9 @@ namespace ZeroGravity.LevelDesign
 			{
 				foreach (SoundEffect pressurizationSound3 in PressurizationSounds)
 				{
-					if (!pressurizationSound3.SoundEvents[2].IsPlaying)
+					if (!pressurizationSound3.SoundEvents[0].IsPlaying)
 					{
-						pressurizationSound3.Play(2);
+						pressurizationSound3.Play(0);
 					}
 				}
 
