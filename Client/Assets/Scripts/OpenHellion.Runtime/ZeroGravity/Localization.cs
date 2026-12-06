@@ -249,8 +249,6 @@ namespace ZeroGravity
 
 		public static string GeneralSettings;
 
-		public static string Glossary;
-
 		public static string HeadBobStrength;
 
 		public static string HideTips;
@@ -2328,7 +2326,6 @@ namespace ZeroGravity
 				{ "FullscreenText", FullScreen?.ToUpper() },
 				{ "GameSettingsText", GameSettings?.ToUpper() },
 				{ "GeneralSettingsText", GeneralSettings?.ToUpper() },
-				{ "GlossaryText", Glossary?.ToUpper() },
 				{ "HeadBobStrengthText", HeadBobStrength?.ToUpper() },
 				{ "HideTipsText", HideTips?.ToUpper() },
 				{ "HideTutorialText", HideTutorial?.ToUpper() },
