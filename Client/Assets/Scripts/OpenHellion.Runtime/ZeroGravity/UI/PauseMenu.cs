@@ -13,11 +13,7 @@ namespace ZeroGravity.UI
 	{
 		public bool gameMenuUp;
 
-		public bool GlossaryMenuUp;
-
 		public GameObject MainMenuPanel;
-
-		public GameObject GlosseryMenuPanel;
 
 		public static bool DisableGameMenu;
 
@@ -63,10 +59,6 @@ namespace ZeroGravity.UI
 				if (GlobalGUI.IsSettingsScreenOpen)
 				{
 					GlobalGUI.CloseSettingsScreen();
-				}
-				else if (GlossaryMenuUp)
-				{
-					GlosseryMenuButton();
 				}
 				else if (gameMenuUp)
 				{
@@ -142,13 +134,6 @@ namespace ZeroGravity.UI
 			MyPlayer.Instance.Suicide();
 			_world.SolarSystemRoot.SetActive(false);
 			GlobalGUI.ShowLoadingScreen(GlobalGUI.LoadingScreenType.ConnectingToGame);
-		}
-
-		public void GlosseryMenuButton()
-		{
-			GlosseryMenuPanel.SetActive(!GlosseryMenuPanel.activeInHierarchy);
-			GlossaryMenuUp = !GlossaryMenuUp;
-			MainMenu(!gameMenuUp);
 		}
 
 		public void ServerInfoButton()
