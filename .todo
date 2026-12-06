@@ -176,7 +176,8 @@ Short-term:
 [x] Fix missing localisation fallback freezing when connecting to game
 [ ] Remove iron bars blocking cargo bay SARA
 [ ] Fix walking out of ship disabling jetpack
-[ ] Fix aggressive URP occlusion culling (small objects are only visbile within 1-2m)
+[x] Fix agressive URP small-mesh culling (small objects are only visbile within 1-2m)
+[ ] Add close button to CryoPodUI on invited player
 
 Server:
 [x] Remove VesselData
