@@ -71,7 +71,7 @@ Movement:
 [ ] Piloting on a laggy server is almost impossible (implement object borrowing first)
 [ ] Fix walls on some modules not having collisions
 [x] Fix bug with inverted y-axis on ship movement when docked
-[ ] Fix movement only on jump and slite like ice inside ship 1G
+[x] Fix movement only on jump and slite like ice inside ship 1G
 [x] Fix spawning on rotating ship making the player spawn sideways.
 
 Debugging/diagnostics:
@@ -142,12 +142,11 @@ Short-term:
 [x] Fix breaking bug where docking a ship kills the player
 [x] Fix names and icons not showing on radar GUI elements on map and ship lists
 [x] Fix ship radar element under quest indicator (not selectable)
-[ ] Test playing multiplayer still works
+[x] Test playing multiplayer still works
 [ ] Crashing into a planet when on a pivot does not kill the player
 [ ] Only use timeout for non-sensitive network messages (implement reliable/unreliable send mode in GameTransport)
 [ ] Fix deleting character logging into game
 [x] Fix all broken code references from the animators (move functionality from animators to script)
-[ ] Make Haven spawn with all of the objects stabilised to eachother
 [x] Fix active quest being the one you last selected in journal screen (vanilla behaviour)
 [x] Use lever to deploy solar panels in A safe haven quest not registering lever pull
 [ ] Fix server player count not correct
@@ -174,10 +173,9 @@ Short-term:
 [ ] Fix other character being able to go into EVA (stuck in door)
 [ ] Fix venting room failing on the client
 [x] Fix missing localisation fallback freezing when connecting to game
-[ ] Remove iron bars blocking cargo bay SARA
+[x] Fix iron bars blocking cargo bay SARA
 [ ] Fix walking out of ship disabling jetpack
 [x] Fix agressive URP small-mesh culling (small objects are only visbile within 1-2m)
-[ ] Add close button to CryoPodUI on invited player
 
 Server:
 [x] Remove VesselData
@@ -245,3 +243,5 @@ Later:
 [ ] Review nanite and radiation damage
 [ ] Implement spawn point invites from Steam, Discord and social server, and create an inbox in main menu
 [ ] Add notice when warp is cancelled
+[ ] Add close button to CryoPodUI on invited player
+[ ] Make Haven spawn with all of the objects stabilised to eachother
