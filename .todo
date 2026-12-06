@@ -164,6 +164,15 @@ Short-term:
 [ ] Fix respawn button opening loading screen, but never closing it (pressing a button exits it, must be done together with fixing respawn itself)
 [ ] Fix invited player getting quests the inviter has completed on a ship that was spawned by a quest (Haven)
 [x] Fix invited player not spawning in cryopod (on inviter side, the player spawn fails, and on the invitee spawning at anchor (logging out and in works))
+[ ] Fix default resolution not matching screen
+[ ] Fix opening two servers on server list ui
+[ ] Fix opening and closing helmet not updating OtherPlayer
+[ ] Make zero-g control sensistivity higher
+[ ] Panels/screens should hide quest indicators
+[ ] Fix item info screen going outside screen
+[ ] Add notice when warp is cancelled
+[ ] Fix other character freezing in place when it exits station
+[ ] Fix venting room failing on the client
 
 Server:
 [x] Remove VesselData
