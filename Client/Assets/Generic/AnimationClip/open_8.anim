@@ -56,7 +56,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: path_1076432722
+    path: Rails
   m_ScaleCurves:
   - curve:
       serializedVersion: 2
@@ -100,7 +100,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: path_1076432722
+    path: Rails
   m_FloatCurves: []
   m_PPtrCurves: []
   m_SampleRate: 60

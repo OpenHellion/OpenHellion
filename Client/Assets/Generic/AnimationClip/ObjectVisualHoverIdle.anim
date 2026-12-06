@@ -39,7 +39,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: path_3695052820
+    path: Visual/ObjectVisual
   m_FloatCurves:
   - curve:
       serializedVersion: 2

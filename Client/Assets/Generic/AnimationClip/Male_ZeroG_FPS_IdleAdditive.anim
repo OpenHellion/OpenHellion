@@ -2492,7 +2492,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: path_1018227507
+    path: Camera
   m_PositionCurves:
   - curve:
       serializedVersion: 2
@@ -6539,7 +6539,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: path_1018227507
+    path: Camera
   m_ScaleCurves:
   - curve:
       serializedVersion: 2

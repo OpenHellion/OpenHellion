@@ -16931,7 +16931,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: path_2048251345
+    path: Rifle
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -18542,7 +18542,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: path_2048251345
+    path: Rifle
   - curve:
       serializedVersion: 2
       m_Curve:
