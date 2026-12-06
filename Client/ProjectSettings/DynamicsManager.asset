@@ -3,7 +3,7 @@
 --- !u!55 &1
 PhysicsManager:
   m_ObjectHideFlags: 0
-  serializedVersion: 23
+  serializedVersion: 24
   m_Gravity: {x: 0, y: -9.81, z: 0}
   m_DefaultMaterial: {fileID: 13400000, guid: 86e37b6d06cfece4e9b3e9db56503f10, type: 2}
   m_BounceThreshold: 2
@@ -12,13 +12,14 @@ PhysicsManager:
   m_DefaultContactOffset: 0.01
   m_DefaultSolverIterations: 6
   m_DefaultSolverVelocityIterations: 1
-  m_QueriesHitBackfaces: 1
+  m_QueriesHitBackfaces: 0
   m_QueriesHitTriggers: 1
   m_EnableAdaptiveForce: 0
   m_ClothInterCollisionDistance: 0
   m_ClothInterCollisionStiffness: 0
   m_LayerCollisionMatrix: fe18c47fff18c07fff98c07fffffffffff18c07fff98c07fffffffffffffffffc800c07fc800c07fc818c07fff9cc6ffff8cc0ffc820c07fc800c07fec18c47fc800c07fc808c07fc988ccffc800c47fc800c0ffc800c0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc818f47f
   m_SimulationMode: 0
+  m_ThreadingMode: 0
   m_AutoSyncTransforms: 1
   m_ReuseCollisionCallbacks: 1
   m_InvokeCollisionCallbacks: 1
