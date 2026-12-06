@@ -173,6 +173,7 @@ Short-term:
 [ ] Add notice when warp is cancelled
 [ ] Fix other character freezing in place when it exits station
 [ ] Fix venting room failing on the client
+[x] Fix missing localisation fallback freezing when connecting to game
 
 Server:
 [x] Remove VesselData

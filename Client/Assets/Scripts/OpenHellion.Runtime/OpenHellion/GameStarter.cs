@@ -183,14 +183,14 @@ namespace OpenHellion
 			{
 				GlobalGUI.ShowErrorMessage(Localization.ConnectionError, Localization.ConnectionTimedOut);
 			}
-			catch (UnityException ex)
+			catch (Exception exception)
 			{
-				Debug.LogException(ex);
+				Debug.LogException(exception);
+				GlobalGUI.ShowErrorMessage(Localization.ConnectionError, exception.Message);
 			}
 
-			GlobalGUI.CloseLoadingScreen();
 			MainMenuGUI.ReturnToServerList = true;
-			SceneManager.LoadScene(1);
+			_world.ReturnToMainMenu();
 			Destroy(gameObject);
 		}
 	}
