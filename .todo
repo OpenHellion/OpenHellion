@@ -72,6 +72,7 @@ Movement:
 [ ] Fix walls on some modules not having collisions
 [x] Fix bug with inverted y-axis on ship movement when docked
 [ ] Fix movement only on jump and slite like ice inside ship 1G
+[x] Fix spawning on rotating ship making the player spawn sideways.
 
 Debugging/diagnostics:
 [x] Fix console (add errors and make player admin)
@@ -168,12 +169,14 @@ Short-term:
 [ ] Fix opening two servers on server list ui
 [ ] Fix opening and closing helmet not updating OtherPlayer
 [ ] Make zero-g control sensistivity higher
-[ ] Panels/screens should hide quest indicators
+[ ] Panels/screens should hide quest indicators (quest UI should be below panels)
 [ ] Fix item info screen going outside screen
-[ ] Add notice when warp is cancelled
-[ ] Fix other character freezing in place when it exits station
+[ ] Fix other character being able to go into EVA (stuck in door)
 [ ] Fix venting room failing on the client
 [x] Fix missing localisation fallback freezing when connecting to game
+[ ] Remove iron bars blocking cargo bay SARA
+[ ] Fix walking out of ship disabling jetpack
+[ ] Fix aggressive URP occlusion culling (small objects are only visbile within 1-2m)
 
 Server:
 [x] Remove VesselData
@@ -240,3 +243,4 @@ Later:
 [ ] Make error handling in the game transports consistent
 [ ] Review nanite and radiation damage
 [ ] Implement spawn point invites from Steam, Discord and social server, and create an inbox in main menu
+[ ] Add notice when warp is cancelled

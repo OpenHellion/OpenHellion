@@ -135,8 +135,6 @@ namespace ZeroGravity.CharacterMovement
 
 		private float _gravityChangeStartTime;
 
-		private Quaternion _gravityChangeEndingRotation = Quaternion.identity;
-
 		private float _gravityChangeLerpHelper;
 
 		private float _gravityChangeRagdollTimer;
@@ -339,8 +337,6 @@ namespace ZeroGravity.CharacterMovement
 		public float GravityChangeLerpProgress => _gravityChangeLerpHelper;
 
 		public float GravityChangeRagdollSeconds => _gravityChangeRagdollTimer;
-
-		public Quaternion GravityChangeEndingRotation => _gravityChangeEndingRotation;
 
 		public bool IsFreeLook => _cameraController.IsFreeLook;
 
@@ -778,7 +774,7 @@ namespace ZeroGravity.CharacterMovement
 						_gravityChangeLerpHelper = 1f;
 					}
 
-					transform.rotation = _gravityChangeEndingRotation;
+					transform.rotation = CalculateUprightRotationKeepingHeading();
 					if (_collider1G.height < 1.8f)
 					{
 						_collider1G.height = Mathf.Lerp(1f, 1.8f, _gravityChangeLerpHelper);
@@ -811,7 +807,6 @@ namespace ZeroGravity.CharacterMovement
 					_gravityChanged = false;
 					_cameraController.ToggleCameraMovement(true);
 					_gravityChangeLerpHelper = 0f;
-					transform.rotation = _gravityChangeEndingRotation;
 					_cameraController.ResetLookAt();
 					WorldDiagnostics.RecordGravityChange(_myPlayer, "turned upright in 1g, done");
 					return;
@@ -1431,13 +1426,6 @@ namespace ZeroGravity.CharacterMovement
 				_gravityChangeRagdollTimer = 0f;
 				_gravityChangeStartTime = Time.time;
 				_cameraController.ToggleCameraMovement(false);
-				Vector3 vector = Vector3.ProjectOnPlane(transform.forward, -_myPlayer.GravityDirection).normalized;
-				if (!vector.IsNotEpsilonZero())
-				{
-					vector = Vector3.forward;
-				}
-
-				_gravityChangeEndingRotation = Quaternion.LookRotation(vector, -_myPlayer.GravityDirection);
 				WorldDiagnostics.RecordGravityChange(_myPlayer, "start");
 				if (Vector3.Angle(transform.up, -_myPlayer.GravityDirection) > 40f || CheckGravityRagdollDistance())
 				{
@@ -1451,7 +1439,7 @@ namespace ZeroGravity.CharacterMovement
 						    _myPlayer.GravityDirection, out _, 1.34f - _collider1G.radius, _collisionLayerMask))
 					{
 						_gravityChanged = false;
-						transform.rotation = _gravityChangeEndingRotation;
+						transform.rotation = CalculateUprightRotationKeepingHeading();
 						_cameraController.ToggleCameraMovement(true);
 						transform.position += transform.up * (0f - CrouchColliderCenter + 0.05f);
 						_crouchLerpHelper = 0f;
@@ -1477,6 +1465,17 @@ namespace ZeroGravity.CharacterMovement
 			}
 
 			_myPlayer.OldGravity = _myPlayer.Gravity;
+		}
+
+		private Quaternion CalculateUprightRotationKeepingHeading()
+		{
+			Vector3 headingAcrossGravity = Vector3.ProjectOnPlane(transform.forward, -_myPlayer.GravityDirection).normalized;
+			if (!headingAcrossGravity.IsNotEpsilonZero())
+			{
+				headingAcrossGravity = Vector3.forward;
+			}
+
+			return Quaternion.LookRotation(headingAcrossGravity, -_myPlayer.GravityDirection);
 		}
 
 		private bool CheckGravityRagdollDistance()
