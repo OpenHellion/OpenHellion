@@ -84,11 +84,10 @@ namespace ZeroGravity.CharacterMovement
 
 		private bool _animatorIsTurning = true;
 
-		private float _xRotationLerped;
+		// Sensitivity of mouse movement in 0g.
+		private const float AngularTurnModifier = 1f / 40f;
 
-		private float _yRotationLerped;
-
-		private float _zRotationLerped;
+		public Vector3 LocalRotationAppliedToBodyInLatestFrame { get; private set; }
 
 		private float _xSwayHelper;
 
@@ -181,6 +180,7 @@ namespace ZeroGravity.CharacterMovement
 
 		private void Update()
 		{
+			LocalRotationAppliedToBodyInLatestFrame = Vector3.zero;
 			if (!_isMovementEnabled && !MyPlayer.Instance.ShouldMoveCamera)
 			{
 				return;
@@ -260,10 +260,8 @@ namespace ZeroGravity.CharacterMovement
 		private void GetMouseAxis()
 		{
 			_mouseRightAxis = Mouse.current.delta.x.ReadValue() * 0.1f * ControlsSubsystem.RealSensitivity;
-			_mouseUpAxis = Mouse.current.delta.y.ReadValue() * 0.1f * ControlsSubsystem.RealSensitivity;
-			_mouseUpAxis = Settings.SettingsData.InvertMouse
-				? 0.1f
-				: -0.1f * Mouse.current.delta.y.ReadValue() * ControlsSubsystem.RealSensitivity;
+			_mouseUpAxis = (Settings.SettingsData.InvertMouse ? 1f : -1f) * Mouse.current.delta.y.ReadValue() * 0.1f *
+			               ControlsSubsystem.RealSensitivity;
 		}
 
 		private void SetAnimatorTurningVelocity()
@@ -323,12 +321,11 @@ namespace ZeroGravity.CharacterMovement
 			else
 			{
 				characterController.RigidBody.maxAngularVelocity = characterController.MaxAngularVelocity;
-				_yRotationLerped = Mathf.Lerp(0f, yRotation, Time.deltaTime);
-				_xRotationLerped = Mathf.Lerp(0f, xRotation, Time.deltaTime);
-				_zRotationLerped = Mathf.Lerp(0f, zRotation, Time.deltaTime);
+				Vector3 localRotation = new Vector3(xRotation, yRotation, (_leanRightAxis == 0f) ? 0f : zRotation) *
+				                        AngularTurnModifier;
 				characterController.RigidBody.AddRelativeTorque(
-					new Vector3(_xRotationLerped, _yRotationLerped, (_leanRightAxis == 0f) ? 0f : _zRotationLerped) *
-					characterController.CurrentSpeeds.RotateVelocity, ForceMode.Impulse);
+					localRotation * characterController.CurrentSpeeds.RotateVelocity, ForceMode.Impulse);
+				LocalRotationAppliedToBodyInLatestFrame += localRotation;
 			}
 
 			SwayWeapon(xRotation, yRotation);
@@ -411,9 +408,6 @@ namespace ZeroGravity.CharacterMovement
 			_freeLookAngleY = 0f;
 			_freeLookAngleXZero = 0f;
 			_freeLookAngleYZero = 0f;
-			_yRotationLerped = 0f;
-			_xRotationLerped = 0f;
-			_zRotationLerped = 0f;
 			if (duration.HasValue)
 			{
 				_resetLerpStep = 1f / duration.Value;

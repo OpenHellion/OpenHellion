@@ -672,7 +672,7 @@ namespace ZeroGravity.ShipComponents
 				color.a = num / RotationIndicator.rect.height;
 				RotationIndicatorArrow.GetComponent<Image>().color = color;
 				RotationDanger.SetActive(num / RotationIndicator.rect.height > 0.9f);
-				if (Settings.SettingsData.AutoStabilization && !ParentShip.IsRotationStabilized)
+				if (Settings.SettingsData.ShipAutoStabilisation && !ParentShip.IsRotationStabilized)
 				{
 					StabilizeRotationTimer += Time.deltaTime;
 					if (shipRotationCursor.magnitude > 5f || shipRotationCursor.magnitude < 0.5 ||

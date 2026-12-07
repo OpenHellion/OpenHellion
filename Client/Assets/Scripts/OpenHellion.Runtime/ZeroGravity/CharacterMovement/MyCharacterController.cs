@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Linq;
+using OpenHellion;
 using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using UnityEngine;
@@ -1208,22 +1209,42 @@ namespace ZeroGravity.CharacterMovement
 				}
 
 				// Handle rotation.
-				if (IsJetpackOn)
+				float angularDampingWithoutAutoStabilisation;
+				if (hasToStabilise && IsJetpackOn)
 				{
-					RigidBody.angularDamping = _zgJetpackAngularDrag;
+					angularDampingWithoutAutoStabilisation = _zgJetpackAngularDrag;
 				}
 				else if (hasToStabilise && _canGrabWall)
 				{
-					RigidBody.angularDamping = _zgGrabAngularDrag;
+					angularDampingWithoutAutoStabilisation = _zgGrabAngularDrag;
 				}
 				else if (_myPlayer.IsInsideSpaceObject && _myPlayer.CurrentRoomTrigger != null &&
 				         _myPlayer.CurrentRoomTrigger.AirPressure > 0.5f)
 				{
-					RigidBody.angularDamping = _zgAtmosphereAngularDrag;
+					angularDampingWithoutAutoStabilisation = _zgAtmosphereAngularDrag;
 				}
 				else
 				{
+					angularDampingWithoutAutoStabilisation = 0f;
+				}
+
+				Vector3 localRotationAppliedByPlayer = _cameraController.LocalRotationAppliedToBodyInLatestFrame;
+				if (IsJetpackOn && Settings.SettingsData.JetpackAutoStabilisation && !RigidBody.isKinematic)
+				{
 					RigidBody.angularDamping = 0f;
+					float angularVelocityKeptOnInputAxis =
+						Mathf.Max(0f, 1f - angularDampingWithoutAutoStabilisation * Time.fixedDeltaTime);
+					float angularVelocityKeptOnStabilisedAxis =
+						Mathf.Max(0f, 1f - _zgJetpackAngularDrag * Time.fixedDeltaTime);
+					Vector3 localAngularVelocity = Quaternion.Inverse(RigidBody.rotation) * RigidBody.angularVelocity;
+					localAngularVelocity.x *= localRotationAppliedByPlayer.x != 0f ? angularVelocityKeptOnInputAxis : angularVelocityKeptOnStabilisedAxis;
+					localAngularVelocity.y *= localRotationAppliedByPlayer.y != 0f ? angularVelocityKeptOnInputAxis : angularVelocityKeptOnStabilisedAxis;
+					localAngularVelocity.z *= localRotationAppliedByPlayer.z != 0f ? angularVelocityKeptOnInputAxis : angularVelocityKeptOnStabilisedAxis;
+					RigidBody.angularVelocity = RigidBody.rotation * localAngularVelocity;
+				}
+				else
+				{
+					RigidBody.angularDamping = angularDampingWithoutAutoStabilisation;
 				}
 
 				if (_movementAxis.Right.IsNotEpsilonZero() || _movementAxis.Forward.IsNotEpsilonZero() ||

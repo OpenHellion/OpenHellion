@@ -28,7 +28,9 @@ namespace OpenHellion.Data
 
 		public bool ShowTips;
 
-		public bool AutoStabilization;
+		public bool ShipAutoStabilisation;
+
+		public bool JetpackAutoStabilisation;
 
 		public float HeadBobStrength;
 
@@ -77,7 +79,8 @@ namespace OpenHellion.Data
 			ShowTutorial = true;
 			DisableChat = false;
 			ShowTips = true;
-			AutoStabilization = true;
+			ShipAutoStabilisation = true;
+			JetpackAutoStabilisation = true;
 			HeadBobStrength = 0f;
 			ShowCrosshair = true;
 			LanguageCode = "en-GB";

@@ -209,7 +209,9 @@ namespace ZeroGravity
 
 		public static string Audio;
 
-		public static string AutoStabilization;
+		public static string ShipAutoStabilisation;
+
+		public static string JetpackAutoStabilisation;
 
 		public static string Back;
 
@@ -2311,7 +2313,7 @@ namespace ZeroGravity
 				{ "AmbientOcclusionText", AmbientOcclusion?.ToUpper() },
 				{ "AntiAliasingText", AntiAliasing?.ToUpper() },
 				{ "AudioText", Audio?.ToUpper() },
-				{ "AutoStabilizationText", AutoStabilization?.ToUpper() },
+				{ "AutoStabilizationText", ShipAutoStabilisation?.ToUpper() },
 				{ "BasicVideoSettingsText", BasicVideoSettings?.ToUpper() },
 				{ "BasicAudioSettingsText", BasicAudioSettings?.ToUpper() },
 				{ "BloomText", Bloom?.ToUpper() },
