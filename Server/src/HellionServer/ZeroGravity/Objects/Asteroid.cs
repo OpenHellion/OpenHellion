@@ -32,7 +32,7 @@ public class Asteroid : SpaceObjectVessel, IPersistantObject
 		Vector3D astVel = Vector3D.Zero;
 		QuaternionD astRotation = QuaternionD.Identity;
 		OrbitParameters orbit = null;
-		Asteroid asteroid = new Asteroid(GUIDFactory.NextVesselGUID(), initializeOrbit: false, astPos, astVel, astRotation)
+		Asteroid asteroid = new Asteroid(GUIDFactory.NextGuid(), initializeOrbit: false, astPos, astVel, astRotation)
 		{
 			SceneId = sceneID,
 			VesselRegistration = registration,
@@ -286,7 +286,7 @@ public class Asteroid : SpaceObjectVessel, IPersistantObject
 				{
 					ID = amp.ID,
 					GasBurst = true
-				}, -1L, this);
+				}, 0L, this);
 				break;
 			}
 			if (amp.StatusChanged)
@@ -295,7 +295,7 @@ public class Asteroid : SpaceObjectVessel, IPersistantObject
 				{
 					ID = amp.ID,
 					Quantity = amp.Quantity
-				}, -1L, this);
+				}, 0L, this);
 				amp.StatusChanged = false;
 			}
 		}

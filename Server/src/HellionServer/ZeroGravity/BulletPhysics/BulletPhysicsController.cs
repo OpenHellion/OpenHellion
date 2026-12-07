@@ -185,7 +185,7 @@ public class BulletPhysicsController
 					ManifoldPoint pt = contactManifold.GetContactPoint(j);
 					if (pt.AppliedImpulse.IsNotEpsilonZeroD() && shipsGUID.Count > 0)
 					{
-						await (Server.Instance.GetVessel(shipsGUID[0]) as Ship).SendCollision(vel.Length, pt.AppliedImpulse, pt.LifeTime, shipsGUID.Count > 1 ? shipsGUID[1] : -1);
+						await (Server.Instance.GetVessel(shipsGUID[0]) as Ship).SendCollision(vel.Length, pt.AppliedImpulse, pt.LifeTime, shipsGUID.Count > 1 ? shipsGUID[1] : 0);
 					}
 				}
 				contactManifold.ClearManifold();

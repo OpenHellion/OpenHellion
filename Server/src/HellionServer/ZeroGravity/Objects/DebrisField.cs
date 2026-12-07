@@ -201,9 +201,9 @@ public class DebrisField
 			{
 				CollisionVelocity = 0f,
 				ShipOne = v.Guid,
-				ShipTwo = -1L
+				ShipTwo = 0L
 			};
-			await NetworkController.SendToClientsViewing(scm, -1L, v);
+			await NetworkController.SendToClientsViewing(scm, 0L, v);
 			await v.ChangeHealthBy(0f - MathHelper.RandomRange(Data.Damage.Min, Data.Damage.Max), null, VesselRepairPoint.Priority.External, force: false, VesselDamageType.SmallDebrisHit, time);
 		}
 	}

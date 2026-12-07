@@ -92,7 +92,7 @@ public abstract class SpaceObject
 		}
 		else
 		{
-			await NetworkController.SendToClientsViewingParents(message, this, -1L);
+			await NetworkController.SendToClientsViewingParents(message, this, 0L);
 		}
 
 		if (this is Player)

@@ -355,7 +355,7 @@ public static class SpawnManager
 		dynamicObjectSceneData.AuxData = auxData;
 		dynamicObjectSceneData.SpawnSettings = null;
 		DynamicObjectSceneData sceneData = dynamicObjectSceneData;
-		DynamicObject dobj = await DynamicObject.CreateDynamicObjectAsync(sceneData, ap.Parent, -1L);
+		DynamicObject dobj = await DynamicObject.CreateDynamicObjectAsync(sceneData, ap.Parent, 0L);
 		if (dobj.Item == null)
 		{
 			return true;

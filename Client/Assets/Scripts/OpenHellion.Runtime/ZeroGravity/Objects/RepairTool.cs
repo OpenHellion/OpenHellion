@@ -193,7 +193,7 @@ namespace ZeroGravity.Objects
 			{
 				NetworkController.SendAndForget(new RepairItemMessage
 				{
-					GUID = -1L
+					GUID = 0L
 				});
 				flag = true;
 			}

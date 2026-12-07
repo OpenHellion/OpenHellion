@@ -218,7 +218,7 @@ namespace OpenHellion
 		{
 			ShipCollisionMessage shipCollisionMessage = data as ShipCollisionMessage;
 			if (GetVessel(shipCollisionMessage.ShipOne) != MyPlayer.Instance.Parent &&
-			    (shipCollisionMessage.ShipTwo == -1 ||
+			    (shipCollisionMessage.ShipTwo == 0 ||
 			     GetVessel(shipCollisionMessage.ShipTwo) != MyPlayer.Instance.Parent) ||
 			    shipCollisionMessage.CollisionVelocity <= float.Epsilon)
 			{
@@ -234,7 +234,7 @@ namespace OpenHellion
 				vesselHealthSounds.PlaySounds();
 			}
 
-			if (shipCollisionMessage.ShipTwo != -1)
+			if (shipCollisionMessage.ShipTwo != 0)
 			{
 				VesselHealthSounds[] vesselHealthSoundsArray = GetVessel(shipCollisionMessage.ShipTwo).GeometryRoot
 					.GetComponentsInChildren<VesselHealthSounds>();
@@ -413,7 +413,6 @@ namespace OpenHellion
 
 		public void RemoveDynamicObject(long guid, DynamicObject obj)
 		{
-			// Safety check so pivot's arent accidentaly removed as they share guid.
 			if (_spaceObjects.TryGetValue(guid, out SpaceObject registered) && registered == obj)
 			{
 				FlightRecorder.Record(FlightRecorder.FlightEventKind.Despawned, guid, 0, nameof(DynamicObject));
@@ -423,13 +422,8 @@ namespace OpenHellion
 
 		public DynamicObject GetDynamicObject(long guid)
 		{
-			if (!_spaceObjects.TryGetValue(guid, out SpaceObject value))
-			{
-				return null;
-			}
-
-			// If it is a pivot, get the child.
-			return value as DynamicObject ?? (value as Pivot)?.GetComponentsInChildren<DynamicObject>().FirstOrDefault(m => m.Guid == guid);
+			_spaceObjects.TryGetValue(guid, out SpaceObject value);
+			return value as DynamicObject;
 		}
 
 		public void AddCorpse(long guid, Corpse obj)
@@ -484,19 +478,16 @@ namespace OpenHellion
 		public void AddArtificialBody(ArtificialBody body)
 		{
 			FlightRecorder.Record(FlightRecorder.FlightEventKind.Spawned, body.Guid, 0, body.GetType().Name);
-			// A pivot shares the guid of the object it contains, so it displaces that object here.
-			_spaceObjects.TryRemove(body.Guid, out _);
+			if (_spaceObjects.TryGetValue(body.Guid, out SpaceObject registered) && !ReferenceEquals(registered, body))
+			{
+				throw new InvalidOperationException($"Guid {body.Guid} of {body.GetType().Name} is already used by {registered.GetType().Name}.");
+			}
+
 			_spaceObjects.TryAdd(body.Guid, body);
 		}
 
-		/// <summary>
-		/// 	Drops an artificial body from the index. Pass <paramref name="restoreContained" /> when a
-		/// 	pivot dissolves, so the object it wrapped reclaims the guid slot they share.
-		/// </summary>
-		/// TODO: restoreContained has to exist as long as pivots use the same guid as the objects they contain.
-		public void RemoveArtificialBody(ArtificialBody body, SpaceObject restoreContained = null)
+		public void RemoveArtificialBody(ArtificialBody body)
 		{
-			// Check if the artificial body isn't a pivot.
 			if (body == null || !_spaceObjects.TryGetValue(body.Guid, out SpaceObject registered) ||
 			    !ReferenceEquals(registered, body))
 			{
@@ -505,11 +496,6 @@ namespace OpenHellion
 
 			FlightRecorder.Record(FlightRecorder.FlightEventKind.Despawned, body.Guid, 0, body.GetType().Name);
 			_spaceObjects.TryRemove(body.Guid, out _);
-
-			if (restoreContained != null)
-			{
-				_spaceObjects.TryAdd(body.Guid, restoreContained);
-			}
 		}
 
 		public SpaceObjectVessel GetVessel(long guid)
@@ -691,7 +677,7 @@ namespace OpenHellion
 
 						// Stabilisation couples position and nothing else.
 						// Rotation needs to be added separately.
-						bool stabilised = bodyTransform.StabiliseToTargetGuid > 0;
+						bool stabilised = bodyTransform.StabiliseToTargetGuid != 0;
 
 						if (bodyTransform.Rotation == null || bodyTransform.Velocity == null || bodyTransform.AngularVelocity == null ||
 						    (stabilised ? bodyTransform.StabilisationOffset == null : bodyTransform.Position == null))
@@ -891,11 +877,6 @@ namespace OpenHellion
 			if (obj == null)
 			{
 				return;
-			}
-
-			if (obj is DynamicObject { Parent: Pivot holder } && holder.Guid == obj.Guid)
-			{
-				obj = holder;
 			}
 
 			if (MyPlayer.Instance != null)

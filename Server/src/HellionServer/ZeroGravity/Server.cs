@@ -20,7 +20,7 @@ using OpenHellion.Math;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
 using ZeroGravity.Spawn;
-using OpenHellion.Network.Serialisation;
+using OpenHellion.Utility;
 
 namespace ZeroGravity;
 
@@ -506,7 +506,7 @@ public sealed class Server
 	public DynamicObject GetDynamicObject(long guid)
 	{
 		SpaceObjects.TryGet(guid, out SpaceObject spaceObject);
-		return spaceObject as DynamicObject ?? (spaceObject as Pivot)?.Child as DynamicObject;
+		return spaceObject as DynamicObject;
 	}
 
 	public bool TryGetDynamicObject(long guid, out DynamicObject dynamicObject)
@@ -520,7 +520,7 @@ public sealed class Server
 	{
 		if (SpaceObjects.TryGet(key, out SpaceObject spaceObject))
 		{
-			return spaceObject is Pivot pivot ? pivot.Child : spaceObject;
+			return spaceObject;
 		}
 		return _players.Values.Concat(_playersToAdd).FirstOrDefault(m => m.FakeGuid == key);
 	}
@@ -539,7 +539,7 @@ public sealed class Server
 	/// </summary>
 	public Player GetPlayerFromPlayerId(string playerId)
 	{
-		return GetPlayer(GUIDFactory.PlayerIdToGuid(playerId));
+		return System.Guid.TryParse(playerId, out System.Guid parsedPlayerId) ? GetPlayer(GUIDFactory.PlayerIdToGuid(parsedPlayerId)) : null;
 	}
 
 	public SpaceObjectVessel GetVessel(long guid)
@@ -1175,7 +1175,7 @@ public sealed class Server
 		}
 		else if (data is RepairItemMessage rim)
 		{
-			if (rim.GUID > 0)
+			if (rim.GUID != 0)
 			{
 				await rt.RepairItem(rim.GUID);
 			}
@@ -2116,9 +2116,31 @@ public sealed class Server
 			? playerAnchor.Position
 			: pl.Position;
 
+		HashSet<SpaceObject> objectsToRespondWith = [];
 		foreach (long guid in request.Guids)
 		{
 			switch (GetSpaceObject(guid))
+			{
+				case Pivot pivot:
+					objectsToRespondWith.Add(pivot);
+					if (pivot.Child != null)
+					{
+						objectsToRespondWith.Add(pivot.Child);
+					}
+					break;
+				case { Parent: Pivot pivot } floatingObject:
+					objectsToRespondWith.Add(pivot);
+					objectsToRespondWith.Add(floatingObject);
+					break;
+				case { } spaceObject:
+					objectsToRespondWith.Add(spaceObject);
+					break;
+			}
+		}
+
+		foreach (SpaceObject objectToDescribe in objectsToRespondWith)
+		{
+			switch (objectToDescribe)
 			{
 				case Ship ship when ship.IsMainVessel:
 					ships.Add(ship.GetShipData(anchorPosition));
@@ -2127,7 +2149,6 @@ public sealed class Server
 					asteroids.Add(asteroid.GetAsteroidData(anchorPosition));
 					break;
 				case Pivot pivot:
-				{
 					pivots.Add(new ObjectsInfoResponse.PivotData
 					{
 						Guid = pivot.Guid,
@@ -2135,20 +2156,7 @@ public sealed class Server
 						Rotation = pivot.Rotation.ToFloatArray(),
 						PivotType = pivot.ObjectType,
 					});
-					switch (pivot.Child)
-					{
-						case DynamicObject dynamicObjectChild:
-							dynamicObjects.Add(dynamicObjectChild);
-							break;
-						case Corpse corpseChild:
-							corpses.Add(corpseChild.GetCorpseData(pl));
-							break;
-						case Player playerChild when playerChild != pl:
-							players.Add(playerChild.GetPlayerData(pl));
-							break;
-					}
 					break;
-				}
 				case DynamicObject dynamicObject when dynamicObject.IsVisibleTo(pl):
 					dynamicObjects.Add(dynamicObject);
 					break;
@@ -2208,7 +2216,7 @@ public sealed class Server
 			DynamicObjectsRespawnList.Remove(dos);
 			if (_vessels.ContainsKey(dos.Parent.Guid))
 			{
-				DynamicObject dobj = await DynamicObject.CreateDynamicObjectAsync(dos.Data, dos.Parent, -1L);
+				DynamicObject dobj = await DynamicObject.CreateDynamicObjectAsync(dos.Data, dos.Parent, 0L);
 				if (dos.Data.AttachPointInSceneId > 0 && dobj.Item != null)
 				{
 					(dos.Parent as SpaceObjectVessel).AttachItem(dobj.Item, (short)dos.ApDetails.InSceneID);
@@ -2384,7 +2392,7 @@ public sealed class Server
 				await NetworkController.SendToClientsViewing(new DestroyVesselMessage
 				{
 					GUID = ves.Guid
-				}, -1L, ves);
+				}, 0L, ves);
 			}
 			await ves.Destroy();
 		}
@@ -2790,7 +2798,7 @@ public sealed class Server
 	{
 		var message = data as NameTagMessage;
 		SpaceObjectVessel vessel = GetVessel(message.ID.VesselGUID);
-		await NetworkController.SendToClientsViewing(message, -1L, vessel);
+		await NetworkController.SendToClientsViewing(message, 0L, vessel);
 		try
 		{
 			vessel.NameTags.Find((NameTagData m) => m.InSceneID == message.ID.InSceneID).NameTagText = message.NameTagText;
@@ -2992,9 +3000,9 @@ public sealed class Server
 				{
 					CollisionVelocity = 0f,
 					ShipOne = parentVessel.Guid,
-					ShipTwo = -1L
+					ShipTwo = 0L
 				};
-				await NetworkController.SendToClientsViewing(scm, -1L, parentVessel);
+				await NetworkController.SendToClientsViewing(scm, 0L, parentVessel);
 			}
 		}
 

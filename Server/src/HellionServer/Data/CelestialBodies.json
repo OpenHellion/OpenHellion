@@ -2,7 +2,7 @@
   {
     "GUID": 1,
     "Name": "Hellion",
-    "ParentGUID": -1,
+    "ParentGUID": 0,
     "Mass": 1.2500000414766919E+31,
     "Radius": 8452280000.0,
     "RotationPeriod": 1165276.8402099609,

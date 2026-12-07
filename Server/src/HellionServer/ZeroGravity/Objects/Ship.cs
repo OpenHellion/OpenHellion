@@ -423,7 +423,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			}
 			else
 			{
-				retMsg.TargetStabilizationGuid = -1L;
+				retMsg.TargetStabilizationGuid = 0L;
 			}
 			sendShipStatsMsg = true;
 		}
@@ -681,7 +681,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		}
 		if (sendShipStatsMsg)
 		{
-			await NetworkController.SendToClientsViewing(retMsg, -1L, this);
+			await NetworkController.SendToClientsViewing(retMsg, 0L, this);
 		}
 	}
 
@@ -718,7 +718,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 				ShipOne = Guid,
 				ShipTwo = otherShipGUID
 			};
-			await NetworkController.SendToClientsViewing(scm, -1L, this, otherShipGUID != -1 ? Server.Instance.GetVessel(otherShipGUID) : null);
+			await NetworkController.SendToClientsViewing(scm, 0L, this, otherShipGUID != 0 ? Server.Instance.GetVessel(otherShipGUID) : null);
 		}
 	}
 
@@ -1073,7 +1073,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			}
 			if (spawnDobj)
 			{
-				DynamicObject dobj = await DynamicObject.CreateDynamicObjectAsync(dosd, this, -1L);
+				DynamicObject dobj = await DynamicObject.CreateDynamicObjectAsync(dosd, this, 0L);
 				dobj.RespawnTime = respawnTime;
 				dobj.SpawnMaxHealth = maxHealth;
 				dobj.SpawnMinHealth = minHealth;
@@ -1167,7 +1167,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		Vector3D shipPos = Vector3D.Zero;
 		Vector3D shipVel = Vector3D.Zero;
 		QuaternionD shipRotation = QuaternionD.Identity;
-		Ship newShip = new Ship(GUIDFactory.NextVesselGUID(), initializeOrbit: false, shipPos, shipVel, shipRotation)
+		Ship newShip = new Ship(GUIDFactory.NextGuid(), initializeOrbit: false, shipPos, shipVel, shipRotation)
 		{
 			IsDebrisFragment = isDebrisFragment
 		};
@@ -1293,7 +1293,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 				prevDestructionSolarSystemTime = SelfDestructTimer.DestructionSolarSystemTime;
 				ssm.SelfDestructTime = SelfDestructTimer?.Time;
 			}
-			await NetworkController.SendToClientsViewing(ssm, -1L, this);
+			await NetworkController.SendToClientsViewing(ssm, 0L, this);
 		}
 		foreach (DynamicObject dobj in Server.Instance.ItemsInSpaceObject(this))
 		{
@@ -1953,7 +1953,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 				{
 					InSceneID = sp.SpawnPointID,
 					NewState = sp.State,
-					PlayerGUID = -1L,
+					PlayerGUID = 0L,
 					PlayerName = ""
 				});
 			}
@@ -1963,7 +1963,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		}
 		if (retMsg != null)
 		{
-			await NetworkController.SendToClientsViewing(retMsg, -1L, this);
+			await NetworkController.SendToClientsViewing(retMsg, 0L, this);
 		}
 	}
 

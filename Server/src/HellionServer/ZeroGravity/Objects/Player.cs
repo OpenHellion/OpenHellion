@@ -9,6 +9,7 @@ using OpenHellion.Net;
 using OpenHellion.Network.Messages;
 using OpenHellion.Data;
 using OpenHellion.Math;
+using OpenHellion.Utility;
 using ZeroGravity.ShipComponents;
 
 namespace ZeroGravity.Objects;
@@ -292,7 +293,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 	{
 		var player = new Player(guid, localPosition, localRotation)
 		{
-			FakeGuid = GUIDFactory.NextPlayerFakeGUID(),
+			FakeGuid = GUIDFactory.NextGuid(),
 			Name = name,
 			PlayerId = playerId,
 			Gender = gender,
@@ -435,7 +436,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		{
 			return;
 		}
-		if (message.HitGUID == -1)
+		if (message.HitGUID == 0)
 		{
 			message.HitGUID = -2L;
 			await PassTroughtShootMessage(message);
@@ -706,7 +707,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 
 		SpaceObject newParent;
-		if (message.ParentGuid == FakeGuid)
+		if (message.ParentGuid == PivotGuid.FromChildGuid(FakeGuid))
 		{
 			if (Parent is not SpaceObjectVessel vesselLeft)
 			{
@@ -832,7 +833,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 				continue;
 			}
 
-			if (message.StabiliseToTargetGuid > 0 && Parent is Pivot stabilisePivot
+			if (message.StabiliseToTargetGuid != 0 && Parent is Pivot stabilisePivot
 				&& Server.Instance.GetVessel(message.StabiliseToTargetGuid) is { } stabiliseTarget)
 			{
 				SpaceObjectVessel refVessel = stabiliseTarget.MainVessel;
@@ -1039,7 +1040,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 			Guid = FakeGuid,
 			Position = LocalPosition.ToFloatArray(),
 			Rotation = LocalRotation.ToFloatArray(),
-			ParentId = Parent != null ? Parent.Guid : -1,
+			ParentId = Parent != null ? Parent.Guid : 0,
 			PlayerId = PlayerId,
 			SpawnPointId = spawnPointId,
 			Gender = Gender,
@@ -1257,7 +1258,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 		else
 		{
-			data.ParentGUID = -1L;
+			data.ParentGUID = 0L;
 			data.ParentType = SpaceObjectType.None;
 		}
 		data.LocalPosition = LocalPosition.ToArray();
@@ -1330,7 +1331,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		{
 			parent = new Pivot(this, data.ParentPosition.ToVector3D(), data.ParentVelocity.ToVector3D());
 		}
-		else if (data.ParentGUID != -1)
+		else if (data.ParentGUID != 0)
 		{
 			parent = Server.Instance.GetSpaceObject(data.ParentGUID);
 		}
@@ -1344,7 +1345,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 		else
 		{
-			if (data.ParentGUID != -1 && parent == null)
+			if (data.ParentGUID != 0 && parent == null)
 			{
 				Debug.LogError("Player parent object not found, SAVE MIGHT BE CORRUPTED", Guid, data.ParentGUID, data.ParentType);
 				return;

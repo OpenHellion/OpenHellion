@@ -41,5 +41,6 @@
         <ProjectReference Include="..\..\..\Common\OpenHellion.Network\OpenHellion.Network.csproj"/>
         <ProjectReference Include="..\..\..\Common\OpenHellion.Social\OpenHellion.Social.csproj"/>
         <ProjectReference Include="..\..\..\Common\OpenHellion.State\OpenHellion.State.csproj"/>
+        <ProjectReference Include="..\..\..\Common\OpenHellion.Utility\OpenHellion.Utility.csproj"/>
     </ItemGroup>
 </Project>

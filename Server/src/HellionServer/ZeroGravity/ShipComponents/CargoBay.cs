@@ -133,7 +133,7 @@ public class CargoBay : ICargo, IPersistantObject
 			{
 				CargoBay = GetDetails()
 			}
-		}, -1L, ParentVessel);
+		}, 0L, ParentVessel);
 		return qty;
 	}
 

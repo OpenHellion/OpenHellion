@@ -10,6 +10,7 @@
     <Project Path="../Common/OpenHellion.Network/OpenHellion.Network.csproj" />
     <Project Path="../Common/OpenHellion.Social/OpenHellion.Social.csproj" />
     <Project Path="../Common/OpenHellion.State/OpenHellion.State.csproj" />
+    <Project Path="../Common/OpenHellion.Utility/OpenHellion.Utility.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/HellionServer/HellionServer.csproj" />

@@ -286,7 +286,7 @@ namespace ZeroGravity.Objects
 			{
 				CelestialBody celestialBody = new CelestialBody(data.GUID);
 
-				celestialBody.Set(data.ParentGUID != -1 ? FindCelestialBody(data.ParentGUID) : null,
+				celestialBody.Set(data.ParentGUID != 0 ? FindCelestialBody(data.ParentGUID) : null,
 					data.Name,
 					data.Mass,
 					data.Radius * World.CELESTIAL_BODY_RADIUS_MULTIPLIER,

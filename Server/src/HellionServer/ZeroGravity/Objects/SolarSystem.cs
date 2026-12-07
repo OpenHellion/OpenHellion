@@ -8,6 +8,7 @@ using OpenHellion;
 using OpenHellion.Data;
 using OpenHellion.Math;
 using OpenHellion.Network.Messages;
+using OpenHellion.Utility;
 using ZeroGravity.ShipComponents;
 using ZeroGravity.Spawn;
 
@@ -58,8 +59,7 @@ public class SolarSystem
 
 	public void AddArtificialBody(ArtificialBody body)
 	{
-		bool pivotTakesOverItsChildsGuid = body is Pivot;
-		if (!pivotTakesOverItsChildsGuid && Server.Instance.SpaceObjects.TryGet(body.Guid, out SpaceObject registered) && !ReferenceEquals(registered, body))
+		if (Server.Instance.SpaceObjects.TryGet(body.Guid, out SpaceObject registered) && !ReferenceEquals(registered, body))
 		{
 			throw new System.InvalidOperationException($"{body.GetType().Name} cannot be added with GUID {body.Guid}, it already belongs to a {registered.GetType().Name}.");
 		}
@@ -72,7 +72,6 @@ public class SolarSystem
 	{
 		Server.Instance.UntrackArtificialBody(body);
 
-		// Make sure we're not removing a pivot by accident.
 		Server.Instance.SpaceObjects.TryGet(body.Guid, out SpaceObject registered);
 		if (!ReferenceEquals(registered, body))
 		{
@@ -80,10 +79,6 @@ public class SolarSystem
 		}
 
 		Server.Instance.SpaceObjects.TryRemove(body.Guid, out _);
-		if (body is Pivot { Child: not null } pivot)
-		{
-			Server.Instance.SpaceObjects.TryAdd(pivot.Guid, pivot.Child);
-		}
 	}
 
 	public void CalculatePositionsAfterTime(double time)
@@ -202,10 +197,7 @@ public class SolarSystem
 		{
 			view.Add(State.Guid(item));
 		}
-		if (player.Parent is not Pivot)
-		{
-			view.Remove(player.FakeGuid);
-		}
+		view.Remove(player.FakeGuid);
 
 		return view;
 	}
@@ -327,7 +319,7 @@ public class SolarSystem
 			{
 				canister.AutoTransferResources();
 			}
-			if (location.Kind != LocationKind.Floating && Server.Instance.GetSpaceObject(dynamicObject.Guid) is Pivot pivot)
+			if (location.Kind != LocationKind.Floating && Server.Instance.GetSpaceObject(PivotGuid.FromChildGuid(dynamicObject.Guid)) is Pivot pivot)
 			{
 				RemoveArtificialBody(pivot);
 			}
@@ -706,7 +698,7 @@ public class SolarSystem
 		foreach (CelestialBodyData cbd in StaticData.SolarSystem.CelestialBodies)
 		{
 			CelestialBody newBody = new CelestialBody(cbd.GUID);
-			newBody.Set(cbd.ParentGUID == -1 ? null : GetCelestialBody(cbd.ParentGUID), cbd.Mass, cbd.Radius, cbd.RotationPeriod, cbd.Eccentricity, cbd.SemiMajorAxis, cbd.Inclination, cbd.ArgumentOfPeriapsis, cbd.LongitudeOfAscendingNode, CurrentTime);
+			newBody.Set(cbd.ParentGUID == 0 ? null : GetCelestialBody(cbd.ParentGUID), cbd.Mass, cbd.Radius, cbd.RotationPeriod, cbd.Eccentricity, cbd.SemiMajorAxis, cbd.Inclination, cbd.ArgumentOfPeriapsis, cbd.LongitudeOfAscendingNode, CurrentTime);
 			newBody.AsteroidGasBurstTimeMin = cbd.AsteroidGasBurstTimeMin;
 			newBody.AsteroidGasBurstTimeMax = cbd.AsteroidGasBurstTimeMax;
 			newBody.AsteroidResources = cbd.AsteroidResources.ToList();

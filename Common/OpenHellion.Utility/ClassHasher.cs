@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 
-namespace OpenHellion.Network.Serialisation
+namespace OpenHellion.Utility
 {
 	public static class ClassHasher
 	{

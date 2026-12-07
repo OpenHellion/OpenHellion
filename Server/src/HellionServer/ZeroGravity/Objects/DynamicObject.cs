@@ -7,6 +7,7 @@ using OpenHellion.Network.Messages;
 using OpenHellion.State;
 using OpenHellion.Data;
 using OpenHellion.Math;
+using OpenHellion.Utility;
 using ZeroGravity.ShipComponents;
 using ZeroGravity.Spawn;
 
@@ -64,7 +65,7 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 			return location.Kind switch
 			{
 				LocationKind.None => null,
-				LocationKind.Floating => Server.Instance.GetSpaceObject(Guid),
+				LocationKind.Floating => Server.Instance.GetSpaceObject(PivotGuid.FromChildGuid(Guid)),
 				_ => Server.Instance.ResolveKey(location.ParentKey)
 			};
 		}
@@ -165,11 +166,11 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 		}
 	}
 
-	private DynamicObject(DynamicObjectSceneData dosd, long guid = -1L)
-		: base(guid == -1 ? GUIDFactory.NextObjectGUID() : guid, dosd.Position.ToVector3D(), QuaternionD.LookRotation(dosd.Forward.ToVector3D(), dosd.Up.ToVector3D()))
+	private DynamicObject(DynamicObjectSceneData dosd, long guid = 0L)
+		: base(guid == 0 ? GUIDFactory.NextGuid() : guid, dosd.Position.ToVector3D(), QuaternionD.LookRotation(dosd.Forward.ToVector3D(), dosd.Up.ToVector3D()))
 	{}
 
-	public static async Task<DynamicObject> CreateDynamicObjectAsync(DynamicObjectSceneData dosd, SpaceObject parent, long guid = -1L, bool ignoreSpawnSettings = false)
+	public static async Task<DynamicObject> CreateDynamicObjectAsync(DynamicObjectSceneData dosd, SpaceObject parent, long guid = 0L, bool ignoreSpawnSettings = false)
 	{
 		var dynamicObject = new DynamicObject(dosd, guid)
 		{
@@ -283,7 +284,7 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 		{
 			ID = Guid,
 			ObjectType = ObjectType
-		}, this, -1L);
+		}, this, 0L);
 		if (pivot != null)
 		{
 			pivot.Child = null;
@@ -394,7 +395,7 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 		{
 			sceneData.AuxData.Tier = tier;
 		}
-		DynamicObject dobj = await CreateDynamicObjectAsync(sceneData, parent, -1L, ignoreSpawnSettings: true);
+		DynamicObject dobj = await CreateDynamicObjectAsync(sceneData, parent, 0L, ignoreSpawnSettings: true);
 		if (dobj.Item == null)
 		{
 			return true;
@@ -450,6 +451,6 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 			Forward = Vector3D.Forward.ToFloatArray(),
 			Up = Vector3D.Up.ToFloatArray(),
 			AuxData = StaticData.DynamicObjectsDataList[ItemID].DefaultAuxData
-		}, this, -1L);;
+		}, this, 0L);;
 	}
 }

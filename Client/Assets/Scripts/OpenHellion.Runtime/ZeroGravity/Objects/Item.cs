@@ -514,7 +514,7 @@ namespace ZeroGravity.Objects
 				bool flag2 = attachToTrans != null;
 				if (DynamicObj.Parent is Pivot && DynamicObj.Parent != obj)
 				{
-					World.RemoveArtificialBody(DynamicObj.Parent as ArtificialBody, DynamicObj);
+					World.RemoveArtificialBody(DynamicObj.Parent as ArtificialBody);
 					Destroy(DynamicObj.Parent.gameObject);
 				}
 

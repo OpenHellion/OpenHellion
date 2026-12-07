@@ -30,7 +30,7 @@ using ZeroGravity;
 using OpenHellion.Data;
 using OpenHellion.Network.Messages;
 using ZeroGravity.UI;
-using OpenHellion.Network.Serialisation;
+using OpenHellion.Utility;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif

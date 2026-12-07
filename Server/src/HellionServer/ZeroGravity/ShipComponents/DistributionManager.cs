@@ -884,12 +884,12 @@ public class DistributionManager
 		}
 	}
 
-	public List<GeneratorDetails> GetGeneratorsDetails(bool changedOnly, long vesselGUID = -1L)
+	public List<GeneratorDetails> GetGeneratorsDetails(bool changedOnly, long vesselGUID = 0L)
 	{
 		List<GeneratorDetails> ret = new List<GeneratorDetails>();
 		foreach (KeyValuePair<VesselObjectID, Generator> kv in _idGenerators)
 		{
-			if (((changedOnly && kv.Value.StatusChanged) || !changedOnly) && (vesselGUID == -1 || kv.Key.VesselGUID == vesselGUID))
+			if (((changedOnly && kv.Value.StatusChanged) || !changedOnly) && (vesselGUID == 0 || kv.Key.VesselGUID == vesselGUID))
 			{
 				GeneratorDetails gd = new GeneratorDetails
 				{
@@ -911,12 +911,12 @@ public class DistributionManager
 		return ret;
 	}
 
-	public List<SubSystemDetails> GetSubSystemsDetails(bool changedOnly, long vesselGUID = -1L)
+	public List<SubSystemDetails> GetSubSystemsDetails(bool changedOnly, long vesselGUID = 0L)
 	{
 		List<SubSystemDetails> ret = new List<SubSystemDetails>();
 		foreach (KeyValuePair<VesselObjectID, SubSystem> kv in _idSubSystems)
 		{
-			if (((changedOnly && kv.Value.StatusChanged) || !changedOnly) && (vesselGUID == -1 || kv.Key.VesselGUID == vesselGUID))
+			if (((changedOnly && kv.Value.StatusChanged) || !changedOnly) && (vesselGUID == 0 || kv.Key.VesselGUID == vesselGUID))
 			{
 				ret.Add(new SubSystemDetails
 				{
@@ -935,12 +935,12 @@ public class DistributionManager
 		return ret;
 	}
 
-	public List<RoomDetails> GetRoomsDetails(bool changedOnly, long vesselGUID = -1L)
+	public List<RoomDetails> GetRoomsDetails(bool changedOnly, long vesselGUID = 0L)
 	{
 		List<RoomDetails> ret = new List<RoomDetails>();
 		foreach (KeyValuePair<VesselObjectID, Room> kv in _idRooms)
 		{
-			if (((changedOnly && kv.Value.StatusChanged) || !changedOnly) && (vesselGUID == -1 || kv.Key.VesselGUID == vesselGUID))
+			if (((changedOnly && kv.Value.StatusChanged) || !changedOnly) && (vesselGUID == 0 || kv.Key.VesselGUID == vesselGUID))
 			{
 				ret.Add(kv.Value.GetDetails());
 				kv.Value.StatusChanged = false;
@@ -949,12 +949,12 @@ public class DistributionManager
 		return ret;
 	}
 
-	public List<DoorDetails> GetDoorsDetails(bool changedOnly, long vesselGUID = -1L)
+	public List<DoorDetails> GetDoorsDetails(bool changedOnly, long vesselGUID = 0L)
 	{
 		List<DoorDetails> ret = new List<DoorDetails>();
 		foreach (KeyValuePair<VesselObjectID, Door> kv in _idDoors)
 		{
-			if (((changedOnly && kv.Value.StatusChanged) || !changedOnly) && (vesselGUID == -1 || kv.Key.VesselGUID == vesselGUID))
+			if (((changedOnly && kv.Value.StatusChanged) || !changedOnly) && (vesselGUID == 0 || kv.Key.VesselGUID == vesselGUID))
 			{
 				ret.Add(kv.Value.GetDetails());
 				kv.Value.StatusChanged = false;
@@ -963,12 +963,12 @@ public class DistributionManager
 		return ret;
 	}
 
-	public List<ResourceContainerDetails> GetResourceContainersDetails(bool changedOnly, long vesselGUID = -1L)
+	public List<ResourceContainerDetails> GetResourceContainersDetails(bool changedOnly, long vesselGUID = 0L)
 	{
 		List<ResourceContainerDetails> ret = new List<ResourceContainerDetails>();
 		foreach (KeyValuePair<VesselObjectID, ResourceContainer> kv in _idResourceContainers)
 		{
-			if (((changedOnly && kv.Value.StatusChanged) || !changedOnly) && (vesselGUID == -1 || kv.Key.VesselGUID == vesselGUID))
+			if (((changedOnly && kv.Value.StatusChanged) || !changedOnly) && (vesselGUID == 0 || kv.Key.VesselGUID == vesselGUID))
 			{
 				ret.Add(kv.Value.GetDetails());
 				kv.Value.StatusChanged = false;

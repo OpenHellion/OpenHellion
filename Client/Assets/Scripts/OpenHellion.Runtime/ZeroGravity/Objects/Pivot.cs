@@ -2,6 +2,7 @@ using OpenHellion;
 using UnityEngine;
 using OpenHellion.Math;
 using OpenHellion.Network.Messages;
+using OpenHellion.Utility;
 
 namespace ZeroGravity.Objects
 {
@@ -40,14 +41,14 @@ namespace ZeroGravity.Objects
 			return pivot;
 		}
 
-		public static Pivot Create(SpaceObjectType pivotType, long guid, ArtificialBody ab, bool isMainObject)
+		public static Pivot Create(SpaceObjectType pivotType, long childGuid, ArtificialBody ab, bool isMainObject)
 		{
 			if (ab.StabilizeToTargetObj != null)
 			{
 				ab.UpdateStabilizedPosition();
 			}
 
-			return Create(ab.World, guid, pivotType, ab.transform.position, Quaternion.identity, isMainObject);
+			return Create(ab.World, PivotGuid.FromChildGuid(childGuid), pivotType, ab.transform.position, Quaternion.identity, isMainObject);
 		}
 
 		protected override void FixedUpdate()
