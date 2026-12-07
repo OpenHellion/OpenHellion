@@ -1,4 +1,5 @@
 using OpenHellion.Network.Messages;
+using OpenHellion.UI;
 using System;
 using UnityEngine;
 using OpenHellion.Data;
@@ -317,7 +318,7 @@ namespace ZeroGravity.Objects
 				}
 
 				StartItemAnimation(ItemAnimationType.Unequip, nextSlot, nextSlot == null);
-				World.InGameGUI.PlayerOverview.Toggle(false);
+				World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
 				return true;
 			}
 
@@ -330,7 +331,7 @@ namespace ZeroGravity.Objects
 				}
 
 				StartItemAnimation(ItemAnimationType.Equip, nextSlot, false);
-				World.InGameGUI.PlayerOverview.Toggle(false);
+				World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
 				return true;
 			}
 

@@ -392,7 +392,7 @@ namespace ZeroGravity.Objects
 				}
 			}
 			else if (_Slot is InventorySlot && (Slot as InventorySlot).Parent is MyPlayer &&
-			         World.InGameGUI.PlayerOverview.Inventory.gameObject.activeInHierarchy)
+			         World.SimulationGUI.PlayerOverview.Inventory.gameObject.activeInHierarchy)
 			{
 				(_Slot as InventorySlot).UI.UpdateSlot();
 			}

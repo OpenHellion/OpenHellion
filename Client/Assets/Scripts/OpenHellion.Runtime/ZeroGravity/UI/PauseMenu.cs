@@ -11,8 +11,6 @@ namespace ZeroGravity.UI
 {
 	public class PauseMenu : MonoBehaviour
 	{
-		public bool gameMenuUp;
-
 		public GameObject MainMenuPanel;
 
 		public static bool DisableGameMenu;
@@ -31,7 +29,7 @@ namespace ZeroGravity.UI
 
 		private void Update()
 		{
-			if (gameMenuUp && ServerInfoScreen.activeInHierarchy)
+			if (ServerInfoScreen.activeInHierarchy)
 			{
 				if (_world.ServerRestartTime.HasValue)
 				{
@@ -60,7 +58,7 @@ namespace ZeroGravity.UI
 				{
 					GlobalGUI.CloseSettingsScreen();
 				}
-				else if (gameMenuUp)
+				else
 				{
 					ResumeButton();
 				}
@@ -69,7 +67,6 @@ namespace ZeroGravity.UI
 
 		public void MainMenu(bool isUp)
 		{
-			gameMenuUp = isUp;
 			MainMenuPanel.SetActive(isUp);
 			if (isUp)
 			{
@@ -93,13 +90,7 @@ namespace ZeroGravity.UI
 				return;
 			}
 
-			gameMenuUp = false;
-			MainMenu(false);
-			_world.InGameGUI.Close();
-			Globals.ToggleCursor(false);
-			MyPlayer.Instance.FpsController.ToggleCameraController(true);
-			MyPlayer.Instance.FpsController.ToggleCameraMovement(true);
-			MyPlayer.Instance.FpsController.ToggleMovement(true);
+			_world.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
 		}
 
 		public void LogoutButton()
@@ -128,8 +119,7 @@ namespace ZeroGravity.UI
 		public void PlayerRespawnYes()
 		{
 			_world.InGameGUI.QuestCutScene.OnCutSceneFinished();
-			gameMenuUp = false;
-			MainMenu(false);
+			_world.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
 			_world.InWorldPanels.Detach();
 			MyPlayer.Instance.Suicide();
 			_world.SolarSystemRoot.SetActive(false);

@@ -153,6 +153,8 @@ namespace OpenHellion
 
 		public InGameGUI InGameGUI;
 
+		public SimulationGUI SimulationGUI;
+
 		public static int DefaultLayerMask => 1 << LayerMask.NameToLayer("Default");
 
 		public SolarSystem SolarSystem => _solarSystem;

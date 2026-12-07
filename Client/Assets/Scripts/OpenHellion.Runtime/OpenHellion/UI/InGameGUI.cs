@@ -49,8 +49,6 @@ namespace OpenHellion.UI
 
 		private float _showDeadMsgTime;
 
-		public PauseMenu PauseMenu;
-
 		public enum NotificationType
 		{
 			General,
@@ -146,8 +144,6 @@ namespace OpenHellion.UI
 
 		public Text QuickTipContent;
 
-		[Title("My player")] public PlayerOverview PlayerOverview;
-
 		private float _hitCanvasTime;
 
 		private bool _hitCanvasVisible;
@@ -173,10 +169,6 @@ namespace OpenHellion.UI
 		[Title("Console")] public InGameConsole Console;
 
 		[Title("Connection notifications")] public Image Latency;
-
-		public bool IsPlayerOverviewOpen => PlayerOverview.gameObject.activeInHierarchy;
-
-		public bool IsGameMenuOpen => _world.InWorldPanels.gameObject.activeInHierarchy;
 
 		public bool ConsoleIsUp => Console.gameObject.activeInHierarchy;
 
@@ -251,12 +243,9 @@ namespace OpenHellion.UI
 					return;
 				}
 
-				if (!OverlayCanvasIsOn)
+				if (!OverlayCanvasIsOn && _world.SimulationGUI.CurrentMenu == SimulationGUI.Menu.PlayerOverview)
 				{
-					if (IsPlayerOverviewOpen)
-					{
-						PlayerOverview.Toggle(val: false);
-					}
+					_world.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
 				}
 
 				if (isThrowing && throwTimer <= World.DROP_MAX_TIME)
@@ -315,53 +304,11 @@ namespace OpenHellion.UI
 
 		}
 
-		/// <summary>
-		/// 	Open the in-game menu.
-		/// </summary>
-		public void Open()
-		{
-			if (_world.IsChatOpened)
-			{
-				TextChat.Close();
-			}
-
-			ToggleCanvas(true);
-			Globals.ToggleCursor(true);
-			MyPlayer.Instance.FpsController.ToggleCameraController(false);
-			MyPlayer.Instance.FpsController.ToggleCameraMovement(false);
-			MyPlayer.Instance.FpsController.ToggleMovement(false);
-			if (!MyPlayer.Instance.FpsController.IsZeroG)
-			{
-				MyPlayer.Instance.FpsController.ResetVelocity();
-			}
-
-			if (MyPlayer.Instance != null && MyPlayer.Instance.CurrentActiveItem != null)
-			{
-				MyPlayer.Instance.CurrentActiveItem.PrimaryReleased();
-			}
-		}
-
-		public void Close()
-		{
-			ToggleCanvas(false);
-			Globals.ToggleCursor(false);
-			MyPlayer.Instance.FpsController.ToggleCameraController(true);
-			MyPlayer.Instance.FpsController.ToggleCameraMovement(true);
-			MyPlayer.Instance.FpsController.ToggleMovement(true);
-		}
-
 		public void BeingHit()
 		{
 			HitCanvas.SetActive(value: true);
 			_hitCanvasTime = 0f;
 			_hitCanvasVisible = true;
-		}
-
-		// Just turn on and of graphical elements.
-		private void ToggleCanvas(bool val)
-		{
-			PauseMenu.gameObject.SetActive(val);
-			PauseMenu.MainMenu(val);
 		}
 
 		public void ToggleDeadMsg(bool val)
@@ -379,18 +326,9 @@ namespace OpenHellion.UI
 
 				if (MyPlayer.Instance != null)
 				{
+					_world.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
 					MyPlayer.Instance.FpsController.ToggleMovement(false);
 					MyPlayer.Instance.FpsController.ToggleCameraMovement(false);
-				}
-
-				if (IsPlayerOverviewOpen)
-				{
-					PlayerOverview.Toggle(val: false);
-				}
-
-				if (IsGameMenuOpen)
-				{
-					ToggleCanvas(val: false);
 				}
 
 				if (ConsoleIsUp)

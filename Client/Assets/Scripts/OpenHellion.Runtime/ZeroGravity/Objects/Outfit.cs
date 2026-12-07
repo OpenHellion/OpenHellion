@@ -238,10 +238,10 @@ namespace ZeroGravity.Objects
 				}
 			}
 
-			if (World.InGameGUI.PlayerOverview.Inventory.gameObject.activeInHierarchy)
+			if (World.SimulationGUI.PlayerOverview.Inventory.gameObject.activeInHierarchy)
 			{
-				World.InGameGUI.PlayerOverview.Inventory.InitializeSlots();
-				World.InGameGUI.PlayerOverview.Inventory.UpdateUI();
+				World.SimulationGUI.PlayerOverview.Inventory.InitializeSlots();
+				World.SimulationGUI.PlayerOverview.Inventory.UpdateUI();
 			}
 		}
 
@@ -337,10 +337,10 @@ namespace ZeroGravity.Objects
 				myPlayer.FpsController.RefreshMaxAngularVelocity();
 			}
 
-			if (World.InGameGUI.PlayerOverview.Inventory.gameObject.activeInHierarchy)
+			if (World.SimulationGUI.PlayerOverview.Inventory.gameObject.activeInHierarchy)
 			{
-				World.InGameGUI.PlayerOverview.Inventory.InitializeSlots();
-				World.InGameGUI.PlayerOverview.Inventory.UpdateUI();
+				World.SimulationGUI.PlayerOverview.Inventory.InitializeSlots();
+				World.SimulationGUI.PlayerOverview.Inventory.UpdateUI();
 			}
 		}
 
