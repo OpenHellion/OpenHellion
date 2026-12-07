@@ -64,8 +64,6 @@ namespace ZeroGravity.Objects
 
 		public float MaxAngularVelocity = 20f;
 
-		public bool OldJetpackActiveState;
-
 		public SoundEffect JetpackSounds;
 
 		public SoundEffect MyJetpackSounds;
@@ -330,7 +328,6 @@ namespace ZeroGravity.Objects
 				else if (myPlayer.FpsController.CurrentJetpack == this)
 				{
 					myPlayer.FpsController.CurrentJetpack = null;
-					OldJetpackActiveState = false;
 					IsActive = false;
 					if (Helmet != null)
 					{

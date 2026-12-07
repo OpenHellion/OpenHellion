@@ -360,17 +360,7 @@ namespace ZeroGravity.CharacterMovement
 
 		public bool IsOnLadder => _isOnLadder;
 
-		public bool IsJetpackOn
-		{
-			get => CurrentJetpack != null && CurrentJetpack.IsActive;
-			set
-			{
-				if (CurrentJetpack != null)
-				{
-					CurrentJetpack.IsActive = value;
-				}
-			}
-		}
+		public bool IsJetpackOn => CurrentJetpack != null && CurrentJetpack.IsActive && IsZeroG && !IsOnLadder;
 
 		public float JetpackFuel => (!(CurrentJetpack != null)) ? 0f : CurrentJetpack.CurrentFuel;
 
@@ -1054,7 +1044,7 @@ namespace ZeroGravity.CharacterMovement
 			}
 
 			// Sound and VFX.
-			if (CurrentJetpack != null && CurrentJetpack.IsActive && JetpackFuel > float.Epsilon)
+			if (IsJetpackOn && JetpackFuel > float.Epsilon)
 			{
 				CurrentJetpack.StartNozzles(
 					new Vector4(_movementAxis.Right, _movementAxis.Up, _movementAxis.Forward, _movementAxis.LeanRight),
@@ -1321,46 +1311,7 @@ namespace ZeroGravity.CharacterMovement
 				return;
 			}
 
-			if (IsOnLadder && LockedToLadder != null)
-			{
-				if (!_isZeroG && _myPlayer.Gravity.IsEpsilonEqual(Vector3.zero))
-				{
-					_isZeroG = true;
-					_isGrounded = false;
-					_collider1G.enabled = false;
-					_collider0G.enabled = true;
-					RigidBody.freezeRotation = false;
-					RigidBody.angularDamping = 1.5f;
-					_cameraController.IsZeroG = true;
-					AnimatorHelper.SetParameter(null, false, true, false);
-					_cameraController.LerpCameraControllerBack(1f);
-				}
-				else if (_isZeroG && !_myPlayer.Gravity.IsEpsilonEqual(Vector3.zero))
-				{
-					_isZeroG = false;
-					_collider0G.enabled = false;
-					_collider1G.enabled = true;
-					_cameraController.IsZeroG = false;
-					RigidBody.linearDamping = 0f;
-					RigidBody.angularDamping = 0f;
-					RigidBody.freezeRotation = true;
-					if (CurrentJetpack != null && CurrentJetpack.IsActive)
-					{
-						CurrentJetpack.OldJetpackActiveState = CurrentJetpack.IsActive;
-						CurrentJetpack.IsActive = false;
-						CurrentJetpack.StartNozzles(Vector4.zero, myJetpack: true);
-						RefreshMaxAngularVelocity();
-					}
-
-					AnimatorHelper.SetParameter(null, false, false, false);
-				}
-
-				LockedToLadder.LadderAttach(_myPlayer, checkGravity: false);
-				WorldDiagnostics.RecordGravityChange(_myPlayer, "set gravity on ladder, reattached to ladder without gravity change");
-				_myPlayer.OldGravity = _myPlayer.Gravity;
-				return;
-			}
-
+			bool isClimbingLadder = IsOnLadder && LockedToLadder != null;
 			if (!_isZeroG && _myPlayer.Gravity.IsEpsilonEqual(Vector3.zero))
 			{
 				_isZeroG = true;
@@ -1383,19 +1334,12 @@ namespace ZeroGravity.CharacterMovement
 					ReparentCenterOfMass(isInChest: true);
 				}
 
-				if (!IsAttached)
+				if (!IsAttached || isClimbingLadder)
 				{
 					_cameraController.LerpCameraControllerBack(1f);
 				}
 
 				AnimatorHelper.SetParameter(null, false, true, false);
-				if (CurrentJetpack != null && CurrentJetpack.OldJetpackActiveState)
-				{
-					CurrentJetpack.IsActive = true;
-					CurrentJetpack.OldJetpackActiveState = false;
-					RefreshMaxAngularVelocity();
-				}
-
 				ToggleJetPack(true);
 			}
 			else if (_isZeroG && !_myPlayer.Gravity.IsEpsilonEqual(Vector3.zero))
@@ -1409,13 +1353,20 @@ namespace ZeroGravity.CharacterMovement
 				RigidBody.freezeRotation = true;
 				if (CurrentJetpack != null && CurrentJetpack.IsActive)
 				{
-					CurrentJetpack.OldJetpackActiveState = CurrentJetpack.IsActive;
 					CurrentJetpack.IsActive = false;
 					CurrentJetpack.StartNozzles(Vector4.zero, myJetpack: true);
 					RefreshMaxAngularVelocity();
 				}
 
 				AnimatorHelper.SetParameter(null, false, false, false);
+			}
+
+			if (isClimbingLadder)
+			{
+				LockedToLadder.LadderAttach(_myPlayer, checkGravity: false);
+				WorldDiagnostics.RecordGravityChange(_myPlayer, "set gravity on ladder, reattached to ladder without gravity change");
+				_myPlayer.OldGravity = _myPlayer.Gravity;
+				return;
 			}
 
 			if (!_isZeroG && !_myPlayer.OldGravity.IsEpsilonEqual(newGravity) && !_myPlayer.InIteractLayer)
@@ -1624,7 +1575,7 @@ namespace ZeroGravity.CharacterMovement
 
 		public void ToggleJetPack(bool? isOn = null)
 		{
-			if (IsZeroG)
+			if (IsZeroG && CurrentJetpack != null)
 			{
 				if (JetpackFuel <= float.Epsilon)
 				{
@@ -1633,14 +1584,14 @@ namespace ZeroGravity.CharacterMovement
 
 				if (isOn.HasValue)
 				{
-					IsJetpackOn = isOn.Value;
+					CurrentJetpack.IsActive = isOn.Value;
 				}
 				else
 				{
-					IsJetpackOn = !IsJetpackOn;
+					CurrentJetpack.IsActive = !CurrentJetpack.IsActive;
 				}
 
-				if (CurrentJetpack != null && !IsJetpackOn && CurrentJetpack != null)
+				if (!CurrentJetpack.IsActive)
 				{
 					RefreshMaxAngularVelocity();
 				}
