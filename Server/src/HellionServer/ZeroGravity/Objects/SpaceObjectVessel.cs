@@ -781,7 +781,7 @@ public abstract class SpaceObjectVessel : ArtificialBody
 			{
 				VesselGUID = Guid,
 				Data = GetVesselSecurityData(includeVesselName)
-			}, -1L, this);
+			}, 0L, this);
 		}
 		if (!sendForAllChildren)
 		{
@@ -1583,13 +1583,13 @@ public abstract class SpaceObjectVessel : ArtificialBody
 				IsMatchedToTarget = StabilizeToTargetObj != null
 			},
 			SecurityData = GetVesselSecurityData(),
-			SubSystems = DistributionManager.GetSubSystemsDetails(changedOnly: false, -1L),
-			Generators = DistributionManager.GetGeneratorsDetails(changedOnly: false, -1L),
-			RoomTriggers = DistributionManager.GetRoomsDetails(changedOnly: false, -1L),
-			ResourceContainers = DistributionManager.GetResourceContainersDetails(changedOnly: false, -1L),
+			SubSystems = DistributionManager.GetSubSystemsDetails(changedOnly: false, 0L),
+			Generators = DistributionManager.GetGeneratorsDetails(changedOnly: false, 0L),
+			RoomTriggers = DistributionManager.GetRoomsDetails(changedOnly: false, 0L),
+			ResourceContainers = DistributionManager.GetResourceContainersDetails(changedOnly: false, 0L),
 			RepairPoints = GetVesselRepairPointsDetails(changedOnly: false),
 			NameTags = NameTags,
-			Doors = DistributionManager.GetDoorsDetails(changedOnly: false, -1L),
+			Doors = DistributionManager.GetDoorsDetails(changedOnly: false, 0L),
 			SceneTriggerExecutors = [],
 			DockingPorts = [],
 			SpawnWithChance = [],
@@ -1664,7 +1664,7 @@ public abstract class SpaceObjectVessel : ArtificialBody
 				InSceneID = sp.SpawnPointID,
 				NewState = sp.State,
 				NewType = sp.Type,
-				PlayerGUID = sp.Player != null ? sp.Player.FakeGuid : -1,
+				PlayerGUID = sp.Player != null ? sp.Player.FakeGuid : 0,
 				PlayerName = sp.Player != null ? sp.Player.Name : null,
 				PlayerId = sp.Player != null ? sp.Player.PlayerId : null
 			});

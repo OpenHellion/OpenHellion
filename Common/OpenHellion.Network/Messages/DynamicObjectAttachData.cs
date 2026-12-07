@@ -7,7 +7,7 @@ namespace OpenHellion.Network.Messages
 	{
 		public bool IsAttached;
 
-		public long ParentGUID = -1L;
+		public long ParentGUID;
 
 		public SpaceObjectType ParentType;
 

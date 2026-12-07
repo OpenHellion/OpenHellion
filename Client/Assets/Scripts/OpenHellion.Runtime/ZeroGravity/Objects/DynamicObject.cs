@@ -1,4 +1,5 @@
 using OpenHellion.Network.Messages;
+using OpenHellion.Utility;
 using System;
 using System.Collections.Generic;
 using OpenHellion;
@@ -200,7 +201,7 @@ namespace ZeroGravity.Objects
 					return;
 				}
 
-				if (!World.TryGetSpaceObject(Guid, out Pivot pivot))
+				if (!World.TryGetSpaceObject(PivotGuid.FromChildGuid(Guid), out Pivot pivot))
 				{
 					pivot = Pivot.Create(SpaceObjectType.DynamicObjectPivot, Guid, parent, isMainObject: false);
 				}
@@ -285,7 +286,7 @@ namespace ZeroGravity.Objects
 					return;
 				}
 
-				World.RemoveArtificialBody(Parent as ArtificialBody, this);
+				World.RemoveArtificialBody(Parent as ArtificialBody);
 				Destroy(Parent.gameObject);
 				Parent = World.GetVessel(attachData.ParentGUID);
 				if (Item != null)
@@ -535,7 +536,7 @@ namespace ZeroGravity.Objects
 				bool parentChanged = Parent != vessel;
 				if (Parent is Pivot && parentChanged)
 				{
-					World.RemoveArtificialBody(Parent as ArtificialBody, this);
+					World.RemoveArtificialBody(Parent as ArtificialBody);
 					Destroy(Parent.gameObject);
 				}
 

@@ -44,7 +44,7 @@ public static class NetworkController
 			if (loginData is null)
 			{
 				Debug.LogError("Connected client did not send a login request on connect.");
-				return -1;
+				return 0;
 			}
 
 			async Task<long> Reject(string reason)
@@ -56,7 +56,7 @@ public static class NetworkController
 					ConversationGuid = loginData.ConversationGuid,
 					Status = NetworkData.MessageStatus.Failure
 				})).ConfigureAwait(false);
-				return -1;
+				return 0;
 			}
 
 			Debug.LogInfo("Received login request.", loginData.PlayerId);
@@ -71,12 +71,12 @@ public static class NetworkController
 				return await Reject("wrong server password");
 			}
 
-			if (!Guid.TryParse(loginData.PlayerId, out _))
+			if (!Guid.TryParse(loginData.PlayerId, out Guid parsedPlayerId))
 			{
 				return await Reject($"player id {loginData.PlayerId} is not a valid guid");
 			}
 
-			long guid = GUIDFactory.PlayerIdToGuid(loginData.PlayerId);
+			long guid = GUIDFactory.PlayerIdToGuid(parsedPlayerId);
 			if (otherConnections.Contains(guid))
 			{
 				return await Reject($"client with guid {guid} is already connected");
@@ -126,7 +126,7 @@ public static class NetworkController
 		catch (SocketException)
 		{
 			Debug.Log("Client disconnected when processing login.");
-			return -1;
+			return 0;
 		}
 	}
 
@@ -186,7 +186,7 @@ public static class NetworkController
 	/// </summary>
 	/// <param name="data">The data to send.</param>
 	/// <param name="skipPlayerGuid">Guid of a player to skip.</param>
-	public static Task SendToAllAsync(NetworkData data, long skipPlayerGuid = -1L)
+	public static Task SendToAllAsync(NetworkData data, long skipPlayerGuid = 0L)
 	{
 		_transport.SendToAll(data, skipPlayerGuid);
 		return Task.CompletedTask;
@@ -197,7 +197,7 @@ public static class NetworkController
 	/// </summary>
 	/// <param name="spaceObjects">The clients that have this space object in view will receive the message.</param>
 	// TODO sending multiple spaceObjects might cause issues, and is only really used by SendToClientsViewingParents.
-	public static async Task SendToClientsViewing(NetworkData data, long skipPlayerGuid = -1L, params SpaceObject[] spaceObjects)
+	public static async Task SendToClientsViewing(NetworkData data, long skipPlayerGuid = 0L, params SpaceObject[] spaceObjects)
 	{
 		if (spaceObjects.Length == 0 || !HasConnectedClients)
 		{
@@ -214,7 +214,7 @@ public static class NetworkController
 
 	[Obsolete("Probably a symptom of bad design")]
 	// TODO Will be made deprecated if space stations (now collections of ships), are added as its own space object type.
-	public static async Task SendToClientsViewingParents(NetworkData data, SpaceObject spaceObject, long skipPlayerGuid = -1L, int depth = 4)
+	public static async Task SendToClientsViewingParents(NetworkData data, SpaceObject spaceObject, long skipPlayerGuid = 0L, int depth = 4)
 	{
 		List<SpaceObject> parents = new List<SpaceObject>
 		{

@@ -87,7 +87,7 @@ public class DeathMatchArenaController : IPersistantObject
 		PersistenceArenaControllerData data = new PersistenceArenaControllerData
 		{
 			MainShipGUID = MainVessel.Guid,
-			CurrentSpawnedShipGUID = CurrentSpawnedShip == null ? -1 : CurrentSpawnedShip.Guid,
+			CurrentSpawnedShipGUID = CurrentSpawnedShip == null ? 0 : CurrentSpawnedShip.Guid,
 			RespawnTimeForShip = RespawnTimeForShip,
 			SquaredDistanceThreshold = SquaredDistanceThreshold,
 			timePassedSince = timePassedSince
@@ -102,7 +102,7 @@ public class DeathMatchArenaController : IPersistantObject
 			SquaredDistanceThreshold = data.SquaredDistanceThreshold;
 			RespawnTimeForShip = data.RespawnTimeForShip;
 			MainVessel = Server.Instance.GetVessel(data.MainShipGUID);
-			if (data.CurrentSpawnedShipGUID < 0 && MainVessel.IsDistressSignalActive)
+			if (data.CurrentSpawnedShipGUID == 0 && MainVessel.IsDistressSignalActive)
 			{
 				CurrentSpawnedShip = null;
 				timePassedSince = data.timePassedSince;

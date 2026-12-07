@@ -198,7 +198,7 @@ namespace ZeroGravity.Objects
 
 		private int _prevStatsMask;
 
-		public long HomeStationGUID = -1L;
+		public long HomeStationGUID;
 
 		public bool SendDockUndockMsg;
 
@@ -551,7 +551,7 @@ namespace ZeroGravity.Objects
 
 			OtherPlayer playerHit = null;
 			bool corpseHit = false;
-			long hitGUID = -1L;
+			long hitGUID = 0L;
 			RaycastHit[] array;
 			if (shotData.IsMeleeAttack)
 			{
@@ -1229,7 +1229,7 @@ namespace ZeroGravity.Objects
 					{
 						SceneSpawnPoint componentInChildren = (LookingAtTrigger as SceneTrigger).transform.parent
 							.GetComponentInChildren<SceneSpawnPoint>();
-						if (componentInChildren != null && componentInChildren.PlayerGUID > 0 &&
+						if (componentInChildren != null && componentInChildren.PlayerGUID != 0 &&
 							componentInChildren.PlayerGUID != Guid)
 						{
 							LookingAtTrigger = null;

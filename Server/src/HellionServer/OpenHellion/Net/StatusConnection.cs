@@ -107,12 +107,12 @@ public class StatusConnection
 				{
 					bool passwordAccepted = Server.ServerPassword.IsNullOrEmpty() || ccr.Password == Server.ServerPassword;
 					Player player = null;
-					if (passwordAccepted && Guid.TryParse(ccr.PlayerId, out _) && ccr.CharacterData is not null && !ccr.CharacterData.Name.IsNullOrEmpty())
+					if (passwordAccepted && Guid.TryParse(ccr.PlayerId, out Guid parsedPlayerId) && ccr.CharacterData is not null && !ccr.CharacterData.Name.IsNullOrEmpty())
 					{
 						player = Server.Instance.GetPlayerFromPlayerId(ccr.PlayerId);
 						if (player is null)
 						{
-							long guid = GUIDFactory.PlayerIdToGuid(ccr.PlayerId);
+							long guid = GUIDFactory.PlayerIdToGuid(parsedPlayerId);
 							Debug.Log("Creating character.", guid, ccr.CharacterData.Name);
 							player = await Player.CreatePlayerAsync(guid, Vector3D.Zero, QuaternionD.Identity, ccr.CharacterData.Name, ccr.PlayerId,
 								ccr.CharacterData.Gender, ccr.CharacterData.HeadType, ccr.CharacterData.HairType);

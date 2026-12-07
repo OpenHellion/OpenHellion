@@ -14,41 +14,20 @@ public static class GUIDFactory
 		return System.Math.Abs(longRand % (max - min)) + min;
 	}
 
-	public static long NextObjectGUID()
+	public static long NextGuid()
 	{
 		long newGUID;
 		do
 		{
-			newGUID = NextLongRandom(1000L, 999999L);
+			newGUID = NextLongRandom(1000L, long.MaxValue);
 		}
 		while (Server.Instance.DoesObjectExist(newGUID));
 		return newGUID;
 	}
 
-	public static long NextPlayerFakeGUID()
+	public static long PlayerIdToGuid(Guid playerId)
 	{
-		long newGUID;
-		do
-		{
-			newGUID = NextLongRandom(1000000000000L, long.MaxValue);
-		}
-		while (Server.Instance.DoesObjectExist(newGUID));
-		return newGUID;
-	}
-
-	public static long NextVesselGUID()
-	{
-		long newGUID;
-		do
-		{
-			newGUID = NextLongRandom(1000000L, 999999999999L);
-		}
-		while (Server.Instance.DoesObjectExist(newGUID));
-		return newGUID;
-	}
-
-	public static long PlayerIdToGuid(string playerId)
-	{
-		return 0x7FFFFFFFFFFFFFFFL & playerId.GetDeterministicHashCode();
+		long guid = BitConverter.ToInt64(playerId.ToByteArray(), 0) & long.MaxValue;
+		return guid == 0 ? 1 : guid;
 	}
 }

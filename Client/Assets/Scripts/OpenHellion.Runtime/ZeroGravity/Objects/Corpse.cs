@@ -384,7 +384,7 @@ namespace ZeroGravity.Objects
 			{
 				if (Parent is Pivot && Parent != vessel)
 				{
-					World.RemoveArtificialBody(Parent as ArtificialBody, this);
+					World.RemoveArtificialBody(Parent as ArtificialBody);
 					Destroy(Parent.gameObject);
 				}
 

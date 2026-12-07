@@ -69,7 +69,7 @@ public class ShipSpawnPoint
 					}
 				]
 			}
-		}, -1L, Ship);
+		}, 0L, Ship);
 	}
 
 	public async Task<SpawnPointStats> SetStats(SpawnPointStats stats, Player sender)
@@ -92,7 +92,7 @@ public class ShipSpawnPoint
 				{
 					InSceneID = SpawnPointID,
 					NewState = State,
-					PlayerGUID = Player is not null ? Player.FakeGuid : -1,
+					PlayerGUID = Player is not null ? Player.FakeGuid : 0,
 					PlayerName = Player is not null ? Player.Name : "",
 					PlayerId = Player is not null ? Player.PlayerId : "",
 					InvitedPlayerName = InvitedPlayerName,
@@ -115,7 +115,7 @@ public class ShipSpawnPoint
 				{
 					InSceneID = SpawnPointID,
 					NewState = State,
-					PlayerGUID = -1L
+					PlayerGUID = 0L
 				};
 			}
 			await Server.Instance.PlayerInviteChanged(this, "");
@@ -131,7 +131,7 @@ public class ShipSpawnPoint
 				{
 					InSceneID = SpawnPointID,
 					NewState = State,
-					PlayerGUID = -1L
+					PlayerGUID = 0L
 				};
 			}
 			await Server.Instance.PlayerInviteChanged(this, "");
@@ -178,7 +178,7 @@ public class ShipSpawnPoint
 						},
 						SelfDestructTime = sender.AuthorizedSpawnPoint.Ship.SelfDestructTimer?.Time
 					};
-					await NetworkController.SendToClientsViewing(retMsg, -1L, sender.AuthorizedSpawnPoint.Ship);
+					await NetworkController.SendToClientsViewing(retMsg, 0L, sender.AuthorizedSpawnPoint.Ship);
 				}
 				State = SpawnPointState.Authorized;
 				Player = sender;
@@ -218,7 +218,7 @@ public class ShipSpawnPoint
 							{
 								InSceneID = SpawnPointID,
 								NewState = State,
-								PlayerGUID = Player is not null ? Player.FakeGuid : -1,
+								PlayerGUID = Player is not null ? Player.FakeGuid : 0,
 								PlayerName = Player is not null ? Player.Name : "",
 								PlayerId = Player is not null ? Player.PlayerId : "",
 								PlayerInvite = true,
@@ -229,7 +229,7 @@ public class ShipSpawnPoint
 					},
 					SelfDestructTime = Ship.SelfDestructTimer?.Time
 				};
-				await NetworkController.SendToClientsViewing(retMsg, -1L, Ship);
+				await NetworkController.SendToClientsViewing(retMsg, 0L, Ship);
 			}
 		}
 	}
@@ -265,7 +265,7 @@ public class ShipSpawnPoint
 					},
 					SelfDestructTime = Ship.SelfDestructTimer?.Time
 				};
-				await NetworkController.SendToClientsViewing(retMsg, -1L, Ship);
+				await NetworkController.SendToClientsViewing(retMsg, 0L, Ship);
 			}
 		}
 	}

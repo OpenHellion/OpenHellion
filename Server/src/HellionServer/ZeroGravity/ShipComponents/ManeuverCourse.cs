@@ -139,7 +139,7 @@ public class ManeuverCourse
 					IsValid = isValid,
 					CourseGUID = GUID,
 					VesselGUID = parentShip.Guid
-				}, -1L, parentShip);
+				}, 0L, parentShip);
 			}
 			else if (data.EndOrbit.GUID.HasValue && data.EndOrbit.ObjectType.Value is SpaceObjectType.Ship or SpaceObjectType.Asteroid)
 			{
@@ -163,7 +163,7 @@ public class ManeuverCourse
 				IsFinished = true,
 				CourseGUID = GUID,
 				VesselGUID = parentShip.Guid
-			}, -1L);
+			}, 0L);
 		}
 		return isValid;
 	}
@@ -294,7 +294,7 @@ public class ManeuverCourse
 				IsValid = isValid,
 				CourseGUID = GUID,
 				VesselGUID = parentShip.Guid
-			}, -1L, parentShip);
+			}, 0L, parentShip);
 		}
 	}
 
@@ -472,7 +472,7 @@ public class ManeuverCourse
 				EndTime = endSolarSystemTime,
 				StartDirection = startDir.ToFloatArray(),
 				StaringSoon = isActivated && startSolarSystemTime > Server.SolarSystemTime && Server.SolarSystemTime >= startSolarSystemTime - StartingSoonTime
-			}, -1L, parentShip);
+			}, 0L, parentShip);
 		}
 	}
 
@@ -491,7 +491,7 @@ public class ManeuverCourse
 				EndTime = endSolarSystemTime,
 				StartDirection = startDir.ToFloatArray(),
 				StaringSoon = true
-			}, -1L, parentShip);
+			}, 0L, parentShip);
 		}
 	}
 }

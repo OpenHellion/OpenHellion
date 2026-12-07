@@ -54,7 +54,7 @@ public class Corpse : SpaceObjectTransferable
 	}
 
 	public Corpse(Player player)
-		: base(GUIDFactory.NextObjectGUID(), player.LocalPosition, player.LocalRotation)
+		: base(GUIDFactory.NextGuid(), player.LocalPosition, player.LocalRotation)
 	{
 		if (player.Parent is Pivot parent)
 		{
@@ -120,7 +120,7 @@ public class Corpse : SpaceObjectTransferable
 			Guid = Guid,
 			Position = LocalPosition.ToFloatArray(),
 			Rotation = LocalRotation.ToFloatArray(),
-			ParentGUID = Parent == null ? -1 : Parent.Guid,
+			ParentGUID = Parent == null ? 0 : Parent.Guid,
 			Gender = Gender,
 			DynamicObjects = DynamicObject.GetCarriedDetails(this, pl)
 		};

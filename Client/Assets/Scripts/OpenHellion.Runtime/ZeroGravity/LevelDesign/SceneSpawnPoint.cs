@@ -94,7 +94,7 @@ namespace ZeroGravity.LevelDesign
 				if (details.PlayerGUID.HasValue)
 				{
 					PlayerGUID = details.PlayerGUID.Value;
-					PlayerName = ((PlayerGUID <= 0) ? string.Empty : details.PlayerName);
+					PlayerName = (PlayerGUID == 0) ? string.Empty : details.PlayerName;
 					PlayerId = details.PlayerId;
 				}
 

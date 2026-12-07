@@ -145,9 +145,9 @@ namespace OpenHellion.Network.Transport
 					continue;
 				}
 
-				if (guid == -1)
+				if (guid == 0)
 				{
-					_onConnectionRejected(remoteEndPoint, "Got connection with guid of -1.");
+					_onConnectionRejected(remoteEndPoint, "Got connection with guid of 0.");
 					CloseRejected(handler, stream);
 					continue;
 				}
@@ -280,7 +280,7 @@ namespace OpenHellion.Network.Transport
 			}
 		}
 
-		public void SendToAll(NetworkData data, long skipPlayerGuid = -1L)
+		public void SendToAll(NetworkData data, long skipPlayerGuid = 0L)
 		{
 			if (data.ExpirationUtc != DateTime.MaxValue)
 			{

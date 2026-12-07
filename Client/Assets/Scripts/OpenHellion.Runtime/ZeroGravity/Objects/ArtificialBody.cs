@@ -263,7 +263,7 @@ namespace ZeroGravity.Objects
 			}
 
 			StabilizeToTargetObj = null;
-			if (guid > 0)
+			if (guid != 0)
 			{
 				World.TryGetSpaceObject(guid, out ArtificialBody target);
 				StabilizeToTargetObj = target;
