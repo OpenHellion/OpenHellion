@@ -114,8 +114,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 3
 --- !u!136 &136495746450421768
@@ -357,8 +357,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4db27b8097cb228498aa39fb829b5db6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_listeners:
     initialListenerList: []
     useDefaultListeners: 1
@@ -435,8 +435,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 2
 --- !u!136 &136295199254796512
@@ -663,8 +663,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 281c7c617dc08ea4db5793a0caaebd12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MainObject: {fileID: 114541462591580603}
   Priority: 2
   Targetable: 1
@@ -796,8 +796,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 281c7c617dc08ea4db5793a0caaebd12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MainObject: {fileID: 114541462591580603}
   Priority: 2
   Targetable: 1
@@ -1143,8 +1143,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 0
 --- !u!135 &135839476447538918
@@ -1382,8 +1382,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 3
 --- !u!136 &136081345743965282
@@ -1577,8 +1577,8 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 54e1a6a7fe8aef942a1a6701320dba97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   shader: {fileID: 4800000, guid: 65ad40f4b70f6f0449afe758c40a6894, type: 3}
   ratio: 0.61
   radius: 0.05
@@ -1593,7 +1593,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
   m_RenderShadows: 1
   m_RequiresDepthTextureOption: 2
@@ -1705,8 +1705,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 3
 --- !u!136 &136145824338739929
@@ -2155,8 +2155,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 281c7c617dc08ea4db5793a0caaebd12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MainObject: {fileID: 114541462591580603}
   Priority: 2
   Targetable: 1
@@ -2224,8 +2224,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 281c7c617dc08ea4db5793a0caaebd12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MainObject: {fileID: 114541462591580603}
   Priority: 2
   Targetable: 1
@@ -5190,8 +5190,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 4
 --- !u!65 &65956018819690543
@@ -5337,8 +5337,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 281c7c617dc08ea4db5793a0caaebd12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MainObject: {fileID: 114541462591580603}
   Priority: 2
   Targetable: 1
@@ -5438,8 +5438,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1c37d51b81f59346bb21af1cded8419, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   StandardTip: 0
   SceneQuestTriggers: []
   AuthorizationFailEvent:
@@ -5450,7 +5450,7 @@ MonoBehaviour:
       m_Calls: []
   Glossary: {fileID: 0}
   CheckAuthorizationType: 0
-  RoomName: 
+  RoomName:
   _inSceneID: 0
   GravityForce: {x: 0, y: 0, z: 0}
   _UseGravity: 0
@@ -5474,7 +5474,7 @@ MonoBehaviour:
   DepressurizationParticles: []
   PressurizationSounds: []
   EnvironmentReverb: 2
-  Ambience: 
+  Ambience:
 --- !u!54 &54476962046808552
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5547,8 +5547,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2fdbfd70eacfdb74eae8a66008bba6a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   animatorHelper: {fileID: 114982826734764824}
   centerOfMassTransform: {fileID: 4433531095123752}
   mouseLookYTransform: {fileID: 4184700403102264}
@@ -5592,7 +5592,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: 
+  m_WarningMessage:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -5802,8 +5802,8 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9f5454b0c5f60804591a9c87eb515233, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   isInCorutine: 0
   m_Shader: {fileID: 4800000, guid: f405c70fd97d642469e94ae6d0c70e9c, type: 3}
   BloodTexture: {fileID: 2800000, guid: a33389e82d156d1418c761e79ee32ce1, type: 3}
@@ -5839,8 +5839,8 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 06a6a33d87a6a294db939dbfbd524613, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   shader: {fileID: 4800000, guid: 80d730eae6e3c9740aae239bf4d1c9f5, type: 3}
   mat: {fileID: 0}
   DisplacementTexture: {fileID: 2800000, guid: 1527554e53a66874fa37cf105a84a95d, type: 3}
@@ -5863,8 +5863,8 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8c86d8a147711e240b2f96511dacb243, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   shader: {fileID: 4800000, guid: 4a4955e404cf5174291adf3ab0d5b933, type: 3}
   noise: {fileID: 2800000, guid: 350b7773c68626e4fa5080e491e3fbe2, type: 3}
   heat: {r: 0.9558824, g: 0.4729, b: 0.21085638, a: 1}
@@ -5882,7 +5882,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
   m_IsGlobal: 1
   priority: 0
@@ -5899,8 +5899,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e7d4e2321a358f445a957e15b3dbe510, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_listeners:
     initialListenerList: []
     useDefaultListeners: 0
@@ -5921,8 +5921,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c51a3f52eeb2f34cbff7e453f681544, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   isDefaultListener: 0
   listenerId: 0
 --- !u!114 &33720955450825803
@@ -5935,7 +5935,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
   m_RenderShadows: 1
   m_RequiresDepthTextureOption: 2
@@ -6023,8 +6023,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4db27b8097cb228498aa39fb829b5db6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_listeners:
     initialListenerList: []
     useDefaultListeners: 1
@@ -6325,8 +6325,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 281c7c617dc08ea4db5793a0caaebd12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MainObject: {fileID: 114541462591580603}
   Priority: 2
   Targetable: 1
@@ -6457,8 +6457,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 281c7c617dc08ea4db5793a0caaebd12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MainObject: {fileID: 114541462591580603}
   Priority: 2
   Targetable: 1
@@ -7184,8 +7184,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 1
 --- !u!65 &65596324961733101
@@ -7425,8 +7425,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 3
 --- !u!136 &136259138136532836
@@ -10159,8 +10159,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 281c7c617dc08ea4db5793a0caaebd12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MainObject: {fileID: 114541462591580603}
   Priority: 2
   Targetable: 1
@@ -10491,7 +10491,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
   m_RenderShadows: 1
   m_RequiresDepthTextureOption: 2
@@ -13143,8 +13143,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 281c7c617dc08ea4db5793a0caaebd12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MainObject: {fileID: 114541462591580603}
   Priority: 2
   Targetable: 1
@@ -13195,8 +13195,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 2
 --- !u!136 &136623223997089073
@@ -15979,8 +15979,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 2
 --- !u!136 &136136024831658707
@@ -19221,8 +19221,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 3
 --- !u!136 &136215075442546376
@@ -19367,8 +19367,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 3
 --- !u!136 &136624779292199622
@@ -19656,8 +19656,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 281c7c617dc08ea4db5793a0caaebd12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MainObject: {fileID: 114541462591580603}
   Priority: 2
   Targetable: 1
@@ -20176,8 +20176,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 54f996b51563fda44b05254ba56c3cf4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   characterController: {fileID: 114588308043369360}
   otherCharacterController: {fileID: 0}
 --- !u!1 &1618591817205052
@@ -20244,8 +20244,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 281c7c617dc08ea4db5793a0caaebd12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MainObject: {fileID: 114541462591580603}
   Priority: 2
   Targetable: 1
@@ -20291,8 +20291,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4db27b8097cb228498aa39fb829b5db6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_listeners:
     initialListenerList: []
     useDefaultListeners: 1
@@ -20712,8 +20712,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 2
 --- !u!136 &136675264343534148
@@ -21003,8 +21003,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 281c7c617dc08ea4db5793a0caaebd12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   MainObject: {fileID: 114541462591580603}
   Priority: 2
   Targetable: 1
@@ -21772,8 +21772,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e13972443137f6549b85c5bba502d7f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   _collider1G: {fileID: 136190475479709802}
   _collider0G: {fileID: 135458492941034451}
   _characterRoot: {fileID: 4817985307361992}
@@ -21854,7 +21854,7 @@ MonoBehaviour:
   HasTumbled: 0
   NearbyVessel: {fileID: 0}
   _playerImpactVelocityTreshold: 8
-  DefaultMaxAngularVelocity: 50
+  DefaultMaxAngularVelocity: 100
   LockedToLadder: {fileID: 0}
   HelmetGlassEffect: {fileID: 114137996365304760}
   StickToVessel: {fileID: 0}
@@ -21872,8 +21872,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bd0625a1840275d49aed068ec3d98207, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   IsInVisibilityRange: 1
   OnPlatform: {fileID: 0}
   TransitionTrigger: {fileID: 114493429894415821}
@@ -21928,8 +21928,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ae9619687c4599a4ebd611e1fbadf90b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   settings:
   - Gender: 0
     Outfit: {fileID: 4136948393391667}
@@ -21956,8 +21956,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: edd32e5139cac8f4cb8a076a5dd47986, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   ImpactSound: {fileID: 114249777751934872}
   VelocityThrashold: 0.4
   CooldownTime: 0.3
@@ -25123,8 +25123,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 2
 --- !u!136 &136197021408184102
@@ -25343,8 +25343,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 1
 --- !u!65 &65012966343293455
@@ -25451,8 +25451,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: edd32e5139cac8f4cb8a076a5dd47986, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   ImpactSound: {fileID: 114249777751934872}
   VelocityThrashold: 0.4
   CooldownTime: 0.3
@@ -27968,8 +27968,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 4
 --- !u!65 &65134919597918031
@@ -28225,8 +28225,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 2
 --- !u!136 &136432269975561360
@@ -28403,8 +28403,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 3
 --- !u!136 &136281673007651804
@@ -28626,7 +28626,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: 
+  m_WarningMessage:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -28641,8 +28641,8 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f90e4f59eb24b9541986517f17418be2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   animHelper: {fileID: 114827316296233545}
   rootTransform: {fileID: 4175492183265309}
   ragdollToMecanimBlendTime: 0.5
@@ -28657,8 +28657,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0da0b9d2d6dd984fa7730f7efadc999, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   doneSwitchingState: 1
   animMain: {fileID: 95588298754729090}
   animBob: {fileID: 95696719220732892}
@@ -28675,9 +28675,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 87299e263452a2b4f9c61451fddf6f80, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Parameter: 
+  m_Name:
+  m_EditorClassIdentifier:
+  Parameter:
   Particles: []
   SoundEffects:
   - {fileID: 114275494681586808}
@@ -28958,7 +28958,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: 
+  m_WarningMessage:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -28973,8 +28973,8 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f90e4f59eb24b9541986517f17418be2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   animHelper: {fileID: 114982826734764824}
   rootTransform: {fileID: 4583599444280002}
   ragdollToMecanimBlendTime: 0.5
@@ -28989,8 +28989,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0da0b9d2d6dd984fa7730f7efadc999, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   doneSwitchingState: 1
   animMain: {fileID: 95164943382397007}
   animBob: {fileID: 95696719220732892}
@@ -29007,9 +29007,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 87299e263452a2b4f9c61451fddf6f80, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Parameter: 
+  m_Name:
+  m_EditorClassIdentifier:
+  Parameter:
   Particles: []
   SoundEffects:
   - {fileID: 114275494681586808}
@@ -29158,8 +29158,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 0
 --- !u!135 &135796965152789762
@@ -29462,8 +29462,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 2
 --- !u!136 &136189298828195525
@@ -29640,8 +29640,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 3
 --- !u!136 &136039696065420019
@@ -29833,8 +29833,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1b3168a882c15c244a0e1fba0bf1a09d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   _transferableObj: {fileID: 114541462591580603}
   Enabled: 1
 --- !u!1 &1961816628595905
@@ -30040,8 +30040,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d879cd2e48f3544fa8bcc23c17e457a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   shakeVariants:
   - shakeDuration: 0.15
     shakeSpeed: 6
@@ -30271,8 +30271,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 428067daee87d20429a8294428f2d63c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   CorpseObject: {fileID: 0}
   ColType: 2
 --- !u!136 &136925435721797222

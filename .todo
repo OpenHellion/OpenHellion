@@ -155,8 +155,8 @@ Short-term:
 [x] Fix canisters only working once, not filling up oxygen more than 25%
 [x] Fix FlexibleUIButton errors
 [x] Fix welder not working on repair points outside ship
-[ ] Add settings option for auto-stabilising using jetpack
-[ ] Make zero-g control sensistivity higher
+[x] Add settings option for auto-stabilising using jetpack
+[x] Make zero-g control sensistivity higher
 [ ] Search through each commit and find current features that may have been changed a lot from vanilla (especially graphics)
 [x] Make it possible to invite players waiting in "choose spawn point" menu, enabling invite screen when invite is received
 [x] Remove invite cancel menu
@@ -176,6 +176,8 @@ Short-term:
 [x] Fix iron bars blocking cargo bay SARA
 [x] Fix walking off ladder into 0G not enabling jetpack
 [x] Fix agressive URP small-mesh culling (small objects are only visbile within 1-2m)
+[ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
+[ ] Fix the crosshair (for some reason comes back when changing jetpack auto-stabilisation setting)
 
 Server:
 [x] Remove VesselData

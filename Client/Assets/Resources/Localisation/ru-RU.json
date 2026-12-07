@@ -589,7 +589,7 @@
   "AutoFireMode": "Автоматический огонь",
   "Tool": "Инструмент",
   "ResourceInjectorTooltip": "Уменьшает потребление кислорода, азота и дейтерия",
-  "AutoStabilization": "Автостабилизация",
+  "ShipAutoStabilisation": "Автостабилизация",
   "LogItem": "Log-файл",
   "ScanButtonTooltip": "Сканирует пространствовокруг корабля",
   "UnnamedVessel": "Безымянный",
