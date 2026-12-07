@@ -36585,9 +36585,9 @@ GameObject:
   - component: {fileID: 6943}
   - component: {fileID: 12959}
   - component: {fileID: 12958}
+  - component: {fileID: 6579}
   - component: {fileID: 12957}
   - component: {fileID: 4181}
-  - component: {fileID: 6579}
   m_Layer: 5
   m_Name: InWorldPanels
   m_TagString: Untagged
@@ -71802,7 +71802,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3003}
-  m_CullTransparentMesh: 0
+  m_CullTransparentMesh: 1
 --- !u!222 &6580
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -73879,7 +73879,7 @@ Canvas:
   m_RenderMode: 0
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
-  m_PixelPerfect: 1
+  m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
@@ -184079,7 +184079,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 10131}
   m_HandleRect: {fileID: 7043}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -195579,6 +195579,7 @@ MonoBehaviour:
   ExposureRange: 0
   InWorldPanels: {fileID: 12957}
   InGameGUI: {fileID: 2049464999}
+  SimulationGUI: {fileID: 2049465005}
 --- !u!114 &1231662877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196248,6 +196249,7 @@ GameObject:
   - component: {fileID: 2049465004}
   - component: {fileID: 2049465000}
   - component: {fileID: 2049464999}
+  - component: {fileID: 2049465005}
   m_Layer: 0
   m_Name: InGameGUI
   m_TagString: Untagged
@@ -196270,7 +196272,6 @@ MonoBehaviour:
   DeadScreen: {fileID: 3302}
   PressAnyKey: {fileID: 1935}
   DeadMsgText: {fileID: 10780}
-  PauseMenu: {fileID: 12215}
   IsCroshairActive: 0
   Croshair: {fileID: 12049}
   CroshairAnim: {fileID: 4151}
@@ -196309,7 +196310,6 @@ MonoBehaviour:
   DefaultInteractionTip: {fileID: 362}
   QuickTipHolder: {fileID: 2009}
   QuickTipContent: {fileID: 12746}
-  PlayerOverview: {fileID: 12683}
   InventoryUI: {fileID: 11734}
   OverlayCanvasIsOn: 0
   IsInputFieldIsActive: 0
@@ -196321,6 +196321,20 @@ MonoBehaviour:
   Console: {fileID: 11522}
   Latency: {fileID: 10178}
   _world: {fileID: 1000187534}
+--- !u!114 &2049465005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2049464997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aeeb5474de64e929b355a13206a1096, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _pauseMenu: {fileID: 12215}
+  PlayerOverview: {fileID: 12683}
 --- !u!222 &2049465000
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -196345,7 +196359,7 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
-  m_ScreenMatchMode: 0
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -196361,7 +196375,7 @@ Canvas:
   m_GameObject: {fileID: 2049464997}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 1
+  m_RenderMode: 0
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -196373,7 +196387,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -2
   m_TargetDisplay: 0
 --- !u!224 &2049465003
 RectTransform:

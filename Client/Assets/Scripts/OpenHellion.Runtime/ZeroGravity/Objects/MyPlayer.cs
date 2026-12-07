@@ -8,6 +8,7 @@ using OpenHellion.IO;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
 using OpenHellion.Social.RichPresence;
+using OpenHellion.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -1240,8 +1241,9 @@ namespace ZeroGravity.Objects
 						LookingAtTrigger.Glossary != null && Keyboard.current.f1Key.isPressed)
 					{
 						AbstractGlossaryElement glossary = LookingAtTrigger.Glossary;
-						World.InGameGUI.PlayerOverview.Toggle(val: true, gloss: true);
-						World.InGameGUI.PlayerOverview.Glossary.OpenElement(glossary);
+						World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.PlayerOverview);
+						World.SimulationGUI.PlayerOverview.ToggleGlossary(true);
+						World.SimulationGUI.PlayerOverview.Glossary.OpenElement(glossary);
 					}
 
 					if (LookingAtTrigger != null && LookingAtTrigger.IsNearTrigger &&
@@ -1395,16 +1397,16 @@ namespace ZeroGravity.Objects
 
 			// Open the in game menu when pressing escape.
 			if (Keyboard.current.escapeKey.wasPressedThisFrame && LockedToTrigger == null &&
-				!World.InGameGUI.IsGameMenuOpen && !World.InGameGUI.ConsoleIsUp &&
+				World.SimulationGUI.CurrentMenu != SimulationGUI.Menu.Pause && !World.InGameGUI.ConsoleIsUp &&
 				!World.InGameGUI.ScreenShootMod.activeInHierarchy)
 			{
-				if (World.InGameGUI.IsPlayerOverviewOpen)
+				if (World.SimulationGUI.CurrentMenu == SimulationGUI.Menu.PlayerOverview)
 				{
-					World.InGameGUI.PlayerOverview.Toggle(val: false);
+					World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
 				}
 				else
 				{
-					World.InGameGUI.Open();
+					World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.Pause);
 				}
 			}
 
@@ -1442,23 +1444,41 @@ namespace ZeroGravity.Objects
 			else if (LockedToTrigger == null && !InIteractLayer && !InLerpingState &&
 					 !Instance.FpsController.IsOnLadder)
 			{
-				if (ControlsSubsystem.GetButtonDown(ControlsSubsystem.ConfigAction.Journal))
+				if (ControlsSubsystem.GetButtonDown(ControlsSubsystem.ConfigAction.Journal) &&
+					World.SimulationGUI.CurrentMenu != SimulationGUI.Menu.Pause)
 				{
-					World.InGameGUI.PlayerOverview.Toggle(!World.InGameGUI.IsPlayerOverviewOpen, 1);
+					if (World.SimulationGUI.CurrentMenu == SimulationGUI.Menu.PlayerOverview)
+					{
+						World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
+					}
+					else
+					{
+						World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.PlayerOverview);
+						World.SimulationGUI.PlayerOverview.SetScreen(1);
+					}
 				}
 
 				if (ControlsSubsystem.GetButtonDown(ControlsSubsystem.ConfigAction.Inventory) &&
-					!World.InGameGUI.IsGameMenuOpen)
+					World.SimulationGUI.CurrentMenu != SimulationGUI.Menu.Pause)
 				{
 					_inventoryQuickTime = Time.time;
-					World.InGameGUI.PlayerOverview.Toggle(!World.InGameGUI.IsPlayerOverviewOpen);
+					if (World.SimulationGUI.CurrentMenu == SimulationGUI.Menu.PlayerOverview)
+					{
+						World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
+					}
+					else
+					{
+						World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.PlayerOverview);
+						World.SimulationGUI.PlayerOverview.SetScreen(0);
+					}
 				}
 				else if (ControlsSubsystem.GetButtonUp(ControlsSubsystem.ConfigAction.Inventory) &&
-						 !World.InGameGUI.IsGameMenuOpen && _inventoryQuickTime > 0f)
+						 World.SimulationGUI.CurrentMenu != SimulationGUI.Menu.Pause && _inventoryQuickTime > 0f)
 				{
-					if (Time.time - _inventoryQuickTime > InventoryThreshold && World.InGameGUI.IsPlayerOverviewOpen)
+					if (Time.time - _inventoryQuickTime > InventoryThreshold &&
+						World.SimulationGUI.CurrentMenu == SimulationGUI.Menu.PlayerOverview)
 					{
-						World.InGameGUI.PlayerOverview.Toggle(val: false);
+						World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
 					}
 
 					_inventoryQuickTime = -1f;
@@ -1466,7 +1486,7 @@ namespace ZeroGravity.Objects
 			}
 
 			// Prevent us from interacting with the environment when we're in a menu.
-			if (World.InGameGUI.IsGameMenuOpen || World.InGameGUI.IsPlayerOverviewOpen)
+			if (World.SimulationGUI.CurrentMenu != SimulationGUI.Menu.None)
 			{
 				return;
 			}
@@ -1553,22 +1573,25 @@ namespace ZeroGravity.Objects
 							{
 								if (LookingAtItem is Outfit)
 								{
-									World.InGameGUI.PlayerOverview.Inventory.LootingTarget =
+									World.SimulationGUI.PlayerOverview.Inventory.LootingTarget =
 										LookingAtItem as Outfit;
-									World.InGameGUI.PlayerOverview.Toggle(val: true);
+									World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.PlayerOverview);
+									World.SimulationGUI.PlayerOverview.SetScreen(0);
 								}
 								else if (LookingAtItem.IsSlotContainer && LookingAtItem.Slots.Count > 0)
 								{
-									World.InGameGUI.PlayerOverview.Inventory.LootingTarget = LookingAtItem;
-									World.InGameGUI.PlayerOverview.Toggle(val: true);
+									World.SimulationGUI.PlayerOverview.Inventory.LootingTarget = LookingAtItem;
+									World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.PlayerOverview);
+									World.SimulationGUI.PlayerOverview.SetScreen(0);
 								}
 							}
 							else if (Vector3.Distance(transform.position,
 										 _lookingAtCorpseCollider.CorpseObject.transform.position) < FarRaycastDistance)
 							{
-								World.InGameGUI.PlayerOverview.Inventory.LootingTarget = _lookingAtCorpseCollider
+								World.SimulationGUI.PlayerOverview.Inventory.LootingTarget = _lookingAtCorpseCollider
 									.CorpseObject.GetComponentInParent<Corpse>().Inventory;
-								World.InGameGUI.PlayerOverview.Toggle(val: true);
+								World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.PlayerOverview);
+								World.SimulationGUI.PlayerOverview.SetScreen(0);
 							}
 
 							_pickUpWhenFullCounter = 0f;
@@ -3125,9 +3148,9 @@ namespace ZeroGravity.Objects
 		{
 			InIteractLayer = true;
 			InLockState = true;
-			if (World.InGameGUI.IsPlayerOverviewOpen)
+			if (World.SimulationGUI.CurrentMenu == SimulationGUI.Menu.PlayerOverview)
 			{
-				World.InGameGUI.PlayerOverview.Toggle(val: false);
+				World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
 			}
 
 			if (OnLockStart != null)
@@ -3149,9 +3172,9 @@ namespace ZeroGravity.Objects
 		{
 			InIteractLayer = true;
 			InInteractState = true;
-			if (World.InGameGUI.IsPlayerOverviewOpen)
+			if (World.SimulationGUI.CurrentMenu == SimulationGUI.Menu.PlayerOverview)
 			{
-				World.InGameGUI.PlayerOverview.Toggle(val: false);
+				World.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
 			}
 
 			if (OnIteractStart != null)
@@ -3471,19 +3494,19 @@ namespace ZeroGravity.Objects
 			if (quest.Status != 0)
 			{
 				QuestUI questUI =
-					World.InGameGUI.PlayerOverview.Quests.AllQuests.FirstOrDefault((QuestUI m) =>
+					World.SimulationGUI.PlayerOverview.Quests.AllQuests.FirstOrDefault((QuestUI m) =>
 						m.Quest == quest);
 				if (questUI == null)
 				{
-					questUI = World.InGameGUI.PlayerOverview.Quests.CreateQuestUI(quest);
+					questUI = World.SimulationGUI.PlayerOverview.Quests.CreateQuestUI(quest);
 				}
 
 				questUI.RefreshQuestUI();
 			}
 
-			if (World.InGameGUI.PlayerOverview.Quests.gameObject.activeInHierarchy)
+			if (World.SimulationGUI.PlayerOverview.Quests.gameObject.activeInHierarchy)
 			{
-				World.InGameGUI.PlayerOverview.Quests.RefreshSelectedQuest();
+				World.SimulationGUI.PlayerOverview.Quests.RefreshSelectedQuest();
 			}
 
 			return completed;

@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using OpenHellion;
 using UnityEngine;
-using ZeroGravity.Objects;
 
 namespace ZeroGravity
 {
@@ -16,49 +14,6 @@ namespace ZeroGravity
 		public GlossaryUI Glossary;
 
 		public List<GameObject> Options;
-
-		/// <summary>
-		/// 	Toggle the visibility of this menu.
-		/// </summary>
-		public void Toggle(bool val, int screen = 0, bool gloss = false)
-		{
-			if (MyPlayer.Instance.InIteractLayer)
-			{
-				return;
-			}
-
-			Globals.ToggleCursor(val);
-			MyPlayer.Instance.FpsController.ToggleCameraController(!val);
-			MyPlayer.Instance.FpsController.ToggleCameraMovement(!val);
-			MyPlayer.Instance.FpsController.ToggleMovement(!val);
-
-			if (MyPlayer.Instance.CurrentActiveItem != null)
-			{
-				MyPlayer.Instance.CurrentActiveItem.PrimaryReleased();
-			}
-
-			gameObject.SetActive(val);
-			if (val)
-			{
-				if (!MyPlayer.Instance.FpsController.IsZeroG && !MyPlayer.Instance.FpsController.IsJump)
-				{
-					MyPlayer.Instance.FpsController.ResetVelocity();
-				}
-
-				if (gloss)
-				{
-					ToggleGlossary(true);
-				}
-				else
-				{
-					SetScreen(screen);
-				}
-			}
-			else
-			{
-				Inventory.LootingTarget = null;
-			}
-		}
 
 		public void ToggleGlossary(bool val)
 		{

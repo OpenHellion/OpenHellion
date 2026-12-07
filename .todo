@@ -168,7 +168,7 @@ Short-term:
 [ ] Fix default resolution not matching screen
 [ ] Fix opening two servers on server list ui
 [ ] Fix opening and closing helmet not updating OtherPlayer
-[ ] Panels/screens should hide quest indicators (quest UI should be below panels)
+[x] Panels/screens should hide quest indicators (quest UI should be below panels)
 [ ] Fix item info screen going outside screen
 [x] Fix other character being unable to go into EVA (stuck in door)
 [x] Fix venting room failing on the client
@@ -247,3 +247,4 @@ Later:
 [ ] Add notice when warp is cancelled
 [ ] Add close button to CryoPodUI on invited player
 [ ] Make Haven spawn with all of the objects stabilised to eachother
+[ ] Merge InWorldPanels and InGameGUI
