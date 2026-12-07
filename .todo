@@ -156,6 +156,7 @@ Short-term:
 [x] Fix FlexibleUIButton errors
 [x] Fix welder not working on repair points outside ship
 [ ] Add settings option for auto-stabilising using jetpack
+[ ] Make zero-g control sensistivity higher
 [ ] Search through each commit and find current features that may have been changed a lot from vanilla (especially graphics)
 [x] Make it possible to invite players waiting in "choose spawn point" menu, enabling invite screen when invite is received
 [x] Remove invite cancel menu
@@ -167,14 +168,13 @@ Short-term:
 [ ] Fix default resolution not matching screen
 [ ] Fix opening two servers on server list ui
 [ ] Fix opening and closing helmet not updating OtherPlayer
-[ ] Make zero-g control sensistivity higher
 [ ] Panels/screens should hide quest indicators (quest UI should be below panels)
 [ ] Fix item info screen going outside screen
-[ ] Fix other character being able to go into EVA (stuck in door)
+[ ] Fix other character being unable to go into EVA (stuck in door)
 [x] Fix venting room failing on the client
 [x] Fix missing localisation fallback freezing when connecting to game
 [x] Fix iron bars blocking cargo bay SARA
-[ ] Fix walking out of ship disabling jetpack
+[x] Fix walking off ladder into 0G not enabling jetpack
 [x] Fix agressive URP small-mesh culling (small objects are only visbile within 1-2m)
 
 Server:
