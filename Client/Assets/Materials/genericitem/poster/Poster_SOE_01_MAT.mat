@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Poster_SOE_01_MAT
-  m_Shader: {fileID: 4800000, guid: a37f65c25f2781b498c9f937674ce11f, type: 3}
+  m_Shader: {fileID: 4800000, guid: f330cfa6878713b48ac926d33cc784b3, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
