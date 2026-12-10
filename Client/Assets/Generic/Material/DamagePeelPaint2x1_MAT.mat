@@ -56,7 +56,9 @@ Material:
     - _EmissionFlow: 0
     - _EmissionFlowTimeOffset: 0
     - _MaskClip: 0
+    - _MaskFadesNormals: 0
     - _NormalBufferWrites: 14
+    - _NormalOrientation: 1
     - _NormalStrength: 0.1
     - _Smoothness: 0.452
     - _SrcBlend: 1
