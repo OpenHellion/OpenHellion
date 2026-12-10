@@ -38,6 +38,8 @@ Shader "OpenHellion/SpecularDecal"
 		[Enum(Nothing, 0, Smoothness, 1, Normal, 14)] _NormalBufferWrites ("Normal Buffer Writes", Float) = 1
 		[Normal][NoScaleOffset] _NormalMap ("Normal", 2D) = "bump" {}
 		_NormalStrength ("Normal Strength", Float) = 1
+		[Enum(Surface, 0, Projector, 1)] _NormalOrientation ("Normal Orientation", Float) = 0
+		[ToggleUI] _MaskFadesNormals ("Mask Fades Normals", Float) = 1
 
 		[Header(Emission)]
 		[NoScaleOffset] _EmissionMap ("Emission", 2D) = "white" {}
@@ -86,6 +88,8 @@ Shader "OpenHellion/SpecularDecal"
 			half _Smoothness;
 			half _NormalStrength;
 			half _NormalBufferWrites;
+			half _NormalOrientation;
+			half _MaskFadesNormals;
 			half _AngleLimit;
 			half _SrcBlend;
 			half _ClipThreshold;
@@ -181,7 +185,8 @@ Shader "OpenHellion/SpecularDecal"
 				half coverage = mask;
 			#endif
 			// URP packs the projector's fade factor (including its draw distance fade) into the last column of _NormalToWorld.
-			coverage *= UNITY_ACCESS_INSTANCED_PROP(Decal, _NormalToWorld)[0][3];
+			half projectorFade = UNITY_ACCESS_INSTANCED_PROP(Decal, _NormalToWorld)[0][3];
+			coverage *= projectorFade;
 			clip(coverage - 0.0005);
 
 			half4 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv) * _BaseColor;
@@ -206,16 +211,15 @@ Shader "OpenHellion/SpecularDecal"
 			surface.normalWS = surfaceNormalWS;
 			surface.normalWeight = 0.0;
 
-			// The normal map is laid onto the surface under the decal: its tangent follows the decal's X axis projected onto
-			// the surface, and its bitangent is cross(surface normal, tangent), matching how Decalicious oriented it.
-			UNITY_BRANCH
+			NITY_BRANCH
 			if (_NormalBufferWrites > 1.0)
 			{
 				half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalMap, sampler_BaseMap, uv), _NormalStrength);
-				half3 tangentWS = normalize(decalRightWS - surfaceNormalWS * dot(decalRightWS, surfaceNormalWS));
-				half3 bitangentWS = cross(surfaceNormalWS, tangentWS);
-				surface.normalWS = normalize(normalTS.x * tangentWS + normalTS.y * bitangentWS + normalTS.z * surfaceNormalWS);
-				surface.normalWeight = coverage;
+				half3 frameNormalWS = _NormalOrientation > 0.5 ? decalUpWS : surfaceNormalWS;
+				half3 tangentWS = normalize(decalRightWS - frameNormalWS * dot(decalRightWS, frameNormalWS));
+				half3 bitangentWS = cross(frameNormalWS, tangentWS);
+				surface.normalWS = normalize(normalTS.x * tangentWS + normalTS.y * bitangentWS + normalTS.z * frameNormalWS);
+				surface.normalWeight = _MaskFadesNormals > 0.5 ? coverage : projectorFade;
 			}
 			return surface;
 		}
