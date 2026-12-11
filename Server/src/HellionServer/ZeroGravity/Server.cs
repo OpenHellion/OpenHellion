@@ -2798,6 +2798,7 @@ public sealed class Server
 		{
 			return Task.FromResult<NetworkData>(new AvailableSpawnPointsResponse
 			{
+				CanContinue = pl.AuthorizedSpawnPoint != null,
 				SpawnPoints = GetAvailableSpawnPoints(pl)
 			});
 		}

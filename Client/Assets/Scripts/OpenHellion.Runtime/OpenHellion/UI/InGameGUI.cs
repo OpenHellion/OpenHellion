@@ -21,6 +21,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Cysharp.Threading.Tasks;
 using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using OpenHellion.Net;
@@ -48,6 +49,8 @@ namespace OpenHellion.UI
 		public Text DeadMsgText;
 
 		private float _showDeadMsgTime;
+
+		[Title("Spawn selection")] public SpawnSelectionGUI SpawnSelection;
 
 		public enum NotificationType
 		{
@@ -342,8 +345,7 @@ namespace OpenHellion.UI
 			{
 				_showDeadMsgTime = 0f;
 				DeadScreen.SetActive(value: false);
-				GlobalGUI.ShowLoadingScreen(GlobalGUI.LoadingScreenType.ConnectingToMain);
-				_world.ReturnToMainMenu();
+				_world.ShowRespawnSelection().Forget();
 			}
 		}
 

@@ -19,10 +19,8 @@
 
 using System;
 using OpenHellion.Diagnostics;
-using OpenHellion.IO;
 using OpenHellion.Net;
 using OpenHellion.Social;
-using OpenHellion.Social.Message;
 using OpenHellion.Social.RichPresence;
 using OpenHellion.UI;
 using UnityEngine;
@@ -140,29 +138,6 @@ namespace OpenHellion
 			{
 				Cursor.lockState = CursorLockMode.None;
 			}
-		}
-
-		/// <summary>
-		///		Get an invite string that other players can use to connect to our game.
-		/// </summary>
-		/// <param name="spawnPointId">The spawn point to join. Leave as null to just invite to session.</param>
-		/// <returns>Secret to join.</returns>
-		public static string GetInviteString(VesselObjectID spawnPointId)
-		{
-			if (LastConnectedServer is not { } server)
-			{
-				return null;
-			}
-
-			InviteMessage inviteMessage = new InviteMessage
-			{
-				Time = Time.time,
-				IpAddress = server.IpAddress,
-				GamePort = server.GamePort,
-				StatusPort = server.StatusPort,
-				SpawnPointId = spawnPointId
-			};
-			return JsonSerialiser.Serialize(inviteMessage);
 		}
 	}
 }

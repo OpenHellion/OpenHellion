@@ -138,10 +138,6 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 
 	public float CoreTemperature = 37f;
 
-	private const double DeathDisconnectGraceSeconds = 60.0;
-
-	private double _deathDisconnectWait;
-
 	public bool IsInsideSpawnPoint;
 
 	// Replace instead of modifying, the status port reads it from its own thread.
@@ -502,8 +498,23 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 			await NetworkController.SendAsync(Guid, new ShipStatsMessage
 			{
 				Guid = ves.Guid,
-				VesselObjects = vesselObjects
+				VesselObjects = vesselObjects,
+				Temperature = ves.Temperature,
+				Health = ves.Health,
+				Armor = ves.Armor,
+				SelfDestructTime = ves.SelfDestructTimer?.Time ?? -1f
 			});
+			if (ves is Asteroid asteroid)
+			{
+				foreach (AsteroidMiningPoint miningPoint in asteroid.MiningPoints.Values)
+				{
+					await NetworkController.SendAsync(Guid, new MiningPointStatsMessage
+					{
+						ID = miningPoint.ID,
+						Quantity = miningPoint.Quantity
+					});
+				}
+			}
 		}
 		_lastMoveRequestTime = -1.0;
 		_lastAnimationMessageTime = -1.0;
@@ -1110,6 +1121,11 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 
 	public async Task KillPlayer(HurtType causeOfDeath, bool createCorpse = true)
 	{
+		if (!IsAlive)
+		{
+			return;
+		}
+
 		IsAlive = false;
 		SpaceObject killParent = Parent;
 		Corpse corpse = null;
@@ -1151,6 +1167,13 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		Parent = null;
 		CurrentRoom = null;
 		isOutsideRoom = false;
+		IsDrivingShip = false;
+		LockedToTriggerID = null;
+		RagdollData = null;
+		EnvironmentReady = false;
+		PlayerReady = false;
+		Initialize = true;
+		LastMovementMessageSolarSystemTime = -1.0;
 		var killMsg = new KillPlayerMessage
 		{
 			Guid = FakeGuid,
@@ -1160,8 +1183,6 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		if (NetworkController.IsPlayerConnected(Guid))
 		{
 			await NetworkController.SendAsync(Guid, killMsg);
-			_deathDisconnectWait = 0.0;
-			Server.Instance.SubscribeToTimer(UpdateTimer.TimerStep.Step_0_1_sec, DisconnectAfterDeath);
 		}
 		if (killParent != null)
 		{
@@ -1193,27 +1214,6 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 				}
 			}
 		}
-	}
-
-	private Task DisconnectAfterDeath(double deltaTime)
-	{
-		// The client closed it first, which is the normal path.
-		if (!NetworkController.IsPlayerConnected(Guid))
-		{
-			Server.Instance.UnsubscribeFromTimer(UpdateTimer.TimerStep.Step_0_1_sec, DisconnectAfterDeath);
-			_deathDisconnectWait = 0.0;
-			return Task.CompletedTask;
-		}
-
-		_deathDisconnectWait += deltaTime;
-		if (_deathDisconnectWait > DeathDisconnectGraceSeconds)
-		{
-			Debug.LogInfo("Reclaiming the connection of a dead player that never closed it.", Name, Guid);
-			NetworkController.DisconnectClient(Guid);
-			Server.Instance.UnsubscribeFromTimer(UpdateTimer.TimerStep.Step_0_1_sec, DisconnectAfterDeath);
-			_deathDisconnectWait = 0.0;
-		}
-		return Task.CompletedTask;
 	}
 
 	public void LogoutDisconnectReset()
@@ -1517,7 +1517,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 	public async Task TakeDamage(Vector3D? shotDirection, float deltaTime, string source,
 		params PlayerDamage[] damages)
 	{
-		if (GodMode || CurrentSpawnPoint is { Executor: not null, IsPlayerInSpawnPoint: true })
+		if (!IsAlive || GodMode || CurrentSpawnPoint is { Executor: not null, IsPlayerInSpawnPoint: true })
 		{
 			return;
 		}

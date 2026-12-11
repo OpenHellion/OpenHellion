@@ -5,7 +5,7 @@ using OpenHellion.UI;
 [CreateAssetMenu(menuName = "Starting point option UI Data")]
 public class StartingPointOptionData : ScriptableObject
 {
-	public MainMenuGUI.StartingPointOption Type;
+	public SpawnSelectionGUI.StartingPointOption Type;
 
 	public Sprite Background;
 

@@ -21,14 +21,11 @@ using System;
 using OpenHellion.Diagnostics;
 using OpenHellion.Net;
 using OpenHellion.Social;
-using OpenHellion.Social.Message;
-using OpenHellion.Social.RichPresence;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using OpenHellion.UI;
 using ZeroGravity;
 using OpenHellion.Network.Messages;
-using ZeroGravity.Objects;
 using System.Net.Sockets;
 using Cysharp.Threading.Tasks;
 
@@ -42,8 +39,6 @@ namespace OpenHellion
 	/// </remarks>
 	public class GameStarter : MonoBehaviour
 	{
-		private InviteMessage _inviteMessage;
-
 		private ServerConnectionInfo? _server;
 
 		private SpawnPointDetails _spawn;
@@ -57,14 +52,13 @@ namespace OpenHellion
 		/// </summary>
 		/// <returns>An instance of GameStarter.</returns>
 		public static GameStarter Create(ServerConnectionInfo? server = null, SpawnPointDetails spawn = null,
-			string password = null, InviteMessage inviteMessage = null)
+			string password = null)
 		{
 			var gameObject = new GameObject();
 			var gameStarter = gameObject.AddComponent<GameStarter>();
 			gameStarter._server = server;
 			gameStarter._spawn = spawn;
 			gameStarter._password = password;
-			gameStarter._inviteMessage = inviteMessage;
 
 			DontDestroyOnLoad(gameStarter);
 
@@ -81,16 +75,6 @@ namespace OpenHellion
 			if (reconnecting)
 			{
 				_server = Globals.LastConnectedServer;
-			}
-			else if (_inviteMessage is not null)
-			{
-				// An invite carries the address directly, so joining a friend never needs a main server.
-				_server = new ServerConnectionInfo
-				{
-					IpAddress = _inviteMessage.IpAddress,
-					GamePort = _inviteMessage.GamePort,
-					StatusPort = _inviteMessage.StatusPort
-				};
 			}
 
 			if (_server is not { } server)
@@ -140,24 +124,8 @@ namespace OpenHellion
 				{
 					GlobalGUI.ShowLoadingScreen(GlobalGUI.LoadingScreenType.LoadWorld);
 
-					bool wasLoginSuccessful = await _world.OnLogin(response, _spawn, _inviteMessage?.SpawnPointId);
+					bool wasLoginSuccessful = await _world.OnLogin(response, _spawn);
 					DiagnosticsLog.Write($"login: world loaded, success {wasLoginSuccessful}");
-
-					if (wasLoginSuccessful)
-					{
-						AkSoundEngine.SetRTPCValue(SoundManager.InGameVolume, 1f);
-						Settings.ApplyToMainCamera(MyPlayer.Instance.FpsController.MainCamera, Settings.SettingsData);
-						Globals.ToggleCursor(false);
-
-						_world.ActivatePlayerDelegate();
-						await NetworkController.SendAsync(new EnvironmentReadyMessage());
-						MyPlayer.Instance.PlayerReady = true;
-						RichPresenceManager.UpdateStatus(_world);
-
-						_world.InGameGUI.HelmetHud.gameObject.Activate(true);
-						GlobalGUI.CloseLoadingScreen();
-						DiagnosticsLog.Write("login: done, loading screen closed");
-					}
 
 					Destroy(gameObject);
 					return;

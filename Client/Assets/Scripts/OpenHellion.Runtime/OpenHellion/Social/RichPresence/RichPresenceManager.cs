@@ -38,7 +38,6 @@ namespace OpenHellion.Social.RichPresence
 			public string LargeText;
 			public string SmallImageId;
 			public string SmallText;
-			public string JoinSecret;
 			public int PlayerCount;
 			public int MaxPlayers;
 		}
@@ -133,7 +132,6 @@ namespace OpenHellion.Social.RichPresence
 			{
 				activityStatus = new()
 				{
-					JoinSecret = Globals.GetInviteString(null),
 					LargeText = Localization.InGameDescription,
 					Details = Descriptions[Random.Range(0, Descriptions.Count - 1)],
 					SmallImageId = Gender.Male.ToLocalizedString().ToLower(),
@@ -230,30 +228,6 @@ namespace OpenHellion.Social.RichPresence
 			}
 
 			return null;
-		}
-
-		public static void InviteUser(ulong steamId, long discordId, VesselObjectID spawnPointId)
-		{
-			string inviteString = Globals.GetInviteString(spawnPointId);
-			if (HasSteam)
-			{
-				_steam.InviteUser(steamId, inviteString);
-			}
-
-			if (HasDiscord)
-			{
-				_discord.InviteUser(discordId, inviteString);
-			}
-		}
-
-		public static List<ServerConnectionInfo> GetFriendServers()
-		{
-			if (HasSteam)
-			{
-				return _steam.GetFriendServers();
-			}
-
-			return new List<ServerConnectionInfo>();
 		}
 
 		/// <summary>
