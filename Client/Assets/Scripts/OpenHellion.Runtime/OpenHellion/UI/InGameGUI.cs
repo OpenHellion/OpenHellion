@@ -114,8 +114,6 @@ namespace OpenHellion.UI
 
 		public Text TrackingQuestName;
 
-		public GameObject QuestIndicatorPrefab;
-
 		public QuestIndicators QuestIndicators;
 
 		public QuestTitleUI QuestTitleUI;

@@ -196296,7 +196296,6 @@ MonoBehaviour:
   TrackingHolder: {fileID: 8333}
   TrackingTaskPrefab: {fileID: 114022869337988869, guid: 35cb505fe47fb374ca13b2a41ab2e20f, type: 3}
   TrackingQuestName: {fileID: 11263}
-  QuestIndicatorPrefab: {fileID: 1183780729950644, guid: f46ec1ab5fc0d67448df4064a7bd42c9, type: 3}
   QuestIndicators: {fileID: 12389}
   QuestTitleUI: {fileID: 12633}
   QuestTracker: {fileID: 11592}
