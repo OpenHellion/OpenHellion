@@ -4,8 +4,8 @@
     "Orbit": {
       "CelestialBody": "Bethyr",
       "PeriapsisDistance_Km": {
-        "Min": 30650,
-        "Max": 30650
+        "Min": 126000,
+        "Max": 126000
       },
       "ApoapsisDistance_Km": {
         "Min": 162000,

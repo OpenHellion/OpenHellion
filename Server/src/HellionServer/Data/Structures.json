@@ -40758,6 +40758,15 @@
             "MinHealth": 0.2,
             "MaxHealth": 0.2,
             "WearMultiplier": 0.0
+          },
+          {
+            "Case": 0,
+            "Tag": "TestShip",
+            "RespawnTime": -1.0,
+            "SpawnChance": -1.0,
+            "MinHealth": 1.0,
+            "MaxHealth": 1.0,
+            "WearMultiplier": 0.0
           }
         ]
       },
@@ -47119,6 +47128,15 @@
             "SpawnChance": -1.0,
             "MinHealth": 0.33,
             "MaxHealth": 0.33,
+            "WearMultiplier": 0.0
+          },
+          {
+            "Case": 0,
+            "Tag": "TestShip",
+            "RespawnTime": -1.0,
+            "SpawnChance": -1.0,
+            "MinHealth": 1.0,
+            "MaxHealth": 1.0,
             "WearMultiplier": 0.0
           }
         ]
@@ -60134,6 +60152,65 @@
       }
     ],
     "DynamicObjects": [
+      {
+        "ItemID": 108,
+        "Position": [
+          -2.7977,
+          1.0182,
+          3.4414
+        ],
+        "Forward": [
+          0.470196128,
+          -0.88256216,
+          2.98023224E-08
+        ],
+        "Up": [
+          0.8825622,
+          0.470195919,
+          9.23872E-07
+        ],
+        "AttachPointInSceneId": 1312,
+        "AuxData": {
+          "PartType": 19,
+          "Category": 2,
+          "ItemType": 600,
+          "Tier": 1,
+          "TierMultipliers": [
+            1.0,
+            4.0,
+            8.5,
+            15.0
+          ],
+          "AuxValues": [
+            2.0,
+            5.0,
+            10.0,
+            18.0
+          ],
+          "MaxHealth": 1300000.0,
+          "Health": 1300000.0,
+          "Armor": 0.0,
+          "Damageable": false,
+          "Repairable": false,
+          "UsageWear": 0.0,
+          "MeleeDamage": 0.0,
+          "Slots": [],
+          "ExplosionDamage": 0.0,
+          "ExplosionRadius": 0.0,
+          "ExplosionDamageType": 0
+        },
+        "SpawnSettings": [
+          {
+            "Case": 0,
+            "Tag": "TestShip",
+            "RespawnTime": -1.0,
+            "SpawnChance": -1.0,
+            "MinHealth": 1.0,
+            "MaxHealth": 1.0,
+            "WearMultiplier": 0.0
+          }
+        ]
+      },
       {
         "ItemID": 92,
         "Position": [
