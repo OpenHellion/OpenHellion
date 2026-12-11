@@ -12,7 +12,17 @@ public class ArtificialBody : SpaceObject
 {
 	private double _prevUpdatePositionTime = Server.SolarSystemTime;
 
-	public OrbitParameters Orbit { get; set; } = new OrbitParameters();
+	private OrbitParameters _orbit = new OrbitParameters();
+
+	public OrbitParameters Orbit
+	{
+		get => _orbit;
+		set
+		{
+			_orbit = value;
+			_orbit.SetArtificialBody(this);
+		}
+	}
 
 	private ManeuverCourse _currentCourse;
 
@@ -117,6 +127,7 @@ public class ArtificialBody : SpaceObject
 	public ArtificialBody(long guid, bool initializeOrbit, Vector3D position, Vector3D velocity, QuaternionD rotation)
 		: base(guid)
 	{
+		_orbit.SetArtificialBody(this);
 		if (initializeOrbit)
 		{
 			InitializeOrbit(position, velocity, rotation);
@@ -125,7 +136,6 @@ public class ArtificialBody : SpaceObject
 
 	public void InitializeOrbit(OrbitData orbitData, QuaternionD rotation)
 	{
-		Orbit.SetArtificialBody(this);
 		Orbit.ParseNetworkData(orbitData);
 		Rotation = rotation;
 		Server.Instance.SolarSystem.AddArtificialBody(this);
@@ -135,7 +145,6 @@ public class ArtificialBody : SpaceObject
 	[System.Obsolete("Initialise the orbit from OrbitData instead of a transform.")]
 	public void InitializeOrbit(Vector3D position, Vector3D velocity, QuaternionD rotation, OrbitParameters orbit = null)
 	{
-		Orbit.SetArtificialBody(this);
 		InitializeFromStateVectors(position, velocity, orbit);
 		Rotation = rotation;
 		Server.Instance.SolarSystem.AddArtificialBody(this);
@@ -176,7 +185,6 @@ public class ArtificialBody : SpaceObject
 		{
 			Orbit.InitFromStateVectors(cbParent.Orbit, position, velocity, Server.Instance.SolarSystem.CurrentTime, areValuesRelative: false);
 		}
-		Orbit.SetArtificialBody(this);
 	}
 
 	private void ApplyRotation(double deltaTime)
