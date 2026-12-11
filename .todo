@@ -248,3 +248,4 @@ Later:
 [ ] Add close button to CryoPodUI on invited player
 [ ] Make Haven spawn with all of the objects stabilised to eachother
 [ ] Merge InWorldPanels and InGameGUI
+[ ] Items in attach points should not have position and rotation stored
