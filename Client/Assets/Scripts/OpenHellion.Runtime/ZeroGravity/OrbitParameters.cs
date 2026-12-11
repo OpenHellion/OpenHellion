@@ -319,40 +319,38 @@ namespace ZeroGravity
 
 		private static double CalculateTrueAnomaly(OrbitParameters o, double timeSincePeriapsis)
 		{
-			double num = timeSincePeriapsis % o._orbitalPeriod;
-			double num2;
+			double trueAnomaly;
 			if (o._eccentricity < 1.0)
 			{
-				if (num < 0.0)
+				double tsp = timeSincePeriapsis % o._orbitalPeriod;
+				if (tsp < 0.0)
 				{
-					num += o._orbitalPeriod;
+					tsp += o._orbitalPeriod;
 				}
 
-				double meanAnomaly = num / o._orbitalPeriod * 2.0 * System.Math.PI;
-				double d = CalculateEccentricAnomaly(o, meanAnomaly);
-				num2 = System.Math.Acos((System.Math.Cos(d) - o._eccentricity) /
-				                        (1.0 - o._eccentricity * System.Math.Cos(d)));
+				double meanAnomaly = tsp / o._orbitalPeriod * 2.0 * System.Math.PI;
+				double eccentricAnomaly = CalculateEccentricAnomaly(o, meanAnomaly);
+				trueAnomaly = System.Math.Acos((System.Math.Cos(eccentricAnomaly) - o._eccentricity) /
+				                        (1.0 - o._eccentricity * System.Math.Cos(eccentricAnomaly)));
+				if (tsp > o._orbitalPeriod / 2.0)
+				{
+					trueAnomaly = System.Math.PI * 2.0 - trueAnomaly;
+				}
 			}
 			else
 			{
-				double num3 = System.Math.PI * 2.0 * System.Math.Abs(num) / o._orbitalPeriod;
-				if (num < 0.0)
+				double meanAnomaly = System.Math.PI * 2.0 * System.Math.Abs(timeSincePeriapsis) / o._orbitalPeriod;
+				double eccentricAnomaly = System.Math.Sign(timeSincePeriapsis) * CalculateEccentricAnomaly(o, meanAnomaly);
+				trueAnomaly = System.Math.Atan2(
+					System.Math.Sqrt(o._eccentricity * o._eccentricity - 1.0) * System.Math.Sinh(eccentricAnomaly),
+					o._eccentricity - System.Math.Cosh(eccentricAnomaly));
+				if (trueAnomaly < 0.0)
 				{
-					num3 *= -1.0;
+					trueAnomaly += System.Math.PI * 2.0;
 				}
-
-				double value = CalculateEccentricAnomaly(o, System.Math.Abs(num3));
-				num2 = System.Math.Atan2(
-					System.Math.Sqrt(o._eccentricity * o._eccentricity - 1.0) * System.Math.Sinh(value),
-					o._eccentricity - System.Math.Cosh(value));
 			}
 
-			if (num > o._orbitalPeriod / 2.0)
-			{
-				num2 = System.Math.PI * 2.0 - num2;
-			}
-
-			return num2;
+			return trueAnomaly;
 		}
 
 		private static double CalculateTrueAnomaly(OrbitParameters o, Vector3D position, Vector3D velocity)

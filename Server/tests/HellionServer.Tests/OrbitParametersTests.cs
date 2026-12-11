@@ -27,6 +27,10 @@ public class OrbitParametersTests
 
 	private const double SunMass = 1.989E30;
 
+	private const double MoonMass = 7.35E22;
+
+	private const double MoonSphereOfInfluenceRadius = 1.7E7;
+
 	private readonly System.Text.StringBuilder _assertFailures = new System.Text.StringBuilder();
 
 	private TraceListener[] _listeners = [];
@@ -48,6 +52,23 @@ public class OrbitParametersTests
 		new object[] { new Vector3D(0.3, 0.4, 0.866), -0.5, 0.0 },
 		new object[] { new Vector3D(0.6, -0.8, 0.0), 0.2, 1E-6 }
 	];
+
+	private static readonly object[] MoonFlybyEntries =
+	[
+		new object[] { new Vector3D(0.3, 0.4, 0.866), -1.2, 0.5 },
+		new object[] { new Vector3D(0.6, -0.8, 0.0), -0.8, 1.0 },
+		new object[] { new Vector3D(1.0, 0.0, 0.0), -3.0, 0.2 },
+		new object[] { new Vector3D(0.3, 0.4, 0.866), 0.9, 0.7 }
+	];
+
+	private static readonly object[] MoonFlybys =
+	[
+		new object[] { 1.46, 3.0E6, 0.0, 0.0, 0.0 },
+		new object[] { 1.589, 3.0E6, 30.0, 60.0, 120.0 },
+		new object[] { 3.74, 8.0E6, 150.0, 270.0, 300.0 }
+	];
+
+	private static readonly double[] FlybyPeriodFractions = [-1.3, -0.6, -0.25, -0.01, 0.0, 0.01, 0.25, 0.6, 1.3];
 
 	[SetUp]
 	public void CaptureAssertFailures()
@@ -90,6 +111,15 @@ public class OrbitParametersTests
 		OrbitParameters orbit = new OrbitParameters();
 		orbit.InitFromElements(parent, 1.0, 1.0, 1.0, eccentricity, semiMajorAxis, inclination, argumentOfPeriapsis, longitudeOfAscendingNode, timeSincePeriapsis, timeSincePeriapsis);
 		return orbit;
+	}
+
+	private static OrbitParameters CreateMoonOrbitingStar()
+	{
+		OrbitParameters star = new OrbitParameters();
+		star.InitFromElements(null, SunMass, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+		OrbitParameters moon = new OrbitParameters();
+		moon.InitFromElements(star, MoonMass, 1.0, 1.0, 0.0, 1.5E11, 0.0, 0.0, 0.0, 0.0, 0.0);
+		return moon;
 	}
 
 	[TestCaseSource(nameof(EllipticOrbits))]
@@ -379,6 +409,71 @@ public class OrbitParametersTests
 				Assert.That(error, Is.LessThan(1E-3 * distance), $"straight-line fall diverged at {time / timeScale:F2} time scales, {r.Magnitude / distance:F2} of start distance");
 			}
 		});
+	}
+
+	[TestCaseSource(nameof(MoonFlybyEntries))]
+	public void FlybyKeepsPositionAndVelocityWhenEnteringMoonSphereOfInfluence(Vector3D direction, double radialFraction, double tangentialFraction)
+	{
+		OrbitParameters moon = CreateMoonOrbitingStar();
+		double escapeSpeed = System.Math.Sqrt(2.0 * moon.GravParameter / MoonSphereOfInfluenceRadius);
+		direction = direction.Normalized;
+		Vector3D tangent = Vector3D.Cross(direction, System.Math.Abs(direction.Y) < 0.9 ? Vector3D.Up : Vector3D.Right).Normalized;
+		Vector3D r = direction * MoonSphereOfInfluenceRadius;
+		Vector3D v = direction * (radialFraction * escapeSpeed) + tangent * (tangentialFraction * escapeSpeed);
+		double solarSystemTime = 86400.0;
+		OrbitParameters orbit = new OrbitParameters();
+
+		orbit.InitFromStateVectors(moon, r, v, solarSystemTime, areValuesRelative: true);
+		orbit.UpdateOrbit(solarSystemTime);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(orbit.Eccentricity, Is.GreaterThan(1.0), "flyby is an escape trajectory");
+			Assert.That((orbit.RelativePosition - r).Magnitude, Is.LessThan(MoonSphereOfInfluenceRadius * 1E-6), "position is kept");
+			Assert.That((orbit.RelativeVelocity - v).Magnitude, Is.LessThan(v.Magnitude * 1E-6), "velocity is kept");
+		});
+	}
+
+	[TestCaseSource(nameof(MoonFlybys))]
+	public void FlybyStateVectorsRoundTripToSameTimeBeforeAndAfterPeriapsis(double eccentricity, double periapsisDistance, double inclination, double argumentOfPeriapsis, double longitudeOfAscendingNode)
+	{
+		OrbitParameters moon = CreateMoonOrbitingStar();
+		OrbitParameters reference = new OrbitParameters();
+		reference.InitFromPeriapsis(moon, 1.0, 1.0, 1.0, eccentricity, periapsisDistance, inclination, argumentOfPeriapsis, longitudeOfAscendingNode, 0.0, 0.0);
+		double period = reference.OrbitalPeriod;
+
+		Assert.Multiple(() =>
+		{
+			foreach (double fraction in FlybyPeriodFractions)
+			{
+				double time = period * fraction;
+				OrbitParameters orbit = new OrbitParameters();
+				orbit.InitFromPeriapsis(moon, 1.0, 1.0, 1.0, eccentricity, periapsisDistance, inclination, argumentOfPeriapsis, longitudeOfAscendingNode, time, time);
+				OrbitParameters copy = new OrbitParameters();
+				copy.InitFromStateVectors(moon, orbit.RelativePosition, orbit.RelativeVelocity, time, areValuesRelative: true);
+				Assert.That(copy.Eccentricity, Is.EqualTo(eccentricity).Within(1E-6), $"eccentricity at {fraction} of period");
+				Assert.That(copy.TimeSincePeriapsis, Is.EqualTo(time).Within(period * 1E-6), $"time since periapsis at {fraction} of period");
+				if (fraction != 0.0)
+				{
+					Assert.That(System.Math.Sign(Vector3D.Dot(orbit.RelativePosition, orbit.RelativeVelocity)), Is.EqualTo(System.Math.Sign(fraction)), $"moving towards periapsis before it and away after it, at {fraction} of period");
+				}
+			}
+		});
+	}
+
+	[Test]
+	public void EscapeTrajectoryAroundStarIsReported()
+	{
+		OrbitParameters star = new OrbitParameters();
+		star.InitFromElements(null, SunMass, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+		double distance = 1.5E11;
+		double escapeSpeed = System.Math.Sqrt(2.0 * star.GravParameter / distance);
+		OrbitParameters orbit = new OrbitParameters();
+
+		orbit.InitFromStateVectors(star, new Vector3D(distance, 0.0, 0.0), new Vector3D(0.0, 0.0, escapeSpeed * 1.5), 0.0, areValuesRelative: true);
+
+		Assert.That(_assertFailures.ToString(), Does.Contain("escape trajectory around the star"));
+		_assertFailures.Clear();
 	}
 
 	[Test]
