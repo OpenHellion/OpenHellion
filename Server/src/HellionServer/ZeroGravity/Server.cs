@@ -2511,6 +2511,8 @@ public sealed class Server
 				continue;
 			}
 
+			int garbageCollectionsAtTickStart = GC.CollectionCount(0);
+			TimeSpan garbageCollectionPauseAtTickStart = GC.GetTotalPauseDuration();
 			await AddRemovePlayers();
 			long playersDone = Stopwatch.GetTimestamp();
 			DeltaTime = (double)(now - Volatile.Read(ref _lastTickTimestamp)) / Stopwatch.Frequency;
@@ -2537,10 +2539,13 @@ public sealed class Server
 
 			long tickDuration = Stopwatch.GetTimestamp() - now;
 			secondTicks++;
+			long stateLogWriteStart = Stopwatch.GetTimestamp();
+			TimeSpan garbageCollectionPauseBeforeStateLogWrite = GC.GetTotalPauseDuration();
 			if (tickDuration > tickPeriod)
 			{
 				secondOverruns++;
-				Debug.State($"tick over budget: {Ms(tickDuration):F1} ms of {Ms(tickPeriod):F1} ms; players {Ms(playersDone - now):F1}, update {Ms(dataDone - playersDone):F1}, timers {Ms(timersDone - dataDone):F1}, spawn {Ms(now + tickDuration - timersDone):F1}");
+				Debug.State($"tick over budget: {Ms(tickDuration):F1} ms of {Ms(tickPeriod):F1} ms; players {Ms(playersDone - now):F1}, update {Ms(dataDone - playersDone):F1}, timers {Ms(timersDone - dataDone):F1}, spawn {Ms(now + tickDuration - timersDone):F1}; " +
+					$"garbage collections {GC.CollectionCount(0) - garbageCollectionsAtTickStart}, paused {(garbageCollectionPauseBeforeStateLogWrite - garbageCollectionPauseAtTickStart).TotalMilliseconds:F1} ms");
 			}
 			if (now - secondStart >= Stopwatch.Frequency)
 			{
@@ -2552,6 +2557,11 @@ public sealed class Server
 				secondOverruns = 0;
 				secondReceivedBefore = NetworkController.ReceivedCount;
 				secondSentBefore = NetworkController.SentCount;
+			}
+			long stateLogWriteDuration = Stopwatch.GetTimestamp() - stateLogWriteStart;
+			if (stateLogWriteDuration > tickPeriod)
+			{
+				Debug.LogWarning($"Writing the tick's state.log lines took {Ms(stateLogWriteDuration):F0} ms, {(GC.GetTotalPauseDuration() - garbageCollectionPauseBeforeStateLogWrite).TotalMilliseconds:F0} ms of it paused for garbage collection.");
 			}
 
 			if (tickDuration > tickPeriod && (DateTime.UtcNow - lastOverrunLogTime).TotalSeconds > 60.0)

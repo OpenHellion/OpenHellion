@@ -178,6 +178,7 @@ Short-term:
 [x] Fix agressive URP small-mesh culling (small objects are only visbile within 1-2m)
 [ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
 [ ] Fix the crosshair (for some reason comes back when changing jetpack auto-stabilisation setting)
+[ ] Find the reason for vessel teleports after stall
 
 Server:
 [x] Remove VesselData
