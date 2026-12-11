@@ -14,10 +14,12 @@ public static class Debug
 		string fileName = OutputDir + "server.log";
 		try
 		{
-			if (File.Exists(fileName))
+			foreach (string logName in new[] { "server", "state" })
 			{
-				string backupFileName = OutputDir + "server_old.log";
-				File.Move(fileName, backupFileName, true);
+				if (File.Exists(OutputDir + logName + ".log"))
+				{
+					File.Move(OutputDir + logName + ".log", OutputDir + logName + "_old.log", true);
+				}
 			}
 		}
 		catch
@@ -190,23 +192,29 @@ public static class Debug
 	}
 
 	/// <summary>
-	/// 	When condition is false, break the program and log an error message.
+	/// 	When condition is false, log a failure naming the callers.
 	/// </summary>
 	/// <param name="condition">Condition to assert</param>
 	[Conditional("DEBUG")]
 	public static void Assert(bool condition)
 	{
-		Trace.Assert(condition);
+		if (!condition)
+		{
+			Write($"Assertion failed in {Callers(1)}.", "Fail");
+		}
 	}
 
 	/// <summary>
-	/// 	When condition is false, break the program and log the provided message.
+	/// 	When condition is false, log the provided message.
 	/// </summary>
 	/// <param name="condition">Condition to check.</param>
 	/// <param name="message">Message to log on fail.</param>
 	[Conditional("DEBUG")]
 	public static void Assert(bool condition, string message)
 	{
-		Trace.Assert(condition, message);
+		if (!condition)
+		{
+			Write(message, "Fail");
+		}
 	}
 }
