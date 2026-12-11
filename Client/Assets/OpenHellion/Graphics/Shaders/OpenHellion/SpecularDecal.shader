@@ -211,7 +211,7 @@ Shader "OpenHellion/SpecularDecal"
 			surface.normalWS = surfaceNormalWS;
 			surface.normalWeight = 0.0;
 
-			NITY_BRANCH
+			UNITY_BRANCH
 			if (_NormalBufferWrites > 1.0)
 			{
 				half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalMap, sampler_BaseMap, uv), _NormalStrength);
