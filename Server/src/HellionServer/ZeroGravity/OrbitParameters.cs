@@ -162,7 +162,7 @@ public class OrbitParameters
 	public void InitFromElements(OrbitParameters parent, double mass, double radius, double rotationPeriod, double eccentricity, double semiMajorAxis, double inclination, double argumentOfPeriapsis, double longitudeOfAscendingNode, double timeSincePeriapsis, double solarSystemTime)
 	{
 		FixEccentricity(ref eccentricity);
-		Debug.Assert(eccentricity < 1.0, $"Orbit of {GUID} initialised as escape trajectory with eccentricity {eccentricity}.");
+		Debug.Assert(eccentricity < 1.0 || parent?.parent != null, $"Orbit of {GUID} initialised as escape trajectory around the star with eccentricity {eccentricity}.");
 		this.parent = parent;
 		if (mass > 0.0)
 		{
@@ -284,7 +284,7 @@ public class OrbitParameters
 		Vector3D eccentricityVec = Vector3D.Cross(RelativeVelocity, h) / parent.gravParameter - RelativePosition / rMag;
 		eccentricity = eccentricityVec.Magnitude;
 		FixEccentricity(ref eccentricity);
-		Debug.Assert(eccentricity < 1.0, $"Orbit of {GUID} entered escape trajectory with eccentricity {eccentricity} at speed {RelativeVelocity.Magnitude:F0} m/s, distance {rMag / 1000.0:F0} km.");
+		Debug.Assert(eccentricity < 1.0 || parent.parent != null, $"Orbit of {GUID} entered escape trajectory around the star with eccentricity {eccentricity} at speed {RelativeVelocity.Magnitude:F0} m/s, distance {rMag / 1000.0:F0} km.");
 		double orbitalEnergy = RelativeVelocity.SqrMagnitude / 2.0 - parent.gravParameter / rMag;
 		if (eccentricity < 1.0)
 		{
@@ -364,31 +364,31 @@ public class OrbitParameters
 
 	private static double CalculateTrueAnomaly(OrbitParameters o, double timeSincePeriapsis)
 	{
-		double tsp = timeSincePeriapsis % o.orbitalPeriod;
 		double trueAnomaly;
 		if (o.eccentricity < 1.0)
 		{
+			double tsp = timeSincePeriapsis % o.orbitalPeriod;
 			if (tsp < 0.0)
 			{
 				tsp += o.orbitalPeriod;
 			}
-			double meanAnomaly2 = tsp / o.orbitalPeriod * 2.0 * System.Math.PI;
-			double eccentricAnomaly2 = CalculateEccentricAnomaly(o, meanAnomaly2);
-			trueAnomaly = System.Math.Acos((System.Math.Cos(eccentricAnomaly2) - o.eccentricity) / (1.0 - o.eccentricity * System.Math.Cos(eccentricAnomaly2)));
+			double meanAnomaly = tsp / o.orbitalPeriod * 2.0 * System.Math.PI;
+			double eccentricAnomaly = CalculateEccentricAnomaly(o, meanAnomaly);
+			trueAnomaly = System.Math.Acos((System.Math.Cos(eccentricAnomaly) - o.eccentricity) / (1.0 - o.eccentricity * System.Math.Cos(eccentricAnomaly)));
+			if (tsp > o.orbitalPeriod / 2.0)
+			{
+				trueAnomaly = System.Math.PI * 2.0 - trueAnomaly;
+			}
 		}
 		else
 		{
-			double meanAnomaly = System.Math.PI * 2.0 * System.Math.Abs(tsp) / o.orbitalPeriod;
-			if (tsp < 0.0)
-			{
-				meanAnomaly *= -1.0;
-			}
-			double eccentricAnomaly = CalculateEccentricAnomaly(o, System.Math.Abs(meanAnomaly));
+			double meanAnomaly = System.Math.PI * 2.0 * System.Math.Abs(timeSincePeriapsis) / o.orbitalPeriod;
+			double eccentricAnomaly = System.Math.Sign(timeSincePeriapsis) * CalculateEccentricAnomaly(o, meanAnomaly);
 			trueAnomaly = System.Math.Atan2(System.Math.Sqrt(o.eccentricity * o.eccentricity - 1.0) * System.Math.Sinh(eccentricAnomaly), o.eccentricity - System.Math.Cosh(eccentricAnomaly));
-		}
-		if (tsp > o.orbitalPeriod / 2.0)
-		{
-			trueAnomaly = System.Math.PI * 2.0 - trueAnomaly;
+			if (trueAnomaly < 0.0)
+			{
+				trueAnomaly += System.Math.PI * 2.0;
+			}
 		}
 		return trueAnomaly;
 	}
