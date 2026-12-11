@@ -15,6 +15,8 @@ public class StatusConnection
 {
 	private const int MAX_MESSAGE_SIZE = 100000;
 
+	private const int RequestTimeoutMilliseconds = 10000;
+
 	private readonly Socket _socket;
 
 	private Thread _listeningThread;
@@ -42,7 +44,8 @@ public class StatusConnection
 	{
 		try
 		{
-			NetworkData data = await ProtoSerialiser.Unpack(new NetworkStream(_socket), MAX_MESSAGE_SIZE);
+			using var requestDeadline = new CancellationTokenSource(RequestTimeoutMilliseconds);
+			NetworkData data = await ProtoSerialiser.Unpack(new NetworkStream(_socket), MAX_MESSAGE_SIZE, requestDeadline.Token);
 			string ipAddress = _socket.RemoteEndPoint.ToString().Split(":".ToCharArray(), 2)[0];
 
 			switch (data)
@@ -126,6 +129,10 @@ public class StatusConnection
 					_socket.Send(await ProtoSerialiser.Pack(data));
 					return;
 			}
+		}
+		catch (OperationCanceledException)
+		{
+			Debug.LogWarning($"Status connection sent no request within {RequestTimeoutMilliseconds / 1000} s.", _socket.RemoteEndPoint);
 		}
 		catch (SocketException)
 		{

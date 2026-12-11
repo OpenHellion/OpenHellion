@@ -3,13 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
-using System.Net.Sockets;
 using System.Threading.Tasks;
 using OpenHellion.IO;
 using ZeroGravity;
 using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
-using OpenHellion.Network.Serialisation;
 using OpenHellion.Network.Transport;
 
 namespace OpenHellion.Net;
@@ -30,104 +28,76 @@ public static class NetworkController
 
 	static NetworkController()
 	{
-		_transport = new ServerTransport(OnClientConnected, maxConnections: () => MaxPlayers, OnDisconnected,
+		_transport = new ServerTransport(OnLogin, maxConnections: () => MaxPlayers, OnDisconnected,
 			OnConnectionRejected, OnMessageDiscarded, OnError);
 		EventSystem.AddListener<LogOutRequest>(LogOutRequestListener);
 	}
 
-	private static async Task<long> OnClientConnected(NetworkStream stream, long[] otherConnections, int maxMessageSize)
+	private static async Task<(long Guid, LogInResponse Response)> OnLogin(LogInRequest request, EndPoint remoteEndPoint, long[] connectedGuids)
 	{
-		Debug.LogFormat("Received connection from {0}.", stream.Socket.RemoteEndPoint);
-		try
+		static (long, LogInResponse) Reject(string reason)
 		{
-			var loginData = await ProtoSerialiser.Unpack(stream, maxMessageSize) as LogInRequest;
-			if (loginData is null)
-			{
-				Debug.LogError("Connected client did not send a login request on connect.");
-				return 0;
-			}
-
-			async Task<long> Reject(string reason)
-			{
-				Debug.LogInfo("Rejected login.", reason);
-				await stream.WriteAsync(await ProtoSerialiser.Pack(new LogInResponse
-				{
-					SyncResponse = true,
-					ConversationGuid = loginData.ConversationGuid,
-					Status = NetworkData.MessageStatus.Failure
-				})).ConfigureAwait(false);
-				return 0;
-			}
-
-			Debug.LogInfo("Received login request.", loginData.PlayerId);
-
-			if (loginData.ClientHash != Server.CombinedHash)
-			{
-				return await Reject($"client hash {loginData.ClientHash} does not match server hash {Server.CombinedHash}");
-			}
-
-			if (!Server.ServerPassword.IsNullOrEmpty() && loginData.Password != Server.ServerPassword)
-			{
-				return await Reject("wrong server password");
-			}
-
-			if (!Guid.TryParse(loginData.PlayerId, out Guid parsedPlayerId))
-			{
-				return await Reject($"player id {loginData.PlayerId} is not a valid guid");
-			}
-
-			long guid = GUIDFactory.PlayerIdToGuid(parsedPlayerId);
-			if (otherConnections.Contains(guid))
-			{
-				return await Reject($"client with guid {guid} is already connected");
-			}
-
-			var player = await Server.Instance.GetConnectingPlayerAsync(guid);
-			if (player is null)
-			{
-				return await Reject($"no character exists for id {loginData.PlayerId}");
-			}
-
-			if (!player.PlayerReady || !player.EnvironmentReady)
-			{
-				player.Initialize = true;
-			}
-
-			player.ConnectToNetworkController();
-
-			var loginResponse = new LogInResponse
-			{
-				Status = NetworkData.MessageStatus.Success,
-				SyncResponse = true,
-				ConversationGuid = loginData.ConversationGuid,
-				GUID = player.FakeGuid,
-				Data = new CharacterData
-				{
-					Name = player.Name,
-					Gender = player.Gender,
-					HairType = player.HairType,
-					HeadType = player.HeadType
-				},
-				ServerTime = Server.Instance.SolarSystem.CurrentTime,
-				IsAlive = player.IsAlive,
-				DebrisFields = Server.Instance.GetDebrisFieldsDetails(),
-				ItemsIngredients = StaticData.ItemsIngredients,
-				Quests = StaticData.QuestsData,
-				ExposureRange = StaticData.SolarSystem.ExposureRange,
-				VesselExposureValues = StaticData.SolarSystem.VesselExposureValues,
-				PlayerExposureValues = StaticData.SolarSystem.PlayerExposureValues,
-				VesselDecayRateMultiplier = Server.VesselDecayRateMultiplier
-			};
-
-			var packedData = await ProtoSerialiser.Pack(loginResponse);
-			await stream.WriteAsync(packedData).ConfigureAwait(false);
-			return guid;
+			Debug.LogInfo("Rejected login.", reason);
+			return (0, new LogInResponse { Status = NetworkData.MessageStatus.Failure });
 		}
-		catch (SocketException)
+
+		Debug.LogInfo("Received login request.", request.PlayerId, remoteEndPoint);
+
+		if (request.ClientHash != Server.CombinedHash)
 		{
-			Debug.Log("Client disconnected when processing login.");
-			return 0;
+			return Reject($"client hash {request.ClientHash} does not match server hash {Server.CombinedHash}");
 		}
+
+		if (!Server.ServerPassword.IsNullOrEmpty() && request.Password != Server.ServerPassword)
+		{
+			return Reject("wrong server password");
+		}
+
+		if (!Guid.TryParse(request.PlayerId, out Guid parsedPlayerId))
+		{
+			return Reject($"player id {request.PlayerId} is not a valid guid");
+		}
+
+		long guid = GUIDFactory.PlayerIdToGuid(parsedPlayerId);
+		if (connectedGuids.Contains(guid))
+		{
+			return Reject($"client with guid {guid} is already connected");
+		}
+
+		var player = await Server.Instance.GetConnectingPlayerAsync(guid);
+		if (player is null)
+		{
+			return Reject($"no character exists for id {request.PlayerId}");
+		}
+
+		if (!player.PlayerReady || !player.EnvironmentReady)
+		{
+			player.Initialize = true;
+		}
+
+		player.ConnectToNetworkController();
+
+		return (guid, new LogInResponse
+		{
+			Status = NetworkData.MessageStatus.Success,
+			GUID = player.FakeGuid,
+			Data = new CharacterData
+			{
+				Name = player.Name,
+				Gender = player.Gender,
+				HairType = player.HairType,
+				HeadType = player.HeadType
+			},
+			ServerTime = Server.Instance.SolarSystem.CurrentTime,
+			IsAlive = player.IsAlive,
+			DebrisFields = Server.Instance.GetDebrisFieldsDetails(),
+			ItemsIngredients = StaticData.ItemsIngredients,
+			Quests = StaticData.QuestsData,
+			ExposureRange = StaticData.SolarSystem.ExposureRange,
+			VesselExposureValues = StaticData.SolarSystem.VesselExposureValues,
+			PlayerExposureValues = StaticData.SolarSystem.PlayerExposureValues,
+			VesselDecayRateMultiplier = Server.VesselDecayRateMultiplier
+		});
 	}
 
 	public static void Start()

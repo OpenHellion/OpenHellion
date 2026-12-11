@@ -43,6 +43,10 @@ namespace OpenHellion.Network.Transport
 
 		private const int MaxMessageSize = 16000000;
 
+		private const int MaxLogInRequestSize = 4096;
+
+		private const int LoginTimeoutMilliseconds = 10000;
+
 		// How long a closing socket keeps reading before it is forced shut.
 		private const int CloseTimeoutMilliseconds = 500;
 
@@ -54,9 +58,11 @@ namespace OpenHellion.Network.Transport
 
 		private readonly ConcurrentQueue<(long Guid, Exception Reason)> _disconnectQueue = new ConcurrentQueue<(long, Exception)>();
 
+		private readonly ConcurrentQueue<(Socket Socket, NetworkStream Stream, LogInRequest Request)> _pendingLogins = new ConcurrentQueue<(Socket, NetworkStream, LogInRequest)>();
+
 		private Socket _server;
 
-		private readonly Func<NetworkStream, long[], int, Task<long>> _authenticate;
+		private readonly Func<LogInRequest, EndPoint, long[], Task<(long Guid, LogInResponse Response)>> _onLogin;
 
 		private readonly Func<int> _maxConnections;
 
@@ -84,11 +90,11 @@ namespace OpenHellion.Network.Transport
 			internal ConcurrentQueue<NetworkData> Outbound;
 		}
 
-		public ServerTransport(Func<NetworkStream, long[], int, Task<long>> authenticate, Func<int> maxConnections,
+		public ServerTransport(Func<LogInRequest, EndPoint, long[], Task<(long Guid, LogInResponse Response)>> onLogin, Func<int> maxConnections,
 			Func<long, Exception, Task> onDisconnected, Action<EndPoint, string> onConnectionRejected,
 			Action<long, Exception> onMessageDiscarded, Action<long, Exception> onError)
 		{
-			_authenticate = authenticate;
+			_onLogin = onLogin;
 			_maxConnections = maxConnections;
 			_onDisconnected = onDisconnected;
 			_onConnectionRejected = onConnectionRejected;
@@ -124,54 +130,62 @@ namespace OpenHellion.Network.Transport
 					break;
 				}
 
-				EndPoint remoteEndPoint = handler.RemoteEndPoint;
-				if (_connections.Count >= _maxConnections())
-				{
-					_onConnectionRejected(remoteEndPoint, "Maximum number of players exceeded.");
-					CloseRejected(handler, null);
-					continue;
-				}
-
-				var stream = new NetworkStream(handler, true);
-				long guid;
-				try
-				{
-					guid = await _authenticate(stream, _connections.Keys.ToArray(), MaxMessageSize);
-				}
-				catch (Exception ex)
-				{
-					_onConnectionRejected(remoteEndPoint, $"Login failed: {ex}");
-					CloseRejected(handler, stream);
-					continue;
-				}
-
-				if (guid == 0)
-				{
-					_onConnectionRejected(remoteEndPoint, "Got connection with guid of 0.");
-					CloseRejected(handler, stream);
-					continue;
-				}
-
-				var connection = new ConnectionData
-				{
-					Socket = handler,
-					Stream = stream,
-					CancellationToken = CancellationTokenSource.CreateLinkedTokenSource(token),
-					Outbound = new ConcurrentQueue<NetworkData>()
-				};
-
-				if (!_connections.TryAdd(guid, connection))
-				{
-					_onConnectionRejected(remoteEndPoint, "Got connection with guid already logged in.");
-					CloseRejected(handler, stream);
-					continue;
-				}
-
-				_ = Task.Run(() => ReceiveMessages(guid, connection));
+				_ = ReadLoginRequest(handler, token);
 			}
 		}
 
-		private static void CloseRejected(Socket handler, NetworkStream stream)
+		private async Task ReadLoginRequest(Socket socket, CancellationToken serverToken)
+		{
+			EndPoint remoteEndPoint = socket.RemoteEndPoint;
+			NetworkStream stream = null;
+			using var loginDeadline = CancellationTokenSource.CreateLinkedTokenSource(serverToken);
+			loginDeadline.CancelAfter(LoginTimeoutMilliseconds);
+			string rejectionReason;
+			try
+			{
+				stream = new NetworkStream(socket, true);
+				NetworkData firstMessage = await ProtoSerialiser.Unpack(stream, MaxLogInRequestSize, loginDeadline.Token);
+				if (firstMessage is LogInRequest request)
+				{
+					_pendingLogins.Enqueue((socket, stream, request));
+					return;
+				}
+
+				rejectionReason = $"First message was {firstMessage?.GetType().Name ?? "empty"}, not a login request.";
+			}
+			catch (OperationCanceledException)
+			{
+				rejectionReason = serverToken.IsCancellationRequested
+					? "Server is stopping."
+					: $"No login request within {LoginTimeoutMilliseconds / 1000} s.";
+			}
+			catch (Exception ex)
+			{
+				rejectionReason = $"Login request could not be read: {ex.Message}";
+			}
+
+			_onConnectionRejected(remoteEndPoint, rejectionReason);
+			CloseSocket(socket, stream);
+		}
+
+		private async Task LoginEnd(Socket socket, NetworkStream stream, NetworkData response)
+		{
+			try
+			{
+				byte[] packedResponse = await ProtoSerialiser.Pack(response);
+				using var writeDeadline = new CancellationTokenSource(LoginTimeoutMilliseconds);
+				await stream.WriteAsync(packedResponse, 0, packedResponse.Length, writeDeadline.Token);
+			}
+			catch (Exception ex) when (ex is IOException || ex is OperationCanceledException || ex is ObjectDisposedException)
+			{
+			}
+			finally
+			{
+				CloseSocket(socket, stream);
+			}
+		}
+
+		private static void CloseSocket(Socket handler, NetworkStream stream)
 		{
 			try
 			{
@@ -232,6 +246,55 @@ namespace OpenHellion.Network.Transport
 
 		public async Task Tick(Func<NetworkData, Task> invoke, Func<NetworkData, Task<NetworkData>> answerSyncRequest)
 		{
+			while (_pendingLogins.TryDequeue(out var pendingLogIn))
+			{
+				EndPoint remoteEndPoint = pendingLogIn.Socket.RemoteEndPoint;
+				long guid = 0;
+				LogInResponse response = new LogInResponse { Status = NetworkData.MessageStatus.Failure };
+				if (_connections.Count >= _maxConnections())
+				{
+					_onConnectionRejected(remoteEndPoint, "Maximum number of players exceeded.");
+				}
+				else
+				{
+					try
+					{
+						(guid, response) = await _onLogin(pendingLogIn.Request, remoteEndPoint, _connections.Keys.ToArray());
+					}
+					catch (Exception ex)
+					{
+						_onConnectionRejected(remoteEndPoint, $"Login failed: {ex}");
+					}
+				}
+
+				response.SyncResponse = true;
+				response.ConversationGuid = pendingLogIn.Request.ConversationGuid;
+
+				if (guid != 0)
+				{
+					var connection = new ConnectionData
+					{
+						Socket = pendingLogIn.Socket,
+						Stream = pendingLogIn.Stream,
+						CancellationToken = CancellationTokenSource.CreateLinkedTokenSource(_mainCancellationToken.Token),
+						Outbound = new ConcurrentQueue<NetworkData>()
+					};
+
+					if (_connections.TryAdd(guid, connection))
+					{
+						Send(guid, response);
+						_ = Task.Run(() => ReceiveMessages(guid, connection));
+						continue;
+					}
+
+					_onConnectionRejected(remoteEndPoint, "Got connection with guid already logged in.");
+					connection.CancellationToken.Dispose();
+					response.Status = NetworkData.MessageStatus.Failure;
+				}
+
+				_ = LoginEnd(pendingLogIn.Socket, pendingLogIn.Stream, response);
+			}
+
 			while (_received.TryDequeue(out var received))
 			{
 				Interlocked.Increment(ref ReceivedCount);
