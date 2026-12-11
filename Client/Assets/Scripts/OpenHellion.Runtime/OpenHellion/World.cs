@@ -145,7 +145,7 @@ namespace OpenHellion
 
 		private float[] _playerExposureValues;
 
-		[NonSerialized] public Action ActivatePlayerDelegate;
+		private CharacterData _characterData;
 
 		[NonSerialized] public bool IsChatOpened;
 
@@ -334,6 +334,11 @@ namespace OpenHellion
 				MyPlayer.Instance.DetachFromPanel();
 			}
 			InGameGUI.ToggleDeadMsg(val: true);
+			if (message.CauseOfDeath == HurtType.Suicide)
+			{
+				InGameGUI.ToggleDeadMsg(val: false);
+				return;
+			}
 			if (message.CauseOfDeath == HurtType.Shipwreck && message.VesselDamageType != 0)
 			{
 				InGameGUI.DeadMsgText.text = message.VesselDamageType.ToLocalizedString().ToUpper();
@@ -962,17 +967,23 @@ namespace OpenHellion
 		// Order of spawning is very important here. Do not move unless you know what you are doing.
 		public async UniTask MassSpawn(long[] guids, long mainObjectGuid = 0)
 		{
+			long[] unspawnedGuids = guids.Where(guid => !TryGetSpaceObject(guid, out SpaceObject _)).ToArray();
+			if (unspawnedGuids.Length == 0)
+			{
+				return;
+			}
+
 			ObjectsInfoRequest request = new()
 			{
-				Guids = guids,
+				Guids = unspawnedGuids,
 			};
 
 			if (await NetworkController.SendReceiveAsync(request, 10000) is not ObjectsInfoResponse response)
 			{
-				Debug.LogWarning($"Attempted to spawn objects {string.Join(",", guids)} but got no response.");
+				Debug.LogWarning($"Attempted to spawn objects {string.Join(",", unspawnedGuids)} but got no response.");
 				return;
 			}
-			DiagnosticsLog.Write($"mass spawn: objects info received for {guids.Length} objects, {response.ShipObjects?.Length} ships, {response.AsteroidObjects?.Length} asteroids, {response.DynamicObjects?.Length} dynamic objects");
+			DiagnosticsLog.Write($"mass spawn: objects info received for {unspawnedGuids.Length} objects, {response.ShipObjects?.Length} ships, {response.AsteroidObjects?.Length} asteroids, {response.DynamicObjects?.Length} dynamic objects");
 
 			if (response.ShipObjects != null)
 			{
@@ -1218,19 +1229,15 @@ namespace OpenHellion
 			gameStarter.FindServerAndConnect(true).Forget();
 		}
 
-		public async UniTask<bool> OnLogin(LogInResponse logInResponse, SpawnPointDetails chosenSpawn = null,
-			VesselObjectID invitedToServerSpawnPointId = null)
+		public async UniTask<bool> OnLogin(LogInResponse logInResponse, SpawnPointDetails chosenSpawn = null)
 		{
 			SolarSystem.Set(this, GameObject.Find("/SolarSystemRoot/SunRoot").transform,
 				GameObject.Find("/SolarSystemRoot/PlanetsRoot").transform, logInResponse.ServerTime);
 			SolarSystem.LoadDataFromResources();
 			DiagnosticsLog.Write("login: solar system data loaded");
 
-			_pendingSpawn.Clear();
-			_spawnInFlight.Clear();
-			_failedSpawnTimes.Clear();
-
-			MyPlayer.SpawnMyPlayer(this, logInResponse);
+			_characterData = logInResponse.Data;
+			MyPlayer.SpawnMyPlayer(this, logInResponse.GUID, _characterData);
 			DiagnosticsLog.Write("login: my player spawned");
 
 			foreach (DebrisFieldDetails debrisField in logInResponse.DebrisFields)
@@ -1255,14 +1262,6 @@ namespace OpenHellion
 					SpawnPointParentId = 0L
 				};
 			}
-			else if (invitedToServerSpawnPointId != null)
-			{
-				playerSpawnRequest = new PlayerSpawnRequest
-				{
-					SpawnPointParentId = invitedToServerSpawnPointId.VesselGUID
-				};
-				invitedToServerSpawnPointId = null;
-			}
 			else if (chosenSpawn is not null)
 			{
 				playerSpawnRequest = new PlayerSpawnRequest
@@ -1278,6 +1277,27 @@ namespace OpenHellion
 				ReturnToMainMenu();
 				return false;
 			}
+
+			Invoke(nameof(LatencyTestMessage), 1f);
+
+			return await SpawnPlayer(playerSpawnRequest);
+		}
+
+		/// <summary>
+		/// 	Spawns the local player, from logging in or respawning, and closes the loading screen once the
+		/// 	first movement message has placed everything around it.
+		/// </summary>
+		private async UniTask<bool> SpawnPlayer(PlayerSpawnRequest playerSpawnRequest)
+		{
+			// Clear all data that becomes stale on respawn here.
+			_pendingSpawn.Clear();
+			_spawnInFlight.Clear();
+			_failedSpawnTimes.Clear();
+			_lastAppliedParentGuid = 0;
+			RadarContacts.Clear();
+			AnchorOffset = Vector3.zero;
+			AnchorThrustVelocity = Vector3.zero;
+			PilotedVesselGuid = 0;
 
 			try
 			{
@@ -1299,12 +1319,6 @@ namespace OpenHellion
 					OriginWorldPosition = spawnResponse.OriginWorldPosition.ToVector3D();
 				}
 
-				ActivatePlayerDelegate = new Action(() =>
-				{
-					ActivatePlayerDelegate = null;
-					MyPlayer.Instance.ActivatePlayer(spawnResponse);
-				});
-
 				SolarSystemRoot.SetActive(true);
 				if (spawnResponse.HomeGuid.HasValue)
 				{
@@ -1317,6 +1331,17 @@ namespace OpenHellion
 				if (TryGetSpaceObject(spawnResponse.ParentGuid, out SpaceObject parent))
 				{
 					MyPlayer.Instance.Parent = parent;
+
+					SpaceObjectVessel parentMainVessel = (parent as SpaceObjectVessel)?.MainVessel;
+					foreach (SpaceObjectVessel vessel in _spaceObjects.Values.OfType<SpaceObjectVessel>())
+					{
+						bool isOutsideParentAssembly = vessel.MainVessel != parentMainVessel;
+						if (vessel.OptimizationEnabled != isOutsideParentAssembly)
+						{
+							vessel.ToggleOptimization(isOutsideParentAssembly);
+						}
+					}
+
 					if (parent is SpaceObjectVessel parentVessel)
 					{
 						ZeroOcclusion.CheckOcclusionFor(parentVessel.MainVessel, onlyCheckDistance: false);
@@ -1357,6 +1382,20 @@ namespace OpenHellion
 					MyPlayer.Instance.Blueprints = spawnResponse.Blueprints;
 				}
 
+				AkSoundEngine.SetRTPCValue(SoundManager.InGameVolume, 1f);
+				Settings.ApplyToMainCamera(MyPlayer.Instance.FpsController.MainCamera, Settings.SettingsData);
+				Globals.ToggleCursor(false);
+				MyPlayer.Instance.ActivatePlayer(spawnResponse);
+				await NetworkController.SendAsync(new EnvironmentReadyMessage());
+				MyPlayer.Instance.PlayerReady = true;
+				RichPresenceManager.UpdateStatus(this);
+
+				await UniTask.WaitUntil(() => _lastAppliedParentGuid != 0, cancellationToken: destroyCancellationToken)
+					.Timeout(TimeSpan.FromSeconds(10));
+
+				InGameGUI.HelmetHud.gameObject.Activate(true);
+				GlobalGUI.CloseLoadingScreen();
+				DiagnosticsLog.Write("login: done, loading screen closed");
 				return true;
 			}
 			catch (TimeoutException)
@@ -1365,6 +1404,67 @@ namespace OpenHellion
 				ReturnToMainMenu();
 				return false;
 			}
+		}
+
+		public async UniTaskVoid ShowRespawnSelection()
+		{
+			Globals.ToggleCursor(true);
+			try
+			{
+				if (await NetworkController.SendReceiveAsync(new AvailableSpawnPointsRequest()) is not AvailableSpawnPointsResponse response)
+				{
+					ReturnToMainMenu();
+					return;
+				}
+
+				InGameGUI.SpawnSelection.Show(response.SpawnPoints, response.CanContinue, FetchAvailableSpawnPoints,
+					chosenSpawn => Respawn(chosenSpawn).Forget(), ReturnToMainMenu);
+			}
+			catch (TimeoutException)
+			{
+				GlobalGUI.ShowErrorMessage(Localization.ConnectionError, Localization.ConnectionTimedOut);
+				ReturnToMainMenu();
+			}
+		}
+
+		/// <returns>Null when the server didn't answer, so a missed poll keeps the invites already shown.</returns>
+		private static async UniTask<List<SpawnPointDetails>> FetchAvailableSpawnPoints()
+		{
+			try
+			{
+				// Protobuf sends an empty list as no list at all.
+				return await NetworkController.SendReceiveAsync(new AvailableSpawnPointsRequest()) is AvailableSpawnPointsResponse response
+					? response.SpawnPoints ?? new List<SpawnPointDetails>()
+					: null;
+			}
+			catch (TimeoutException)
+			{
+				return null;
+			}
+		}
+
+		/// <summary>
+		/// 	Starts a new life for our player without reloading vessel scenes.
+		/// </summary>
+		private async UniTaskVoid Respawn(SpawnPointDetails chosenSpawn)
+		{
+			GlobalGUI.ShowLoadingScreen(GlobalGUI.LoadingScreenType.LoadWorld);
+			InGameGUI.HelmetHud.gameObject.Activate(false);
+
+			// The old player is destroyed immediately so the new one exists before kept vessels next read it.
+			long playerGuid = MyPlayer.Instance.Guid;
+			DestroyImmediate(MyPlayer.Instance.gameObject);
+			foreach (SpaceObject spaceObject in _spaceObjects.Values.Where(spaceObject => spaceObject is not SpaceObjectVessel).ToArray())
+			{
+				DespawnObject(spaceObject);
+			}
+
+			MyPlayer.SpawnMyPlayer(this, playerGuid, _characterData);
+			await SpawnPlayer(new PlayerSpawnRequest
+			{
+				SpawnSetupType = chosenSpawn.SpawnSetupType,
+				SpawnPointParentId = chosenSpawn.SpawnPointParentID
+			});
 		}
 
 		public void OnDisconnectedFromServer()

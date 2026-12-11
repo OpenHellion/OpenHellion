@@ -18,10 +18,7 @@
 using UnityEngine;
 using Steamworks;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
 using ZeroGravity;
-using OpenHellion.IO;
-using OpenHellion.Social.Message;
 using static OpenHellion.Social.RichPresence.RichPresenceManager;
 using System;
 
@@ -72,8 +69,6 @@ namespace OpenHellion.Social.RichPresence
 			{
 				SteamUserStats.RequestCurrentStats();
 			}
-
-			Callback<GameRichPresenceJoinRequested_t>.Create(OnGameRichPresenceJoinRequested);
 		}
 
 		// OnApplicationQuit gets called too early to shutdown the SteamAPI.
@@ -112,14 +107,6 @@ namespace OpenHellion.Social.RichPresence
 			}
 		}
 
-		// When we are joining a game.
-		private void OnGameRichPresenceJoinRequested(GameRichPresenceJoinRequested_t param)
-		{
-			InviteMessage inviteMessage = JsonSerialiser.Deserialize<InviteMessage>(param.m_rgchConnect);
-			GameStarter gameStarter = GameStarter.Create(inviteMessage: inviteMessage);
-			gameStarter.FindServerAndConnect().Forget();
-		}
-
 		internal void UpdateStatus(ActivityStatus status)
 		{
 			string displayStatus = string.IsNullOrEmpty(status.Details)
@@ -127,7 +114,6 @@ namespace OpenHellion.Social.RichPresence
 				: $"{status.State} - {status.Details}";
 
 			SteamFriends.SetRichPresence("status", displayStatus);
-			SteamFriends.SetRichPresence("connect", status.JoinSecret ?? string.Empty);
 		}
 
 		internal bool GetAchievement(AchievementID id)
@@ -148,62 +134,6 @@ namespace OpenHellion.Social.RichPresence
 		internal string GetUsername()
 		{
 			return SteamFriends.GetFriendPersonaName(SteamUser.GetSteamID());
-		}
-
-		internal List<ServerConnectionInfo> GetFriendServers()
-		{
-			List<ServerConnectionInfo> servers = new();
-			uint appId = SteamUtils.GetAppID().m_AppId;
-			int count = SteamFriends.GetFriendCount(EFriendFlags.k_EFriendFlagImmediate);
-
-			for (int i = 0; i < count; i++)
-			{
-				CSteamID friend = SteamFriends.GetFriendByIndex(i, EFriendFlags.k_EFriendFlagImmediate);
-				if (!SteamFriends.GetFriendGamePlayed(friend, out FriendGameInfo_t game) ||
-				    game.m_gameID.AppID().m_AppId != appId)
-				{
-					continue;
-				}
-
-				string connect = SteamFriends.GetFriendRichPresence(friend, "connect");
-				if (connect.IsNullOrEmpty())
-				{
-					continue;
-				}
-
-				InviteMessage invite;
-				try
-				{
-					invite = JsonSerialiser.Deserialize<InviteMessage>(connect);
-				}
-				catch (Exception ex)
-				{
-					Debug.LogException(ex);
-					continue;
-				}
-
-				if (invite is null || invite.IpAddress.IsNullOrEmpty())
-				{
-					continue;
-				}
-
-				servers.Add(new ServerConnectionInfo
-				{
-					IpAddress = invite.IpAddress,
-					GamePort = invite.GamePort,
-					StatusPort = invite.StatusPort
-				});
-			}
-
-			return servers;
-		}
-
-		internal void InviteUser(ulong id, string secret)
-		{
-			Debug.Log("Inviting user through Steam.");
-
-			// Read the id without the prefix.
-			SteamFriends.InviteUserToGame(new CSteamID(id), secret);
 		}
 	}
 }

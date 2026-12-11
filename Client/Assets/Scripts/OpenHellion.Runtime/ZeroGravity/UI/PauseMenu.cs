@@ -122,8 +122,6 @@ namespace ZeroGravity.UI
 			_world.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
 			_world.InWorldPanels.Detach();
 			MyPlayer.Instance.Suicide();
-			_world.SolarSystemRoot.SetActive(false);
-			GlobalGUI.ShowLoadingScreen(GlobalGUI.LoadingScreenType.ConnectingToGame);
 		}
 
 		public void ServerInfoButton()

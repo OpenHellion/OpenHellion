@@ -24,7 +24,6 @@ using Cysharp.Threading.Tasks;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
 using OpenHellion.Social;
-using OpenHellion.Social.RichPresence;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -125,18 +124,7 @@ namespace OpenHellion.UI
 
 			_entries.Clear();
 
-			List<ServerConnectionInfo> servers = new(Profile.Servers);
-			List<ServerConnectionInfo> found = RichPresenceManager.GetFriendServers();
-
-			foreach (ServerConnectionInfo server in found)
-			{
-				if (!servers.Exists(m => m.IpAddress == server.IpAddress && m.GamePort == server.GamePort))
-				{
-					servers.Add(server);
-				}
-			}
-
-			foreach (ServerConnectionInfo server in servers)
+			foreach (ServerConnectionInfo server in Profile.Servers)
 			{
 				ServerEntryUI entry = Instantiate(EntryPrefab, EntryHolder);
 				entry.Initialise(server, m => RequestJoin(m.Server, null).Forget(), DeleteCharacter, Remove);

@@ -15,10 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-using System;
 using Discord;
-using OpenHellion.IO;
-using OpenHellion.Social.Message;
 using UnityEngine;
 using static OpenHellion.Social.RichPresence.RichPresenceManager;
 
@@ -28,13 +25,10 @@ namespace OpenHellion.Social.RichPresence
 	internal class DiscordProvider
 	{
 		private const long ClientId = 349114016968474626L;
-		private const uint OptionalSteamId = 588210;
 
 		private Discord.Discord _discord;
 		private ActivityManager _activityManager;
 		private UserManager _userManager;
-
-		private Activity _activity;
 
 		internal bool Initialise()
 		{
@@ -51,24 +45,6 @@ namespace OpenHellion.Social.RichPresence
 			_discord.SetLogHook(LogLevel.Debug, (level, message) => { Debug.LogFormat("Log[{0}] {1}", level, message); });
 
 			_activityManager = _discord.GetActivityManager();
-
-			// Required to work with Steam.
-			try
-			{
-				_activityManager.RegisterSteam(OptionalSteamId);
-				_activityManager.RegisterCommand();
-			}
-			catch (ResultException)
-			{
-				Debug.Log("Failed to connect Discord provider to Steam.");
-			}
-
-			// Callbacks.
-			_activityManager.OnActivitySpectate += OnJoining;
-			_activityManager.OnActivityJoin += OnJoining;
-			_activityManager.OnActivityInvite += OnInviteReceived;
-			_activityManager.OnActivityJoinRequest += OnJoinRequestReceived;
-
 			_userManager = _discord.GetUserManager();
 
 			return TryUpdate();
@@ -89,42 +65,6 @@ namespace OpenHellion.Social.RichPresence
 			}
 		}
 
-		// When we are joining a game.
-		private void OnJoining(string secret)
-		{
-			try
-			{
-				InviteMessage inviteMessage = JsonSerialiser.Deserialize<InviteMessage>(secret);
-				GameStarter gameStarter = GameStarter.Create(inviteMessage: inviteMessage);
-				gameStarter.FindServerAndConnect().Forget();
-			}
-			catch (Exception ex)
-			{
-				Debug.LogException(ex);
-			}
-		}
-
-		// When we get an invite to a game.
-		private void OnInviteReceived(ActivityActionType type, ref User user, ref Activity activity2)
-		{
-			// TODO: Implement this.
-			//_activityManager.AcceptInvite(user.Id, result => { Debug.LogFormat("AcceptInvite {0}", result); });
-		}
-
-		// When we get an ask to join request from another user.
-		private void OnJoinRequestReceived(ref User user)
-		{
-			Debug.Log($"Discord: Join request {user.Username}: {user.Id}");
-
-			_activityManager.SendRequestReply(user.Id, ActivityJoinRequestReply.Yes, res =>
-			{
-				if (res == Result.Ok)
-				{
-					Debug.Log("Responded successfully");
-				}
-			});
-		}
-
 		internal void Shutdown()
 		{
 			_discord?.Dispose();
@@ -132,7 +72,7 @@ namespace OpenHellion.Social.RichPresence
 
 		internal void UpdateStatus(ActivityStatus status)
 		{
-			_activity = new Activity
+			_activityManager?.UpdateActivity(new Activity
 			{
 				State = status.State,
 				Details = status.Details,
@@ -142,10 +82,6 @@ namespace OpenHellion.Social.RichPresence
 					LargeText = status.LargeText,
 					SmallImage = status.SmallImageId,
 					SmallText = status.SmallText,
-				},
-				Secrets = new()
-				{
-					Join = status.JoinSecret,
 				},
 				Party = new()
 				{
@@ -157,8 +93,7 @@ namespace OpenHellion.Social.RichPresence
 						MaxSize = status.MaxPlayers,
 					}
 				}
-			};
-			_activityManager?.UpdateActivity(_activity, result => { });
+			}, result => { });
 		}
 
 		internal string GetUsername()
@@ -175,28 +110,6 @@ namespace OpenHellion.Social.RichPresence
 			}
 
 			return user.Username;
-		}
-
-		internal void InviteUser(long id, string secret)
-		{
-			Debug.Log("Inviting user through Discord.");
-
-			_activity.Secrets.Join = secret;
-			_activityManager.UpdateActivity(_activity, result => { });
-
-			// Read the id without the prefix.
-			_activityManager.SendInvite(id, ActivityActionType.Join,
-				"You have been invited to play Hellion!", result =>
-				{
-					if (result == Result.Ok)
-					{
-						Debug.Log("Invite sent.");
-					}
-					else
-					{
-						Debug.Log("Invite failed." + result);
-					}
-				});
 		}
 	}
 }

@@ -15,7 +15,7 @@ Spawn:
 [x] Rejoining a server in the same session on the client always breaks the second time
 [x] Adding item to inventory using console doesn't update the client
 [x] Fix not spawning inside cryopod.
-[ ] Implement respawn without needing to rejoin
+[x] Implement respawn without needing to rejoin
 
 New central world state system:
 [x] Create a world state class to store basic data about dynamic objects (test the system)
@@ -162,7 +162,7 @@ Short-term:
 [x] Remove invite cancel menu
 [x] Fix connect -> create player -> choose starting point -> reconnect -> create player -> choose starting point empty
 [x] Fix invite box empty after invite received
-[ ] Fix respawn button opening loading screen, but never closing it (pressing a button exits it, must be done together with fixing respawn itself)
+[x] Fix respawn button opening loading screen, but never closing it (pressing a button exits it, must be done together with fixing respawn itself)
 [x] Fix invited player not spawning in cryopod (on inviter side, the player spawn fails, and on the invitee spawning at anchor (logging out and in works))
 [ ] Fix default resolution not matching screen
 [ ] Fix opening two servers on server list ui
@@ -204,7 +204,6 @@ Later:
 [ ] Fix alarm not running and sounds playing in ships where they should not
 [ ] Sound does not mute when in 0G
 [ ] Make ambience sound persist between main menu and world menu
-[ ] Fix client CPU hog
 [ ] Make ShipStatsMessage send deltas
 [ ] Do an examination on EventSystem to find likely weaknesses
 [ ] Fix audio continuing after exiting game

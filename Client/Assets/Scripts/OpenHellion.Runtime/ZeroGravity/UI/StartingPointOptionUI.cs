@@ -9,7 +9,7 @@ namespace ZeroGravity.UI
 	{
 		public StartingPointOptionData Data;
 
-		public MainMenuGUI.StartingPointOption Type;
+		public SpawnSelectionGUI.StartingPointOption Type;
 
 		public Image Background;
 

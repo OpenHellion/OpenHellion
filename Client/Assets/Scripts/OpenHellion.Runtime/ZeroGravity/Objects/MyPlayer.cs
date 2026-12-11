@@ -496,7 +496,6 @@ namespace ZeroGravity.Objects
 			FpsController.HeadBobStrength = Settings.SettingsData.HeadBobStrength;
 			Settings.ApplyToMainCamera(FpsController.MainCamera, Settings.SettingsData);
 			StartCoroutine(DebrisFieldCheckCoroutine());
-			World.Invoke(nameof(LatencyTestMessage), 1f);
 			Globals.SoundEffect.SwitchAmbience(SoundManager.SpaceAmbience);
 		}
 
@@ -2355,7 +2354,7 @@ namespace ZeroGravity.Objects
 		/// <summary>
 		/// 	Spawns a player owned by the local machine into the world.
 		/// </summary>
-		public static void SpawnMyPlayer(World world, LogInResponse res)
+		public static void SpawnMyPlayer(World world, long guid, CharacterData character)
 		{
 			DiagnosticsLog.Write("spawn my player: instantiating character");
 			GameObject characterObject = Instantiate(Resources.Load("Models/Units/Characters/FirstPersonCharacter")) as GameObject;
@@ -2366,7 +2365,7 @@ namespace ZeroGravity.Objects
 			GenderSettings.GenderItem genderItem = null;
 			foreach (GenderSettings.GenderItem setting in genderSettings.settings)
 			{
-				if (setting.Gender != res.Data.Gender)
+				if (setting.Gender != character.Gender)
 				{
 					Destroy(setting.Outfit.gameObject);
 				}
@@ -2381,14 +2380,14 @@ namespace ZeroGravity.Objects
 				throw new ArgumentNullException();
 			}
 
-			InventoryCharacterPreview.Instance.ChangeGender(res.Data.Gender);
+			InventoryCharacterPreview.Instance.ChangeGender(character.Gender);
 			MyPlayer myPlayer = characterObject.GetComponent<MyPlayer>();
 			myPlayer.World = world;
 			characterObject.name = "MyCharacter";
 
 			GameObject headObject =
-				Instantiate(Resources.Load("Models/Units/Characters/Heads/" + res.Data.Gender + "/Head" +
-										   res.Data.HeadType), characterObject.transform, true) as GameObject;
+				Instantiate(Resources.Load("Models/Units/Characters/Heads/" + character.Gender + "/Head" +
+										   character.HeadType), characterObject.transform, true) as GameObject;
 			headObject.transform.localPosition = new Vector3(0f, -1.34f, 0f);
 			headObject.transform.localRotation = Quaternion.identity;
 			headObject.transform.localScale = Vector3.one;
@@ -2417,8 +2416,8 @@ namespace ZeroGravity.Objects
 			myPlayer.FpsController.CameraController.spineTransform =
 				myPlayer.FpsController.AnimatorHelper.GetBone(AnimatorHelper.HumanBones.Spine2);
 			myPlayer.RefreshOutfitData();
-			myPlayer.Guid = res.GUID;
-			myPlayer.PlayerName = res.Data.Name;
+			myPlayer.Guid = guid;
+			myPlayer.PlayerName = character.Name;
 			myPlayer.PlayerId = Profile.PlayerId;
 			myPlayer.SunCameraRoot = world.SunCameraRootTransform;
 			myPlayer._sunCamera = world.SunCameraTransform;
