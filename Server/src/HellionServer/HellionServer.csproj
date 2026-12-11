@@ -9,7 +9,7 @@
         <Company>OpenHellion</Company>
         <ApplicationIcon>app.ico</ApplicationIcon>
         <OutputType>exe</OutputType>
-        <TargetFramework>net8.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
     </PropertyGroup>
     <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
         <DebugSymbols>true</DebugSymbols>
@@ -33,7 +33,6 @@
         <None Update="GameServer.ini;Data\**" CopyToOutputDirectory="PreserveNewest"/>
         <PackageReference Include="Newtonsoft.Json" Version="13.0.4"/>
         <PackageReference Include="protobuf-net" Version="3.4.51"/>
-        <PackageReference Include="BulletSharp.x64" Version="0.12.0"/>
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\..\..\Common\OpenHellion.Data\OpenHellion.Data.csproj"/>
@@ -42,5 +41,6 @@
         <ProjectReference Include="..\..\..\Common\OpenHellion.Social\OpenHellion.Social.csproj"/>
         <ProjectReference Include="..\..\..\Common\OpenHellion.State\OpenHellion.State.csproj"/>
         <ProjectReference Include="..\..\..\Common\OpenHellion.Utility\OpenHellion.Utility.csproj"/>
+        <ProjectReference Include="..\OpenHellion.Physics\OpenHellion.Physics.csproj"/>
     </ItemGroup>
 </Project>

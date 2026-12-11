@@ -151,14 +151,6 @@ namespace ZeroGravity.LevelDesign
 			return new List<SceneTriggerExecutorData>();
 		}
 
-		public static ServerCollisionData GetCollisionData(GameObject rootObject)
-		{
-			ServerCollisionData serverCollisionData = new ServerCollisionData();
-			serverCollisionData.MeshCollidersData = new List<MeshData>();
-			serverCollisionData.PrimitiveCollidersData = new List<PrimitiveColliderData>();
-			return serverCollisionData;
-		}
-
 		public static void FillSubSystems(GameObject sceneRoot, Dictionary<int, SubSystem> subSystemsDict,
 			List<SubSystemDetails> subSystemsDetails)
 		{

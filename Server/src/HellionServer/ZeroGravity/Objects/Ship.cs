@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
 using OpenHellion.State;
-using ZeroGravity.BulletPhysics;
 using OpenHellion.Data;
 using OpenHellion.Math;
 using ZeroGravity.ShipComponents;
@@ -57,8 +56,6 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 	private double _stabilizeResetTimer;
 
 	private const double StabilizeResetTreshold = 1.0;
-
-	public int ColliderIndex = 1;
 
 	public uint LastProcessedInputSequence;
 
@@ -685,13 +682,9 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		}
 	}
 
-	public async Task SendCollision(double vel, double impulse, double time, long otherShipGUID)
+	public async Task SendCollision(double vel, double impulse, long otherShipGUID)
 	{
-		if (time <= double.Epsilon)
-		{
-			time = 1.0;
-		}
-		float dmg = (float)(impulse / time / 10000.0 * (IsDebrisFragment ? Server.DebrisVesselCollisionDamageMultiplier : Server.VesselCollisionDamageMultiplier));
+		float dmg = (float)(impulse / 10000.0 * (IsDebrisFragment ? Server.DebrisVesselCollisionDamageMultiplier : Server.VesselCollisionDamageMultiplier));
 		if (dmg < 0.1)
 		{
 			return;
@@ -1109,11 +1102,11 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		SceneId = shipItemID;
 		CreationSolarSystemTime = Server.SolarSystemTime;
 		await FillShipData(SceneId, StaticData.StructuresDataList, loadDynamicObjects, health);
-		ReadBoundsAndMass(SceneId, Vector3D.Zero);
+		ReadBoundsAndMass(SceneId);
 		RecalculateCenter();
 	}
 
-	private void ReadBoundsAndMass(GameScenes.SceneId sceneID, Vector3D connectionOffset)
+	private void ReadBoundsAndMass(GameScenes.SceneId sceneID)
 	{
 		StructureSceneData sceneData = StaticData.StructuresDataList.Find((StructureSceneData m) => m.ItemID == (short)sceneID);
 		if (sceneData == null)
@@ -1124,42 +1117,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		HeatCollectionFactor = sceneData.HeatCollectionFactor;
 		HeatDissipationFactor = sceneData.HeatDissipationFactor;
 		RadarCrossSection = sceneData.RadarCrossSection;
-		if (sceneData.Colliders == null)
-		{
-			return;
-		}
-		if (sceneData.Colliders.PrimitiveCollidersData is { Count: > 0 })
-		{
-			foreach (PrimitiveColliderData data2 in sceneData.Colliders.PrimitiveCollidersData)
-			{
-				PrimitiveCollidersData.Add(new VesselPrimitiveColliderData
-				{
-					Type = data2.Type,
-					CenterPosition = data2.Center.ToVector3D() + connectionOffset,
-					Bounds = data2.Size.ToVector3D(),
-					AffectingCenterOfMass = data2.AffectingCenterOfMass,
-					ColliderID = ColliderIndex++
-				});
-			}
-		}
-		if (sceneData.Colliders.MeshCollidersData == null)
-		{
-			return;
-		}
-		foreach (MeshData data in sceneData.Colliders.MeshCollidersData)
-		{
-			MeshCollidersData.Add(new VesselMeshColliderData
-			{
-				AffectingCenterOfMass = data.AffectingCenterOfMass,
-				ColliderID = ColliderIndex++,
-				Indices = data.Indices,
-				Vertices = data.Vertices.GetVertices(),
-				CenterPosition = data.CenterPosition.ToVector3D() + connectionOffset,
-				Bounds = data.Bounds.ToVector3D(),
-				Rotation = data.Rotation.ToQuaternionD(),
-				Scale = data.Scale.ToVector3D()
-			});
-		}
+		Colliders = sceneData.Colliders;
 	}
 
 	public static async Task<Ship> CreateNewShip(GameScenes.SceneId sceneID, string registration = "", List<long> nearArtificialBodyGUIDs = null, List<long> celestialBodyGUIDs = null, Vector3D? positionOffset = null, Vector3D? velocityAtPosition = null, QuaternionD? localRotation = null, string vesselTag = "", bool checkPosition = true, double distanceFromSurfacePercMin = 0.03, double distanceFromSurfacePercMax = 0.3, SpawnRuleOrbit spawnRuleOrbit = null, double celestialBodyDeathDistanceMultiplier = 1.5, double artificialBodyDistanceCheck = 100.0, float? health = null, bool isDebrisFragment = false)
@@ -1306,7 +1264,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 
 	public override async Task Destroy()
 	{
-		Server.Instance.PhysicsController.RemoveRigidBody(this);
+		Server.Instance.Physics.Remove(MainVessel.Guid);
 		Server.Instance.Remove(this);
 		DisconectListener();
 		await base.Destroy();

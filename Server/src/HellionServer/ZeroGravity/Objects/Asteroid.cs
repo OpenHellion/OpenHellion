@@ -4,7 +4,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
-using ZeroGravity.BulletPhysics;
 using OpenHellion.Data;
 using OpenHellion.Math;
 using ZeroGravity.ShipComponents;
@@ -14,8 +13,6 @@ namespace ZeroGravity.Objects;
 
 public class Asteroid : SpaceObjectVessel, IPersistantObject
 {
-	public int ColliderIndex = 1;
-
 	public ConcurrentDictionary<int, AsteroidMiningPoint> MiningPoints = new();
 
 	public override SpaceObjectType ObjectType => SpaceObjectType.Asteroid;
@@ -150,59 +147,12 @@ public class Asteroid : SpaceObjectVessel, IPersistantObject
 		{
 			MiningPoints[ampd.InSceneID] = new AsteroidMiningPoint(this, ampd);
 		}
-		if (asd.Colliders == null)
-		{
-			return;
-		}
-		if (asd.Colliders.PrimitiveCollidersData is { Count: > 0 })
-		{
-			foreach (PrimitiveColliderData data2 in asd.Colliders.PrimitiveCollidersData)
-			{
-				if (data2.Type == ColliderDataType.Box)
-				{
-					PrimitiveCollidersData.Add(new VesselPrimitiveColliderData
-					{
-						Type = data2.Type,
-						CenterPosition = data2.Center.ToVector3D(),
-						Bounds = data2.Size.ToVector3D(),
-						AffectingCenterOfMass = data2.AffectingCenterOfMass
-					});
-				}
-				else if (data2.Type == ColliderDataType.Sphere)
-				{
-					PrimitiveCollidersData.Add(new VesselPrimitiveColliderData
-					{
-						Type = data2.Type,
-						CenterPosition = data2.Center.ToVector3D(),
-						Bounds = data2.Size.ToVector3D(),
-						AffectingCenterOfMass = data2.AffectingCenterOfMass
-					});
-				}
-			}
-		}
-		if (asd.Colliders.MeshCollidersData == null)
-		{
-			return;
-		}
-		foreach (MeshData data in asd.Colliders.MeshCollidersData)
-		{
-			MeshCollidersData.Add(new VesselMeshColliderData
-			{
-				AffectingCenterOfMass = data.AffectingCenterOfMass,
-				ColliderID = ColliderIndex++,
-				Indices = data.Indices,
-				Vertices = data.Vertices.GetVertices(),
-				CenterPosition = data.CenterPosition.ToVector3D(),
-				Bounds = data.Bounds.ToVector3D(),
-				Rotation = data.Rotation.ToQuaternionD(),
-				Scale = data.Scale.ToVector3D()
-			});
-		}
+		Colliders = asd.Colliders;
 	}
 
 	public override async Task Destroy()
 	{
-		Server.Instance.PhysicsController.RemoveRigidBody(this);
+		Server.Instance.Physics.Remove(Guid);
 		Server.Instance.Remove(this);
 		DisconectListener();
 		await base.Destroy();

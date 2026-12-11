@@ -1,11 +1,9 @@
-using System.Collections.Generic;
-
 namespace OpenHellion.Data
 {
 	public class ServerCollisionData : ISceneData
 	{
-		public List<PrimitiveColliderData> PrimitiveCollidersData;
+		public BoxColliderData[] BoxColliders;
 
-		public List<MeshData> MeshCollidersData;
+		public ConvexColliderData[] ConvexColliders;
 	}
 }

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Jitter2.Double" Version="2.13.0"/>
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Common\OpenHellion.Data\OpenHellion.Data.csproj"/>
+		<ProjectReference Include="..\..\..\Common\OpenHellion.Math\OpenHellion.Math.csproj"/>
+	</ItemGroup>
+</Project>
