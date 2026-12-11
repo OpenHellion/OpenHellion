@@ -1,7 +1,6 @@
 {
-  "PrimitiveCollidersData": [
+  "BoxColliders": [
     {
-      "Type": 1,
       "Center": [
         0.5904951,
         2.56532335,
@@ -11,11 +10,9 @@
         7.82492352,
         4.85086536,
         3.70659757
-      ],
-      "AffectingCenterOfMass": true
+      ]
     },
     {
-      "Type": 1,
       "Center": [
         5.00062656,
         7.63604546,
@@ -25,9 +22,8 @@
         7.51236725,
         5.27948,
         3.740241
-      ],
-      "AffectingCenterOfMass": true
+      ]
     }
   ],
-  "MeshCollidersData": []
+  "ConvexColliders": []
 }

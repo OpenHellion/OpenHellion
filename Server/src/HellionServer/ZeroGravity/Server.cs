@@ -7,16 +7,15 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using BulletSharp;
 using OpenHellion;
 using OpenHellion.IO;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
 using OpenHellion.Social.Message;
 using OpenHellion.State;
-using ZeroGravity.BulletPhysics;
 using OpenHellion.Data;
 using OpenHellion.Math;
+using OpenHellion.Physics;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
 using ZeroGravity.Spawn;
@@ -406,7 +405,7 @@ public sealed class Server
 
 	private static double _knownVesselsTimer;
 
-	public readonly BulletPhysicsController PhysicsController;
+	public readonly VesselPhysicsWorld Physics = new();
 
 	private double _persistenceSaveTimer;
 
@@ -669,7 +668,6 @@ public sealed class Server
 	{
 		IsRunning = true;
 		Instance = this;
-		PhysicsController = new BulletPhysicsController();
 		SolarSystem = new SolarSystem();
 		LoadServerSettings();
 		Stopwatch stopWatch = new Stopwatch();
@@ -1718,12 +1716,7 @@ public sealed class Server
 					return Error("collision: you are not inside a vessel.");
 				}
 
-				CollisionFlags flags = parts[1] == "0" ? CollisionFlags.NoContactResponse : CollisionFlags.None;
-				vessel5.MainVessel.RigidBody.CollisionFlags = flags;
-				foreach (SpaceObjectVessel v3 in vessel5.MainVessel.AllDockedVessels)
-				{
-					v3.RigidBody.CollisionFlags = flags;
-				}
+				Physics.SetContactResponse(vessel5.MainVessel.Guid, parts[1] != "0");
 				return Ok("collision: " + (parts[1] == "0" ? "disabled" : "enabled") + ".");
 			}
 			case "god":
@@ -2247,7 +2240,20 @@ public sealed class Server
 			player.UpdateAnchor();
 		}
 
-		PhysicsController.Update();
+		(List<VesselPhysicsWorld.Contact> contacts, List<VesselPhysicsWorld.CollidedVesselMotion> collidedVesselMotions) = Physics.Step();
+		foreach (VesselPhysicsWorld.CollidedVesselMotion collidedVesselMotion in collidedVesselMotions)
+		{
+			GetVessel(collidedVesselMotion.VesselGuid).ReadPhysicsParameters(collidedVesselMotion.Velocity, collidedVesselMotion.AngularVelocity);
+		}
+		foreach (VesselPhysicsWorld.Contact contact in contacts)
+		{
+			Ship shipA = GetVessel(contact.VesselGuidA) as Ship;
+			Ship shipB = GetVessel(contact.VesselGuidB) as Ship;
+			if (shipA is not null || shipB is not null)
+			{
+				await (shipA ?? shipB).SendCollision(contact.RelativeVelocity.Magnitude, contact.NormalImpulse, shipA is not null ? shipB?.Guid ?? 0 : 0);
+			}
+		}
 
 		await UpdateDynamicObjectsRespawnTimers(deltaTime);
 
@@ -2264,7 +2270,7 @@ public sealed class Server
 				continue;
 			}
 			double sweepSeconds = _shipSystemSweepSeconds;
-			if (vessel.MainVessel.RigidBody is null)
+			if (!Physics.Contains(vessel.MainVessel.Guid))
 			{
 				if ((vessel.Guid + _shipSystemSweepCount) % InactiveShipSystemSweepInterval != 0)
 				{
@@ -2332,14 +2338,14 @@ public sealed class Server
 				{
 					continue;
 				}
-				if (vessel.RigidBody is null && players.Any(player => player.KnownView.Contains(vessel.Guid)))
+				bool simulated = Physics.Contains(vessel.Guid);
+				if (!simulated && players.Any(player => player.KnownView.Contains(vessel.Guid)))
 				{
-					PhysicsController.CreateAndAddRigidBody(vessel);
-					vessel.SetPhysicsParameters();
+					vessel.AddToPhysics();
 				}
-				else if (vessel.RigidBody is not null && !keepActive.Contains(vessel.Guid))
+				else if (simulated && !keepActive.Contains(vessel.Guid))
 				{
-					PhysicsController.RemoveRigidBody(vessel);
+					Physics.Remove(vessel.Guid);
 				}
 			}
 #if DEBUG

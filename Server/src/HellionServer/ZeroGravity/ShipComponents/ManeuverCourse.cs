@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using BulletSharp;
 using OpenHellion.Net;
 using OpenHellion.Data;
 using OpenHellion.Math;
@@ -363,10 +362,7 @@ public class ManeuverCourse
 
 	private void SetCollisionEnable(bool value)
 	{
-		if (parentShip.MainVessel.RigidBody != null)
-		{
-			parentShip.MainVessel.RigidBody.CollisionFlags = !value ? CollisionFlags.NoContactResponse : CollisionFlags.None;
-		}
+		Server.Instance.Physics.SetContactResponse(parentShip.MainVessel.Guid, value);
 	}
 
 	private async Task<bool> CheckManeuverStartData(CourseItemData data, bool checkSystems, bool consumeResources)

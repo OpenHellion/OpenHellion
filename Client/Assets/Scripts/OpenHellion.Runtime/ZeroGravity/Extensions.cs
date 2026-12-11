@@ -46,26 +46,6 @@ namespace ZeroGravity
 			return result;
 		}
 
-		public static MeshData GetMeshData(this Mesh s)
-		{
-			MeshData meshData = new MeshData();
-			if (s == null)
-			{
-				return meshData;
-			}
-
-			meshData.Vertices = new float[s.vertexCount * 3];
-			for (int i = 0; i < s.vertexCount; i++)
-			{
-				meshData.Vertices[i * 3] = s.vertices[i].x;
-				meshData.Vertices[i * 3 + 1] = s.vertices[i].y;
-				meshData.Vertices[i * 3 + 2] = s.vertices[i].z;
-			}
-
-			meshData.Indices = s.GetIndices(0);
-			return meshData;
-		}
-
 		public static void AddIfExists(this AnimatorOverrideController animOverride, string clipName,
 			AnimationClip animClip)
 		{

@@ -3,13 +3,10 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Threading.Tasks;
-using BulletSharp;
-using BulletSharp.Math;
 using OpenHellion;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
 using OpenHellion.State;
-using ZeroGravity.BulletPhysics;
 using OpenHellion.Data;
 using OpenHellion.Math;
 using ZeroGravity.ShipComponents;
@@ -26,13 +23,9 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		public float Chance;
 	}
 
-	public List<VesselPrimitiveColliderData> PrimitiveCollidersData = new List<VesselPrimitiveColliderData>();
-
-	public List<VesselMeshColliderData> MeshCollidersData = new List<VesselMeshColliderData>();
+	public ServerCollisionData Colliders;
 
 	public float RadarCrossSection;
-
-	public RigidBody RigidBody;
 
 	public static double ArenaRescueTime = TimeSpan.FromMinutes(30.0).TotalSeconds;
 
@@ -482,32 +475,25 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		return true;
 	}
 
-	public void SetPhysicsParameters()
+	public void AddToPhysics()
 	{
-		if (RigidBody != null)
-		{
-			Quaternion qua = Rotation.ToQuaternion();
-			BulletSharp.Math.Matrix position = BulletHelper.AffineTransformation(1f, qua, Position.ToVector3());
-			RigidBody.MotionState = new DefaultMotionState(position);
-			if (!RigidBody.IsActive)
-			{
-				RigidBody.Activate(forceActivation: true);
-			}
-			RigidBody.LinearVelocity = Velocity.ToVector3();
-			RigidBody.AngularVelocity = (Rotation * AngularVelocity * (System.Math.PI / 180.0)).ToVector3();
-		}
+		Vector3D centerOffset = CollidersCenterOffset.ToVector3D();
+		Server.Instance.Physics.Add(Guid, Mass + AllDockedVessels.Sum(docked => docked.Mass), [
+			(Colliders, -centerOffset, QuaternionD.Identity),
+			.. AllDockedVessels.Select(docked => (docked.Colliders, docked.RelativePositionFromMainParent - centerOffset, docked.RelativeRotationFromMainParent))
+		]);
+		SetPhysicsParameters();
 	}
 
-	public void ReadPhysicsParameters()
+	public void SetPhysicsParameters()
 	{
-		if (RigidBody == null)
-		{
-			return;
-		}
+		Server.Instance.Physics.SetMotion(Guid, Position, Rotation, Velocity, Rotation * AngularVelocity * (System.Math.PI / 180.0));
+	}
 
-		PhysicsVelocityDifference = RigidBody.LinearVelocity.ToVector3D() - Velocity;
-		PhysicsRotationDifference =
-			Rotation.Inverse() * (RigidBody.AngularVelocity.ToVector3D() * (180.0 / System.Math.PI) - Rotation * AngularVelocity);
+	public void ReadPhysicsParameters(Vector3D physicsVelocity, Vector3D physicsAngularVelocity)
+	{
+		PhysicsVelocityDifference = physicsVelocity - Velocity;
+		PhysicsRotationDifference = Rotation.Inverse() * (physicsAngularVelocity * (180.0 / System.Math.PI) - Rotation * AngularVelocity);
 	}
 
 	public List<PairedDoorsDetails> GetPairedDoors(VesselDockingPort port)
@@ -1148,17 +1134,14 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		DockedToMainVessel.ConnectionsChanged = true;
 		dockedToMainVessel.ResetRelativePositionAndRotations();
 		dockedToMainVessel.RecalculateRelativeTransforms(null);
-		bool simulated = rBodyRemoveOld.RigidBody is not null || rBodyRemoveNew.RigidBody is not null;
-		Server.Instance.PhysicsController.RemoveRigidBody(rBodyRemoveOld);
-		Server.Instance.PhysicsController.RemoveRigidBody(rBodyRemoveNew);
+		bool simulated = Server.Instance.Physics.Remove(rBodyRemoveOld.Guid) | Server.Instance.Physics.Remove(rBodyRemoveNew.Guid);
 		Vector3D oldCenterOffset = DockedToMainVessel.CollidersCenterOffset.ToVector3D();
 		dockedToMainVessel.RecalculateCenter();
 		DockedToMainVessel.Orbit.RelativePosition -= DockedToMainVessel.Rotation * (oldCenterOffset - DockedToMainVessel.CollidersCenterOffset.ToVector3D());
 		DockedToMainVessel.Orbit.InitFromCurrentStateVectors(useCurrentSolarSystemTime ? Server.SolarSystemTime : 0.0);
 		if (simulated)
 		{
-			Server.Instance.PhysicsController.CreateAndAddRigidBody(DockedToMainVessel);
-			DockedToMainVessel.SetPhysicsParameters();
+			DockedToMainVessel.AddToPhysics();
 		}
 		SceneTriggerExecutor closestExecutor = null;
 		if (port.MergeExecutors != null && dockToPort.MergeExecutors != null)
@@ -1289,8 +1272,7 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		}
 		resultVesselMine.RecreateDockedVesselsTree();
 		resultVesselOther.RecreateDockedVesselsTree();
-		bool simulated = oldMainVessel.RigidBody is not null;
-		Server.Instance.PhysicsController.RemoveRigidBody(oldMainVessel);
+		bool simulated = Server.Instance.Physics.Remove(oldMainVessel.Guid);
 		resultVesselMine.ResetRelativePositionAndRotations();
 		resultVesselOther.ResetRelativePositionAndRotations();
 		resultVesselMine.RecalculateRelativeTransforms(null);
@@ -1309,10 +1291,8 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		resultVesselOther.Orbit.InitFromCurrentStateVectors(Server.SolarSystemTime);
 		if (simulated)
 		{
-			Server.Instance.PhysicsController.CreateAndAddRigidBody(resultVesselMine);
-			resultVesselMine.SetPhysicsParameters();
-			Server.Instance.PhysicsController.CreateAndAddRigidBody(resultVesselOther);
-			resultVesselOther.SetPhysicsParameters();
+			resultVesselMine.AddToPhysics();
+			resultVesselOther.AddToPhysics();
 		}
 		oldMainVessel.CompoundDistributionManager.UnpairAllDoors();
 		oldMainVessel.CompoundDistributionManager = null;
@@ -1462,51 +1442,28 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		foreach (SpaceObjectVessel member in AllDockedVessels.Prepend(this))
 		{
 			Vector3D memberMin = empty, memberMax = -empty;
-			foreach (VesselColliderData collider in member.PrimitiveCollidersData.Concat<VesselColliderData>(member.MeshCollidersData))
+			foreach (BoxColliderData box in member.Colliders.BoxColliders)
 			{
-				Vector3D colliderMin = empty, colliderMax = -empty;
-				if (collider is VesselMeshColliderData mesh)
+				memberMin = Vector3D.Min(memberMin, box.Center.ToVector3D() - box.Size.ToVector3D() / 2.0);
+				memberMax = Vector3D.Max(memberMax, box.Center.ToVector3D() + box.Size.ToVector3D() / 2.0);
+			}
+			foreach (ConvexColliderData convex in member.Colliders.ConvexColliders)
+			{
+				for (int vertex = 0; vertex < convex.Vertices.Length; vertex += 3)
 				{
-					Vector3D meshMin = empty, meshMax = -empty;
-					foreach (Vector3 vertex in mesh.Vertices)
-					{
-						Vector3D point = Vector3D.Scale(vertex.ToVector3D(), mesh.Scale);
-						meshMin = Vector3D.Min(meshMin, point);
-						meshMax = Vector3D.Max(meshMax, point);
-					}
-					GrowBounds(ref colliderMin, ref colliderMax, meshMin, meshMax, mesh.Rotation, mesh.CenterPosition);
-				}
-				else if (collider is VesselPrimitiveColliderData { Type: ColliderDataType.Box or ColliderDataType.Sphere } primitive)
-				{
-					Vector3D extent = primitive.Type == ColliderDataType.Box ? primitive.Bounds / 2.0 : Vector3D.One * primitive.Bounds.X;
-					colliderMin = primitive.CenterPosition - extent;
-					colliderMax = primitive.CenterPosition + extent;
-				}
-				else
-				{
-					continue;
-				}
-
-				if (member != this)
-				{
-					memberMin = Vector3D.Min(memberMin, colliderMin);
-					memberMax = Vector3D.Max(memberMax, colliderMax);
-					continue;
-				}
-				boundsMin = Vector3D.Min(boundsMin, colliderMin);
-				boundsMax = Vector3D.Max(boundsMax, colliderMax);
-				if (collider.AffectingCenterOfMass)
-				{
-					centerMin = Vector3D.Min(centerMin, colliderMin);
-					centerMax = Vector3D.Max(centerMax, colliderMax);
+					Vector3D point = new Vector3D(convex.Vertices[vertex], convex.Vertices[vertex + 1], convex.Vertices[vertex + 2]);
+					memberMin = Vector3D.Min(memberMin, point);
+					memberMax = Vector3D.Max(memberMax, point);
 				}
 			}
+
 			if (member == this)
 			{
-				if (boundsMin.X > boundsMax.X)
-				{
-					boundsMin = boundsMax = Vector3D.Zero;
-				}
+				centerMin = memberMin;
+				centerMax = memberMax;
+				bool hasColliders = memberMin.X <= memberMax.X;
+				boundsMin = hasColliders ? memberMin : Vector3D.Zero;
+				boundsMax = hasColliders ? memberMax : Vector3D.Zero;
 				continue;
 			}
 			if (memberMin.X > memberMax.X)
