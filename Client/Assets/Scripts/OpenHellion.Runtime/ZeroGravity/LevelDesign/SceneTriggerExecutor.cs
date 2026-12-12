@@ -150,11 +150,6 @@ namespace ZeroGravity.LevelDesign
 
 		public string CurrentState => _currentState == null ? string.Empty : _currentState.StateName;
 
-		public string AdditionalData // Used by dependency delegate.
-		{
-			set { }
-		}
-
 		public SceneTriggerExecutor ChildExecutor => _childExecutor;
 
 		public SceneTriggerExecutor ParentExecutor => _parentExecutor;

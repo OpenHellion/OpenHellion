@@ -14052,24 +14052,7 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
         m_TypeName: UnityEngine.Events.UnityEvent, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    AnimatorActions:
-    - Animator: {fileID: 114498838569708688}
-      Type: 1
-      Actions:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 114183898979557327}
-            m_MethodName: set_AdditionalData
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument:
-              m_BoolArgument: 0
-            m_CallState: 2
-        m_TypeName: UnityEngine.Events.UnityEvent, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    AnimatorActions: []
     CustomActions: []
     TriggeredPlayerGUID: 0
   - StateID: 2
@@ -14096,13 +14079,6 @@ MonoBehaviour:
         ValueInt: 0
         ValueString:
       - Object: {fileID: 1923718385801176}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
-        ScriptFunctionIndex: 83
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString:
-      - Object: {fileID: 1923718385801176}
         ScriptFunctionName: SceneTriggerExecutor/CurrentState
         ScriptFunctionIndex: 87
         Operation: 0
@@ -14121,17 +14097,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: open
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 114183898979557327}
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 1
           m_CallState: 2
       m_TypeName: UnityEngine.Events.UnityEvent, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -14267,24 +14232,7 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
         m_TypeName: UnityEngine.Events.UnityEvent, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    AnimatorActions:
-    - Animator: {fileID: 114498838569708688}
-      Type: 3
-      Actions:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 114183898979557327}
-            m_MethodName: set_AdditionalData
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument:
-              m_BoolArgument: 0
-            m_CallState: 2
-        m_TypeName: UnityEngine.Events.UnityEvent, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    AnimatorActions: []
     CustomActions: []
     TriggeredPlayerGUID: 0
   - StateID: 4
@@ -14299,13 +14247,6 @@ MonoBehaviour:
       - Object: {fileID: 1923718385801176}
         ScriptFunctionName: SceneTriggerAnimation/IsEventFinished
         ScriptFunctionIndex: 71
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString:
-      - Object: {fileID: 1923718385801176}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
-        ScriptFunctionIndex: 81
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -14362,17 +14303,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument:
-            m_BoolArgument: 0
-          m_CallState: 2
-        - m_Target: {fileID: 114183898979557327}
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 0
           m_CallState: 2
       m_TypeName: UnityEngine.Events.UnityEvent, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -14460,13 +14390,6 @@ MonoBehaviour:
         ValueInt: 0
         ValueString:
       - Object: {fileID: 1923718385801176}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
-        ScriptFunctionIndex: 83
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString:
-      - Object: {fileID: 1923718385801176}
         ScriptFunctionName: SceneTriggerExecutor/CurrentState
         ScriptFunctionIndex: 87
         Operation: 0
@@ -14496,17 +14419,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument:
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 114183898979557327}
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 1
           m_CallState: 2
       m_TypeName: UnityEngine.Events.UnityEvent, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
