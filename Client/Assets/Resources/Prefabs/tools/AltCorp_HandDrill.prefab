@@ -4285,6 +4285,7 @@ GameObject:
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
   - component: {fileID: 4116894267634415}
+  - component: {fileID: 175168650015908242}
   - component: {fileID: 114133730062505509}
   m_Layer: 0
   m_Name: ImpactSounds
@@ -4317,16 +4318,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4db27b8097cb228498aa39fb829b5db6, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  m_listeners:
-    initialListenerList: []
-    useDefaultListeners: 1
-  isEnvironmentAware: 1
-  isStaticObject: 0
-  m_positionOffsetData:
-    KeepMe: 0
-    positionOffset: {x: 0, y: 0, z: 0}
-  m_posOffsetData: {fileID: 0}
-  listenerMask: 1
   DefaultEnvironment: None
   DefaultEnvironmentID: 748895195
   SoundEvents:
@@ -4346,6 +4337,27 @@ MonoBehaviour:
   CanPlay: 1
   MustPlay: 0
   ListenerType: 0
+--- !u!114 &175168650015908242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1758411966729194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7d4e2321a358f445a957e15b3dbe510, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_listeners:
+    initialListenerList: []
+    useDefaultListeners: 1
+  isEnvironmentAware: 1
+  isStaticObject: 0
+  m_positionOffsetData:
+    KeepMe: 0
+    positionOffset: {x: 0, y: 0, z: 0}
+  m_posOffsetData: {fileID: 0}
+  listenerMask: 1
 --- !u!1 &1246705831518483
 GameObject:
   serializedVersion: 6
@@ -4354,6 +4366,7 @@ GameObject:
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
   - component: {fileID: 4378284811951511}
+  - component: {fileID: 448057773327361576}
   - component: {fileID: 114045609729366298}
   m_Layer: 0
   m_Name: PickupSounds
@@ -4386,16 +4399,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4db27b8097cb228498aa39fb829b5db6, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  m_listeners:
-    initialListenerList: []
-    useDefaultListeners: 1
-  isEnvironmentAware: 1
-  isStaticObject: 0
-  m_positionOffsetData:
-    KeepMe: 0
-    positionOffset: {x: 0, y: 0, z: 0}
-  m_posOffsetData: {fileID: 0}
-  listenerMask: 1
   DefaultEnvironment: None
   DefaultEnvironmentID: 748895195
   SoundEvents:
@@ -4415,6 +4418,27 @@ MonoBehaviour:
   CanPlay: 1
   MustPlay: 0
   ListenerType: 0
+--- !u!114 &448057773327361576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1246705831518483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7d4e2321a358f445a957e15b3dbe510, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_listeners:
+    initialListenerList: []
+    useDefaultListeners: 1
+  isEnvironmentAware: 1
+  isStaticObject: 0
+  m_positionOffsetData:
+    KeepMe: 0
+    positionOffset: {x: 0, y: 0, z: 0}
+  m_posOffsetData: {fileID: 0}
+  listenerMask: 1
 --- !u!1 &1168247972939524
 GameObject:
   serializedVersion: 6
@@ -4423,6 +4447,7 @@ GameObject:
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
   - component: {fileID: 4364069507083458}
+  - component: {fileID: 857643438726461557}
   - component: {fileID: 114241004876177167}
   m_Layer: 0
   m_Name: DrillSound
@@ -4455,16 +4480,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4db27b8097cb228498aa39fb829b5db6, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  m_listeners:
-    initialListenerList: []
-    useDefaultListeners: 1
-  isEnvironmentAware: 1
-  isStaticObject: 0
-  m_positionOffsetData:
-    KeepMe: 0
-    positionOffset: {x: 0, y: 0, z: 0}
-  m_posOffsetData: {fileID: 0}
-  listenerMask: 1
   DefaultEnvironment: None
   DefaultEnvironmentID: 748895195
   SoundEvents:
@@ -4492,6 +4507,27 @@ MonoBehaviour:
   CanPlay: 1
   MustPlay: 1
   ListenerType: 0
+--- !u!114 &857643438726461557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1168247972939524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7d4e2321a358f445a957e15b3dbe510, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_listeners:
+    initialListenerList: []
+    useDefaultListeners: 1
+  isEnvironmentAware: 1
+  isStaticObject: 0
+  m_positionOffsetData:
+    KeepMe: 0
+    positionOffset: {x: 0, y: 0, z: 0}
+  m_posOffsetData: {fileID: 0}
+  listenerMask: 1
 --- !u!1 &1507397715622299
 GameObject:
   serializedVersion: 6
@@ -4500,6 +4536,7 @@ GameObject:
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
   - component: {fileID: 4855292024482398}
+  - component: {fileID: 1233524378149339631}
   - component: {fileID: 114835533500981379}
   m_Layer: 0
   m_Name: DrillRockSound
@@ -4532,16 +4569,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4db27b8097cb228498aa39fb829b5db6, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  m_listeners:
-    initialListenerList: []
-    useDefaultListeners: 1
-  isEnvironmentAware: 1
-  isStaticObject: 0
-  m_positionOffsetData:
-    KeepMe: 0
-    positionOffset: {x: 0, y: 0, z: 0}
-  m_posOffsetData: {fileID: 0}
-  listenerMask: 1
   DefaultEnvironment: None
   DefaultEnvironmentID: 748895195
   SoundEvents:
@@ -4569,3 +4596,24 @@ MonoBehaviour:
   CanPlay: 1
   MustPlay: 1
   ListenerType: 0
+--- !u!114 &1233524378149339631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1507397715622299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7d4e2321a358f445a957e15b3dbe510, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_listeners:
+    initialListenerList: []
+    useDefaultListeners: 1
+  isEnvironmentAware: 1
+  isStaticObject: 0
+  m_positionOffsetData:
+    KeepMe: 0
+    positionOffset: {x: 0, y: 0, z: 0}
+  m_posOffsetData: {fileID: 0}
+  listenerMask: 1

@@ -67,6 +67,9 @@ namespace OpenHellion
 		[SerializeField]
 		private SoundEffect _soundEffect;
 
+		[SerializeField]
+		private SoundEffect _uiSoundEffect;
+
 		public static Globals Instance { get; private set; }
 
 		public static SceneLoader SceneLoader
@@ -90,6 +93,14 @@ namespace OpenHellion
 			get
 			{
 				return Instance._soundEffect;
+			}
+		}
+
+		public static SoundEffect UISoundEffect
+		{
+			get
+			{
+				return Instance._uiSoundEffect;
 			}
 		}
 

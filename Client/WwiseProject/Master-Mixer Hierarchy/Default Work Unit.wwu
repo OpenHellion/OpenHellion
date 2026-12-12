@@ -7,26 +7,25 @@
 					<PropertyList>
 						<Property Name="BusVolume" Type="Real64">
 							<RTPCList>
-								<RTPC Name="" ID="{7D501722-E164-4992-A65E-F86769599CF1}" ShortID="1001768141">
+								<RTPC Name="" ID="{CA6BB502-AE4E-55F5-81FD-29D060953279}" ShortID="226925479">
 									<ReferenceList>
 										<Reference Name="ControlInput">
 											<ObjectRef Name="MasterVolume" ID="{BBD77930-B57E-45DD-A302-2F06BA9FBD2B}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
 										</Reference>
 									</ReferenceList>
-									<Curve Name="" ID="{21CE5482-A063-4A1F-84E9-6158C14A27BF}">
+									<Curve Name="" ID="{BB71B679-C279-5FDC-BA1B-B169E9959E9D}">
 										<PropertyList>
 											<Property Name="Flags" Type="int32" Value="3"/>
 										</PropertyList>
 										<PointList>
 											<Point>
 												<XPos>0</XPos>
-												<YPos>-96</YPos>
+												<YPos>-200</YPos>
 												<Flags>5</Flags>
-												<SegmentShape>Exp1</SegmentShape>
 											</Point>
 											<Point>
 												<XPos>100</XPos>
-												<YPos>4.5</YPos>
+												<YPos>0</YPos>
 												<Flags>37</Flags>
 											</Point>
 										</PointList>
@@ -40,6 +39,247 @@
 							<ObjectRef Name="System" ID="{218FA2CE-918C-4E83-A467-9ED75C3FE004}" WorkUnitID="{DD8F64F6-C0EB-4974-98C6-4CEBA0FD2F56}"/>
 						</Reference>
 					</ReferenceList>
+					<ChildrenList>
+						<Bus Name="AmbienceMixer" ID="{23E37A41-DFC9-5AD8-BA83-7B2703F0E6AE}">
+							<ChildrenList>
+								<Bus Name="AmbiencePressure" ID="{ACDC01EA-9FE9-52F4-9C8D-49FCFB4A3244}">
+									<ReferenceList>
+										<Reference Name="Effect0" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3">
+											<ObjectRef Name="LowPressureEQ" ID="{2C5ABDF7-BFD4-4669-B72E-4D8C96BF4BCD}" WorkUnitID="{B60878C0-295E-4509-BC86-608E34C82B95}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Bus Name="AmbienceHelmet" ID="{58014399-1950-5282-B63B-88A87AB357EA}">
+											<ReferenceList>
+												<Reference Name="Effect0" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3">
+													<ObjectRef Name="HelmetEQ" ID="{C169E591-2F94-5294-8859-2515F7D44130}" WorkUnitID="{B60878C0-295E-4509-BC86-608E34C82B95}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<Bus Name="AmbienceVolume" ID="{124014F2-025D-54F4-B805-62D4F43C548B}">
+													<PropertyList>
+														<Property Name="Volume" Type="Real64">
+															<RTPCList>
+																<RTPC Name="" ID="{D3E9BC2E-BA0D-544B-B011-065A546394B0}" ShortID="2875528232">
+																	<ReferenceList>
+																		<Reference Name="ControlInput">
+																			<ObjectRef Name="AmbienceVolume" ID="{7B982211-E9D7-4EB5-A467-3E75CB6CB35E}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+																		</Reference>
+																	</ReferenceList>
+																	<Curve Name="" ID="{C0480162-F67C-56DB-B4CB-E20C85D6535F}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="3"/>
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>0</XPos>
+																				<YPos>-96</YPos>
+																				<Flags>5</Flags>
+																				<SegmentShape>Exp1</SegmentShape>
+																			</Point>
+																			<Point>
+																				<XPos>100</XPos>
+																				<YPos>0</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</RTPC>
+															</RTPCList>
+														</Property>
+													</PropertyList>
+													<ObjectLists/>
+												</Bus>
+											</ChildrenList>
+											<ObjectLists/>
+										</Bus>
+									</ChildrenList>
+									<ObjectLists/>
+								</Bus>
+							</ChildrenList>
+							<ObjectLists/>
+						</Bus>
+						<Bus Name="VoiceMixer" ID="{9E547637-4DE2-5081-B507-D58AA0E62DF1}">
+							<ReferenceList>
+								<Reference Name="Effect0" PluginName="Wwise Meter" CompanyID="0" PluginID="129" PluginType="3">
+									<ObjectRef Name="VoiceDucking" ID="{C0A30B56-A3AC-5F1C-BE9E-E1B9662956BC}" WorkUnitID="{B60878C0-295E-4509-BC86-608E34C82B95}"/>
+								</Reference>
+							</ReferenceList>
+							<ObjectLists/>
+						</Bus>
+						<Bus Name="CharacterMixer" ID="{135C0B81-2400-5E93-B99C-D7C541D57CF2}">
+							<ChildrenList>
+								<Bus Name="CharacterHelmet" ID="{94CC2460-F5F7-5E15-ABDA-567722F506D9}">
+									<ReferenceList>
+										<Reference Name="Effect0" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3">
+											<ObjectRef Name="HelmetEQ" ID="{C169E591-2F94-5294-8859-2515F7D44130}" WorkUnitID="{B60878C0-295E-4509-BC86-608E34C82B95}"/>
+										</Reference>
+									</ReferenceList>
+									<ObjectLists/>
+								</Bus>
+							</ChildrenList>
+							<ObjectLists/>
+						</Bus>
+						<Bus Name="WorldMixer" ID="{4009CE6F-AE27-5CF0-8EBF-9C77F8D22DE7}">
+							<PropertyList>
+								<Property Name="Volume" Type="Real64">
+									<RTPCList>
+										<RTPC Name="" ID="{8BC3A031-DBA7-5DB2-B619-1624EAE810D3}" ShortID="425841232">
+											<ReferenceList>
+												<Reference Name="ControlInput">
+													<ObjectRef Name="VoiceDuck" ID="{37C1D8D9-9292-5E72-81F4-581D9AC28DE9}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+												</Reference>
+											</ReferenceList>
+											<Curve Name="" ID="{561A0D3C-65B0-58F1-91D1-6AC5D6FB3E91}">
+												<PropertyList>
+													<Property Name="Flags" Type="int32" Value="3"/>
+												</PropertyList>
+												<PointList>
+													<Point>
+														<XPos>-96</XPos>
+														<YPos>-0.07646</YPos>
+														<Flags>5</Flags>
+														<SegmentShape>Log3</SegmentShape>
+													</Point>
+													<Point>
+														<XPos>-30.63158</XPos>
+														<YPos>-0.07565</YPos>
+														<Flags>0</Flags>
+														<SegmentShape>Log3</SegmentShape>
+													</Point>
+													<Point>
+														<XPos>12</XPos>
+														<YPos>-20.82785</YPos>
+														<Flags>37</Flags>
+													</Point>
+												</PointList>
+											</Curve>
+										</RTPC>
+										<RTPC Name="" ID="{2D3E2D3E-AAC1-5AC7-980C-77011DB8C995}" ShortID="810627119">
+											<ReferenceList>
+												<Reference Name="ControlInput">
+													<ObjectRef Name="InGameVolume" ID="{76580637-A18D-430F-AD2A-ECF2F3EDD0EB}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+												</Reference>
+											</ReferenceList>
+											<Curve Name="" ID="{7AEF5B61-4F6F-54A6-87E6-4301AF12E22B}">
+												<PropertyList>
+													<Property Name="Flags" Type="int32" Value="3"/>
+												</PropertyList>
+												<PointList>
+													<Point>
+														<XPos>0</XPos>
+														<YPos>-200</YPos>
+														<Flags>5</Flags>
+													</Point>
+													<Point>
+														<XPos>1</XPos>
+														<YPos>0</YPos>
+														<Flags>37</Flags>
+													</Point>
+												</PointList>
+											</Curve>
+										</RTPC>
+									</RTPCList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Effect0" PluginName="Wwise Meter" CompanyID="0" PluginID="129" PluginType="3">
+									<ObjectRef Name="HealthDucking" ID="{F915F017-F573-5895-B257-0661C431E77B}" WorkUnitID="{B60878C0-295E-4509-BC86-608E34C82B95}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Bus Name="Pressure" ID="{B65C67BA-91CA-541A-9047-7A33C52EDCBD}">
+									<ReferenceList>
+										<Reference Name="Effect0" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3">
+											<ObjectRef Name="LowPressureEQ" ID="{2C5ABDF7-BFD4-4669-B72E-4D8C96BF4BCD}" WorkUnitID="{B60878C0-295E-4509-BC86-608E34C82B95}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Bus Name="Helmet" ID="{43228424-07E9-5FA3-A185-19B03894E60E}">
+											<ReferenceList>
+												<Reference Name="Effect0" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3">
+													<ObjectRef Name="HelmetEQ" ID="{C169E591-2F94-5294-8859-2515F7D44130}" WorkUnitID="{B60878C0-295E-4509-BC86-608E34C82B95}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<Bus Name="EffectsVolume" ID="{B204C462-C74A-50AD-B62D-96247447BACD}">
+													<ChildrenList>
+														<AuxBus Name="None" ID="{44A61B91-C410-5CFC-A622-92D6A75BE1E4}">
+															<PropertyList>
+																<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
+															</PropertyList>
+															<ObjectLists/>
+														</AuxBus>
+														<AuxBus Name="RoomHuge" ID="{23AE103A-1E7B-5C95-A3FD-728E6AE64266}">
+															<PropertyList>
+																<Property Name="3DSpatialization" Type="int16" Value="1"/>
+																<Property Name="ListenerRelativeRouting" Type="bool" Value="True"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Attenuation">
+																	<ObjectRef Name="Attenuation_50m" ID="{DDDE7059-4F22-525B-B4F9-0F1296051BA8}" WorkUnitID="{117D0BDD-B10B-4EBD-A33E-6B1F443F8957}"/>
+																</Reference>
+																<Reference Name="Effect0" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+																	<ObjectRef Name="Hall_Medium" ID="{50286348-176A-4235-9E4C-CA5F73D87818}" WorkUnitID="{E8613F7D-BAD3-45CD-A3ED-505576F31277}"/>
+																</Reference>
+															</ReferenceList>
+															<ObjectLists/>
+														</AuxBus>
+														<AuxBus Name="RoomSmall" ID="{173CC6F6-1C3A-5EF7-8A05-332FEF901990}">
+															<PropertyList>
+																<Property Name="ListenerRelativeRouting" Type="bool" Value="True"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Attenuation">
+																	<ObjectRef Name="Attenuation_10m" ID="{969C82BB-D1BA-5971-ABBD-74A268F5499C}" WorkUnitID="{117D0BDD-B10B-4EBD-A33E-6B1F443F8957}"/>
+																</Reference>
+																<Reference Name="Effect0" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+																	<ObjectRef Name="Room_Small" ID="{577F1466-A63B-47F7-98BD-C56E433F8B5D}" WorkUnitID="{E8613F7D-BAD3-45CD-A3ED-505576F31277}"/>
+																</Reference>
+															</ReferenceList>
+															<ObjectLists/>
+														</AuxBus>
+														<AuxBus Name="RoomLarge" ID="{321B9E41-13B6-531A-8ED2-F3C147914057}">
+															<PropertyList>
+																<Property Name="ListenerRelativeRouting" Type="bool" Value="True"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Attenuation">
+																	<ObjectRef Name="Attenuation_50m" ID="{DDDE7059-4F22-525B-B4F9-0F1296051BA8}" WorkUnitID="{117D0BDD-B10B-4EBD-A33E-6B1F443F8957}"/>
+																</Reference>
+																<Reference Name="Effect0" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+																	<ObjectRef Name="Room_Large" ID="{AD8EFAFC-7121-4D5F-BE4D-B13FBD6CEBAE}" WorkUnitID="{E8613F7D-BAD3-45CD-A3ED-505576F31277}"/>
+																</Reference>
+															</ReferenceList>
+															<ObjectLists/>
+														</AuxBus>
+														<AuxBus Name="RoomMedium" ID="{272B1026-65A4-5941-B3DA-3EB23ED1F08B}">
+															<PropertyList>
+																<Property Name="ListenerRelativeRouting" Type="bool" Value="True"/>
+															</PropertyList>
+															<ReferenceList>
+																<Reference Name="Attenuation">
+																	<ObjectRef Name="Attenuation_20m" ID="{C2357CA6-36B0-51BA-875B-35E6CDB6C0BD}" WorkUnitID="{117D0BDD-B10B-4EBD-A33E-6B1F443F8957}"/>
+																</Reference>
+																<Reference Name="Effect0" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+																	<ObjectRef Name="Room_Medium" ID="{F5C06EC1-E4A4-4332-A7D3-A89E2986B74F}" WorkUnitID="{E8613F7D-BAD3-45CD-A3ED-505576F31277}"/>
+																</Reference>
+															</ReferenceList>
+															<ObjectLists/>
+														</AuxBus>
+													</ChildrenList>
+													<ObjectLists/>
+												</Bus>
+											</ChildrenList>
+											<ObjectLists/>
+										</Bus>
+									</ChildrenList>
+									<ObjectLists/>
+								</Bus>
+							</ChildrenList>
+							<ObjectLists/>
+						</Bus>
+					</ChildrenList>
 					<ObjectLists/>
 				</Bus>
 			</ChildrenList>

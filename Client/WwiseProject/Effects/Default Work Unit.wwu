@@ -3,8 +3,394 @@
 	<Effects>
 		<WorkUnit Name="Default Work Unit" ID="{B60878C0-295E-4509-BC86-608E34C82B95}" PersistMode="Standalone">
 			<ChildrenList>
-				<Effect Name="LowPressureEQ" ID="{2C5ABDF7-BFD4-4669-B72E-4D8C96BF4BCD}" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3"/>
-				<Effect Name="MyJetpackEQ" ID="{FD6A4CF4-8889-4CC0-A546-91239F45880B}" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3"/>
+				<Effect Name="Debris_Aluminium_Tank" ID="{37C1F9CA-9AF4-5089-BCF0-04221D775C34}" ShortID="3290519051" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+					<PropertyList>
+						<Property Name="DecayTime" Type="Real32" Value="2.2"/>
+						<Property Name="Density" Type="Real32" Value="100"/>
+						<Property Name="DryLevel" Type="Real32" Value="-6.3"/>
+						<Property Name="ERLevel" Type="Real32" Value="-96"/>
+						<Property Name="ERPattern" Type="int32" Value="30"/>
+						<Property Name="Filter1Freq" Type="Real32" Value="490"/>
+						<Property Name="Filter2Freq" Type="Real32" Value="2200"/>
+						<Property Name="Filter2InsertPos" Type="int32" Value="0"/>
+						<Property Name="Filter2Q" Type="Real32" Value="0.1"/>
+						<Property Name="Filter3Freq" Type="Real32" Value="15000"/>
+						<Property Name="Filter3Gain" Type="Real32" Value="-3.5"/>
+						<Property Name="HFDamping" Type="Real32" Value="10"/>
+						<Property Name="PreDelay" Type="Real32" Value="38"/>
+						<Property Name="Quality" Type="int32" Value="4"/>
+						<Property Name="ReverbLevel" Type="Real32" Value="-96"/>
+						<Property Name="RoomSize" Type="Real32" Value="71"/>
+						<Property Name="StereoWidth" Type="Real32" Value="68"/>
+					</PropertyList>
+				</Effect>
+				<Effect Name="HealthDucking" ID="{F915F017-F573-5895-B257-0661C431E77B}" ShortID="1486525316" PluginName="Wwise Meter" CompanyID="0" PluginID="129" PluginType="3">
+					<PropertyList>
+						<Property Name="AttackTime" Type="Real32" Value="0.1"/>
+						<Property Name="Hold" Type="Real32" Value="0.2"/>
+						<Property Name="Max" Type="Real32" Value="12"/>
+						<Property Name="MeterMode" Type="int32" Value="1"/>
+						<Property Name="Min" Type="Real32" Value="-96.3"/>
+						<Property Name="ReleaseTime" Type="Real32" Value="0.2"/>
+					</PropertyList>
+					<PluginData>
+						<GameParameter Name="HealthDuck" ID="{B3493126-5499-4E37-B199-2E50109B1967}"/>
+					</PluginData>
+				</Effect>
+				<Effect Name="HelmetEQ" ID="{C169E591-2F94-5294-8859-2515F7D44130}" ShortID="4119703916" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3">
+					<PropertyList>
+						<Property Name="FilterTypeBand1" Type="int32" Value="0"/>
+						<Property Name="FilterTypeBand2" Type="int32" Value="3"/>
+						<Property Name="FilterTypeBand3" Type="int32" Value="6"/>
+						<Property Name="FrequencyBand1" Type="Real32">
+							<ValueList>
+								<Value>5809</Value>
+							</ValueList>
+							<RTPCList>
+								<RTPC Name="" ID="{B0B4D83E-054F-5821-B27C-C6915E84A594}" ShortID="815931614">
+									<ReferenceList>
+										<Reference Name="ControlInput">
+											<ObjectRef Name="HelmetOn" ID="{6E3A4360-D150-4923-AFC2-95A32C91D34F}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+										</Reference>
+									</ReferenceList>
+									<Curve Name="" ID="{FCCD556A-2330-595A-BD08-9E7FCE8AE5B3}">
+										<PropertyList>
+											<Property Name="Flags" Type="int32" Value="5"/>
+										</PropertyList>
+										<PointList>
+											<Point>
+												<XPos>0</XPos>
+												<YPos>20000.01</YPos>
+												<Flags>5</Flags>
+											</Point>
+											<Point>
+												<XPos>1</XPos>
+												<YPos>6620.393</YPos>
+												<Flags>37</Flags>
+											</Point>
+										</PointList>
+									</Curve>
+								</RTPC>
+							</RTPCList>
+						</Property>
+						<Property Name="FrequencyBand2" Type="Real32">
+							<ValueList>
+								<Value>8249</Value>
+							</ValueList>
+							<RTPCList>
+								<RTPC Name="" ID="{43F118B3-4D55-5E52-8060-7F63915F7D82}" ShortID="324737490">
+									<ReferenceList>
+										<Reference Name="ControlInput">
+											<ObjectRef Name="HelmetOn" ID="{6E3A4360-D150-4923-AFC2-95A32C91D34F}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+										</Reference>
+									</ReferenceList>
+									<Curve Name="" ID="{1523B24E-9E0C-5682-9A2B-FF2CA38A8ECC}">
+										<PropertyList>
+											<Property Name="Flags" Type="int32" Value="5"/>
+										</PropertyList>
+										<PointList>
+											<Point>
+												<XPos>0</XPos>
+												<YPos>20000.01</YPos>
+												<Flags>5</Flags>
+											</Point>
+											<Point>
+												<XPos>1</XPos>
+												<YPos>8249.002</YPos>
+												<Flags>37</Flags>
+											</Point>
+										</PointList>
+									</Curve>
+								</RTPC>
+							</RTPCList>
+						</Property>
+						<Property Name="FrequencyBand3" Type="Real32">
+							<ValueList>
+								<Value>3225</Value>
+							</ValueList>
+							<RTPCList>
+								<RTPC Name="" ID="{BA0D3192-1718-566C-9385-F72F8CAF4505}" ShortID="1002205795">
+									<ReferenceList>
+										<Reference Name="ControlInput">
+											<ObjectRef Name="HelmetOn" ID="{6E3A4360-D150-4923-AFC2-95A32C91D34F}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+										</Reference>
+									</ReferenceList>
+									<Curve Name="" ID="{431969F3-969B-52D1-98ED-4E872B25E19F}">
+										<PropertyList>
+											<Property Name="Flags" Type="int32" Value="5"/>
+										</PropertyList>
+										<PointList>
+											<Point>
+												<XPos>0</XPos>
+												<YPos>20000.01</YPos>
+												<Flags>5</Flags>
+											</Point>
+											<Point>
+												<XPos>1</XPos>
+												<YPos>3225</YPos>
+												<Flags>37</Flags>
+											</Point>
+										</PointList>
+									</Curve>
+								</RTPC>
+							</RTPCList>
+						</Property>
+						<Property Name="GainBand3" Type="Real32">
+							<RTPCList>
+								<RTPC Name="" ID="{ADD904DD-2057-57C2-B757-1302A9AE594A}" ShortID="262882995">
+									<ReferenceList>
+										<Reference Name="ControlInput">
+											<ObjectRef Name="HelmetOn" ID="{6E3A4360-D150-4923-AFC2-95A32C91D34F}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+										</Reference>
+									</ReferenceList>
+									<Curve Name="" ID="{D31B55CE-1969-5FAC-A563-EEA29E8DB52E}">
+										<PropertyList>
+											<Property Name="Flags" Type="int32" Value="3"/>
+										</PropertyList>
+										<PointList>
+											<Point>
+												<XPos>0</XPos>
+												<YPos>0</YPos>
+												<Flags>5</Flags>
+											</Point>
+											<Point>
+												<XPos>1</XPos>
+												<YPos>-3</YPos>
+												<Flags>37</Flags>
+											</Point>
+										</PointList>
+									</Curve>
+								</RTPC>
+							</RTPCList>
+						</Property>
+					</PropertyList>
+				</Effect>
+				<Effect Name="LowPressureEQ" ID="{2C5ABDF7-BFD4-4669-B72E-4D8C96BF4BCD}" ShortID="2761977194" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3">
+					<PropertyList>
+						<Property Name="FilterTypeBand1" Type="int32" Value="0"/>
+						<Property Name="FilterTypeBand2" Type="int32" Value="0"/>
+						<Property Name="FilterTypeBand3" Type="int32" Value="0"/>
+						<Property Name="FrequencyBand1" Type="Real32">
+							<ValueList>
+								<Value>20000</Value>
+							</ValueList>
+							<RTPCList>
+								<RTPC Name="" ID="{E975476E-0C38-57FA-B0D1-347903BC244E}" ShortID="316133505">
+									<ReferenceList>
+										<Reference Name="ControlInput">
+											<ObjectRef Name="Pressure" ID="{B08908FD-62E9-40DD-84DA-99A17D4A67B2}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+										</Reference>
+									</ReferenceList>
+									<Curve Name="" ID="{D9F9184F-14EC-582D-B667-FA38AD71EB7A}">
+										<PropertyList>
+											<Property Name="Flags" Type="int32" Value="5"/>
+										</PropertyList>
+										<PointList>
+											<Point>
+												<XPos>0</XPos>
+												<YPos>219.126</YPos>
+												<Flags>5</Flags>
+											</Point>
+											<Point>
+												<XPos>1</XPos>
+												<YPos>20000.01</YPos>
+												<Flags>37</Flags>
+											</Point>
+										</PointList>
+									</Curve>
+								</RTPC>
+							</RTPCList>
+						</Property>
+						<Property Name="FrequencyBand2" Type="Real32">
+							<ValueList>
+								<Value>20000</Value>
+							</ValueList>
+							<RTPCList>
+								<RTPC Name="" ID="{46403742-321A-551C-8E89-9FFBCEBBC5CE}" ShortID="668589418">
+									<ReferenceList>
+										<Reference Name="ControlInput">
+											<ObjectRef Name="Pressure" ID="{B08908FD-62E9-40DD-84DA-99A17D4A67B2}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+										</Reference>
+									</ReferenceList>
+									<Curve Name="" ID="{BE06F2DE-025E-5AF4-B5D4-08A75DEF7D5F}">
+										<PropertyList>
+											<Property Name="Flags" Type="int32" Value="5"/>
+										</PropertyList>
+										<PointList>
+											<Point>
+												<XPos>0</XPos>
+												<YPos>2008.348</YPos>
+												<Flags>5</Flags>
+											</Point>
+											<Point>
+												<XPos>1</XPos>
+												<YPos>20000.01</YPos>
+												<Flags>37</Flags>
+											</Point>
+										</PointList>
+									</Curve>
+								</RTPC>
+							</RTPCList>
+						</Property>
+						<Property Name="FrequencyBand3" Type="Real32">
+							<ValueList>
+								<Value>20000</Value>
+							</ValueList>
+							<RTPCList>
+								<RTPC Name="" ID="{A33CB15B-6983-59F1-9D9A-0033DCA71C28}" ShortID="1066663622">
+									<ReferenceList>
+										<Reference Name="ControlInput">
+											<ObjectRef Name="Pressure" ID="{B08908FD-62E9-40DD-84DA-99A17D4A67B2}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+										</Reference>
+									</ReferenceList>
+									<Curve Name="" ID="{0C66B068-C145-50A2-BC6F-9A394E98CA71}">
+										<PropertyList>
+											<Property Name="Flags" Type="int32" Value="5"/>
+										</PropertyList>
+										<PointList>
+											<Point>
+												<XPos>0</XPos>
+												<YPos>12000</YPos>
+												<Flags>5</Flags>
+											</Point>
+											<Point>
+												<XPos>1</XPos>
+												<YPos>20000.01</YPos>
+												<Flags>37</Flags>
+											</Point>
+										</PointList>
+									</Curve>
+								</RTPC>
+							</RTPCList>
+						</Property>
+						<Property Name="GainBand1" Type="Real32" Value="7"/>
+						<Property Name="GainBand2" Type="Real32" Value="-24"/>
+						<Property Name="GainBand3" Type="Real32" Value="-24"/>
+					</PropertyList>
+				</Effect>
+				<Effect Name="MyJetpackEQ" ID="{FD6A4CF4-8889-4CC0-A546-91239F45880B}" ShortID="2918545625" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3">
+					<PropertyList>
+						<Property Name="FilterTypeBand1" Type="int32" Value="0"/>
+						<Property Name="FilterTypeBand2" Type="int32" Value="3"/>
+						<Property Name="FilterTypeBand3" Type="int32" Value="6"/>
+						<Property Name="FrequencyBand1" Type="Real32">
+							<ValueList>
+								<Value>20000</Value>
+							</ValueList>
+							<RTPCList>
+								<RTPC Name="" ID="{00B040A2-2461-5BBF-BCF0-422185304EB7}" ShortID="462500904">
+									<ReferenceList>
+										<Reference Name="ControlInput">
+											<ObjectRef Name="Pressure" ID="{B08908FD-62E9-40DD-84DA-99A17D4A67B2}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+										</Reference>
+									</ReferenceList>
+									<Curve Name="" ID="{389264DD-EC33-5FDD-AA54-5881CCCB06EB}">
+										<PropertyList>
+											<Property Name="Flags" Type="int32" Value="5"/>
+										</PropertyList>
+										<PointList>
+											<Point>
+												<XPos>0</XPos>
+												<YPos>665.8007</YPos>
+												<Flags>5</Flags>
+											</Point>
+											<Point>
+												<XPos>1</XPos>
+												<YPos>20000.01</YPos>
+												<Flags>37</Flags>
+											</Point>
+										</PointList>
+									</Curve>
+								</RTPC>
+							</RTPCList>
+						</Property>
+						<Property Name="FrequencyBand2" Type="Real32">
+							<ValueList>
+								<Value>5952</Value>
+							</ValueList>
+							<RTPCList>
+								<RTPC Name="" ID="{66F71139-EAE9-5CF7-84E8-C0977398363B}" ShortID="902207903">
+									<ReferenceList>
+										<Reference Name="ControlInput">
+											<ObjectRef Name="Pressure" ID="{B08908FD-62E9-40DD-84DA-99A17D4A67B2}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+										</Reference>
+									</ReferenceList>
+									<Curve Name="" ID="{C4D9175F-D1D9-5C4E-AD53-FD9F1A50E121}">
+										<PropertyList>
+											<Property Name="Flags" Type="int32" Value="5"/>
+										</PropertyList>
+										<PointList>
+											<Point>
+												<XPos>0</XPos>
+												<YPos>9435.472</YPos>
+												<Flags>5</Flags>
+											</Point>
+											<Point>
+												<XPos>1</XPos>
+												<YPos>1000</YPos>
+												<Flags>37</Flags>
+											</Point>
+										</PointList>
+									</Curve>
+								</RTPC>
+							</RTPCList>
+						</Property>
+						<Property Name="FrequencyBand3" Type="Real32" Value="117"/>
+						<Property Name="GainBand2" Type="Real32" Value="24"/>
+						<Property Name="GainBand3" Type="Real32" Value="18"/>
+						<Property Name="OnOffBand3" Type="bool" Value="False"/>
+						<Property Name="OutputLevel" Type="Real32">
+							<RTPCList>
+								<RTPC Name="" ID="{1D6CA131-D948-5FB8-BB57-3D6A0ECE6006}" ShortID="196454303">
+									<ReferenceList>
+										<Reference Name="ControlInput">
+											<ObjectRef Name="Pressure" ID="{B08908FD-62E9-40DD-84DA-99A17D4A67B2}" WorkUnitID="{28BF7696-FAE4-4797-A245-1672504B32F1}"/>
+										</Reference>
+									</ReferenceList>
+									<Curve Name="" ID="{8FE26580-C603-543A-8DC1-6BF019F7B2B7}">
+										<PropertyList>
+											<Property Name="Flags" Type="int32" Value="3"/>
+										</PropertyList>
+										<PointList>
+											<Point>
+												<XPos>0</XPos>
+												<YPos>24</YPos>
+												<Flags>5</Flags>
+											</Point>
+											<Point>
+												<XPos>1</XPos>
+												<YPos>0</YPos>
+												<Flags>37</Flags>
+											</Point>
+										</PointList>
+									</Curve>
+								</RTPC>
+							</RTPCList>
+						</Property>
+						<Property Name="QFactorBand3" Type="Real32" Value="0.5"/>
+					</PropertyList>
+				</Effect>
+				<Effect Name="ShipImpactPitchShifter" ID="{79C3D9B2-BCD2-51D3-95D3-C70CD489EB14}" ShortID="3965812142" PluginName="Wwise Pitch Shifter" CompanyID="0" PluginID="136" PluginType="3">
+					<PropertyList>
+						<Property Name="Pitch" Type="Real32" Value="-2000"/>
+					</PropertyList>
+				</Effect>
+				<Effect Name="ShipImpactReverb" ID="{543BD9AC-FC35-575B-BC42-ECF7E0E797CE}" ShortID="2498207869" PluginName="Wwise RoomVerb" CompanyID="0" PluginID="118" PluginType="3">
+					<PropertyList>
+						<Property Name="DryLevel" Type="Real32" Value="-0.3"/>
+						<Property Name="ReverbLevel" Type="Real32" Value="-6"/>
+					</PropertyList>
+				</Effect>
+				<Effect Name="VoiceDucking" ID="{C0A30B56-A3AC-5F1C-BE9E-E1B9662956BC}" ShortID="470310318" PluginName="Wwise Meter" CompanyID="0" PluginID="129" PluginType="3">
+					<PropertyList>
+						<Property Name="AttackTime" Type="Real32" Value="0.1"/>
+						<Property Name="Hold" Type="Real32" Value="0.2"/>
+						<Property Name="ReleaseTime" Type="Real32" Value="1"/>
+					</PropertyList>
+					<PluginData>
+						<GameParameter Name="VoiceDuck" ID="{37C1D8D9-9292-5E72-81F4-581D9AC28DE9}"/>
+					</PluginData>
+				</Effect>
 			</ChildrenList>
 		</WorkUnit>
 	</Effects>

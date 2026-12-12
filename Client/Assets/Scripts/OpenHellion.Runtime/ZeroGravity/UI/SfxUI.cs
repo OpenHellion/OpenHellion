@@ -21,15 +21,15 @@ namespace ZeroGravity.UI
     	{
     		if (Type == ButtonType.Cancel)
     		{
-    			Globals.SoundEffect.Play(1);
+    			Globals.UISoundEffect.Play(1);
     		}
     		else if (Type == ButtonType.SpawnPoint)
     		{
-    			Globals.SoundEffect.Play(1);
+    			Globals.UISoundEffect.Play(1);
     		}
     		else
     		{
-    			Globals.SoundEffect.Play(1);
+    			Globals.UISoundEffect.Play(1);
     		}
     	}
 
@@ -37,15 +37,15 @@ namespace ZeroGravity.UI
     	{
     		if (Type == ButtonType.Cancel)
     		{
-    			Globals.SoundEffect.Play(1);
+    			Globals.UISoundEffect.Play(1);
     		}
     		else if (Type == ButtonType.SpawnPoint)
     		{
-    			Globals.SoundEffect.Play(0);
+    			Globals.UISoundEffect.Play(0);
     		}
     		else
     		{
-    			Globals.SoundEffect.Play(0);
+    			Globals.UISoundEffect.Play(0);
     		}
     	}
     }

@@ -2,7 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using ZeroGravity.Objects;
 
-public class SoundEffect : AkGameObj
+[RequireComponent(typeof(AkGameObj))]
+public class SoundEffect : MonoBehaviour
 {
 	public enum Listener
 	{

@@ -200,10 +200,10 @@ Later:
 [x] Remove GameStarter.FixCryoPodState
 [x] Make map support fuzzy objects (objects where location is uncertain)
 [x] Fix logging in on same session breaking scene loading
-[ ] Fix sounds playing based on selected target when EVAing
-[ ] Fix alarm not running and sounds playing in ships where they should not
-[ ] Sound does not mute when in 0G
-[ ] Make ambience sound persist between main menu and world menu
+[x] Fix sounds playing based on selected target when EVAing
+[x] Fix alarm not running and sounds playing in ships where they should not
+[x] Sound does not mute when in 0G
+[x] Make ambience sound persist between main menu and world menu
 [ ] Make ShipStatsMessage send deltas
 [ ] Do an examination on EventSystem to find likely weaknesses
 [ ] Fix audio continuing after exiting game
