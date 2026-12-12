@@ -1,13 +1,17 @@
 using System;
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Threading;
 
 public static class Debug
 {
 	internal static string OutputDir = "";
 
 	public const string TimestampFormat = "HH:mm:ss.ffff";
+
+	private static readonly BlockingCollection<(DateTime Time, string Message)> StateLogQueue = new();
 
 	public static void Initialize()
 	{
@@ -42,19 +46,28 @@ public static class Debug
 		Trace.Listeners.Add(writerListener);
 
 		Trace.AutoFlush = true;
+
+#if DEBUG
+		new Thread(WriteStateLoop) { IsBackground = true, Name = "State log writer" }.Start();
+#endif
 	}
-
-	private static StreamWriter _stateLog;
-
-	private static readonly object StateLogLock = new();
 
 	[Conditional("DEBUG")]
 	public static void State(string message)
 	{
-		lock (StateLogLock)
+		StateLogQueue.Add((DateTime.UtcNow, message));
+	}
+
+	private static void WriteStateLoop()
+	{
+		StreamWriter stateLog = new StreamWriter(OutputDir + "state.log", append: false);
+		foreach ((DateTime time, string message) in StateLogQueue.GetConsumingEnumerable())
 		{
-			_stateLog ??= new StreamWriter(OutputDir + "state.log", append: false) { AutoFlush = true };
-			_stateLog.WriteLine(DateTime.UtcNow.ToString(TimestampFormat) + " " + message);
+			stateLog.WriteLine(time.ToString(TimestampFormat) + " " + message);
+			if (StateLogQueue.Count == 0)
+			{
+				stateLog.Flush();
+			}
 		}
 	}
 
