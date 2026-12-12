@@ -161,8 +161,8 @@ namespace OpenHellion.UI
 		{
 			ShowDisclaimer = false;
 			Disclamer.SetActive(ShowDisclaimer);
-			//_world.AmbientSounds.SwitchAmbience("MainMenu"); TODO
-			//_world.AmbientSounds.Play(0);
+			Globals.SoundEffect.SwitchAmbience("MainMenu");
+			Globals.SoundEffect.Play(0, dontPlayIfPlaying: true);
 		}
 
 		public void DiscordButton()

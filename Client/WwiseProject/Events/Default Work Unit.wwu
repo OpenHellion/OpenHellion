@@ -7,10 +7,10 @@
 					<ChildrenList>
 						<Event Name="PlayFreshStart" ID="{30B2579D-E891-4967-B980-40FA29D2B192}">
 							<ChildrenList>
-								<Action Name="" ID="{1C9FB2EF-390B-4631-9206-AEE2FF25D87F}" ShortID="1042181196">
+								<Action Name="" ID="{DC3754BD-18E1-5A37-B0CF-B8DC3B362138}" ShortID="839259953">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="Hellion_Trailer_Nov_2018_v1_7_FB2C5546" ID="{C8C28FA1-AAC0-4A5F-A8F6-FD064ADF211B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="Hellion_Trailer_Nov_2018_v1_7" ID="{8E1E4283-255B-511E-9520-EDCCD06DB010}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -18,10 +18,13 @@
 						</Event>
 						<Event Name="PlayIntro" ID="{B24AC516-998F-46BD-B776-DC01E9295F85}">
 							<ChildrenList>
-								<Action Name="" ID="{4FC9EF64-A698-4158-9F11-24EB81E9DE0D}" ShortID="304968617">
+								<Action Name="" ID="{C469C7CC-36FE-5B71-8453-EACB42FE493E}" ShortID="734847110">
+									<PropertyList>
+										<Property Name="FadeTime" Type="Real64" Value="2"/>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="EAT_Final Audio_2_56D34C19" ID="{6ABAAC49-4F69-4E92-B84B-388150780EB3}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="EAT_Final Audio_2" ID="{CB70F161-21A5-533D-A439-B580FBE20347}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -29,13 +32,13 @@
 						</Event>
 						<Event Name="StopFreshStart" ID="{B8256E92-A268-464A-AD38-A6587DCD8448}">
 							<ChildrenList>
-								<Action Name="" ID="{0D1A8D36-D186-4281-BB9E-D54F2DDBB047}" ShortID="192847189">
+								<Action Name="" ID="{AF64BF38-456B-531E-BDF5-90A165935B0E}" ShortID="214750605">
 									<PropertyList>
 										<Property Name="ActionType" Type="int16" Value="2"/>
 									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="Hellion_Trailer_Nov_2018_v1_7_FB2C5546" ID="{C8C28FA1-AAC0-4A5F-A8F6-FD064ADF211B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="Hellion_Trailer_Nov_2018_v1_7" ID="{8E1E4283-255B-511E-9520-EDCCD06DB010}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -43,13 +46,15 @@
 						</Event>
 						<Event Name="StopIntro" ID="{9E1D73BE-9AA6-42AF-82E1-3DC01F7013A2}">
 							<ChildrenList>
-								<Action Name="" ID="{E70DC00D-008C-4B9A-B954-832AECF88D94}" ShortID="934884875">
+								<Action Name="" ID="{25186BE7-B8E9-53E5-92A3-B1A79237A9F7}" ShortID="473220122">
 									<PropertyList>
 										<Property Name="ActionType" Type="int16" Value="2"/>
+										<Property Name="FadeOutCurve" Type="int16" Value="7"/>
+										<Property Name="FadeTime" Type="Real64" Value="2"/>
 									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="EAT_Final Audio_2_56D34C19" ID="{6ABAAC49-4F69-4E92-B84B-388150780EB3}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="EAT_Final Audio_2" ID="{CB70F161-21A5-533D-A439-B580FBE20347}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -61,10 +66,10 @@
 					<ChildrenList>
 						<Event Name="Click" ID="{966D9A62-5C29-42ED-9941-993725ECEBFB}">
 							<ChildrenList>
-								<Action Name="" ID="{CB17846A-E3DB-4EF4-8636-F311A5D9ACAB}" ShortID="1053320959">
+								<Action Name="" ID="{ACB4CBCA-AF1D-568E-84CF-DB8AC1FB2866}" ShortID="788169290">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="Click5" ID="{99974F21-4A4F-4ADD-B76A-37DF323F6C34}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="Click5" ID="{065D6B7F-A4BB-5406-97C9-0276C80FA723}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -72,10 +77,10 @@
 						</Event>
 						<Event Name="CutSceneChangeCharacter" ID="{977AA8C0-D658-4A77-855B-2BDBA7D4ED36}">
 							<ChildrenList>
-								<Action Name="" ID="{99CB61B6-4D38-4298-B666-90583C3CBEA8}" ShortID="377933687">
+								<Action Name="" ID="{DBBD7E64-8026-5899-B519-8FF047B281E4}" ShortID="642313818">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="CutSceneChangeCharacter" ID="{26E03986-7A63-421E-B645-5A9BFDF2168C}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="CutSceneChangeCharacter" ID="{853FCCC0-576F-5150-82BB-F3DA74E4BE3C}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -83,10 +88,10 @@
 						</Event>
 						<Event Name="CutSceneEnd" ID="{EDFFBE0A-2E31-4466-8839-8F82A6D97AF3}">
 							<ChildrenList>
-								<Action Name="" ID="{D52AC0FC-45D7-4BFB-8A77-A0E5A43FB82D}" ShortID="996275478">
+								<Action Name="" ID="{A79F1F7A-0AD8-562F-901D-5613A20B6D49}" ShortID="427693689">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="CutSceneEnd" ID="{CE4694C5-1034-4CB1-A61D-CD5EB629384F}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="CutSceneEnd" ID="{21979DB6-FE1D-598C-ADC3-870AA356430B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -94,10 +99,10 @@
 						</Event>
 						<Event Name="CutSceneStart" ID="{9D7433F1-C9A3-4232-82BA-E97D67FB2B06}">
 							<ChildrenList>
-								<Action Name="" ID="{67112F69-0EC9-4E09-AA51-FE43F48D04DB}" ShortID="486308462">
+								<Action Name="" ID="{5570FA34-4DB3-5975-BD26-BA058C140D1F}" ShortID="374308239">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="CutSceneStart" ID="{4A7D247E-E956-4A26-A91E-EF3E42A73327}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="CutSceneStart" ID="{1CDB461D-28F4-529A-9CF0-A5ED0C66729A}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -105,10 +110,10 @@
 						</Event>
 						<Event Name="Hover" ID="{11A7655D-DF14-4FAA-992E-8501A40C096E}">
 							<ChildrenList>
-								<Action Name="" ID="{8613FD13-1782-464A-8E09-608EBCA046F0}" ShortID="404791685">
+								<Action Name="" ID="{B3682385-8D1D-5014-B5B4-8B61A97BB639}" ShortID="688656499">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="ClickSelect1" ID="{01BA7E16-6AFA-45CC-963A-F53165ADDB72}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="ClickSelect1" ID="{12838D25-2B41-5274-B27A-D7DC32BA9552}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -116,10 +121,10 @@
 						</Event>
 						<Event Name="NotificationEnd" ID="{03578E4F-E899-44F8-A4E7-338DAB10E58F}">
 							<ChildrenList>
-								<Action Name="" ID="{229F6569-E070-448E-A181-A29FF7F4416E}" ShortID="16356715">
+								<Action Name="" ID="{CDCE8674-89DB-574D-9E7A-97CEF61763FF}" ShortID="423832521">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="NotificationUIEnd" ID="{ABA9323D-97C8-40A6-9A9D-24315D514F9C}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="NotificationUIEnd" ID="{CC3F9659-D0B3-53CA-9BD9-8103E28B1DE0}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -127,10 +132,10 @@
 						</Event>
 						<Event Name="NotificationStart" ID="{ED301BE8-D016-4ACA-8E42-6A5992EC5301}">
 							<ChildrenList>
-								<Action Name="" ID="{E7086CD0-8D57-43B0-BDB9-69AE72321CA9}" ShortID="848466492">
+								<Action Name="" ID="{A2F88C99-220B-5D44-95E3-441C3FD4156B}" ShortID="175666038">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="NotificationUIStart" ID="{D7991CD2-6EBE-4615-817C-39D54F98AED0}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="NotificationUIStart" ID="{71584C00-780A-59A4-BFD1-2E4598E0F1DD}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -138,13 +143,10 @@
 						</Event>
 						<Event Name="QuestTitleActivated" ID="{321ABE2A-0BDC-43B2-9BEB-DE12F303E615}">
 							<ChildrenList>
-								<Action Name="" ID="{B52C5175-2E2C-482C-BF39-46CB33B70BEF}" ShortID="583095106">
-									<PropertyList>
-										<Property Name="Delay" Type="Real64" Value="2"/>
-									</PropertyList>
+								<Action Name="" ID="{8741F5E2-5D68-5264-8113-2E2AB92DAA97}" ShortID="848138029">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="QuestTitle" ID="{594BCA6F-834C-43FF-81B2-01020A1D9CA3}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="AltCorp_Space Feedback 5" ID="{B66310FB-6D63-5184-9567-C1B8DEA86212}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -152,10 +154,10 @@
 						</Event>
 						<Event Name="QuestTitleCompleted" ID="{A3D013AB-D672-4E2E-B02E-CEFB7290A069}">
 							<ChildrenList>
-								<Action Name="" ID="{5FEA4AA4-B95A-4906-92BC-E0FCCD335464}" ShortID="136813415">
+								<Action Name="" ID="{142F2F88-2C46-547F-93C0-D9B42C1617DF}" ShortID="458322300">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="TrackedQuestCompleted" ID="{5C76600B-F15D-4E1F-8D6D-AA364CC1ACAD}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="AltCorp_Space Feedback 1" ID="{AE0F7A68-2784-5B92-92BC-79353AF37CEE}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -163,10 +165,10 @@
 						</Event>
 						<Event Name="QuestTitleUI" ID="{36A65ABC-1F6B-4605-940A-8CCB3222FB06}">
 							<ChildrenList>
-								<Action Name="" ID="{7FFEF3D0-56A0-40CA-8CC1-B616EA9517A5}" ShortID="519386669">
+								<Action Name="" ID="{CA0B666A-C077-5EF2-AF55-5805BCE27DC1}" ShortID="572535882">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="QuestTitle" ID="{594BCA6F-834C-43FF-81B2-01020A1D9CA3}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="QuestTitle" ID="{D4451F26-E249-5C1C-9AC0-2375F7A3DB5B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -174,10 +176,10 @@
 						</Event>
 						<Event Name="TrackedQuestCompleted" ID="{2C0F5361-F7C8-4085-A712-033E337401C0}">
 							<ChildrenList>
-								<Action Name="" ID="{ECC41431-99A5-44EA-93F9-572BC3236968}" ShortID="125494053">
+								<Action Name="" ID="{1A529D55-F049-51BF-A9B4-A6659BD36ED7}" ShortID="12299412">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="TrackedQuestCompleted" ID="{5C76600B-F15D-4E1F-8D6D-AA364CC1ACAD}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="TrackedQuestCompleted" ID="{EC8DA641-AAF9-5F1D-B4FE-EB419C35C04A}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -185,10 +187,10 @@
 						</Event>
 						<Event Name="TrackedQuestEnd" ID="{54605995-A957-4AD3-AB80-802498384839}">
 							<ChildrenList>
-								<Action Name="" ID="{428EC1F8-A7BF-41D4-987D-2468D7279E20}" ShortID="628285613">
+								<Action Name="" ID="{C6AF8BAA-41E3-5F32-86F0-D64674F386C9}" ShortID="382506693">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="TrackedQuestEnd" ID="{04A767E6-31FD-466D-90BE-3C7C6ADE42CB}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="TrackedQuestEnd" ID="{B94EEA88-EC6D-5409-92FA-BBCCA5617E5D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -196,10 +198,10 @@
 						</Event>
 						<Event Name="TrackedQuestStart" ID="{F024F3FD-97A7-4F1A-9EBD-DC3956F8029B}">
 							<ChildrenList>
-								<Action Name="" ID="{427D1EE7-230F-4EF6-A07A-131B9A1A3925}" ShortID="497978995">
+								<Action Name="" ID="{96DFBEF7-A293-54D9-B5C0-6C3630E6A1FC}" ShortID="816185889">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="TrackedQuestStart" ID="{5C6D99FC-B0BB-4267-A450-8000C8F85816}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="TrackedQuestStart" ID="{C0173B08-2E56-5FDA-AF3C-1503CBC3C75B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -207,10 +209,10 @@
 						</Event>
 						<Event Name="TrackerEnd" ID="{762DA908-998E-46F1-BE8B-7C0099DF605C}">
 							<ChildrenList>
-								<Action Name="" ID="{1AEAAB43-3C0A-41F9-883A-A73A120F70FA}" ShortID="337481707">
+								<Action Name="" ID="{696B8CC6-327F-567B-9322-63E971A8A8D4}" ShortID="1043660825">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="TrackerEnd" ID="{A6403FD1-B0F8-4429-A519-8503000A9D3C}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="TrackerEnd" ID="{AFF63274-CD4B-53A2-A643-1A0770A2F034}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -218,10 +220,10 @@
 						</Event>
 						<Event Name="TrackerStart" ID="{590CCA3A-CFB6-4101-A8D4-ED647C84D143}">
 							<ChildrenList>
-								<Action Name="" ID="{1B3C3167-29F0-49DC-ABFC-411E3819ACF1}" ShortID="786820529">
+								<Action Name="" ID="{B423ABC2-F2A6-5A35-8559-E2A8ABB85518}" ShortID="698882984">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="TrackerStart" ID="{85AD2945-1C2B-4097-91BB-8785145FF256}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="TrackerStart" ID="{FCB14299-BF57-59D6-B4B9-273688001F26}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -229,10 +231,10 @@
 						</Event>
 						<Event Name="TrackerSwitch" ID="{D5CEE609-3ED3-4686-A516-418CBA939554}">
 							<ChildrenList>
-								<Action Name="" ID="{0F823A8D-B14F-4D46-91D8-8C9EE665D9B3}" ShortID="361788615">
+								<Action Name="" ID="{0C9A1D57-AE35-51F5-9C4B-F2CD1057A640}" ShortID="1047830711">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="TrackerSwitch" ID="{97881403-EA41-419C-84A7-799685E73F53}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="TrackerSwitch" ID="{D372D8AC-AA27-5883-BD90-A309FFABA3A8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -244,10 +246,13 @@
 					<ChildrenList>
 						<Event Name="Ambience" ID="{9A8BAFB3-9F34-45C0-933B-FA4055077B4A}">
 							<ChildrenList>
-								<Action Name="" ID="{33124002-794B-4594-A655-B2F0241E8B87}" ShortID="518782289">
+								<Action Name="" ID="{95BC8DCC-A781-5EAE-874D-55902A86ACE6}" ShortID="393553497">
+									<PropertyList>
+										<Property Name="FadeTime" Type="Real64" Value="5"/>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="RoomAmbiences" ID="{2F996E2B-B22E-43BA-A8A2-18B1BACC7F62}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="RoomAmbiences" ID="{D8CD4B59-FEC6-55D6-B350-223157407080}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -261,10 +266,10 @@
 							<ChildrenList>
 								<Event Name="Breathing" ID="{4037372E-5ED0-43D7-A87F-01EEEFB21243}">
 									<ChildrenList>
-										<Action Name="" ID="{D8F6461B-C56B-4859-A303-080A8999E924}" ShortID="308911704">
+										<Action Name="" ID="{B3E9D85D-B6E5-5CE4-8B4B-31797FC76965}" ShortID="348433238">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Breathing" ID="{BABC16C9-ADF5-41EC-808D-A75BD21A7EF3}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Breathing" ID="{F88CFE34-6930-5C12-8929-D17F1C216D93}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -272,10 +277,10 @@
 								</Event>
 								<Event Name="Heartbeat" ID="{869F8CB5-B0F3-44EF-9B9E-8B43308753E7}">
 									<ChildrenList>
-										<Action Name="" ID="{0CA627CE-8F78-404D-A008-62E3093D35F2}" ShortID="443388079">
+										<Action Name="" ID="{9235450C-7B07-5C80-BC38-045D922ED0C5}" ShortID="943680760">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Heartbeat" ID="{024EF6FA-3EF1-43C8-973F-67E9B07B72D5}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Heartbeat" ID="{E7F3C53A-26BB-551C-983C-FC5A5E8BB2D9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -283,10 +288,10 @@
 								</Event>
 								<Event Name="Suffocating" ID="{A9434008-8609-4B84-A42A-6156F5B81681}">
 									<ChildrenList>
-										<Action Name="" ID="{7D721F25-8602-4B1B-B6B6-897B110A899D}" ShortID="80608782">
+										<Action Name="" ID="{5CED9EBB-6882-5036-A155-0FEDB8F019D3}" ShortID="559563898">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="SuffocationDamage" ID="{55856591-26D9-459C-B340-68F0798340B3}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Suffocating" ID="{545C64F3-1B91-5D6A-9F6E-4604CA1BCCCF}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -294,10 +299,10 @@
 								</Event>
 								<Event Name="SuffocatingTPS" ID="{43B34036-ACC5-4965-9A1F-186D44407809}">
 									<ChildrenList>
-										<Action Name="" ID="{5BC711AF-EE2C-442D-B6B6-81E6D34F4880}" ShortID="994948901">
+										<Action Name="" ID="{A6928726-03C1-5A64-9DEF-AFE706B61666}" ShortID="50601356">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="SuffocationDamage" ID="{55856591-26D9-459C-B340-68F0798340B3}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="SuffocatingTPS" ID="{B945464A-95E4-5ADD-BB91-E79D07DB1A39}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -305,10 +310,10 @@
 								</Event>
 								<Event Name="Impact" ID="{8BA6A4CD-D7D3-41A2-AE1F-1753CF346727}">
 									<ChildrenList>
-										<Action Name="" ID="{8466D5B3-3475-410A-AC14-CD6BE818CAB1}" ShortID="901262186">
+										<Action Name="" ID="{F2178421-BED0-517C-B359-263877C7EB74}" ShortID="191772447">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="ImpactDamage" ID="{AC4C9BF4-30BD-4B80-9C70-9081ADDBCD76}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Impact" ID="{348CA94C-AD9C-5B07-972F-1EA974CC85EA}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -316,10 +321,10 @@
 								</Event>
 								<Event Name="ImpactTPS" ID="{72C876C5-16EB-4635-A002-07201870AEAF}">
 									<ChildrenList>
-										<Action Name="" ID="{63AF8FED-C23C-45F6-B53A-50998A32690F}" ShortID="467030151">
+										<Action Name="" ID="{E7F8D465-1298-5225-A7F5-F72403516241}" ShortID="1042613590">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="BodyImpact" ID="{A7432F9A-5B41-42B7-846C-A73196C17546}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="ImpactTPS" ID="{734ACE6E-98F7-5717-BB40-B403A47C5322}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -331,10 +336,10 @@
 							<ChildrenList>
 								<Event Name="Footsteps_walk" ID="{90553A34-D7E9-46EC-A17A-28349BBD6A1D}">
 									<ChildrenList>
-										<Action Name="" ID="{DB082709-88EF-4208-AE74-418CB0B2F854}" ShortID="518987678">
+										<Action Name="" ID="{F98B722F-E2F5-57F3-9E65-83D86C8F6AD2}" ShortID="960053267">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Footsteps_walk" ID="{2EEEB9A8-D600-4533-9629-C125F2AB731F}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Footsteps_walk" ID="{CB46BAC6-5B93-52CF-8D0F-EDE091667D8D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -342,10 +347,10 @@
 								</Event>
 								<Event Name="Footsteps_run" ID="{989A1670-07D3-4CD6-9785-8C425FCF000D}">
 									<ChildrenList>
-										<Action Name="" ID="{9B2E76F7-0A45-43AF-A70E-7DD234FF6756}" ShortID="36399622">
+										<Action Name="" ID="{7C89F21C-A318-5264-AE9A-2973E477A797}" ShortID="856743488">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Footsteps_run" ID="{CE8E4AE0-D792-4124-AFAD-65A2AB4DA7D9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Footsteps_run" ID="{A8A9E7DA-A7DD-5F31-A60F-67E27EA3140A}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -353,10 +358,10 @@
 								</Event>
 								<Event Name="Footsteps_walkBackwards" ID="{BB8EC0D5-8CB7-4F78-8A6F-881DA9110BCB}">
 									<ChildrenList>
-										<Action Name="" ID="{3036C96E-1B38-44FD-81AF-1ABA7B79A4ED}" ShortID="74336456">
+										<Action Name="" ID="{D6D20461-D1D1-593B-B192-C452B15229F8}" ShortID="482828974">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Footsteps_walkBackwards" ID="{FA88FD2D-B7DB-49FD-A57D-B7D3087965BC}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Footsteps_walkBackwards" ID="{BB1876EE-BE37-54FE-AEFB-88079A701BF2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -366,10 +371,10 @@
 						</Folder>
 						<Event Name="BodyImpact" ID="{E6ECA530-3C05-4684-A25B-CA1654C77FB5}">
 							<ChildrenList>
-								<Action Name="" ID="{49CBC6EF-5867-414E-9013-FB715600B6B2}" ShortID="147856881">
+								<Action Name="" ID="{0E16149B-A5FF-5862-94E8-518ACF701C42}" ShortID="812670314">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="BodyImpact" ID="{A7432F9A-5B41-42B7-846C-A73196C17546}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="BodyImpact" ID="{EDBD3F16-F29F-5EE6-9778-95F98BD73EF1}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -383,10 +388,10 @@
 							<ChildrenList>
 								<Event Name="HelmetImpact" ID="{75DE6924-0A92-4089-897A-6FFA759CDDBE}">
 									<ChildrenList>
-										<Action Name="" ID="{6A954C1E-6E64-4CBA-87CB-852EE228DE26}" ShortID="68172345">
+										<Action Name="" ID="{E495B07C-8DD2-5943-98F9-1F77A1ADB370}" ShortID="77606063">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="HelmetImpact" ID="{7BF63BB6-D486-43E3-9041-5DF9E5CE73CE}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="HelmetImpact" ID="{76FB667C-B4C5-5D5C-B2B3-6BE75296FB96}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -394,10 +399,10 @@
 								</Event>
 								<Event Name="JetpackImpact" ID="{A7058EFC-CD3B-4187-BD54-C4CFF1EA81D2}">
 									<ChildrenList>
-										<Action Name="" ID="{B5E457F1-6A21-4C90-819D-4EAD7E9C4D22}" ShortID="448166893">
+										<Action Name="" ID="{80F03FE0-FAA8-5C1F-A3E6-E49AC411F0EB}" ShortID="787618908">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="JetpackImpact" ID="{CF89FFAE-6AC6-49B7-8C4B-9353AC741B19}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="JetpackImpact" ID="{C40527E4-CA61-5EEE-ADDB-FAF7146A2666}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -405,10 +410,10 @@
 								</Event>
 								<Event Name="RailgunImpact" ID="{79E41688-1FF9-491A-AC7F-6107BA31D00E}">
 									<ChildrenList>
-										<Action Name="" ID="{A1A9D34F-AFCC-4FFB-8BF3-C61D46919EBB}" ShortID="1049131688">
+										<Action Name="" ID="{BF392EB2-8E6E-556D-9349-ABD5EDBA4693}" ShortID="911932303">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="RailGunImpact" ID="{78CD9C37-438D-433F-B5FB-A305F25E0A05}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="RailGunImpact" ID="{9A95B7AD-2AD4-5A7A-A836-D5E9EB31B5FD}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -416,10 +421,10 @@
 								</Event>
 								<Event Name="Basketball_impact" ID="{CC6B4CC4-7444-49A0-9D1E-7A28EFD72F53}">
 									<ChildrenList>
-										<Action Name="" ID="{76D65E35-DC9A-4DA3-B7DB-B64C72D9A684}" ShortID="1019674717">
+										<Action Name="" ID="{672E2950-208B-5D9E-B34C-4A388E04FECA}" ShortID="1053203406">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Basketball_impact" ID="{EDFC1A1A-8304-4687-B67F-5F3A4EAC2BC7}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Basketball_impact" ID="{F5B2DA61-0D39-5B84-9EF3-B04DD2326407}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -427,10 +432,10 @@
 								</Event>
 								<Event Name="HelmetThrow" ID="{EB5B5A27-C267-4E4A-A9CA-EC60E4653440}">
 									<ChildrenList>
-										<Action Name="" ID="{2E06522C-EB78-4D2A-B88A-2DBACF132C86}" ShortID="325921821">
+										<Action Name="" ID="{9861C6E9-6E4B-56A8-A4B2-1F5B83A9F614}" ShortID="263650906">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="HelmetThrow" ID="{FAECBBA8-DBA3-40A7-8999-EE2F39CF2CE0}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="HelmetThrow" ID="{AE5D92FD-ABDF-5F12-AB24-486CC0590A2A}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -438,10 +443,10 @@
 								</Event>
 								<Event Name="GrenadeImpact" ID="{06967873-CBCA-4763-8F36-EE83D0D1B9DE}">
 									<ChildrenList>
-										<Action Name="" ID="{EAAB791E-43FF-4DE0-B1A9-784FAB6A56BA}" ShortID="53963738">
+										<Action Name="" ID="{93642A55-52B4-5C31-AED0-BB711650A6EF}" ShortID="884634182">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="GrenadeImpact" ID="{991C00BE-2075-4723-8E6D-D51CB647D00E}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="GrenadeImpact" ID="{BAE372B0-E94F-50BC-8D55-EF9F8F619EE8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -453,13 +458,14 @@
 							<ChildrenList>
 								<Event Name="WelderStop" ID="{B5466380-1EE5-4C35-BC30-19BE95786D2B}">
 									<ChildrenList>
-										<Action Name="" ID="{3019CF7B-EC14-4E2F-A329-CDB5B6C1A80E}" ShortID="303639173">
+										<Action Name="" ID="{F7492350-9DCF-5F18-9917-999D16F9E6CF}" ShortID="287167499">
 											<PropertyList>
 												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeTime" Type="Real64" Value="0.2"/>
 											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Welder" ID="{2E7A64E8-EF6C-463A-93D5-E62F64AB223F}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Welder" ID="{9F49155C-B95E-55B3-BB6C-63536F260B07}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -467,10 +473,10 @@
 								</Event>
 								<Event Name="WelderStart" ID="{48FACA5C-0296-4726-924C-C64FCDBB15EA}">
 									<ChildrenList>
-										<Action Name="" ID="{E6E404B1-9ADB-47B4-AE18-E4D180736326}" ShortID="530762110">
+										<Action Name="" ID="{9A64AFA0-8B94-57F8-A7E7-EE5259C912CB}" ShortID="828710242">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Welder" ID="{2E7A64E8-EF6C-463A-93D5-E62F64AB223F}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Welder" ID="{9F49155C-B95E-55B3-BB6C-63536F260B07}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -482,10 +488,10 @@
 							<ChildrenList>
 								<Event Name="CryoPod_open" ID="{D82B34EC-E93D-4A9E-9C86-3C5AF69AD95C}">
 									<ChildrenList>
-										<Action Name="" ID="{8F4F8742-DEF4-4743-9D77-8B6C542995A9}" ShortID="527689892">
+										<Action Name="" ID="{319CE3AA-D7EE-53C5-AB6D-C495AA4C8869}" ShortID="363987947">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="CryoBay_Open" ID="{707BD7D3-3935-4AC0-94B7-688C8ECA000E}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="CryoBay_Open" ID="{AA571696-2220-5411-95F6-B72331C02D6C}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -493,10 +499,10 @@
 								</Event>
 								<Event Name="CryoPod_close" ID="{70A90F25-F2EB-4D60-AD0C-EF8E9912AFC7}">
 									<ChildrenList>
-										<Action Name="" ID="{C57A5465-254C-4C10-8BF9-6D8D4CAAF970}" ShortID="298173888">
+										<Action Name="" ID="{F8AF42F9-C231-5FC4-AF16-3ECEDD4240DF}" ShortID="507216698">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="CryoBay_Close" ID="{7EFF5711-3CCF-49FE-B1B1-06284AADC2D4}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="CryoBay_Close" ID="{B77102A3-0347-5F02-A698-52F772EB61F0}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -504,10 +510,10 @@
 								</Event>
 								<Event Name="CryoPod_idle" ID="{007BC715-B5E1-44A1-8C73-578FF33AE9E6}">
 									<ChildrenList>
-										<Action Name="" ID="{E4F4A208-7942-4B5C-A78A-C1C57FC239D0}" ShortID="958325011">
+										<Action Name="" ID="{ED40B488-4C57-528A-A64B-BA7BEC2AA01D}" ShortID="231287481">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="CryoPod_Idle" ID="{5D7D2B04-9C13-4B21-B124-5946C3615D4D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="CryoPod_Idle" ID="{B6D4293A-B3F6-51A9-B0D0-06851C5ED929}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -519,13 +525,15 @@
 							<ChildrenList>
 								<Event Name="JetpackThrustStop" ID="{CFC7B33E-461B-4ADF-97FE-CC351FE0FA9E}">
 									<ChildrenList>
-										<Action Name="" ID="{9A30F3EE-6880-4F87-9DAF-D833D8FC9B19}" ShortID="278321117">
+										<Action Name="" ID="{999354EB-0342-56E8-BFD1-29199D5B83A0}" ShortID="148941501">
 											<PropertyList>
 												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeOutCurve" Type="int16" Value="7"/>
+												<Property Name="FadeTime" Type="Real64" Value="0.5"/>
 											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="JetpackThrust" ID="{8AFBDA72-6895-4BF9-AE3D-51D1A418F2ED}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="JetpackThrust" ID="{EC63195F-3D91-5062-A002-3CF672042AB9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -533,13 +541,15 @@
 								</Event>
 								<Event Name="MyJetpackThrustStop" ID="{16C30995-E1A1-4454-9E39-DD2EEAAB2D66}">
 									<ChildrenList>
-										<Action Name="" ID="{4A3C59AB-5458-4847-A27C-AA80DFF2DE92}" ShortID="4432254">
+										<Action Name="" ID="{58A227AF-5BE2-58A5-8A77-E60CDC7B85E5}" ShortID="816573350">
 											<PropertyList>
 												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeOutCurve" Type="int16" Value="7"/>
+												<Property Name="FadeTime" Type="Real64" Value="0.5"/>
 											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="JetpackThrust" ID="{8AFBDA72-6895-4BF9-AE3D-51D1A418F2ED}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="MyJetpackThrust" ID="{5904BCC4-46FB-5BCC-8732-FBBB08BD36DA}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -547,10 +557,10 @@
 								</Event>
 								<Event Name="MyJetpackThrust" ID="{6AC2406E-1447-48A7-8503-6DAF1C7F3683}">
 									<ChildrenList>
-										<Action Name="" ID="{86B818A9-1E68-45CC-93FE-F325C3B75B07}" ShortID="89173563">
+										<Action Name="" ID="{B5966F26-4F77-5386-B788-E408F1C5D7A9}" ShortID="8210956">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="JetpackThrust" ID="{8AFBDA72-6895-4BF9-AE3D-51D1A418F2ED}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="MyJetpackThrust" ID="{5904BCC4-46FB-5BCC-8732-FBBB08BD36DA}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -558,10 +568,10 @@
 								</Event>
 								<Event Name="JetpackThrust" ID="{D5E244BF-D9AE-4690-BCA8-FE8B18F11DBD}">
 									<ChildrenList>
-										<Action Name="" ID="{C7DFCFD3-CA8C-4115-BC2B-D75C0DD4A413}" ShortID="798013137">
+										<Action Name="" ID="{7FEDA114-A654-5C03-B01B-052900E6793D}" ShortID="367820441">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="JetpackThrust" ID="{8AFBDA72-6895-4BF9-AE3D-51D1A418F2ED}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="JetpackThrust" ID="{EC63195F-3D91-5062-A002-3CF672042AB9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -573,10 +583,10 @@
 							<ChildrenList>
 								<Event Name="StartSpin" ID="{59196EB4-32C7-40BF-B613-F8B1E4988464}">
 									<ChildrenList>
-										<Action Name="" ID="{73829A80-1EE9-4D00-9F12-93DCBBEE764B}" ShortID="337958775">
+										<Action Name="" ID="{EC57430C-939D-5EA8-B2F6-0F624FD79A09}" ShortID="94081642">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="ShredderStart" ID="{0A55A832-36C1-4D3C-B1B4-029D1799CF94}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="ShredderStart" ID="{4B37EACD-F952-55B5-BBF0-C36051D533C7}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -584,10 +594,10 @@
 								</Event>
 								<Event Name="Shredding" ID="{849A176C-508E-44BD-9BC4-6214A8BED516}">
 									<ChildrenList>
-										<Action Name="" ID="{EA1E439E-54B0-4D46-AE2E-F8628753775A}" ShortID="507062940">
+										<Action Name="" ID="{9D8B50D4-213B-5201-BA2D-161E63169C71}" ShortID="750047929">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Shredding" ID="{833F5480-78A1-4568-8678-C6351F744684}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Shredding" ID="{F75FAA34-BA0D-534B-AA68-EB3970F1DE71}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -595,10 +605,10 @@
 								</Event>
 								<Event Name="Scanner" ID="{B1827A7D-028E-4684-8CA0-563F3C005D09}">
 									<ChildrenList>
-										<Action Name="" ID="{386FF553-537E-4A32-A250-39E4374A9005}" ShortID="353547027">
+										<Action Name="" ID="{13893CCF-BA7A-5581-95AF-5D25A521EB1C}" ShortID="1027903380">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Scanner" ID="{2A648225-31A4-44C1-9141-9D4CFC9F0243}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Scanner" ID="{F0FE98CF-7176-5884-99A8-809801930010}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -606,20 +616,21 @@
 								</Event>
 								<Event Name="StopSpin" ID="{A8E97DC9-AEC4-4CED-8EC0-C5192FF99F1D}">
 									<ChildrenList>
-										<Action Name="" ID="{7AD692F8-167B-4AEB-812F-13EAC756C5DC}" ShortID="20815816">
+										<Action Name="" ID="{A19B5E94-EE4D-55CB-9A66-E97611314669}" ShortID="288778000">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="ShredderEnd" ID="{04D8CDB4-B9F7-4B35-B0FA-A2E6DE2DABFE}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="ShredderEnd" ID="{558612F8-141F-55EF-AE1F-9BAFA5665DD3}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
-										<Action Name="" ID="{B2F61258-D9CA-47E8-8611-DD98B4C182B8}" ShortID="985823927">
+										<Action Name="" ID="{41281F7D-2F5E-5590-9B31-7582526E59DC}" ShortID="242686919">
 											<PropertyList>
 												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeTime" Type="Real64" Value="0.1"/>
 											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Shredding" ID="{833F5480-78A1-4568-8678-C6351F744684}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="ShredderStart" ID="{4B37EACD-F952-55B5-BBF0-C36051D533C7}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -627,10 +638,10 @@
 								</Event>
 								<Event Name="OpenShredder" ID="{6915A686-56F6-412C-9363-56E5197B6908}">
 									<ChildrenList>
-										<Action Name="" ID="{D94BDD04-FD8C-483C-92F7-FAB533112D46}" ShortID="124536337">
+										<Action Name="" ID="{5160EE83-EB35-5A10-A1A7-A331744B1BEF}" ShortID="208397947">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="ShredderStart" ID="{0A55A832-36C1-4D3C-B1B4-029D1799CF94}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="AltCorp_Access Point" ID="{5A822130-C573-5895-9574-A873981084D0}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -644,10 +655,20 @@
 									<ChildrenList>
 										<Event Name="TurretPowerDown" ID="{0876AAAC-9E64-4979-BECF-8BB9D1005CB5}">
 											<ChildrenList>
-												<Action Name="" ID="{6DF056A1-3C35-4DB6-AEB5-863EB2915559}" ShortID="103996650">
+												<Action Name="" ID="{11FADF5D-B5F4-50F3-BA40-6E592D2D5B8F}" ShortID="126129733">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="TurretPowerDown" ID="{8AB36922-6D77-4558-8815-0FB03F47ACAA}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="TurretPowerDown" ID="{3B17EEDC-200B-54D2-A52A-EE32092E8F73}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+														</Reference>
+													</ReferenceList>
+												</Action>
+												<Action Name="" ID="{6E198CE1-07B5-55AA-8529-3F6C056DD53C}" ShortID="976615994">
+													<PropertyList>
+														<Property Name="ActionType" Type="int16" Value="2"/>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="Target">
+															<ObjectRef Name="MilitaryTurret_UP_loop" ID="{E47887A7-944B-5A7C-B1AF-CCD0BD6FE196}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -655,10 +676,10 @@
 										</Event>
 										<Event Name="TurretLoop" ID="{CE01621F-8217-4D38-8625-970BCA497DBD}">
 											<ChildrenList>
-												<Action Name="" ID="{4CCB1EE2-C3CA-49B6-A8BA-3FBB7E3BAFB9}" ShortID="969735458">
+												<Action Name="" ID="{6D0C3927-0D1C-58E7-B28D-B04A4D8AC09B}" ShortID="908223527">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="MilitaryTurret_UP_loop" ID="{16F30BF8-8CB9-49E4-9C63-C364CE60AEBE}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="MilitaryTurret_UP_loop" ID="{E47887A7-944B-5A7C-B1AF-CCD0BD6FE196}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -666,10 +687,10 @@
 										</Event>
 										<Event Name="TurretPowerUp" ID="{17B397EA-4EF8-4C13-8219-EDFA96CB570B}">
 											<ChildrenList>
-												<Action Name="" ID="{DE127450-A10E-4EF1-8E41-E4DF5A8156B8}" ShortID="823202007">
+												<Action Name="" ID="{8FB0E6F6-C32D-52D9-B6D7-FFAB6CB99336}" ShortID="954975509">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="TurretPowerUp" ID="{75ED9D3F-2B9B-4D4C-BB71-7E23AA6E6289}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="TurretPowerUp" ID="{54973536-0B99-5D85-949D-B751EB251CC3}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -677,10 +698,10 @@
 										</Event>
 										<Event Name="TurretFire" ID="{BDFD9158-B8C5-453C-A313-683E777A1898}">
 											<ChildrenList>
-												<Action Name="" ID="{EC307D31-064D-4723-9FF4-E30446A87E12}" ShortID="291283982">
+												<Action Name="" ID="{2B4513F2-375C-5408-B100-33E573938DA9}" ShortID="679533422">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="TurretFire" ID="{818AB43E-F06E-48C2-854B-856A37770D2A}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="TurretFire" ID="{557042DA-7C05-55C6-AF39-B789541A3D41}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -688,13 +709,13 @@
 										</Event>
 										<Event Name="TurretLoopStop" ID="{453124FD-C09C-4732-B26A-56112B945829}">
 											<ChildrenList>
-												<Action Name="" ID="{A6F688A0-AF9E-4B86-91B5-48189A44966C}" ShortID="502039739">
+												<Action Name="" ID="{7C12683A-73EA-5B53-A5A0-CB79CACB9791}" ShortID="901758598">
 													<PropertyList>
 														<Property Name="ActionType" Type="int16" Value="2"/>
 													</PropertyList>
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="MilitaryTurret_UP_loop" ID="{16F30BF8-8CB9-49E4-9C63-C364CE60AEBE}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="MilitaryTurret_UP_loop" ID="{E47887A7-944B-5A7C-B1AF-CCD0BD6FE196}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -702,10 +723,10 @@
 										</Event>
 										<Event Name="TurretBeep" ID="{93C81D72-B809-465D-9BC0-7495FE9E0FF0}">
 											<ChildrenList>
-												<Action Name="" ID="{68857398-5B72-47F3-AFF5-88E4BFEE9B34}" ShortID="279967376">
+												<Action Name="" ID="{719F728F-7583-5A95-A648-C36A5F388194}" ShortID="395830951">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="MilitaryTurret_Beep" ID="{1D1C9590-CA84-4F76-86EE-7811B6BC860F}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="MilitaryTurret_Beep" ID="{8DFA1D81-F06B-5DD1-97B4-D0E8884EF9B9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -717,10 +738,10 @@
 									<ChildrenList>
 										<Event Name="APCounter" ID="{8130A5A8-B438-4E46-A08E-630323B56FF8}">
 											<ChildrenList>
-												<Action Name="" ID="{34296FE6-27BE-4C45-B136-C5228B511128}" ShortID="484233949">
+												<Action Name="" ID="{71DC789C-15FA-50B8-962F-D555A2ACEF4F}" ShortID="241755938">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Grenade_Piercing_Counter_5sec" ID="{0EB73806-569B-43E7-A54B-985E14521618}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Grenade_Piercing_Counter_5sec" ID="{2DBA6A8C-47C4-5AB1-9FC1-013AB385605B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -728,10 +749,10 @@
 										</Event>
 										<Event Name="APGrenadeExplosion" ID="{94AD57EB-3E64-40F6-BDC2-39F8647DEA02}">
 											<ChildrenList>
-												<Action Name="" ID="{FEE9E927-6580-4FBE-AE20-C0277751A4C1}" ShortID="925554339">
+												<Action Name="" ID="{7AEF6BD1-1DC7-5962-860E-8A4A44E75B24}" ShortID="716881791">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="APGrenadeExplosion" ID="{486E3D0D-0B20-430C-AD02-5FAF80F86EC2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="APGrenadeExplosion" ID="{5900E00C-C8F8-5E91-AAEB-3ABC349A242E}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -739,10 +760,10 @@
 										</Event>
 										<Event Name="APActivate" ID="{0D9CC602-20FB-4DF7-8E4E-4C4EA196CC5A}">
 											<ChildrenList>
-												<Action Name="" ID="{B8780741-041E-4659-82BF-3E7A6E503EBD}" ShortID="538742097">
+												<Action Name="" ID="{99BA3F1B-8327-53B7-ADBA-3B7B75C34D3B}" ShortID="958064225">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Grenade_Piercing_Cock" ID="{4B51EE55-EE88-4CD4-ABF1-785D17B39905}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Grenade_Piercing_Cock" ID="{344D2597-E79A-5112-8DC4-F19A11B6C7AB}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -750,10 +771,20 @@
 										</Event>
 										<Event Name="APDeactivate" ID="{4A5706FD-AA80-4C69-8C46-10026BE780D4}">
 											<ChildrenList>
-												<Action Name="" ID="{0C2B7736-FFD1-4DE0-81AD-58A266CD281A}" ShortID="390811132">
+												<Action Name="" ID="{988C432F-E3D2-540D-957F-13AF42CD4B47}" ShortID="81654665">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Grenade_Piercing_UnCock" ID="{BC4FF448-04FE-485A-8534-7F3DBDC8C634}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Grenade_Piercing_UnCock" ID="{D0C5C1AB-8B8A-5F4F-8769-9B890D202174}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+														</Reference>
+													</ReferenceList>
+												</Action>
+												<Action Name="" ID="{1991B24B-CFF3-59C5-B839-A82AE3D2F117}" ShortID="120619058">
+													<PropertyList>
+														<Property Name="ActionType" Type="int16" Value="2"/>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="Target">
+															<ObjectRef Name="Grenade_Piercing_Counter_5sec" ID="{2DBA6A8C-47C4-5AB1-9FC1-013AB385605B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -765,10 +796,10 @@
 									<ChildrenList>
 										<Event Name="EMPCounter" ID="{B58E1A7D-E95B-4C9F-BA06-51FC0FFAEA53}">
 											<ChildrenList>
-												<Action Name="" ID="{8DD56FF8-1CCE-4825-BEB8-379505D9A4CB}" ShortID="550204393">
+												<Action Name="" ID="{063BC12F-45DE-5E11-AF4D-E28D3A0029ED}" ShortID="830449721">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="EMPCounter" ID="{94A33320-7C35-4B16-B1E7-A6936682211E}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="EMPCounter" ID="{9AC23BF6-1EAB-5C9F-A558-B6CA63C528A7}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -776,10 +807,10 @@
 										</Event>
 										<Event Name="EMPGrenadeExplosion" ID="{64A57722-D5F8-45A0-A4BD-B0433E0B386A}">
 											<ChildrenList>
-												<Action Name="" ID="{28EB2F4D-8A44-4B96-BA01-4C6CF4E9A2A6}" ShortID="77488461">
+												<Action Name="" ID="{B7F2B416-C764-5F3B-B842-44999CA14D13}" ShortID="823258759">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="EMPGrenadeExplosion" ID="{68525767-FCE9-43D9-B76D-EC58EC59A0D4}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="EMPGrenadeExplosion" ID="{9F2DEE95-4289-5A75-A03E-AA65CAB39585}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -787,10 +818,20 @@
 										</Event>
 										<Event Name="EMPDeactivate" ID="{AD5B11B9-1643-44D2-8F76-F575F6255E58}">
 											<ChildrenList>
-												<Action Name="" ID="{A4D2C3B4-2B7E-4F4C-A8F6-6E0911045B63}" ShortID="57681664">
+												<Action Name="" ID="{FA406E00-7CD7-596E-9BEE-09E572BB8948}" ShortID="736849834">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Grenade_EMP_UnCock" ID="{6DBBEC96-3575-4304-9B55-DBCB11C23F73}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Grenade_EMP_UnCock" ID="{2160FD75-2F5D-5362-96A1-550E526EE741}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+														</Reference>
+													</ReferenceList>
+												</Action>
+												<Action Name="" ID="{7A192927-9730-5D06-851F-BDB78853B639}" ShortID="192716125">
+													<PropertyList>
+														<Property Name="ActionType" Type="int16" Value="2"/>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="Target">
+															<ObjectRef Name="EMPCounter" ID="{9AC23BF6-1EAB-5C9F-A558-B6CA63C528A7}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -798,10 +839,10 @@
 										</Event>
 										<Event Name="EMPActivate" ID="{8B7A9D73-70C4-42F5-870D-C2B94A7A6DB5}">
 											<ChildrenList>
-												<Action Name="" ID="{75C079BA-5D3C-495F-9392-2C0B02450ABC}" ShortID="580424343">
+												<Action Name="" ID="{09B3023A-5133-5FCD-901D-B2A42D9994B9}" ShortID="344264372">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Grenade_EMP_Cock" ID="{31DEFE09-2768-418A-A110-D0234D1EE8A8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Grenade_EMP_Cock" ID="{8087B6E6-74B7-53FA-BE9C-E26FBD2EDCEC}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -811,10 +852,10 @@
 								</Folder>
 								<Event Name="BulletImpact" ID="{F146A82E-7461-42EE-B277-5EDDDD667BD6}">
 									<ChildrenList>
-										<Action Name="" ID="{28D1C630-7959-4A66-93BD-14C09C96197C}" ShortID="558847225">
+										<Action Name="" ID="{358C1E12-36D0-57C8-A3E4-E76182B55856}" ShortID="516461311">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="BulletImpact" ID="{3E1FA493-821E-4ECB-AD30-6DF6D3F8BB7E}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="BulletImpact" ID="{665ACB15-1602-5C74-BFC3-D20AECDB7FA8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -824,10 +865,10 @@
 									<ChildrenList>
 										<Event Name="B45CompoundFireSingle" ID="{1EDCF22F-C6D9-4823-9544-80C15BAE8AEB}">
 											<ChildrenList>
-												<Action Name="" ID="{B95D0CA3-80DA-46FD-8199-2B8F1600FB54}" ShortID="546749595">
+												<Action Name="" ID="{A19F9FB4-7705-5F29-80B4-C5FC9AAA4F36}" ShortID="376783506">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="FireSingle" ID="{935834E5-01AB-4341-93B7-C89C083523F6}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="FireSingle" ID="{62B38488-99D3-5E96-97F3-C4A4E771EC52}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -837,10 +878,10 @@
 								</Folder>
 								<Event Name="BulletImpactFlesh" ID="{38BE78AA-A6E7-4862-B0E5-7DBB10BA3507}">
 									<ChildrenList>
-										<Action Name="" ID="{AE3ECAD0-151A-4133-AFEE-5316FF9753B8}" ShortID="299806974">
+										<Action Name="" ID="{A8355A9B-AD3E-51C4-8B22-1558F2BA1233}" ShortID="202959392">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="BulletImpactFlesh" ID="{4B57DA63-CF9E-4893-AC50-C6E4D6CC67D9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="BulletImpactFlesh" ID="{27D8C7D0-508C-5A8F-B1F2-CF18DA4B74A4}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -852,10 +893,21 @@
 							<ChildrenList>
 								<Event Name="FireExtinguisherStop" ID="{E3C2A5C8-7826-45D5-A415-774D1AB2035D}">
 									<ChildrenList>
-										<Action Name="" ID="{90AE9A25-9554-4674-8D78-700C07B72B35}" ShortID="870625811">
+										<Action Name="" ID="{A246061A-8910-59B6-A489-8D9488831C03}" ShortID="9298787">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="FireExtinguisherStop" ID="{E5EA88B2-191A-4B10-9CE0-8272CFA870B1}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="FireExtinguisherStop" ID="{5E40BF76-4D09-5077-AAD7-E13228561700}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{5AB4E0DC-05FB-5110-9886-2431FB3962ED}" ShortID="864206741">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeTime" Type="Real64" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="FireExtinguisher" ID="{2B3EE418-F597-5F46-98BF-BE41CA5302C9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -863,13 +915,13 @@
 								</Event>
 								<Event Name="FireExtinguisherStart" ID="{0E5AAD93-86DF-4301-B1C1-8E6A4268F67B}">
 									<ChildrenList>
-										<Action Name="" ID="{33DD32D1-CA3A-457F-8704-01BCB85846E0}" ShortID="159718018">
+										<Action Name="" ID="{FFDBD3E5-6B6C-50AD-962E-F2891A3E7FBA}" ShortID="1031593197">
 											<PropertyList>
-												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="Delay" Type="Real64" Value="0.1"/>
 											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="FireExtinguisher" ID="{9544044A-DE7D-4740-BE38-6769E8FF841D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="FireExtinguisher" ID="{2B3EE418-F597-5F46-98BF-BE41CA5302C9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -883,10 +935,10 @@
 									<ChildrenList>
 										<Event Name="ShaftDoorClose" ID="{F18E001D-D460-43E5-AC5F-1E4BCE3B7692}">
 											<ChildrenList>
-												<Action Name="" ID="{758A2CF4-E9E4-4F35-89E4-7B0F580F2B8A}" ShortID="994798987">
+												<Action Name="" ID="{B360A012-18E1-53F6-B53C-9C4754B5149C}" ShortID="517219636">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Altcorp_ShaftDoor_Close" ID="{DB4B9821-CBCE-46A6-BD83-1BFCEE8CF716}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Altcorp_ShaftDoor_Close" ID="{1E510DDB-FB58-55D6-8B08-D671A5D8AA11}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -894,10 +946,10 @@
 										</Event>
 										<Event Name="ShaftDoorOpen" ID="{868558BC-D1CE-40C5-A3C4-7F1B2E84944F}">
 											<ChildrenList>
-												<Action Name="" ID="{DDDC30EF-1A98-46C9-B11C-59CA2CD36C32}" ShortID="774874274">
+												<Action Name="" ID="{796BFD30-DD71-5824-A146-D77BBDB3D90E}" ShortID="915340618">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Altcorp_ShaftDoor_Open" ID="{40E3780C-5F01-4E6D-B338-5BA0F2BF83E9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Altcorp_ShaftDoor_Open" ID="{2EE76445-67E0-5023-A59A-B53D9B3C7F75}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -909,10 +961,10 @@
 									<ChildrenList>
 										<Event Name="RegularDoorOpen" ID="{88FDC4B3-24BB-4899-808D-C3676DBD096A}">
 											<ChildrenList>
-												<Action Name="" ID="{F3E30E05-55D2-4420-BCED-F5102A0CF847}" ShortID="871516369">
+												<Action Name="" ID="{B8F8F7A2-EA47-5E3C-8C87-33193BF49E52}" ShortID="656709336">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Altcorp_StandardDoor_Open 2" ID="{7FC38DF8-375E-47AB-942E-0345B02BEC51}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Altcorp_StandardDoor_Open 2" ID="{F08F57C7-988C-560A-A83E-F9885DD3689C}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -920,10 +972,10 @@
 										</Event>
 										<Event Name="RegularDoorClose" ID="{5FB04C1D-519D-4876-B60E-B16EEB5EF5B4}">
 											<ChildrenList>
-												<Action Name="" ID="{8E7F0B3A-2BF0-451C-B484-172CC50C2123}" ShortID="151592238">
+												<Action Name="" ID="{2CB75221-F15F-5F3A-B808-8507D5F1761A}" ShortID="861896554">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Altcorp_StandardDoor_Close 2" ID="{119BB110-2911-48E6-926F-4DF2EEF31E32}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Altcorp_StandardDoor_Close 2" ID="{27FBAB0D-1BDF-5A87-B45F-F8D95E5A4C44}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -935,10 +987,10 @@
 									<ChildrenList>
 										<Event Name="CargoDoorOpen" ID="{C52D59CC-0DA4-4884-A4D1-E09D77FB344E}">
 											<ChildrenList>
-												<Action Name="" ID="{39B9595C-12E7-41F7-947D-9F9BD2665061}" ShortID="314766571">
+												<Action Name="" ID="{71529038-2B25-58EB-8AD2-1F1D3504ACF5}" ShortID="1043902960">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="CargoDoorOpen" ID="{14B17437-9CBE-4E87-BD8C-31248DC4F988}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="CargoDoorOpen" ID="{2BB2C88F-3076-5352-ADD7-9C784E8089E3}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -946,10 +998,10 @@
 										</Event>
 										<Event Name="CargoDoorClose" ID="{81691FDA-1172-48BF-B9C4-70AF5A40976E}">
 											<ChildrenList>
-												<Action Name="" ID="{75843EF2-91BD-463D-A0F3-571E91B73E4E}" ShortID="440302919">
+												<Action Name="" ID="{C30D8CBE-4E3D-52D8-8002-D9EDB9F6673A}" ShortID="27321156">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="CargoDoorClose" ID="{64403E4E-6675-4B90-A1E2-4A6587E7F2D6}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="CargoDoorClose" ID="{478C3283-1AEC-5351-B637-0FB838BA5581}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -961,10 +1013,10 @@
 									<ChildrenList>
 										<Event Name="Door0GOpen" ID="{E69E26F2-1F19-4BEF-B4E1-06B5E1406031}">
 											<ChildrenList>
-												<Action Name="" ID="{4F91A479-DB41-49B0-AEC1-15A3BC41ECA1}" ShortID="839513832">
+												<Action Name="" ID="{1FCFEFC9-5ABF-53AF-B04B-194139C2CC71}" ShortID="875565955">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="0GDoorOpen" ID="{59ED6ED1-5BC2-4E94-8BEF-4C7EF619BF3B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="0GDoorOpen" ID="{5104CE63-730E-5986-9442-9CD8C90748ED}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -972,10 +1024,10 @@
 										</Event>
 										<Event Name="Door0GClose" ID="{D407879D-ABC0-4005-8760-3DD5505BCE70}">
 											<ChildrenList>
-												<Action Name="" ID="{18E3612F-4FD5-4807-95CD-C46F74B6103D}" ShortID="1071685471">
+												<Action Name="" ID="{0856B09F-D1D9-5A14-958E-A2D66111711C}" ShortID="666436389">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="0gDoorClose" ID="{EEE74DA8-0931-4E2E-8C4D-527E82D892DD}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="0gDoorClose" ID="{28D1A86B-C218-507B-BDE7-BE6F08DA8B63}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -987,10 +1039,10 @@
 									<ChildrenList>
 										<Event Name="CecaAirlockDoorOpen" ID="{742064AD-B5CE-40E1-BF4E-488A416201F2}">
 											<ChildrenList>
-												<Action Name="" ID="{F312AB1B-E78A-4F7E-B900-D21A1593D656}" ShortID="528301808">
+												<Action Name="" ID="{B5B491D2-7E59-57CA-B04C-ED5F1321C8D5}" ShortID="523907160">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="CecaAirlockDoorOpen" ID="{83D674F2-28EF-4DF3-92B3-82E1A85B58E0}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="CecaAirlockDoorOpen" ID="{B4AA456F-7FB4-5B0E-BF08-BED448E20EEC}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -998,10 +1050,10 @@
 										</Event>
 										<Event Name="CecaAirlockDoorClose" ID="{894A5108-DF5C-44EF-AF1A-9E5D903A606B}">
 											<ChildrenList>
-												<Action Name="" ID="{4547E26D-9B25-411B-A708-705783576078}" ShortID="955886833">
+												<Action Name="" ID="{BA338F1F-D940-5AC4-9572-E7303DEBB709}" ShortID="516375977">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="CecaAirlockDoorClose" ID="{66A17608-3C2F-47F7-878F-C67AD0A9E25D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="CecaAirlockDoorClose" ID="{55231BA6-2DAF-5DE9-A7DB-1D5B3DFBE8AD}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -1013,10 +1065,10 @@
 									<ChildrenList>
 										<Event Name="SlidingDoorClose" ID="{328EAB8D-C26A-48F7-A7BE-01002601438F}">
 											<ChildrenList>
-												<Action Name="" ID="{6B2C33F1-6F91-4DB3-967A-B9368E0F4064}" ShortID="759159384">
+												<Action Name="" ID="{C205589B-197B-53A1-B985-50DB2F7A6D37}" ShortID="346442657">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Altcorp_SlidingDoor_Close" ID="{B26811CC-1924-44BC-910A-6F018F6CB9A5}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Altcorp_SlidingDoor_Close" ID="{6DB3CA5A-7364-52B5-A904-F5F320071553}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -1024,10 +1076,10 @@
 										</Event>
 										<Event Name="SlidingDoorOpen" ID="{0BA8ED33-FCE4-4716-9B26-3CDE6C1963E7}">
 											<ChildrenList>
-												<Action Name="" ID="{53F0BF48-65CB-4540-9774-183DBBA6C76C}" ShortID="422661957">
+												<Action Name="" ID="{C2353CB9-C76C-5E03-AE1C-646FAE3206D1}" ShortID="570783680">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Altcorp_SlidingDoor_Open" ID="{9A330238-39C4-4638-B78D-6177BC4B28CF}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Altcorp_SlidingDoor_Open" ID="{D64C2832-AB59-5989-B06C-9BB5C4FD6511}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -1039,10 +1091,10 @@
 									<ChildrenList>
 										<Event Name="DockingDoorClose" ID="{42E22695-186B-4B42-9995-12B064763723}">
 											<ChildrenList>
-												<Action Name="" ID="{B26F3D3B-3A83-4AD0-8B7D-A33F3CA63D51}" ShortID="174950950">
+												<Action Name="" ID="{720635C7-7D13-5EFB-8113-73DD53621E83}" ShortID="962121422">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Altcorp_DockingDoor_Close" ID="{C4C049BC-C0F1-426D-8BF1-CAFDB672A2A4}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Altcorp_DockingDoor_Close" ID="{8A2D0E3C-017E-59FD-B5EE-8674C85C4F38}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -1050,10 +1102,10 @@
 										</Event>
 										<Event Name="DockingDoorOpen" ID="{A14DEC0D-04AA-451D-8E3F-20FD7122A09B}">
 											<ChildrenList>
-												<Action Name="" ID="{714E0A81-978B-4225-9AA5-A1424C514C1D}" ShortID="959361127">
+												<Action Name="" ID="{099C1C27-F38B-5030-805B-B56E1D06CED3}" ShortID="845879826">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="Altcorp_DockingDoor_Open" ID="{9C941809-9150-4FDB-BDDD-F3E385901562}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="Altcorp_DockingDoor_Open" ID="{7776D3A9-CF6A-535D-88B7-2AC3829475A1}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -1065,10 +1117,10 @@
 									<ChildrenList>
 										<Event Name="SaraCargoDoorClose" ID="{00DAAB5C-7433-4698-92CC-F62F3E9CB133}">
 											<ChildrenList>
-												<Action Name="" ID="{3525964C-12B1-4D03-B447-10F0CB8A5C85}" ShortID="543493665">
+												<Action Name="" ID="{0889F48E-CCB2-5A38-80EF-08676C6CD777}" ShortID="151203496">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="SaraCargoDoorClose" ID="{B032A4D7-0D3C-4C96-8028-7C38F827DA82}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="SaraCargoDoorClose" ID="{BFDDCCAF-CDED-5AC5-94FB-0746F4D78742}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -1076,10 +1128,10 @@
 										</Event>
 										<Event Name="SaraCargoDoorOpen" ID="{45D32004-3CE3-4199-9548-0DD0E6163EEB}">
 											<ChildrenList>
-												<Action Name="" ID="{4CBC0CD7-C96E-47B6-B3BD-A87CE26B30DC}" ShortID="92589779">
+												<Action Name="" ID="{6C032FC0-CDAE-5E86-886D-F80E4CF1BB62}" ShortID="975468302">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="SaraCargoDoorOpen" ID="{2AA28271-E713-42D3-9629-842AFB5E2C93}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="SaraCargoDoorOpen" ID="{9F75680C-9AD9-5160-A308-64CFD16F2564}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -1089,10 +1141,10 @@
 								</Folder>
 								<Event Name="DoorDecompression" ID="{2E5AF312-15D8-45A5-A925-2267CCEB9260}">
 									<ChildrenList>
-										<Action Name="" ID="{68554861-D767-4476-8D61-09666C6AA7BF}" ShortID="61174915">
+										<Action Name="" ID="{44AE49EB-5E10-517A-8242-9D2F1F88FB74}" ShortID="420583224">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="DoorDecompression" ID="{4353F3C7-8273-4075-B894-81FFE27D8F42}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="DoorDecompression" ID="{4F74CE87-DB82-52D8-8E6F-56201A315B79}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1104,17 +1156,10 @@
 							<ChildrenList>
 								<Event Name="RCSThrust" ID="{E12528DD-C920-478E-8FCE-79C4C9CE517B}">
 									<ChildrenList>
-										<Action Name="" ID="{FCFC1B72-47CC-4D32-8C80-F4343A0302AF}" ShortID="808643613">
+										<Action Name="" ID="{5291EDFD-E1A0-5902-AB87-A1154B3CA8E3}" ShortID="225075335">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Start" ID="{65D9E118-B04A-4ACA-84D3-66BB295ACB9C}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
-												</Reference>
-											</ReferenceList>
-										</Action>
-										<Action Name="" ID="{7713E512-6145-4153-BA8E-F1E93B0FAD56}" ShortID="1050584414">
-											<ReferenceList>
-												<Reference Name="Target">
-													<ObjectRef Name="Loop" ID="{B4706306-2FAF-4E7A-BCF4-F7FCBD2583F1}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="RCSThrust" ID="{5EE32DAB-4252-5F21-9EE3-82F01A3AF16E}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1122,13 +1167,15 @@
 								</Event>
 								<Event Name="RCSThrustStop" ID="{2B1FAA47-1DD7-4DFD-9EAE-5DCD337A1C70}">
 									<ChildrenList>
-										<Action Name="" ID="{66C9F9E8-98C0-48EA-8F92-4FA363D438F3}" ShortID="14996911">
+										<Action Name="" ID="{14ACA9DF-0B53-5CBF-884E-B27AAB3DF281}" ShortID="919923149">
 											<PropertyList>
 												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeOutCurve" Type="int16" Value="7"/>
+												<Property Name="FadeTime" Type="Real64" Value="1"/>
 											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Loop" ID="{B4706306-2FAF-4E7A-BCF4-F7FCBD2583F1}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="RCSThrust" ID="{5EE32DAB-4252-5F21-9EE3-82F01A3AF16E}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1140,10 +1187,10 @@
 							<ChildrenList>
 								<Event Name="SolarPanels01Rectract" ID="{3444109A-24F5-4F0D-B647-28A1447205A2}">
 									<ChildrenList>
-										<Action Name="" ID="{FA36522B-7E79-471C-8256-F32DD9C5FF95}" ShortID="1000572011">
+										<Action Name="" ID="{43FD60D8-6FB3-5D07-BEDE-B6AA9ED30913}" ShortID="641188778">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="SolarPanelsRetract" ID="{02E9257A-2FFD-48E5-8556-C6FD6531535D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="SolarPanelsRetract" ID="{C87788E8-D234-5CE2-914A-4CE3970D09DE}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1151,10 +1198,10 @@
 								</Event>
 								<Event Name="SolarPanels01Deploy" ID="{CCA15DAE-3D08-48F8-83B5-61454DC87AEA}">
 									<ChildrenList>
-										<Action Name="" ID="{9F523F90-FD80-4242-BBF3-B3A18FA83A38}" ShortID="803417289">
+										<Action Name="" ID="{26B95C11-AACE-5B18-B227-41A2D2D23497}" ShortID="573129347">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="SolarPanelsDeploy" ID="{A1215050-FD48-457A-8391-1997998D8ACB}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="SolarPanelsDeploy" ID="{9ECAC75F-90D4-553E-803F-825D3A857B8B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1166,10 +1213,10 @@
 							<ChildrenList>
 								<Event Name="ShipRumble1" ID="{F8CBBA16-D628-4618-995F-EB6D5792DA35}">
 									<ChildrenList>
-										<Action Name="" ID="{BA6EA032-328C-4D57-BEEF-8765BE6B848F}" ShortID="1008482269">
+										<Action Name="" ID="{1BBDE273-D82F-58DF-AF66-AE747FE45FAE}" ShortID="1056263857">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Rumble1" ID="{DAAC37D2-9813-4108-9B70-9B710D312EC9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Rumble1" ID="{AB94A1A8-5748-5C38-A6AA-03389B2A1961}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1177,10 +1224,10 @@
 								</Event>
 								<Event Name="ShipRumble2" ID="{106A7DCE-E0AF-481F-BACC-EBE2827931B3}">
 									<ChildrenList>
-										<Action Name="" ID="{79D1101D-BF51-4D6A-AB83-7B6F51394C2C}" ShortID="331064847">
+										<Action Name="" ID="{658913A9-FC0E-53CD-9F03-D3FF6BABC9FB}" ShortID="967394649">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Rumble2" ID="{0CD30250-25D8-438C-B562-7702367B83D7}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Rrumble2" ID="{F72C7E25-1DFD-5546-9E20-45C31E53011F}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1188,10 +1235,10 @@
 								</Event>
 								<Event Name="ShipImpact" ID="{102BF903-88EF-4E38-869F-DCB138FAEBE6}">
 									<ChildrenList>
-										<Action Name="" ID="{7C5372D8-D711-4232-86F1-5E7A8C8E6129}" ShortID="14689245">
+										<Action Name="" ID="{9EEFE398-3644-5208-8226-C7ADC868522F}" ShortID="147310374">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="ShipImpact" ID="{5755B2D1-31E7-4090-AB5E-BABC09F4CB82}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="ShipImpact" ID="{810F630A-059D-5325-B1A8-B9726016FCB4}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1203,10 +1250,10 @@
 							<ChildrenList>
 								<Event Name="MagazineThrow" ID="{21CA42A8-70E9-4815-86C7-8A71E7484A46}">
 									<ChildrenList>
-										<Action Name="" ID="{2D98C9ED-4CBB-400A-90D1-B1722DFDEB52}" ShortID="399131904">
+										<Action Name="" ID="{3F9FA122-D3A5-555F-A2FF-CDDAAD04AF8F}" ShortID="268542540">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="MagazineThrow" ID="{D2AC5384-9B49-4668-B1CE-9376671A667A}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="MagazineThrow" ID="{7719901B-206A-54C8-B22E-124DE647FA4A}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1214,10 +1261,10 @@
 								</Event>
 								<Event Name="SuitThrow" ID="{AFB02334-8EAD-46EC-B079-F034308BCFC3}">
 									<ChildrenList>
-										<Action Name="" ID="{C286C0C0-E1F0-49B0-AB9B-37AAE2F253C0}" ShortID="137441068">
+										<Action Name="" ID="{87EF1E4F-0EE4-5410-A1E0-7EB4E80AC8E1}" ShortID="630567853">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="SuitThrow" ID="{71D40C64-D7EC-404C-8F82-3EBDA759DBA2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="SuitThrow" ID="{254F1809-755F-5CD2-8A79-71BEE98BA17C}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1225,10 +1272,10 @@
 								</Event>
 								<Event Name="Basketball_throw" ID="{ADD9D353-574D-4B62-A03A-FE13D9936D21}">
 									<ChildrenList>
-										<Action Name="" ID="{71F3B35F-2D53-4647-92F9-38AF2AE4ADE3}" ShortID="662919449">
+										<Action Name="" ID="{02FCE70E-12C4-57FB-863A-9467C49600A8}" ShortID="833808202">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Basketball_Ball_Throw_Soft_A" ID="{AD592260-E03D-4C27-8FAF-6E99B7F0CD37}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Basketball_Ball_Throw_Soft_A" ID="{8568D88B-ABD6-5BCC-87D7-69B92C07D9A4}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1236,10 +1283,10 @@
 								</Event>
 								<Event Name="JetpackThrow" ID="{E459359D-14BD-478C-B1C7-E96F4B1954D1}">
 									<ChildrenList>
-										<Action Name="" ID="{5158E441-533E-4872-B0F2-0C7AA811AAE2}" ShortID="806821473">
+										<Action Name="" ID="{14B5D80F-A92B-50B1-896C-FAEEBCF564AD}" ShortID="803368896">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="JetpackThrow" ID="{8B2C0683-371C-485A-8F97-0C5ECB4C4FFD}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="JetpackThrow" ID="{871637DA-12F2-5E39-A510-CC5A1CD56790}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1247,10 +1294,10 @@
 								</Event>
 								<Event Name="GrenadeThrow" ID="{681F03AC-6C2D-40A4-9FAD-A1E2BEA537C6}">
 									<ChildrenList>
-										<Action Name="" ID="{5DCE573E-F219-447D-83E8-44E106FAE111}" ShortID="377940080">
+										<Action Name="" ID="{D427E0CC-02BD-5D4C-9243-A45ED6A8AB50}" ShortID="993565061">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="GrenadeThrow" ID="{753716CA-32DB-42B5-A4B6-DC21D3D62C25}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="GrenadeThrow" ID="{C0806218-2DE5-5237-974B-F84D51F539FD}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1262,20 +1309,10 @@
 							<ChildrenList>
 								<Event Name="RoomPressurizeStart" ID="{5EDCE208-B797-46B6-9B37-D6CF5A6C7C37}">
 									<ChildrenList>
-										<Action Name="" ID="{5BDECCE7-D6C1-435C-92E5-9025AC6C6DAF}" ShortID="1045762197">
+										<Action Name="" ID="{89E3722F-BF11-52EE-98D5-AE57C0BE4ACB}" ShortID="232497427">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Altcorp_Airlock_Suck_Start_A" ID="{24BBC7C8-09BE-43EE-85ED-8818679F99E8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
-												</Reference>
-											</ReferenceList>
-										</Action>
-										<Action Name="" ID="{FEFB9F55-57AF-4CB8-A2A1-AA0D0CABD315}" ShortID="684731784">
-											<PropertyList>
-												<Property Name="Delay" Type="Real64" Value="0.5"/>
-											</PropertyList>
-											<ReferenceList>
-												<Reference Name="Target">
-													<ObjectRef Name="Altcorp_Airlock_Pump_Air_Loop_A" ID="{423D8AB2-C002-49EF-9499-75316BDEE65B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="RoomPressurizeStart" ID="{263E6484-C170-5629-B4FA-8388C2C948EC}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1283,20 +1320,10 @@
 								</Event>
 								<Event Name="AirlockPressurizeStart" ID="{EBF410E7-ED52-48C6-8BEF-6C8A917F3566}">
 									<ChildrenList>
-										<Action Name="" ID="{DC99C263-3532-4192-8EB7-F01D196492D3}" ShortID="1020249692">
+										<Action Name="" ID="{08939D0C-513D-5BF2-A52E-A574D5731441}" ShortID="589403110">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Altcorp_Airlock_Suck_Start_A" ID="{BB1E54F1-28B7-4E68-B95B-4E4A8CC7DAB2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
-												</Reference>
-											</ReferenceList>
-										</Action>
-										<Action Name="" ID="{B861B9AA-6111-497A-AFD7-A9F57E43F812}" ShortID="966621167">
-											<PropertyList>
-												<Property Name="Delay" Type="Real64" Value="0.5"/>
-											</PropertyList>
-											<ReferenceList>
-												<Reference Name="Target">
-													<ObjectRef Name="Altcorp_Airlock_Suck_Machine_Loop" ID="{F73DDCC8-1589-4F00-8D66-6E8286330731}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="AirlockPressurizeStart" ID="{5E5D8721-B05B-5AE9-B570-661051427A9B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1304,20 +1331,33 @@
 								</Event>
 								<Event Name="AirlockPressurizeStop" ID="{D49EFFDE-84AF-4F0F-B527-2157629CE2B5}">
 									<ChildrenList>
-										<Action Name="" ID="{16C80E34-ECD4-4FEB-AE7E-A522D88572AF}" ShortID="489964586">
+										<Action Name="" ID="{ADE347ED-F7A2-5AF8-A21A-8B348F90BC40}" ShortID="925286225">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="AirlockPressurizeStop" ID="{4C950C96-681D-4AA4-8B28-45AF51EB8C92}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="AirlockPressurizeStop" ID="{962AA70C-CABB-5B6F-8A9F-84A1BBF24112}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
-										<Action Name="" ID="{96B00FE2-DA8C-42CE-97F4-48199FD9A8AF}" ShortID="310633288">
+										<Action Name="" ID="{9D768E6D-B683-5E99-AFAF-12BE3317B994}" ShortID="615909067">
 											<PropertyList>
 												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeTime" Type="Real64" Value="0.5"/>
 											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Altcorp_Airlock_Suck_Machine_Loop" ID="{F73DDCC8-1589-4F00-8D66-6E8286330731}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="AirlockPressurizeStart" ID="{5E5D8721-B05B-5AE9-B570-661051427A9B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{AD920ADA-E475-57DB-B3F7-16FFA0DCECE0}" ShortID="550395008">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeOutCurve" Type="int16" Value="6"/>
+												<Property Name="FadeTime" Type="Real64" Value="0.5"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="VentStart" ID="{D0F55940-FA60-5B43-BA02-0738F90F3269}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1325,10 +1365,10 @@
 								</Event>
 								<Event Name="VentStart" ID="{469E406F-74E4-41F7-9240-77153E876015}">
 									<ChildrenList>
-										<Action Name="" ID="{1860CD16-7544-4F61-9B02-CCB19C60CC40}" ShortID="1072742984">
+										<Action Name="" ID="{D58C85E4-073C-525E-9621-407D0F85DB62}" ShortID="154076468">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="VentLoop" ID="{DABB0F26-0566-45DC-8C24-5E43EDEAE8FF}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="VentStart" ID="{D0F55940-FA60-5B43-BA02-0738F90F3269}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1336,20 +1376,33 @@
 								</Event>
 								<Event Name="RoomPressurizeStop" ID="{507453EE-BACB-4EFD-988B-1EF46BF7AFB7}">
 									<ChildrenList>
-										<Action Name="" ID="{EB5A9BFA-E12C-4AD0-ABF7-BE8F80B72C4D}" ShortID="589193589">
+										<Action Name="" ID="{08D92DE4-0484-5935-AD2B-A282D68CE71F}" ShortID="1020824032">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="RoomPressurizeStop" ID="{4C3408D6-DA1C-4EE0-9897-09A56EAD0ED2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="RoomPressurizeStop" ID="{6296313C-4549-5A49-8F2A-5B8DA93DC77E}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
-										<Action Name="" ID="{7888A879-E746-41C0-B296-C23EC82A774E}" ShortID="478241911">
+										<Action Name="" ID="{5B43F1AA-9478-50D8-BE21-29B6457A0555}" ShortID="365332379">
 											<PropertyList>
 												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeTime" Type="Real64" Value="0.5"/>
 											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Altcorp_Airlock_Pump_Air_Loop_A" ID="{423D8AB2-C002-49EF-9499-75316BDEE65B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="RoomPressurizeStart" ID="{263E6484-C170-5629-B4FA-8388C2C948EC}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{66080860-E3E1-5327-8CC5-D77649B48480}" ShortID="81202233">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeOutCurve" Type="int16" Value="6"/>
+												<Property Name="FadeTime" Type="Real64" Value="0.5"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="VentStart" ID="{D0F55940-FA60-5B43-BA02-0738F90F3269}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1361,13 +1414,15 @@
 							<ChildrenList>
 								<Event Name="DebrisStop" ID="{8F5C02E1-6B33-4C5E-86F6-C48D11CAA6B6}">
 									<ChildrenList>
-										<Action Name="" ID="{07CB36B8-D5CA-479B-AA71-723BB53CD6B8}" ShortID="52271467">
+										<Action Name="" ID="{00283D71-444E-5C12-9794-3255C850A589}" ShortID="157326181">
 											<PropertyList>
 												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeOutCurve" Type="int16" Value="8"/>
+												<Property Name="FadeTime" Type="Real64" Value="20"/>
 											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="DebrisStart" ID="{E31DB840-66AA-4B18-9624-7AF37D3B06B8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="DebrisStart" ID="{C85AE94C-5D3A-515F-A6CC-6BB73DD0486F}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1375,10 +1430,14 @@
 								</Event>
 								<Event Name="DebrisStart" ID="{DC230700-A6BE-4B58-8F90-02ED61D2608F}">
 									<ChildrenList>
-										<Action Name="" ID="{2FF14A80-17B9-4BF7-95BD-3517349DFD50}" ShortID="843461824">
+										<Action Name="" ID="{DDE0995E-A352-58CE-8447-BE1F837CBB66}" ShortID="447309057">
+											<PropertyList>
+												<Property Name="FadeInCurve" Type="int16" Value="8"/>
+												<Property Name="FadeTime" Type="Real64" Value="20"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="DebrisStart" ID="{E31DB840-66AA-4B18-9624-7AF37D3B06B8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="DebrisStart" ID="{C85AE94C-5D3A-515F-A6CC-6BB73DD0486F}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1392,10 +1451,21 @@
 									<ChildrenList>
 										<Event Name="StopGenerator" ID="{739FB80B-A7AE-4A9D-B042-3BA89B572E1F}">
 											<ChildrenList>
-												<Action Name="" ID="{21C6F97A-742A-43D1-99EF-E4CE4B930863}" ShortID="817792614">
+												<Action Name="" ID="{D300EB8C-957C-5171-B572-3A368F1DD92B}" ShortID="460262722">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="GeneratorStop" ID="{39977BE2-1844-4B87-85CA-386FE61E8CDA}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="GeneratorStop" ID="{292BD97D-104A-55BF-8857-D312E2CF60BB}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+														</Reference>
+													</ReferenceList>
+												</Action>
+												<Action Name="" ID="{F0010185-9CD0-5842-AAEA-12C51A6D9688}" ShortID="895713776">
+													<PropertyList>
+														<Property Name="ActionType" Type="int16" Value="2"/>
+														<Property Name="FadeTime" Type="Real64" Value="3"/>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="Target">
+															<ObjectRef Name="GeneratorStart" ID="{4C6517E3-7CE8-5C1C-884C-F4B113B29AD9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -1403,10 +1473,10 @@
 										</Event>
 										<Event Name="StartGenerator" ID="{8F075D66-1469-4400-A1F9-6ED901716EC5}">
 											<ChildrenList>
-												<Action Name="" ID="{59D98370-4855-4823-9E96-430DF205187B}" ShortID="269075367">
+												<Action Name="" ID="{7CF12A19-A6D5-5595-858B-E5BA05B0AEEE}" ShortID="321631370">
 													<ReferenceList>
 														<Reference Name="Target">
-															<ObjectRef Name="GeneratorStart" ID="{D9E6CBD2-3212-48BF-B717-E6B0649DF597}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+															<ObjectRef Name="GeneratorStart" ID="{4C6517E3-7CE8-5C1C-884C-F4B113B29AD9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 														</Reference>
 													</ReferenceList>
 												</Action>
@@ -1420,10 +1490,21 @@
 							<ChildrenList>
 								<Event Name="DrillRockStop" ID="{A226205E-3B43-4188-ABB1-1CC66A482DC0}">
 									<ChildrenList>
-										<Action Name="" ID="{AF4D64B0-B57E-43C3-9951-290D4055573D}" ShortID="832546868">
+										<Action Name="" ID="{4212F268-016A-581B-B819-7A22C112D0DC}" ShortID="143722900">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="DrillRockStop" ID="{441B9F4D-2C23-4608-BC19-699005611DEC}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="DrillRockStop" ID="{FC520976-1C3E-516F-80B3-87DC24F7C4E8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{BD7ED2CC-DF35-566F-8F3C-FBF936512F7A}" ShortID="1069000016">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeTime" Type="Real64" Value="0.1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="DrillRockStart" ID="{F891D525-41B2-50E9-BD8A-EECB9B45A8A1}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1431,10 +1512,21 @@
 								</Event>
 								<Event Name="DrillStop" ID="{2D74C863-A4CD-42BF-8618-29CFA7285901}">
 									<ChildrenList>
-										<Action Name="" ID="{2BE5FB7B-136D-43BA-A5B2-A466CD10E149}" ShortID="825449930">
+										<Action Name="" ID="{740E4C89-083C-5A46-84FA-FDB35921AD06}" ShortID="898895074">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="DrillStop" ID="{70550C66-7BEB-44F2-B7CC-CD8BA4698F43}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="DrillStop" ID="{C2959FA8-EB5C-53F4-8F22-D70A696F57DB}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{E3033E4A-7CEF-54D9-9BEF-44C5AE6B560C}" ShortID="1003744266">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeTime" Type="Real64" Value="0.1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="DrillStart" ID="{5D2B8B16-50D7-59ED-ABA9-6D0CB3B996C8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1442,10 +1534,10 @@
 								</Event>
 								<Event Name="DrillRockStart" ID="{CDEFD821-CADD-4A6B-B422-3427BDB4A398}">
 									<ChildrenList>
-										<Action Name="" ID="{0552CA50-81B1-4677-B08E-F96AB5522A9A}" ShortID="9686658">
+										<Action Name="" ID="{8B7AA958-1B03-5C24-9C9C-C3C2E047C8FE}" ShortID="971561364">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="DrillRockStart" ID="{CBEC4E9A-E3C5-4F93-BBC0-03FC1C60E851}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="DrillRockStart" ID="{F891D525-41B2-50E9-BD8A-EECB9B45A8A1}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1453,10 +1545,10 @@
 								</Event>
 								<Event Name="DrillStart" ID="{4DE103ED-B18D-4DCD-B2D2-241B8DE89AD8}">
 									<ChildrenList>
-										<Action Name="" ID="{54238A2E-FC01-4938-9CB7-C8CB28BEAD10}" ShortID="270111177">
+										<Action Name="" ID="{8B907C42-AD88-596A-86B5-17767C57A8E6}" ShortID="566402009">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="DrillStart" ID="{A97E8C45-FD31-452D-8A92-EAB6658CB01D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="DrillStart" ID="{5D2B8B16-50D7-59ED-ABA9-6D0CB3B996C8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1468,10 +1560,10 @@
 							<ChildrenList>
 								<Event Name="LowerVisorFPS" ID="{13F83DB8-769C-4234-8EFD-A12840D1E0B2}">
 									<ChildrenList>
-										<Action Name="" ID="{52507015-DA2E-46D2-87BA-89BE67D48BD0}" ShortID="697815525">
+										<Action Name="" ID="{4F55EE38-D71A-5B74-A18A-436CA4FB12C1}" ShortID="440549905">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="LowerVisor" ID="{DCF754E8-E728-46DC-AE20-8938326FFC85}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="LowerVisor" ID="{70977C95-7222-5D09-B3BA-3B9ADFD0029E}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1479,10 +1571,10 @@
 								</Event>
 								<Event Name="LowerVisorTPS" ID="{AF190985-83B1-4E75-9BC9-D99DF06946DC}">
 									<ChildrenList>
-										<Action Name="" ID="{E45D825E-85E4-42D9-9A83-C47FFB311025}" ShortID="34606991">
+										<Action Name="" ID="{119AA4A6-CEB6-50F6-9E85-D55E5299032C}" ShortID="534165433">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="LowerVisor" ID="{DCF754E8-E728-46DC-AE20-8938326FFC85}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="LowerVisorTPS" ID="{AE240F85-0FAC-5F0D-AB1B-68647D397839}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1490,10 +1582,10 @@
 								</Event>
 								<Event Name="LightTPS" ID="{E6A9997A-5124-4007-8CB4-324F362A0251}">
 									<ChildrenList>
-										<Action Name="" ID="{518E3D25-E99D-4293-BEBF-F333D67C30C0}" ShortID="803106817">
+										<Action Name="" ID="{48FEE64F-C5D3-5E5F-952D-9FDE296C0FDC}" ShortID="518549546">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Altair_Helmet_Light" ID="{B959F3E0-E29A-44C9-9BCC-27D7059AD190}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="LightTPS" ID="{A28D67E9-57FC-53B0-8E6E-19F44CD4A70D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1501,10 +1593,10 @@
 								</Event>
 								<Event Name="LightFPS" ID="{89E81F12-3A8B-4A53-B14C-990622E0BD96}">
 									<ChildrenList>
-										<Action Name="" ID="{D6611C47-497D-4A1B-909D-11CAA48663D8}" ShortID="76749706">
+										<Action Name="" ID="{6E1593E9-C6E3-5972-831F-A236A0A40D3E}" ShortID="982052097">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Altair_Helmet_Light" ID="{B959F3E0-E29A-44C9-9BCC-27D7059AD190}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="LightFPS" ID="{2C2503EA-B95B-574B-A4C9-74CBCE6D4E94}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1512,10 +1604,10 @@
 								</Event>
 								<Event Name="RaiseVisorTPS" ID="{63731812-B8FF-4A97-8F09-DA1DADF3AE78}">
 									<ChildrenList>
-										<Action Name="" ID="{AA64B88F-F1B7-42A5-BBB6-93E32EFDA9EE}" ShortID="380248203">
+										<Action Name="" ID="{2225D989-6CD0-5E6A-8980-015BF1D5DEB5}" ShortID="212116313">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="RaiseVisor" ID="{605187E9-9124-423B-8AD6-E70B9194D3AE}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="RaiseVisorTPS" ID="{59F64B7F-4680-5BC0-AF4F-7C698150E42D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1523,10 +1615,10 @@
 								</Event>
 								<Event Name="RaiseVisorFPS" ID="{2AC97902-9826-4154-BBC9-E4A2711FC0FD}">
 									<ChildrenList>
-										<Action Name="" ID="{AA315630-EBB6-4932-BFBD-151BC7A8FA94}" ShortID="174395261">
+										<Action Name="" ID="{B76C3406-BCF5-5E47-B4A8-C5481D78D98F}" ShortID="610004609">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="RaiseVisor" ID="{605187E9-9124-423B-8AD6-E70B9194D3AE}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="RaiseVisor" ID="{7E8F0A31-144F-55E8-BCEB-8C025D9AE1F0}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1538,17 +1630,21 @@
 							<ChildrenList>
 								<Event Name="WarpStart" ID="{0A436E92-8FE2-49C5-A80E-CC21FFFD9A37}">
 									<ChildrenList>
-										<Action Name="" ID="{6E44508F-15F0-4E42-B292-706D2D3F8671}" ShortID="891119784">
+										<Action Name="" ID="{9649A321-B2C2-5AE9-972E-2572FEC5F750}" ShortID="164742984">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="WarpStart" ID="{2E70A99E-16E7-4912-A4BE-7BAE913DBF36}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="WarpStart" ID="{DA15DA10-9BE4-5267-9A38-46667339BD7C}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
-										<Action Name="" ID="{4EF326B4-A62B-4BD6-B1AA-25706FE60C41}" ShortID="475513432">
+										<Action Name="" ID="{008C7747-C197-509F-9DA5-BA11EE285CF2}" ShortID="335012223">
+											<PropertyList>
+												<Property Name="FadeInCurve" Type="int16" Value="7"/>
+												<Property Name="FadeTime" Type="Real64" Value="3"/>
+											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="WarpLoop" ID="{81CEEF50-A3EC-425E-B5AD-0A6CF112B595}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="WarpLoop" ID="{C9438A82-B7BC-5056-8B43-C9913C72B2E2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1556,20 +1652,32 @@
 								</Event>
 								<Event Name="WarpEnd" ID="{750D00E8-1BB8-404C-A745-2E2FECD8EA2F}">
 									<ChildrenList>
-										<Action Name="" ID="{E419AC35-5A3C-42D3-8A7C-80F2E5B09A16}" ShortID="198104250">
+										<Action Name="" ID="{7A67C763-4C8B-5AFE-AF99-5A4DCDADB1C4}" ShortID="136954651">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="WarpEnd" ID="{01919C3A-163E-4999-A146-183542A5AA1E}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="WarpEnd" ID="{EFD432E5-E1AC-5FA1-AB1E-A3AC371CBCCA}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
-										<Action Name="" ID="{948A8004-A2D7-4387-B0C0-44D0310E12C6}" ShortID="425791144">
+										<Action Name="" ID="{87F807DC-979B-555E-A608-6F3A12EDA634}" ShortID="380286636">
 											<PropertyList>
 												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeTime" Type="Real64" Value="1"/>
 											</PropertyList>
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="WarpLoop" ID="{81CEEF50-A3EC-425E-B5AD-0A6CF112B595}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="WarpStart" ID="{DA15DA10-9BE4-5267-9A38-46667339BD7C}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{4FBC6C46-CD77-5917-83E0-C4D417C7E5FA}" ShortID="864394762">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="FadeTime" Type="Real64" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="WarpLoop" ID="{C9438A82-B7BC-5056-8B43-C9913C72B2E2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1581,10 +1689,10 @@
 							<ChildrenList>
 								<Event Name="PlayAlarm" ID="{5BEEAEE3-27C4-4545-8B20-0182CE96EC32}">
 									<ChildrenList>
-										<Action Name="" ID="{125A255E-22CF-4AC6-A96D-88F6E37D7350}" ShortID="219276213">
+										<Action Name="" ID="{25929FA6-1418-54BC-9435-BC178CB31674}" ShortID="289314863">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="DistressCall_Received_Alarm" ID="{949C2020-CE6A-486B-8CA0-54D7007BDA41}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="DistressCall_Received_Alarm" ID="{D730331C-9B5D-5D74-AEC0-904884EBA57B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1598,53 +1706,36 @@
 					<ChildrenList>
 						<Event Name="StopEffects" ID="{294C760D-3F9A-4AF5-9E69-DA2F731C3017}">
 							<ChildrenList>
-								<Action Name="" ID="{A57EC1D0-F1F3-45C4-B01B-E127C869B79B}" ShortID="983861794">
+								<Action Name="" ID="{597AC0B9-AAFB-5369-A954-9AD95A6FE553}" ShortID="217111599">
 									<PropertyList>
 										<Property Name="ActionType" Type="int16" Value="2"/>
+										<Property Name="FadeTime" Type="Real64" Value="1"/>
 									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="Spark" ID="{5E9A7CA7-3816-4126-AB09-1F91F74205E6}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="SparkEffect" ID="{352AA35F-A009-5E6A-9064-B341096A8472}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
-								<Action Name="" ID="{E38730F1-AADE-4FF6-9575-E1E5CC8A4AC8}" ShortID="365746435">
+								<Action Name="" ID="{3F983AF5-D864-51AD-A367-F2C03E9A6EAF}" ShortID="272170938">
 									<PropertyList>
 										<Property Name="ActionType" Type="int16" Value="2"/>
+										<Property Name="FadeTime" Type="Real64" Value="1"/>
 									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="Breach" ID="{D3566E80-F17E-4C38-BF52-83B077D1A210}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="FireLoop" ID="{3279F772-304B-5A9D-9343-462D98AA86F7}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
-								<Action Name="" ID="{08635523-471C-45F1-83EC-3C2141A17BC7}" ShortID="260690304">
+								<Action Name="" ID="{7FADA485-248E-5A5E-BC73-3C8C346981E6}" ShortID="497450138">
 									<PropertyList>
 										<Property Name="ActionType" Type="int16" Value="2"/>
+										<Property Name="FadeTime" Type="Real64" Value="1"/>
 									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="Steam" ID="{85837708-C531-4C68-BC80-8CBDF047F76E}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
-										</Reference>
-									</ReferenceList>
-								</Action>
-								<Action Name="" ID="{3E777CDB-DB01-4064-9901-112048454452}" ShortID="253731849">
-									<PropertyList>
-										<Property Name="ActionType" Type="int16" Value="2"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Target">
-											<ObjectRef Name="Fire" ID="{3FF197F9-569A-4FDE-A9E5-F1E12F306DC1}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
-										</Reference>
-									</ReferenceList>
-								</Action>
-								<Action Name="" ID="{0F6065A9-6BAA-49F2-9F41-C1375CE35C20}" ShortID="891096613">
-									<PropertyList>
-										<Property Name="ActionType" Type="int16" Value="2"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Target">
-											<ObjectRef Name="DamageImpact" ID="{70C835CC-CD97-43F5-BC18-5BD24C4188F9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="SteamLoop" ID="{B4A1BEB4-4149-55B4-A8B7-B2A0CD7DED12}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -1652,10 +1743,10 @@
 						</Event>
 						<Event Name="Breach" ID="{ED6B4773-1994-4DB6-ABA8-78FAFF3987F6}">
 							<ChildrenList>
-								<Action Name="" ID="{3E547B4C-AA48-4E3C-ACE5-3255B478B6C7}" ShortID="12172580">
+								<Action Name="" ID="{335D4558-FC5F-5FF5-B63C-2DD5C9AC2F3C}" ShortID="690064740">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="BreachLoop" ID="{A8F4FBC2-7C38-4654-A3BA-703FEC0FA771}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="Breach" ID="{174DFCE6-6D9C-5937-8584-9CD34E05C90F}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -1663,10 +1754,10 @@
 						</Event>
 						<Event Name="Steam" ID="{DE6CC51F-13FC-402B-BDFA-265DBC6031A2}">
 							<ChildrenList>
-								<Action Name="" ID="{0914ACAB-11BA-42C8-8A41-E8DE64A499AD}" ShortID="108772068">
+								<Action Name="" ID="{A3699FDC-D979-5F1E-8619-DFACA19037C3}" ShortID="803542139">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="SteamLoop" ID="{E7772E62-B19F-403E-9324-1F5F7D84E379}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="Steam" ID="{36FC9E21-6EA4-586F-A2F2-F91471DC55A2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -1674,10 +1765,10 @@
 						</Event>
 						<Event Name="Sparks" ID="{E9B3BF64-CC2D-4C64-B1F6-92E110961B87}">
 							<ChildrenList>
-								<Action Name="" ID="{F4D8336F-488E-40BD-8FC0-B4144A4C4231}" ShortID="438431053">
+								<Action Name="" ID="{82F6D8A3-298D-561B-85FB-150EBC3B2FAB}" ShortID="179707192">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="SparkEffect" ID="{ACB97227-9BAE-48F5-ACF7-353A3D833BC2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="Spark" ID="{BD0A603A-E970-530F-BA44-6EF9128937FF}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -1685,10 +1776,10 @@
 						</Event>
 						<Event Name="Fire" ID="{31570C1A-B324-496F-B1F6-091D4E896CAE}">
 							<ChildrenList>
-								<Action Name="" ID="{C53B7D43-6A7D-48EB-B725-0D6215A52C46}" ShortID="487029677">
+								<Action Name="" ID="{E614F619-9E6F-58F4-9292-6369ACE29561}" ShortID="1029597748">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="Fire" ID="{3FF197F9-569A-4FDE-A9E5-F1E12F306DC1}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="Fire" ID="{6BB78FC1-ED05-59B4-9A22-EFE7195790D6}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -1696,10 +1787,10 @@
 						</Event>
 						<Event Name="DamageImpact" ID="{86ABC11E-D7D7-4E6D-A87E-861B8913634E}">
 							<ChildrenList>
-								<Action Name="" ID="{EEB92900-E4EA-414B-B2FE-9DF9F2389E57}" ShortID="235650673">
+								<Action Name="" ID="{753C93AC-2CE2-51C4-AC6A-A8309092A84F}" ShortID="484715186">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="DamageImpact" ID="{70C835CC-CD97-43F5-BC18-5BD24C4188F9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+											<ObjectRef Name="DamageImpact" ID="{CC215503-1906-518D-9728-CE2E32167532}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -1713,10 +1804,10 @@
 							<ChildrenList>
 								<Event Name="terminal3" ID="{2BBBE323-4CBB-4799-AEB4-EC07C4231E93}">
 									<ChildrenList>
-										<Action Name="" ID="{7B2BC2D1-AB2B-4D45-81D6-175E82AFE0F0}" ShortID="422305195">
+										<Action Name="" ID="{8AC07EE2-C68D-5EA4-AB86-A2DBDF3B5E4A}" ShortID="69472171">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_Message_7" ID="{768830B6-A4AE-444E-B60B-D9F89061228C}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_Message_7" ID="{E920D4ED-2462-59E7-8F6C-399B5C78B21C}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1724,10 +1815,10 @@
 								</Event>
 								<Event Name="terminal2" ID="{E54AAE37-A7E3-4E04-9C29-D27231F0781F}">
 									<ChildrenList>
-										<Action Name="" ID="{3D4BFEBB-6002-4B25-BA62-7D901FF2C821}" ShortID="674035778">
+										<Action Name="" ID="{49131CDE-CDD2-5831-B26B-DBB38514CC74}" ShortID="683113705">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_Message_6" ID="{B4B46B59-C235-4234-9B5B-C99E47443D86}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_Message_6" ID="{2B2C5197-F95B-5DF9-AE42-B077EE96395B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1735,10 +1826,10 @@
 								</Event>
 								<Event Name="terminal1" ID="{BDA3396A-C64E-4621-9A08-87FC5C359C29}">
 									<ChildrenList>
-										<Action Name="" ID="{B1886303-3DC7-4340-A262-680E9C5078E1}" ShortID="300074240">
+										<Action Name="" ID="{8CCCA012-9346-505F-A463-7803A287AC9F}" ShortID="821120063">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_Message_5" ID="{AD74E581-3EB2-465B-929D-630DC9909172}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_Message_5" ID="{3E569579-B439-5A87-B374-3B59E15B94CD}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1746,10 +1837,10 @@
 								</Event>
 								<Event Name="terminal4" ID="{1C260B5B-EFE3-41C1-95A4-6EB3D6AD3399}">
 									<ChildrenList>
-										<Action Name="" ID="{FC850CAD-6581-46FD-859A-3C155C92F38C}" ShortID="898653398">
+										<Action Name="" ID="{E7C964B2-B303-5898-B014-E87AD87BA793}" ShortID="817412945">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_Message_8" ID="{7FA4F568-80EE-4EA7-A1CA-56A304B124FE}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_Message_8" ID="{588E95F7-3093-5E2A-A984-C075F60D4847}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1757,10 +1848,10 @@
 								</Event>
 								<Event Name="gerryLog" ID="{0A1487EC-C62A-4227-925C-5B2FF5F47BAD}">
 									<ChildrenList>
-										<Action Name="" ID="{6D86928F-04A9-4F76-B44D-EC4F24138380}" ShortID="851226787">
+										<Action Name="" ID="{7F1A7A96-4B95-5367-8B2D-3803AC015707}" ShortID="296298187">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_Message_5_AltairMessage" ID="{4769EA66-3223-4EAC-A8D6-F9E8D04A9792}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_Message_5_AltairMessage" ID="{B25684B3-CF73-584C-82EF-A8420EBC8EDD}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1772,10 +1863,10 @@
 							<ChildrenList>
 								<Event Name="Theona_Log_7_PlayerWarps" ID="{905D6628-2C55-4A66-AA10-9902708AC7B1}">
 									<ChildrenList>
-										<Action Name="" ID="{53FA4D77-7BCA-4DDE-8ED5-8B7A66084FEF}" ShortID="472818997">
+										<Action Name="" ID="{921AB3B2-1BAA-500F-A88F-E9FBC3E97749}" ShortID="5267242">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Log_7_PlayerWarps" ID="{8E2D8093-2ABD-4E89-BECE-04531F251A78}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Log_7_PlayerWarps" ID="{478D70A2-9666-5854-9798-4EAF55999FA7}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1783,10 +1874,10 @@
 								</Event>
 								<Event Name="Theona_Log_6_PlayerRegistersOnTheSecurityPanel" ID="{55806F26-BFCE-4A61-924C-B36D018A06F7}">
 									<ChildrenList>
-										<Action Name="" ID="{F4847E09-D606-4EDA-9ADD-41405CFEE2C1}" ShortID="582574100">
+										<Action Name="" ID="{551A2FB1-6843-5DB9-ABB5-FE6806C26161}" ShortID="132596837">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Log_6_PlayerRegistersOnTheSecurityPanel" ID="{19264C1E-013A-4EE8-A23B-2EC3D5118DBF}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Log_6_PlayerRegistersOnTheSecurityPanel" ID="{6CA7FF95-A853-59AC-8F26-60E18673987D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1794,10 +1885,10 @@
 								</Event>
 								<Event Name="Theona_Log_1_PlayerWakesUp" ID="{B629EC66-B867-4524-9990-05A55B9136FA}">
 									<ChildrenList>
-										<Action Name="" ID="{250E4E66-988F-468C-94CE-9B6E1B54AA2B}" ShortID="763860969">
+										<Action Name="" ID="{8458DE9E-C40B-5909-AD67-24D75EE304E8}" ShortID="559783342">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Log_1_PlayerWakesUp" ID="{F4ACF7C6-C97C-453C-8965-D2757C5292A0}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Log_1_PlayerWakesUp" ID="{5FDC37E9-CAB9-573C-B47F-9328242CC499}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1805,10 +1896,10 @@
 								</Event>
 								<Event Name="Theona_Log_4_PlayerCallsARescueShip" ID="{5EA68A2D-1AE0-4560-A81F-18436930C314}">
 									<ChildrenList>
-										<Action Name="" ID="{2D2A1D23-D7C7-49DC-B82E-EB639F7B898A}" ShortID="1042642128">
+										<Action Name="" ID="{F07BDE42-4EF2-568E-9FB6-5411E1FE610E}" ShortID="441427489">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Log_4_PlayerCallsARescueShip" ID="{4F34CE17-6353-4346-AAF8-AF1A211661BB}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Log_4_PlayerCallsARescueShip" ID="{234DBF7A-4513-55F5-AC77-C1891CCB69FF}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1816,10 +1907,10 @@
 								</Event>
 								<Event Name="Theona_Log_2_PlayerEntersCommandModule" ID="{1DD144D4-9CE2-4919-9FAA-C8BC0D95F9F9}">
 									<ChildrenList>
-										<Action Name="" ID="{B1BCD2C3-784A-4A0F-B7EC-DC86878E5A7F}" ShortID="190293680">
+										<Action Name="" ID="{B9502B68-BD59-5D0C-BA56-25E0F73C9A06}" ShortID="302578276">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Log_2_PlayerEntersCommandModule" ID="{7D8516C7-79EC-43C6-9C4D-DA8FA1E7D3C9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Log_2_PlayerEntersCommandModule" ID="{7DF81AFB-2B52-5BDA-9135-728121DBD8FF}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1827,10 +1918,10 @@
 								</Event>
 								<Event Name="Theona_Log_5_PlayerEntersAShip" ID="{F1D644E7-F7B2-4BDC-AB2D-810B89D25C4A}">
 									<ChildrenList>
-										<Action Name="" ID="{34B9C7B6-8782-4C37-9E9F-9CD2E92C564B}" ShortID="310004934">
+										<Action Name="" ID="{4F4D1F04-6EAA-5E7F-875D-A613636DB7B9}" ShortID="719506194">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Log_5_PlayerEntersAShip" ID="{615253F7-2132-447F-98D4-E9FA5B4211B5}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Log_5_PlayerEntersAShip" ID="{425A7324-CE1A-56DC-828B-B3E662974C65}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1838,10 +1929,10 @@
 								</Event>
 								<Event Name="Theona_Log_3_PlayerUsesHackingTool" ID="{09D00706-8FF0-48EF-AF00-2B4F10753F36}">
 									<ChildrenList>
-										<Action Name="" ID="{30BA6EFB-A51E-47C5-9603-55DC57114868}" ShortID="129953175">
+										<Action Name="" ID="{7C0656B3-EB47-503B-A2B0-D8734A668D48}" ShortID="1049902168">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Log_3_PlayerUsesHackingTool" ID="{6745B77E-B7D3-4A70-BF4D-5DBF336B379F}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Log_3_PlayerUsesHackingTool" ID="{89B7A3E5-5EAF-5FDE-950F-2F0C695CF110}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1853,10 +1944,10 @@
 							<ChildrenList>
 								<Event Name="metzeLog" ID="{A248927D-1563-4EE1-900A-69946C564B0F}">
 									<ChildrenList>
-										<Action Name="" ID="{43DEA179-0EB4-4BBE-9C00-D22251F7F415}" ShortID="973097482">
+										<Action Name="" ID="{A42F0796-3A35-5CE7-A81D-737CFE57494D}" ShortID="939280085">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_Message_3" ID="{A14688D0-3705-40DB-9874-F190A2CDE400}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_Message_3" ID="{370AFAE7-6AA0-5C0C-B75D-AC989EF2B806}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1864,10 +1955,10 @@
 								</Event>
 								<Event Name="terminal" ID="{E53F9BF5-D304-491A-86E3-DEDC9DEB5BF8}">
 									<ChildrenList>
-										<Action Name="" ID="{9D21C5D5-1FA7-4594-95A5-A348A271A510}" ShortID="339646129">
+										<Action Name="" ID="{9CF32E83-5CDE-52C9-AEB4-86C8D672FE01}" ShortID="1034888750">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_SoE_Talking" ID="{F2088468-62B7-47DE-B361-19D531065C8A}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_Message_4" ID="{1FBB5AA4-4EBB-59B8-80BA-633929278362}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1875,10 +1966,10 @@
 								</Event>
 								<Event Name="ewaldLog" ID="{654DDBF6-3911-490D-AFB6-E94F494E436F}">
 									<ChildrenList>
-										<Action Name="" ID="{A6E548F1-7E77-4BB3-900B-827EBF61D417}" ShortID="288168882">
+										<Action Name="" ID="{A7346527-621F-5DB0-852C-0330B3F1DD88}" ShortID="119818576">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_Message_4" ID="{21622FA0-6AE8-4422-B4EE-538B61180832}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_SoE_Talking" ID="{865E49C7-17E5-542F-8DB6-07E371D75EC1}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1890,10 +1981,10 @@
 							<ChildrenList>
 								<Event Name="SdsTerminal" ID="{00571DD9-7260-4350-B00E-3F0148E448CF}">
 									<ChildrenList>
-										<Action Name="" ID="{178EC5E6-144F-4FBF-B3AC-6B2D27981467}" ShortID="692258908">
+										<Action Name="" ID="{3DAF2BBA-9A92-5CB3-B404-32EBB6ABD7B1}" ShortID="149567051">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_Message_11" ID="{DFE6AD2D-FBD4-4F67-873F-5423A4EE3C17}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_Message_11" ID="{D3EEC8C6-DAA5-5D8F-B65D-8EC180B332E0}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1901,10 +1992,10 @@
 								</Event>
 								<Event Name="ActivationMessage2" ID="{DB2B3BE0-B966-40D9-A943-3B0BF1691D30}">
 									<ChildrenList>
-										<Action Name="" ID="{DAE5A9D0-E163-4FCB-B42D-781886153CF7}" ShortID="960241195">
+										<Action Name="" ID="{6C49A8EE-99B1-5267-9F01-E46F2C157C26}" ShortID="1059599594">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_Message_2" ID="{821211F4-BE78-4533-83C0-768CE18954A4}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_Message_2" ID="{6BB6F611-0775-5A71-831C-9524A16E0E66}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1912,10 +2003,10 @@
 								</Event>
 								<Event Name="SdsLog2" ID="{E4BE7823-392F-424B-ABD9-AEA359761FB9}">
 									<ChildrenList>
-										<Action Name="" ID="{A29512C6-9A5C-4128-BB47-003C3D65699D}" ShortID="465738496">
+										<Action Name="" ID="{39AAE7A7-8DD8-51B0-A1A3-8266761AEEA5}" ShortID="64519215">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_Message_10" ID="{5ED82B22-3E15-4738-988F-E68F2946C0D7}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_Message_10" ID="{E292483D-7342-5728-B2F3-11872C311BF2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1923,10 +2014,10 @@
 								</Event>
 								<Event Name="ActivationMessage" ID="{47A0F553-3149-4978-B066-0EF86FD2C27C}">
 									<ChildrenList>
-										<Action Name="" ID="{5B4119DC-3CAF-4B90-BCD4-9691728BEB7F}" ShortID="690234135">
+										<Action Name="" ID="{6FE808FB-06EF-5957-9A43-39CEC354DBC0}" ShortID="713592399">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_Message_1" ID="{F8C5F597-2B17-4024-A16C-26E78EBCFDBA}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_Message_1" ID="{95E1C360-4B16-51D0-93A2-2945127629E0}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1934,10 +2025,10 @@
 								</Event>
 								<Event Name="SdsLog" ID="{9A99F7B7-EBD9-486D-9E2C-F7CE1FE111EA}">
 									<ChildrenList>
-										<Action Name="" ID="{329FC8C8-E844-43C0-8B4C-BE31A548AFF7}" ShortID="1023858446">
+										<Action Name="" ID="{C39AF862-1587-50C8-87E6-B08EDF22AD68}" ShortID="484132900">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_2_Message_9" ID="{08D2C52F-FFF9-4EAB-AC9D-95DE310A6A9B}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_2_Message_9" ID="{18B7591F-8FB4-55AC-8D7B-4B6FC8C44980}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1949,10 +2040,10 @@
 							<ChildrenList>
 								<Event Name="knossosLog" ID="{A7878C33-0C2A-4421-A388-41819D5C69F7}">
 									<ChildrenList>
-										<Action Name="" ID="{ABA52229-CDAF-4EAE-981D-C0586719007F}" ShortID="70544543">
+										<Action Name="" ID="{BCFB1815-A60E-512B-92AF-57926BF451AE}" ShortID="61755808">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_3_Message_01" ID="{FD8B5C38-800B-4D95-8D10-2185F88EB5F2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_3_Message_1" ID="{A821ADA3-6E94-5149-B572-70B5796C3086}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1960,10 +2051,10 @@
 								</Event>
 								<Event Name="knossosResidentialLog" ID="{A199CF18-3262-4395-AB18-C08E0AB2BFBA}">
 									<ChildrenList>
-										<Action Name="" ID="{0FF214A1-3ECF-401B-AE1F-622DDA22762D}" ShortID="670730664">
+										<Action Name="" ID="{0CF5F5B6-6C3B-5103-853C-EFABF395DDDA}" ShortID="260366307">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_3_Message_1" ID="{77A6A31D-4DED-470D-BDC4-3DB0A4BA2AF9}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_3_Message_01" ID="{C736FAC0-E1BF-5764-B0BC-EA7C2A3880E4}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1971,10 +2062,10 @@
 								</Event>
 								<Event Name="knossosResidentialTerminal2" ID="{E481C9D4-4753-49E9-9575-692B1BCB7407}">
 									<ChildrenList>
-										<Action Name="" ID="{5B0BC9E2-524A-4DEF-B03C-53146875BC6F}" ShortID="359411595">
+										<Action Name="" ID="{678FF80B-CE7E-5316-9FB8-9AA0A7F559CE}" ShortID="252520283">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_3_Message_3" ID="{BACFF3E7-3C62-4F70-80B8-F4A9A57F89A8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_3_Message_3" ID="{DD5F6D05-5524-5460-B9D5-D11A0BD0ABEF}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1982,10 +2073,10 @@
 								</Event>
 								<Event Name="knossosResidentialTerminal1" ID="{4E9787E5-212D-41FC-B2A0-6D64A518821A}">
 									<ChildrenList>
-										<Action Name="" ID="{F5C82D7F-4475-4022-9AE6-560E2CBAFE76}" ShortID="212722505">
+										<Action Name="" ID="{41FAF445-1695-5092-9F62-D4C875FD0742}" ShortID="700338167">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_3_Message_2" ID="{33ABE1F6-95D4-4094-BB56-F814080716F7}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_3_Message_2" ID="{25BE3F1E-9707-530B-B75B-3D2BF4267E84}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -1995,15 +2086,12 @@
 						</Folder>
 						<Event Name="StopQuestAudio" ID="{F4BABE95-2661-498B-9C8D-25F0396FBC75}">
 							<ChildrenList>
-								<Action Name="" ID="{0C9FFAD1-6CDD-49D1-B585-82C9DA6549C9}" ShortID="372960534">
+								<Action Name="" ID="{061E823F-2685-5C4D-8C5D-93001B6B36F7}" ShortID="585602858">
 									<PropertyList>
-										<Property Name="ActionType" Type="int16" Value="2"/>
+										<Property Name="ActionType" Type="int16" Value="3"/>
+										<Property Name="FadeOutCurve" Type="int16" Value="7"/>
+										<Property Name="FadeTime" Type="Real64" Value="1"/>
 									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Target">
-											<ObjectRef Name="VoiceMixer" ID="{6A6D09A4-EDA8-4900-9E9D-0A8238DE8BDA}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
-										</Reference>
-									</ReferenceList>
 								</Action>
 							</ChildrenList>
 						</Event>
@@ -2011,10 +2099,10 @@
 							<ChildrenList>
 								<Event Name="FragmentedMessage" ID="{5370DBE5-BC81-4EB1-BB13-7801AEF1A8CB}">
 									<ChildrenList>
-										<Action Name="" ID="{4F18A957-F983-4432-A509-6E666F604021}" ShortID="806655160">
+										<Action Name="" ID="{FDED39F3-0A55-532D-A937-49F880BA5A2F}" ShortID="55962504">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_1_Message_1_BadSignal_Short" ID="{4D6365B2-C78F-48FC-A63F-FD1CA6284629}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_1_Message_1_BadSignal_Short" ID="{2077C50B-2526-5479-9592-1FFBFDB76859}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2022,10 +2110,10 @@
 								</Event>
 								<Event Name="CompleteMessage2" ID="{24B3B345-B53E-49E1-826F-5448F5AEBDAD}">
 									<ChildrenList>
-										<Action Name="" ID="{5F93BDE1-DC5D-4B90-BAA6-66B832F2F2A2}" ShortID="1068723331">
+										<Action Name="" ID="{9AA8A170-5E84-5990-837C-911B715CF1B6}" ShortID="132107401">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_1_Message_2" ID="{9B5B82BA-457D-4816-8D8A-756F787DCE1D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_1_Message_2" ID="{878AB535-263B-52AB-A934-4B791038E04A}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2033,10 +2121,10 @@
 								</Event>
 								<Event Name="CompleteMessage1" ID="{7EC71714-2656-432C-9B25-94C5F220284A}">
 									<ChildrenList>
-										<Action Name="" ID="{A6E00103-5BC1-4ACE-B2DE-EC088146420C}" ShortID="327002113">
+										<Action Name="" ID="{A2F14528-E80F-5F17-BFA0-7FE6E97797E9}" ShortID="896152125">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_1_Message_1" ID="{0DE9CD5B-E472-460F-8933-9D79D5CACA32}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_1_Message_1" ID="{D630CD93-7FE3-596E-91CC-ED9183C94894}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2044,10 +2132,10 @@
 								</Event>
 								<Event Name="AlpLog1" ID="{583CD7A1-6AA7-4FC9-9DFF-ED26D7D16868}">
 									<ChildrenList>
-										<Action Name="" ID="{3408604F-78FA-414B-B5F8-57D1F7944E9D}" ShortID="10420751">
+										<Action Name="" ID="{B7704186-90AB-5511-9672-D4967FC9BF71}" ShortID="587562095">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_1_Message_Alp1" ID="{78594861-821A-46C5-9FEE-72CBE04E3E13}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_1_Message_Alp1" ID="{2DA7051E-9FB1-541B-972C-48FFE1C19790}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2055,10 +2143,10 @@
 								</Event>
 								<Event Name="AlpLog2" ID="{1C5A60A7-7CFC-4D77-A1B0-05BEC6085325}">
 									<ChildrenList>
-										<Action Name="" ID="{4B30FF2E-79A2-47DD-95CD-C679EF9FE568}" ShortID="93159210">
+										<Action Name="" ID="{928370CB-177D-5C58-A20D-ED44979902DC}" ShortID="87887542">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_1_Message_Alp2" ID="{5154E6AA-29D5-4B0C-A499-378105F837B2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_1_Message_Alp2" ID="{1F0B66D7-8482-5457-B90A-D3B9FECBA6A8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2070,10 +2158,10 @@
 							<ChildrenList>
 								<Event Name="Test" ID="{82FD2C8C-A794-4136-A951-B5271B54C970}">
 									<ChildrenList>
-										<Action Name="" ID="{CF4A9AD1-53B6-4662-A189-2BD1F1CA4FBB}" ShortID="865059199">
+										<Action Name="" ID="{7A4E1F90-60C5-5640-AC10-22494201FA66}" ShortID="963858628">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="New Sequence Container" ID="{7B6E5D10-69E9-4ED5-AC2C-B8A2706B91DC}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="New Sequence Container" ID="{033B1302-00EA-5328-AE3B-E826337AD632}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2081,10 +2169,10 @@
 								</Event>
 								<Event Name="ror1_02" ID="{46EB07DF-3930-4228-81FC-006A7E527A8C}">
 									<ChildrenList>
-										<Action Name="" ID="{0866B9E8-A22A-4390-9E6C-943D7556E333}" ShortID="973048907">
+										<Action Name="" ID="{75F2D21C-758A-5C73-9F81-2D9D0412C22E}" ShortID="17552734">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Watchmen-Rorschach__39_s-Opening-Scene-___-and-I__39_ll-whisper-no__01" ID="{7590AD62-60BC-4B6B-9B80-1215606E37C8}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Watchmen-Rorschach__39_s-Opening-Scene-___-and-I__39_ll-whisper-no__01" ID="{BB0312D7-659E-5563-BBB4-59ECB437CCBF}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2092,10 +2180,10 @@
 								</Event>
 								<Event Name="ror1_03" ID="{F68166E3-B7DC-4575-BAF8-2F4976090810}">
 									<ChildrenList>
-										<Action Name="" ID="{C3145EA8-CD5F-4D16-9975-AC99646A771C}" ShortID="38418680">
+										<Action Name="" ID="{DBC0CB82-670C-59FE-9B2D-CCE0B7492221}" ShortID="522336415">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Watchmen-Rorschach__39_s-Opening-Scene-___-and-I__39_ll-whisper-no__02" ID="{04C6FEDE-5386-440E-ADA8-20D3436BE10A}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Watchmen-Rorschach__39_s-Opening-Scene-___-and-I__39_ll-whisper-no__02" ID="{46D58E0A-EBFF-5136-9F5B-B6C0C8929310}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2103,10 +2191,10 @@
 								</Event>
 								<Event Name="ror1_01" ID="{7E11B433-E098-409F-9EE1-6F9CF267FEE6}">
 									<ChildrenList>
-										<Action Name="" ID="{0ED58ACB-D970-4E65-B5D7-B55239D33E8A}" ShortID="840684621">
+										<Action Name="" ID="{3AF38F4D-878C-535D-9CE5-FEC0D26FA457}" ShortID="913415851">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Watchmen-Rorschach__39_s-Opening-Scene-___-and-I__39_ll-whisper-no__" ID="{70E3BDE4-8C07-4BE3-8C14-620CD32CE1CF}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Watchmen-Rorschach__39_s-Opening-Scene-___-and-I__39_ll-whisper-no__" ID="{F13E6E01-EF14-51C8-8805-CB9BDD03E3ED}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2114,10 +2202,10 @@
 								</Event>
 								<Event Name="ror1_04" ID="{CF9451E8-7362-4D4A-A912-1B54D7E51E15}">
 									<ChildrenList>
-										<Action Name="" ID="{60104065-492A-4F3D-84BD-38EBB3A70C8F}" ShortID="939268036">
+										<Action Name="" ID="{7FC7F1EF-7D5D-565C-9E69-E5C332E7D7DB}" ShortID="544478905">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Watchmen-Rorschach__39_s-Opening-Scene-___-and-I__39_ll-whisper-no__03" ID="{DEA58D67-3D5F-454A-842F-BBA775CF057D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Watchmen-Rorschach__39_s-Opening-Scene-___-and-I__39_ll-whisper-no__03" ID="{54A48861-629C-5CDF-8C6F-0157CE0DE24D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2125,10 +2213,10 @@
 								</Event>
 								<Event Name="ror1_05" ID="{325E6821-11CD-4473-9C09-D7D2B17DE4FB}">
 									<ChildrenList>
-										<Action Name="" ID="{444C6E8B-4A11-4620-BFBC-97DAB43749B2}" ShortID="411171990">
+										<Action Name="" ID="{2147DA24-A976-5D2C-8E83-81E86E1163B7}" ShortID="100127747">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Watchmen-Rorschach__39_s-Opening-Scene-___-and-I__39_ll-whisper-no__04" ID="{BACDB4AD-EECA-4F38-9FC6-C213866F0452}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Watchmen-Rorschach__39_s-Opening-Scene-___-and-I__39_ll-whisper-no__04" ID="{3BE8644A-736D-5042-89D1-CBA67DD6DA99}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2140,10 +2228,10 @@
 							<ChildrenList>
 								<Event Name="Log" ID="{5F001564-7172-49AF-803A-63AE1B0593E0}">
 									<ChildrenList>
-										<Action Name="" ID="{6F07978B-0DB5-4839-8F3A-476E3EA9F1EF}" ShortID="954427791">
+										<Action Name="" ID="{E66BD126-221E-58FB-8D30-3D309C72B7E0}" ShortID="128110180">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_3_Message_6" ID="{A913CE7F-B385-448B-B796-11FF1E6DDC67}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_3_Message_6" ID="{0E32AE11-EBAA-503D-B5D1-0A8A127BB877}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2151,10 +2239,10 @@
 								</Event>
 								<Event Name="Finish" ID="{E0C21040-1D27-446F-A15C-C6C545D0BF37}">
 									<ChildrenList>
-										<Action Name="" ID="{5D576987-AA72-4F8D-B8BE-5A9B2DC62D42}" ShortID="998450907">
+										<Action Name="" ID="{80A133F1-1623-5F8C-9DD3-5199573331C5}" ShortID="15508687">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_3_Message_7" ID="{C7575389-8903-4102-9216-EF9F624B16F4}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_3_Message_7" ID="{9FFC38F4-198B-5F96-97AB-7260DF9C83DE}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2166,10 +2254,10 @@
 							<ChildrenList>
 								<Event Name="FBTerminal" ID="{73A6A9D8-1EF2-45B5-9770-10851E2C8D97}">
 									<ChildrenList>
-										<Action Name="" ID="{52E5844B-999F-49E5-BA32-B076F721BA19}" ShortID="71458873">
+										<Action Name="" ID="{09F7F242-66B7-5857-8731-A9BBF57F7A04}" ShortID="777112575">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_3_Message_5" ID="{B6FAD06B-5065-455B-889E-275C1B8BDED2}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_3_Message_5" ID="{58EEF292-3365-5ECB-9C63-5B188DB03A5D}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
@@ -2177,10 +2265,10 @@
 								</Event>
 								<Event Name="CQMLog" ID="{BEAB7DEB-7433-4A26-BC61-74B5E8CFD626}">
 									<ChildrenList>
-										<Action Name="" ID="{6AA548C6-8B43-48D6-941D-362785010739}" ShortID="1019220524">
+										<Action Name="" ID="{DE9AF60F-A01D-54BC-8DB2-A680CF5EDE8F}" ShortID="335029946">
 											<ReferenceList>
 												<Reference Name="Target">
-													<ObjectRef Name="Theona_Mission_3_Message_4" ID="{83BE81AD-33B4-4AF3-9398-0EACB2323996}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
+													<ObjectRef Name="Theona_Mission_3_Message_4" ID="{E58E3AF3-DB72-59B0-92CC-6305762C4F87}" WorkUnitID="{6C34260F-9D25-4946-B605-52CE932664AE}"/>
 												</Reference>
 											</ReferenceList>
 										</Action>
