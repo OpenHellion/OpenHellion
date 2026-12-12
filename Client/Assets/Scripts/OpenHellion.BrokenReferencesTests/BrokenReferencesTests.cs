@@ -92,6 +92,47 @@ namespace OpenHellion.Tests
 						SerializedProperty property = new SerializedObject(behaviour).GetIterator();
 						while (property.Next(true))
 						{
+							if (property.isArray && property.name == "DelegateObjects")
+							{
+								for (int index = 0; index < property.arraySize; index++)
+								{
+									SerializedProperty delegateObject = property.GetArrayElementAtIndex(index);
+									string scriptFunctionName = delegateObject.FindPropertyRelative("ScriptFunctionName").stringValue;
+									GameObject dependencyObject = delegateObject.FindPropertyRelative("Object").objectReferenceValue as GameObject;
+									if (string.IsNullOrEmpty(scriptFunctionName))
+									{
+										continue;
+									}
+
+									string dependencyLocation = $"{hierarchyPath}: {behaviour.GetType().Name}.{property.propertyPath} reads '{scriptFunctionName}'";
+									if (dependencyObject == null)
+									{
+										problems.Add($"dependency without object: {dependencyLocation} on a missing object");
+										continue;
+									}
+
+									string[] scriptAndMemberName = scriptFunctionName.Split('/');
+									if (scriptAndMemberName.Length != 2)
+									{
+										problems.Add($"dependency with malformed name: {dependencyLocation}, expected 'Script/Member'");
+										continue;
+									}
+
+									MonoBehaviour dependencyScript = dependencyObject.GetComponents<MonoBehaviour>()
+										.FirstOrDefault(component => component != null && component.GetType().Name == scriptAndMemberName[0]);
+									if (dependencyScript == null)
+									{
+										problems.Add($"dependency without script: {dependencyLocation}, which {dependencyObject.name} does not have");
+									}
+									else if (!TypeHasDependencyMember(dependencyScript.GetType(), scriptAndMemberName[1]))
+									{
+										problems.Add($"dependency without member: {dependencyLocation}, which {dependencyScript.GetType().Name} does not have as a parameterless bool, int or string method or readable property");
+									}
+								}
+
+								continue;
+							}
+
 							if (!property.isArray || !property.propertyPath.EndsWith("m_PersistentCalls.m_Calls"))
 							{
 								continue;
@@ -146,6 +187,18 @@ namespace OpenHellion.Tests
 			}
 
 			return false;
+		}
+
+		private static bool TypeHasDependencyMember(Type type, string memberName)
+		{
+			Type[] dependencyValueTypes = { typeof(bool), typeof(int), typeof(string) };
+			IEnumerable<MethodInfo> methodGetters = type.GetMethods(BindingFlags.Instance | BindingFlags.Public)
+				.Where(method => method.Name == memberName && method.GetParameters().Length == 0);
+			IEnumerable<MethodInfo> propertyGetters = type.GetProperties(BindingFlags.Instance | BindingFlags.Public)
+				.Where(property => property.Name == memberName)
+				.Select(property => property.GetGetMethod())
+				.Where(getter => getter != null);
+			return methodGetters.Concat(propertyGetters).Any(getter => dependencyValueTypes.Contains(getter.ReturnType));
 		}
 
 		private static string HierarchyPath(Transform transform)

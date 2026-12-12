@@ -125,10 +125,6 @@ namespace ZeroGravity.LevelDesign
 								property.GetGetMethod());
 					}
 				}
-				else
-				{
-					Debug.LogErrorFormat(delegateObject.Object, "Property or method with name {0} could not be found on object {1}.", scriptFunctionNames[1], delegateObject.Object.name);
-				}
 			}
 		}
 
