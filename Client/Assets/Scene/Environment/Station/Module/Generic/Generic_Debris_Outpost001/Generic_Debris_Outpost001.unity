@@ -304967,24 +304967,7 @@ MonoBehaviour:
       LockEnd:
         m_PersistentCalls:
           m_Calls: []
-    AnimatorActions:
-    - Animator: {fileID: 9977}
-      Type: 1
-      Actions:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 10777}
-            m_TargetAssemblyTypeName: 
-            m_MethodName: set_AdditionalData
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
+    AnimatorActions: []
     CustomActions: []
   - StateName: proximityOpen
     OnCancelIteractGoToState: 
@@ -305002,12 +304985,6 @@ MonoBehaviour:
         ValueString: 
       - Object: {fileID: 579}
         ScriptFunctionName: SceneDoor/IsSafeToOpen
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 579}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -305031,18 +305008,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: open
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 10777}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 1
           m_CallState: 2
     FailActions:
@@ -305168,24 +305133,7 @@ MonoBehaviour:
       LockEnd:
         m_PersistentCalls:
           m_Calls: []
-    AnimatorActions:
-    - Animator: {fileID: 9977}
-      Type: 3
-      Actions:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 10777}
-            m_TargetAssemblyTypeName: 
-            m_MethodName: set_AdditionalData
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
+    AnimatorActions: []
     CustomActions: []
   - StateName: forceOpen
     OnCancelIteractGoToState: 
@@ -305197,12 +305145,6 @@ MonoBehaviour:
       DelegateObjects:
       - Object: {fileID: 579}
         ScriptFunctionName: SceneTriggerAnimation/IsEventFinished
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 579}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -305262,18 +305204,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-        - m_Target: {fileID: 10777}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 0
           m_CallState: 2
     FailActions:
@@ -305353,12 +305283,6 @@ MonoBehaviour:
         ValueInt: 0
         ValueString: 
       - Object: {fileID: 579}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 579}
         ScriptFunctionName: SceneTriggerExecutor/CurrentState
         Operation: 0
         ValueBool: 1
@@ -305389,18 +305313,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 10777}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 1
           m_CallState: 2
     FailActions:
@@ -306565,24 +306477,7 @@ MonoBehaviour:
       LockEnd:
         m_PersistentCalls:
           m_Calls: []
-    AnimatorActions:
-    - Animator: {fileID: 10050}
-      Type: 1
-      Actions:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 10784}
-            m_TargetAssemblyTypeName: 
-            m_MethodName: set_AdditionalData
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
+    AnimatorActions: []
     CustomActions: []
   - StateName: proximityOpen
     OnCancelIteractGoToState: 
@@ -306600,12 +306495,6 @@ MonoBehaviour:
         ValueString: 
       - Object: {fileID: 784}
         ScriptFunctionName: SceneDoor/IsSafeToOpen
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 784}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -306629,18 +306518,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: open
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 10784}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 1
           m_CallState: 2
     FailActions:
@@ -306766,24 +306643,7 @@ MonoBehaviour:
       LockEnd:
         m_PersistentCalls:
           m_Calls: []
-    AnimatorActions:
-    - Animator: {fileID: 10050}
-      Type: 3
-      Actions:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 10784}
-            m_TargetAssemblyTypeName: 
-            m_MethodName: set_AdditionalData
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
+    AnimatorActions: []
     CustomActions: []
   - StateName: forceOpen
     OnCancelIteractGoToState: 
@@ -306795,12 +306655,6 @@ MonoBehaviour:
       DelegateObjects:
       - Object: {fileID: 784}
         ScriptFunctionName: SceneTriggerAnimation/IsEventFinished
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 784}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -306860,18 +306714,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-        - m_Target: {fileID: 10784}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 0
           m_CallState: 2
     FailActions:
@@ -306951,12 +306793,6 @@ MonoBehaviour:
         ValueInt: 0
         ValueString: 
       - Object: {fileID: 784}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 784}
         ScriptFunctionName: SceneTriggerExecutor/CurrentState
         Operation: 0
         ValueBool: 1
@@ -306987,18 +306823,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 10784}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 1
           m_CallState: 2
     FailActions:
@@ -307515,24 +307339,7 @@ MonoBehaviour:
       LockEnd:
         m_PersistentCalls:
           m_Calls: []
-    AnimatorActions:
-    - Animator: {fileID: 10088}
-      Type: 1
-      Actions:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 10787}
-            m_TargetAssemblyTypeName: 
-            m_MethodName: set_AdditionalData
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
+    AnimatorActions: []
     CustomActions: []
   - StateName: proximityOpen
     OnCancelIteractGoToState: 
@@ -307550,12 +307357,6 @@ MonoBehaviour:
         ValueString: 
       - Object: {fileID: 879}
         ScriptFunctionName: SceneDoor/IsSafeToOpen
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 879}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -307579,18 +307380,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: open
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 10787}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 1
           m_CallState: 2
     FailActions:
@@ -307716,24 +307505,7 @@ MonoBehaviour:
       LockEnd:
         m_PersistentCalls:
           m_Calls: []
-    AnimatorActions:
-    - Animator: {fileID: 10088}
-      Type: 3
-      Actions:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 10787}
-            m_TargetAssemblyTypeName: 
-            m_MethodName: set_AdditionalData
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
+    AnimatorActions: []
     CustomActions: []
   - StateName: forceOpen
     OnCancelIteractGoToState: 
@@ -307745,12 +307517,6 @@ MonoBehaviour:
       DelegateObjects:
       - Object: {fileID: 879}
         ScriptFunctionName: SceneTriggerAnimation/IsEventFinished
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 879}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -307810,18 +307576,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-        - m_Target: {fileID: 10787}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 0
           m_CallState: 2
     FailActions:
@@ -307901,12 +307655,6 @@ MonoBehaviour:
         ValueInt: 0
         ValueString: 
       - Object: {fileID: 879}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 879}
         ScriptFunctionName: SceneTriggerExecutor/CurrentState
         Operation: 0
         ValueBool: 1
@@ -307937,18 +307685,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 10787}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 1
           m_CallState: 2
     FailActions:
@@ -311863,24 +311599,7 @@ MonoBehaviour:
       LockEnd:
         m_PersistentCalls:
           m_Calls: []
-    AnimatorActions:
-    - Animator: {fileID: 10428}
-      Type: 1
-      Actions:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 10809}
-            m_TargetAssemblyTypeName: 
-            m_MethodName: set_AdditionalData
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
+    AnimatorActions: []
     CustomActions: []
   - StateName: proximityOpen
     OnCancelIteractGoToState: 
@@ -311898,12 +311617,6 @@ MonoBehaviour:
         ValueString: 
       - Object: {fileID: 1775}
         ScriptFunctionName: SceneDoor/IsSafeToOpen
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 1775}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -311927,18 +311640,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: open
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 10809}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 1
           m_CallState: 2
     FailActions:
@@ -312064,24 +311765,7 @@ MonoBehaviour:
       LockEnd:
         m_PersistentCalls:
           m_Calls: []
-    AnimatorActions:
-    - Animator: {fileID: 10428}
-      Type: 3
-      Actions:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 10809}
-            m_TargetAssemblyTypeName: 
-            m_MethodName: set_AdditionalData
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
+    AnimatorActions: []
     CustomActions: []
   - StateName: forceOpen
     OnCancelIteractGoToState: 
@@ -312093,12 +311777,6 @@ MonoBehaviour:
       DelegateObjects:
       - Object: {fileID: 1775}
         ScriptFunctionName: SceneTriggerAnimation/IsEventFinished
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 1775}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -312158,18 +311836,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-        - m_Target: {fileID: 10809}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 0
           m_CallState: 2
     FailActions:
@@ -312249,12 +311915,6 @@ MonoBehaviour:
         ValueInt: 0
         ValueString: 
       - Object: {fileID: 1775}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 1775}
         ScriptFunctionName: SceneTriggerExecutor/CurrentState
         Operation: 0
         ValueBool: 1
@@ -312285,18 +311945,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 10809}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 1
           m_CallState: 2
     FailActions:
@@ -315305,24 +314953,7 @@ MonoBehaviour:
       LockEnd:
         m_PersistentCalls:
           m_Calls: []
-    AnimatorActions:
-    - Animator: {fileID: 10725}
-      Type: 1
-      Actions:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 10826}
-            m_TargetAssemblyTypeName: 
-            m_MethodName: set_AdditionalData
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
+    AnimatorActions: []
     CustomActions: []
   - StateName: proximityOpen
     OnCancelIteractGoToState: 
@@ -315340,12 +314971,6 @@ MonoBehaviour:
         ValueString: 
       - Object: {fileID: 2638}
         ScriptFunctionName: SceneDoor/IsSafeToOpen
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 2638}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -315369,18 +314994,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: open
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 10826}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 1
           m_CallState: 2
     FailActions:
@@ -315506,24 +315119,7 @@ MonoBehaviour:
       LockEnd:
         m_PersistentCalls:
           m_Calls: []
-    AnimatorActions:
-    - Animator: {fileID: 10725}
-      Type: 3
-      Actions:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 10826}
-            m_TargetAssemblyTypeName: 
-            m_MethodName: set_AdditionalData
-            m_Mode: 5
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
+    AnimatorActions: []
     CustomActions: []
   - StateName: forceOpen
     OnCancelIteractGoToState: 
@@ -315535,12 +315131,6 @@ MonoBehaviour:
       DelegateObjects:
       - Object: {fileID: 2638}
         ScriptFunctionName: SceneTriggerAnimation/IsEventFinished
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 2638}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
         Operation: 0
         ValueBool: 1
         ValueInt: 0
@@ -315600,18 +315190,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-        - m_Target: {fileID: 10826}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 0
           m_CallState: 2
     FailActions:
@@ -315691,12 +315269,6 @@ MonoBehaviour:
         ValueInt: 0
         ValueString: 
       - Object: {fileID: 2638}
-        ScriptFunctionName: SceneTriggerExecutor/AdditionalData
-        Operation: 0
-        ValueBool: 1
-        ValueInt: 0
-        ValueString: 
-      - Object: {fileID: 2638}
         ScriptFunctionName: SceneTriggerExecutor/CurrentState
         Operation: 0
         ValueBool: 1
@@ -315727,18 +315299,6 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
-            m_BoolArgument: 1
-          m_CallState: 2
-        - m_Target: {fileID: 10826}
-          m_TargetAssemblyTypeName: 
-          m_MethodName: set_AdditionalData
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: NO SPAM
             m_BoolArgument: 1
           m_CallState: 2
     FailActions:
