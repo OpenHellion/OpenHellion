@@ -164,7 +164,7 @@ Short-term:
 [x] Fix invite box empty after invite received
 [x] Fix respawn button opening loading screen, but never closing it (pressing a button exits it, must be done together with fixing respawn itself)
 [x] Fix invited player not spawning in cryopod (on inviter side, the player spawn fails, and on the invitee spawning at anchor (logging out and in works))
-[ ] Fix default resolution not matching screen
+[x] Fix default resolution not matching screen
 [ ] Fix opening two servers on server list ui
 [ ] Fix opening and closing helmet not updating OtherPlayer
 [x] Panels/screens should hide quest indicators (quest UI should be below panels)
