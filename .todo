@@ -165,7 +165,7 @@ Short-term:
 [x] Fix invited player not spawning in cryopod (on inviter side, the player spawn fails, and on the invitee spawning at anchor (logging out and in works))
 [x] Fix default resolution not matching screen
 [x] Fix opening server on server list ui opening under other elements
-[ ] Fix opening and closing helmet not updating OtherPlayer
+[x] Fix opening and closing helmet not updating OtherPlayer
 [x] Panels/screens should hide quest indicators (quest UI should be below panels)
 [x] Fix item info screen going outside screen
 [x] Fix other character being unable to go into EVA (stuck in door)
