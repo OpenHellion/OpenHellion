@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using OpenHellion.Network.Messages;
 using OpenHellion.Math;
+using OpenHellion.State;
 
 namespace ZeroGravity.Objects;
 
@@ -78,12 +79,12 @@ public class Corpse : SpaceObjectTransferable
 		{
 			DestroyTime = OutsideTimer;
 		}
-		bool isCorpseEmpty = CorpseInventory.HandsSlot.Item == null;
-		if (CorpseInventory.CurrOutfit != null)
+		bool isCorpseEmpty = CorpseInventory.ItemInHands == null;
+		if (CorpseInventory.CurrentOutfit is { } outfit)
 		{
-			foreach (KeyValuePair<short, InventorySlot> inventorySlot in CorpseInventory.CurrOutfit.InventorySlots)
+			foreach (InventorySlotRule inventorySlot in Server.Instance.SolarSystem.State.InventorySlots(outfit.GUID))
 			{
-				if (inventorySlot.Value.Item != null)
+				if (Inventory.ItemIn(outfit.GUID, inventorySlot.SlotId) != null)
 				{
 					isCorpseEmpty = false;
 				}
@@ -103,7 +104,7 @@ public class Corpse : SpaceObjectTransferable
 
 	private async Task DestroyWhenDue(double deltaTime)
 	{
-		if (CorpseInventory.HandsSlot.Item == null && (CorpseInventory.CurrOutfit == null || CorpseInventory.CurrOutfit.InventorySlots.Values.All(m => m.Item == null)))
+		if (CorpseInventory.ItemInHands == null && (CorpseInventory.CurrentOutfit is not { } outfit || Server.Instance.SolarSystem.State.InventorySlots(outfit.GUID).All(m => Inventory.ItemIn(outfit.GUID, m.SlotId) == null)))
 		{
 			_destroyAt = System.Math.Min(_destroyAt, Server.SolarSystemTime + EmptyCorpseTimer / 1000.0);
 		}
@@ -130,5 +131,6 @@ public class Corpse : SpaceObjectTransferable
 	{
 		Server.Instance.UnsubscribeFromTimer(UpdateTimer.TimerStep.Step_1_0_sec, DestroyWhenDue);
 		await base.Destroy();
+		Server.Instance.SolarSystem.State.RemoveInventorySlots(Key);
 	}
 }

@@ -71,6 +71,7 @@ namespace OpenHellion.State
 		private readonly Dictionary<long, int> _firstChild = new();
 		private readonly Dictionary<(long Parent, LocationKind Kind, short Slot), int> _slots = new();
 		private readonly Dictionary<(long Vessel, short Slot), AttachPointType> _attachPoints = new();
+		private readonly Dictionary<long, InventorySlotRule[]> _inventorySlots = new();
 
 		private int _resourceCapacity;
 		private int _resourceRows;
@@ -133,6 +134,35 @@ namespace OpenHellion.State
 			{
 				_attachPoints.Remove(key);
 			}
+		}
+
+		public InventorySlotRule[] InventorySlots(long owner)
+		{
+			return _inventorySlots.TryGetValue(owner, out InventorySlotRule[] slots) ? slots : Array.Empty<InventorySlotRule>();
+		}
+
+		public bool TryGetInventorySlot(long owner, short slotId, out InventorySlotRule slot)
+		{
+			foreach (InventorySlotRule candidate in InventorySlots(owner))
+			{
+				if (candidate.SlotId == slotId)
+				{
+					slot = candidate;
+					return true;
+				}
+			}
+			slot = default;
+			return false;
+		}
+
+		public void SetInventorySlots(long owner, InventorySlotRule[] slots)
+		{
+			_inventorySlots[owner] = slots;
+		}
+
+		public void RemoveInventorySlots(long owner)
+		{
+			_inventorySlots.Remove(owner);
 		}
 
 		public ItemId ItemInSlot(long parentKey, LocationKind kind, short slotId)
@@ -301,6 +331,7 @@ namespace OpenHellion.State
 				resource = next;
 			}
 			_firstResource[row] = -1;
+			_inventorySlots.Remove(_guid[row]);
 			_rowByGuid.Remove(_guid[row]);
 			_alive[row] = false;
 			_changes[row] = ItemChanges.None;
@@ -325,6 +356,11 @@ namespace OpenHellion.State
 			}
 
 			if (location.Kind == LocationKind.AttachPoint && !_attachPoints.ContainsKey((location.ParentKey, location.SlotId)))
+			{
+				return false;
+			}
+
+			if (location.Kind == LocationKind.Inventory && !TryGetInventorySlot(location.ParentKey, location.SlotId, out _))
 			{
 				return false;
 			}

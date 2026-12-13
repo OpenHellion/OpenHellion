@@ -42,25 +42,6 @@ public abstract class Item : IPersistantObject, IDamageable
 
 	public short ItemSlotID => State.Location(Row) is { Kind: LocationKind.ItemSlot } location ? location.SlotId : (short)0;
 
-	public InventorySlot Slot
-	{
-		get
-		{
-			ItemLocation location = State.Location(Row);
-			if (location.Kind != LocationKind.Inventory)
-			{
-				return null;
-			}
-			return DynamicObj.Parent switch
-			{
-				Player player => player.PlayerInventory.GetSlot(location.SlotId),
-				Corpse corpse => corpse.CorpseInventory.GetSlot(location.SlotId),
-				DynamicObject { Item: Outfit outfit } => outfit.InventorySlots.GetValueOrDefault(location.SlotId),
-				_ => null
-			};
-		}
-	}
-
 	public VesselObjectID AttachPointID => State.Location(Row) is { Kind: LocationKind.AttachPoint } location ? new VesselObjectID(location.ParentKey, location.SlotId) : null;
 
 	public AttachPointType AttachPointType => State.AttachPointTypeAt(State.Location(Row));
@@ -479,9 +460,9 @@ public abstract class Item : IPersistantObject, IDamageable
 			data.AttachPointType = AttachPointType;
 			data.AttachPointID = AttachPointID.InSceneID;
 		}
-		if (Slot != null)
+		if (State.Location(Row) is { Kind: LocationKind.Inventory } inventoryLocation && State.TryGetInventorySlot(inventoryLocation.ParentKey, inventoryLocation.SlotId, out _))
 		{
-			data.SlotID = Slot.SlotID;
+			data.SlotID = inventoryLocation.SlotId;
 		}
 		if (ItemSlotID > 0)
 		{
