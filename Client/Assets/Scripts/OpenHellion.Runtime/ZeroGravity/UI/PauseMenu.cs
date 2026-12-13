@@ -129,5 +129,10 @@ namespace ZeroGravity.UI
 			InGameMenuScreen.SetActive(false);
 			ServerInfoScreen.SetActive(true);
 		}
+
+		public void ReportIssueButton()
+		{
+			Application.OpenURL("https://github.com/OpenHellion/OpenHellion/issues/new/choose");
+		}
 	}
 }
