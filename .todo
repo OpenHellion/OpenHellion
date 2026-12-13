@@ -168,7 +168,7 @@ Short-term:
 [x] Fix opening server on server list ui opening under other elements
 [ ] Fix opening and closing helmet not updating OtherPlayer
 [x] Panels/screens should hide quest indicators (quest UI should be below panels)
-[ ] Fix item info screen going outside screen
+[x] Fix item info screen going outside screen
 [x] Fix other character being unable to go into EVA (stuck in door)
 [x] Fix venting room failing on the client
 [x] Fix missing localisation fallback freezing when connecting to game
