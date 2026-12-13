@@ -66,7 +66,6 @@ public class OrbitParameters
 			{
 				if (!vessel.IsMainVessel)
 				{
-					Debug.LogFormat("Vessel {0} (id: {2}) with main vessel {1}.", vessel.FullName, vessel.MainVessel.FullName, vessel.Guid);
 					return vessel.MainVessel.Orbit.RelativePosition
 					+ vessel.MainVessel.Rotation
 					* (vessel.RelativePositionFromMainParent - vessel.MainVessel.CollidersCenterOffset.ToVector3D());

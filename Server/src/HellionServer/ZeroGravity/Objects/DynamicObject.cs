@@ -213,10 +213,18 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 	{
 		ItemLocation location = State.Location(Row);
 		bool attached = location.IsSlot;
+		long parentGuid = location.Kind == LocationKind.Floating ? Guid : location.ParentKey;
+		SpaceObject parent = Parent;
+		if (location.Kind == LocationKind.Inventory && State.TryGetItem(location.ParentKey, out ItemId outfit)
+			&& State.Location(outfit) is { Kind: LocationKind.Inventory, SlotId: InventorySlot.OutfitSlotID } wornOutfitLocation)
+		{
+			parentGuid = wornOutfitLocation.ParentKey;
+			parent = Server.Instance.ResolveKey(wornOutfitLocation.ParentKey);
+		}
 		return new DynamicObjectAttachData
 		{
-			ParentGUID = location.Kind == LocationKind.Floating ? Guid : location.ParentKey,
-			ParentType = Parent?.ObjectType ?? SpaceObjectType.None,
+			ParentGUID = parentGuid,
+			ParentType = parent?.ObjectType ?? SpaceObjectType.None,
 			IsAttached = attached,
 			ItemSlotID = location.Kind == LocationKind.ItemSlot ? location.SlotId : (short)0,
 			InventorySlotID = InvSlotID,
