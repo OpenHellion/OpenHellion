@@ -136,109 +136,116 @@ namespace ZeroGravity.UI
 				return;
 			}
 
-			NoPower.SetActive(!Room.ParentVessel.HasPower);
-			foreach (GameObject baseConsumer in BaseConsumers)
+			try
 			{
-				baseConsumer.SetActive(Room.ParentVessel.HasPower);
-			}
-
-			if (!(Room != null))
-			{
-				return;
-			}
-
-			CheckSystems();
-			DebrisField.SetActive(MyPlayer.Instance.InDebrisField != null);
-			if (Room.ParentVessel.MainVessel.IsDistressSignalActive && !DistressCallActive.activeInHierarchy)
-			{
-				DistressCallActive.SetActive(value: true);
-			}
-			else if (!Room.ParentVessel.MainVessel.IsDistressSignalActive && DistressCallActive.activeInHierarchy)
-			{
-				DistressCallActive.SetActive(value: false);
-			}
-
-			VesselHealth.fillAmount = Room.ParentVessel.Health / Room.ParentVessel.MaxHealth;
-			VesselHealthText.text = FormatHelper.CurrentMax(Room.ParentVessel.Health, Room.ParentVessel.MaxHealth);
-			if (Room.ParentVessel.Armor > 0f)
-			{
-				Armor.GetComponent<Image>().color = Colors.ArmorActive;
-			}
-			else
-			{
-				Armor.GetComponent<Image>().color = Colors.FormatedRed;
-			}
-
-			UpdateArmor();
-			float? selfDestructTimer = Room.ParentVessel.SelfDestructTimer;
-			if (selfDestructTimer.HasValue)
-			{
-				TimeSpan timeSpan = TimeSpan.FromSeconds(Room.ParentVessel.SelfDestructTimer.Value);
-				string text = $"{timeSpan.TotalHours:n0} : {timeSpan.Minutes:n0} : {timeSpan.Seconds:n0}";
-				SelfDestructActive.SetActive(value: true);
-				SelfDestructTime.text = text;
-			}
-			else
-			{
-				SelfDestructActive.SetActive(value: false);
-				SelfDestructTime.text = string.Empty;
-			}
-
-			AirQualityValue.text = (Room.AirQuality * 100f).ToString("f0");
-			PressureValue.text = Room.AirPressure.ToString("0.0");
-			if (!Room.IsAirOk)
-			{
-				AirQualityValue.color = Colors.Red;
-				PressureValue.color = Colors.Red;
-			}
-			else
-			{
-				AirQualityValue.color = Colors.White;
-				PressureValue.color = Colors.White;
-			}
-
-			if (Room.UseGravity && Room.GravityForce.sqrMagnitude > float.Epsilon)
-			{
-				Gravity.color = Colors.White;
-				Gravity.text = "ON";
-			}
-			else
-			{
-				Gravity.text = "OFF";
-				Gravity.color = Colors.Red;
-			}
-
-			Breach.SetActive(Room.Breach);
-			Fire.SetActive(Room.Fire);
-			GravityHazard.SetActive(Room.GravityMalfunction);
-			if (ManeuverActive != null)
-			{
-				if (ParentShip != null && ParentShip.EndWarpTime > 0.0 && ParentShip.IsWarpOnline)
+				NoPower.SetActive(!Room.ParentVessel.HasPower);
+				foreach (GameObject baseConsumer in BaseConsumers)
 				{
-					ManeuverActive.SetActive(value: true);
-					ManeuverEta.text = Localization.ETA + " " +
-					                   FormatHelper.PeriodFormat(ParentShip.EndWarpTime -
-					                                             Room.ParentVessel.World.SolarSystem.CurrentTime);
+					baseConsumer.SetActive(Room.ParentVessel.HasPower);
+				}
+
+				if (!(Room != null))
+				{
+					return;
+				}
+
+				CheckSystems();
+				DebrisField.SetActive(MyPlayer.Instance.InDebrisField != null);
+				if (Room.ParentVessel.MainVessel.IsDistressSignalActive && !DistressCallActive.activeInHierarchy)
+				{
+					DistressCallActive.SetActive(value: true);
+				}
+				else if (!Room.ParentVessel.MainVessel.IsDistressSignalActive && DistressCallActive.activeInHierarchy)
+				{
+					DistressCallActive.SetActive(value: false);
+				}
+
+				VesselHealth.fillAmount = Room.ParentVessel.Health / Room.ParentVessel.MaxHealth;
+				VesselHealthText.text = FormatHelper.CurrentMax(Room.ParentVessel.Health, Room.ParentVessel.MaxHealth);
+				if (Room.ParentVessel.Armor > 0f)
+				{
+					Armor.GetComponent<Image>().color = Colors.ArmorActive;
 				}
 				else
 				{
-					ManeuverActive.SetActive(value: false);
+					Armor.GetComponent<Image>().color = Colors.FormatedRed;
+				}
+
+				UpdateArmor();
+				float? selfDestructTimer = Room.ParentVessel.SelfDestructTimer;
+				if (selfDestructTimer.HasValue)
+				{
+					TimeSpan timeSpan = TimeSpan.FromSeconds(Room.ParentVessel.SelfDestructTimer.Value);
+					string text = $"{timeSpan.TotalHours:n0} : {timeSpan.Minutes:n0} : {timeSpan.Seconds:n0}";
+					SelfDestructActive.SetActive(value: true);
+					SelfDestructTime.text = text;
+				}
+				else
+				{
+					SelfDestructActive.SetActive(value: false);
+					SelfDestructTime.text = string.Empty;
+				}
+
+				AirQualityValue.text = (Room.AirQuality * 100f).ToString("f0");
+				PressureValue.text = Room.AirPressure.ToString("0.0");
+				if (!Room.IsAirOk)
+				{
+					AirQualityValue.color = Colors.Red;
+					PressureValue.color = Colors.Red;
+				}
+				else
+				{
+					AirQualityValue.color = Colors.White;
+					PressureValue.color = Colors.White;
+				}
+
+				if (Room.UseGravity && Room.GravityForce.sqrMagnitude > float.Epsilon)
+				{
+					Gravity.color = Colors.White;
+					Gravity.text = "ON";
+				}
+				else
+				{
+					Gravity.text = "OFF";
+					Gravity.color = Colors.Red;
+				}
+
+				Breach.SetActive(Room.Breach);
+				Fire.SetActive(Room.Fire);
+				GravityHazard.SetActive(Room.GravityMalfunction);
+				if (ManeuverActive != null)
+				{
+					if (ParentShip != null && ParentShip.EndWarpTime > 0.0 && ParentShip.IsWarpOnline)
+					{
+						ManeuverActive.SetActive(value: true);
+						ManeuverEta.text = Localization.ETA + " " +
+						                   FormatHelper.PeriodFormat(ParentShip.EndWarpTime -
+						                                             Room.ParentVessel.World.SolarSystem.CurrentTime);
+					}
+					else
+					{
+						ManeuverActive.SetActive(value: false);
+					}
+				}
+
+				DegradationRate.text = Degradation.ToString("0.0") + " HP/s";
+				ArmorValue.text = Room.ParentVessel.Armor.ToString("0.0") + " HP/s";
+				if (Degradation > Room.ParentVessel.Armor)
+				{
+					ArmorValue.color = Colors.FormatedRed;
+					RadiationWarning.Activate(value: true);
+					HPDecay.Activate(value: true);
+				}
+				else
+				{
+					ArmorValue.color = Colors.White;
+					RadiationWarning.Activate(value: false);
+					HPDecay.Activate(value: false);
 				}
 			}
-
-			DegradationRate.text = Degradation.ToString("0.0") + " HP/s";
-			ArmorValue.text = Room.ParentVessel.Armor.ToString("0.0") + " HP/s";
-			if (Degradation > Room.ParentVessel.Armor)
+			catch (Exception ex) when (ex is NullReferenceException or UnassignedReferenceException)
 			{
-				ArmorValue.color = Colors.FormatedRed;
-				RadiationWarning.Activate(value: true);
-				HPDecay.Activate(value: true);
-			}
-			else
-			{
-				ArmorValue.color = Colors.White;
-				RadiationWarning.Activate(value: false);
-				HPDecay.Activate(value: false);
+				Debug.Log("Safely caught exception when updating door environment panel" + ex);
 			}
 		}
 
