@@ -224,10 +224,11 @@ namespace ZeroGravity
 			{
 				ToolTip.gameObject.SetActive(value: false);
 				ToolTip.SetTooltip(HoveredSlot.Item);
-				float x = ((HoveredSlot.GetComponent<RectTransform>().position.x > 0f) ? 1 : 0);
-				float y = ((HoveredSlot.GetComponent<RectTransform>().position.y > 0f) ? 1 : 0);
-				ToolTip.GetComponent<RectTransform>().pivot = new Vector2(x, y);
-				ToolTip.GetComponent<RectTransform>().position = HoveredSlot.GetComponent<RectTransform>().position;
+				Vector3 hoveredSlotScreenPosition = HoveredSlot.GetComponent<RectTransform>().position;
+				float tooltipPivotX = hoveredSlotScreenPosition.x > Screen.width / 2f ? 1 : 0;
+				float tooltipPivotY = hoveredSlotScreenPosition.y > Screen.height / 2f ? 1 : 0;
+				ToolTip.GetComponent<RectTransform>().pivot = new Vector2(tooltipPivotX, tooltipPivotY);
+				ToolTip.GetComponent<RectTransform>().position = hoveredSlotScreenPosition;
 				ToolTip.gameObject.SetActive(value: true);
 			}
 		}
