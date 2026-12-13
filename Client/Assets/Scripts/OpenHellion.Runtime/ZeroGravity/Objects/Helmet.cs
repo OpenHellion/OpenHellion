@@ -186,8 +186,6 @@ namespace ZeroGravity.Objects
 						Jetpack = null;
 					}
 
-					myPlayer.FpsController.HelmetGlassEffect.Raise();
-
 					if (HudUI.CurrentHelmet == this)
 					{
 						HudUI.gameObject.SetActive(false);
@@ -241,14 +239,6 @@ namespace ZeroGravity.Objects
 						if (myPlayer2.CurrentHelmet == this)
 						{
 							triggerAnim.ChangeState(IsVisorActive);
-							if (IsVisorActive)
-							{
-								myPlayer2.FpsController.HelmetGlassEffect.Lower();
-							}
-							else
-							{
-								myPlayer2.FpsController.HelmetGlassEffect.Raise();
-							}
 						}
 					}
 					else if (DynamicObj.Parent is OtherPlayer)
