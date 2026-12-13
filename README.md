@@ -6,7 +6,7 @@ This is the main repository of the OpenHellion project. Take a look at the `Clie
 ## About Hellion
 Hellion is a multiplayer game set in space. You're a part of a mission-gone-wrong to colonise the nearest star. The goal is to survive in space, and to do such you need to follow some quests. The game is an open-world sandbox game, and have features that allow you to build and manage your own space stations and ships.
 
-The game is developed with `Unity 6.3 LTS` on the client and `dotnet 8` on the server. The game should be cross-platform, but it has only been tested on Windows. Contributions and me are gladly accepted. [Join our Discord.](https://discord.gg/9nGWgQ8Uyf)
+The game is developed with `Unity 6.3 LTS` on the client and `dotnet 10` on the server. The game should be cross-platform, but it has only been tested on Windows. Contributions and me are gladly accepted. [Join our Discord.](https://discord.gg/9nGWgQ8Uyf)
 
 ## How to open
 The game is still in early development, so you need to compile it yourself for the time being. [Read the guide on our website.](https://openhellion.github.io/documentation/installation-setup)
