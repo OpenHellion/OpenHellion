@@ -177,7 +177,6 @@ namespace OpenHellion.UI
 
 		private void Awake()
 		{
-			Settings.OnSaveAction += () => ToggleCrosshair(Settings.SettingsData.ShowCrosshair);
 			ToggleCroshair(true);
 			EventSystem.AddListener<ServerRestartWarningMessage>(ServerRestartWarningMessageListener);
 		}
@@ -196,6 +195,9 @@ namespace OpenHellion.UI
 
 		private void Update()
 		{
+			DotCroshair.gameObject.SetActive(Settings.SettingsData.ShowCrosshair && !IsCroshairActive &&
+				MyPlayer.Instance != null && MyPlayer.Instance.CurrentStance != MyPlayer.PlayerStance.Special);
+
 			if (_hitCanvasVisible)
 			{
 				_hitCanvasTime += Time.deltaTime;
@@ -410,11 +412,6 @@ namespace OpenHellion.UI
 			}
 		}
 
-		public void ToggleCrosshair(bool value)
-		{
-			DotCroshair.gameObject.SetActive(value);
-		}
-
 		public void ToggleCroshair(bool show, BaseSceneTrigger lookingAtTrigger = null, bool canLoot = false)
 		{
 			IsCroshairActive = show;
@@ -430,12 +427,10 @@ namespace OpenHellion.UI
 			ToggleItemName(show);
 			if (!show)
 			{
-				DotCroshair.gameObject.SetActive(false);
 				Tooltip.SetActive(value: false);
 			}
 			else
 			{
-				DotCroshair.gameObject.SetActive(false);
 				SetTooltip(lookingAtTrigger, canLoot);
 			}
 
