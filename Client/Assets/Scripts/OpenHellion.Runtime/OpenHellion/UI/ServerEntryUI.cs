@@ -89,7 +89,6 @@ namespace OpenHellion.UI
 			if (Remove is not null)
 			{
 				Remove.onClick.AddListener(delegate { onRemove(this); });
-				Remove.gameObject.SetActive(Profile.Servers.Contains(server));
 			}
 
 			if (Favourite is not null)
@@ -172,6 +171,11 @@ namespace OpenHellion.UI
 			if (FavouriteActive is not null)
 			{
 				FavouriteActive.SetActive(Profile.Favourites.Contains(Server));
+			}
+
+			if (Remove is not null)
+			{
+				Remove.gameObject.SetActive(Profile.Servers.Contains(Server));
 			}
 
 			if (Private is not null)
