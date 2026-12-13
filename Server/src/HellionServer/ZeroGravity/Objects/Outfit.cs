@@ -1,5 +1,6 @@
-using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
+using OpenHellion.State;
 using OpenHellion.Data;
 using OpenHellion.Network.Messages;
 
@@ -29,18 +30,12 @@ public class Outfit : Item
 
 	public float CollisionResistance = 1f;
 
-	public Dictionary<short, InventorySlot> InventorySlots { get; private set; }
-
 	public override async Task SetData(DynamicObjectAuxData data)
 	{
 		await base.SetData(data);
 		Armor *= TierMultiplier;
 		OutfitData od = data as OutfitData;
-		InventorySlots = new Dictionary<short, InventorySlot>();
-		foreach (InventorySlotData isd in od.InventorySlots)
-		{
-			InventorySlots.Add(isd.SlotID, new InventorySlot(isd.SlotType, isd.SlotID, isd.ItemTypes, isd.MustBeEmptyToRemoveOutfit, this, null));
-		}
+		State.SetInventorySlots(GUID, od.InventorySlots.Select(m => new InventorySlotRule(m.SlotID, (byte)m.SlotType, m.ItemTypes?.Select(itemType => (int)itemType).ToArray(), m.MustBeEmptyToRemoveOutfit)).ToArray());
 		DamageReductionTorso = od.DamageReductionTorso;
 		DamageReductionAbdomen = od.DamageReductionAbdomen;
 		DamageReductionArms = od.DamageReductionArms;
@@ -58,17 +53,7 @@ public class Outfit : Item
 		FillPersistenceData(data);
 		data.OutfitData = new OutfitData();
 		FillBaseAuxData(data.OutfitData);
-		data.OutfitData.InventorySlots = new List<InventorySlotData>();
-		foreach (KeyValuePair<short, InventorySlot> slot in InventorySlots)
-		{
-			data.OutfitData.InventorySlots.Add(new InventorySlotData
-			{
-				SlotID = slot.Value.SlotID,
-				SlotType = slot.Value.SlotType,
-				ItemTypes = slot.Value.ItemTypes,
-				MustBeEmptyToRemoveOutfit = slot.Value.MustBeEmptyToRemoveOutfit
-			});
-		}
+		data.OutfitData.InventorySlots = ((OutfitData)StaticData.DynamicObjectsDataList[DynamicObj.ItemID].DefaultAuxData).InventorySlots;
 		data.OutfitData.ItemType = Type;
 		data.OutfitData.DamageReductionTorso = DamageReductionTorso;
 		data.OutfitData.DamageReductionAbdomen = DamageReductionAbdomen;

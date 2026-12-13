@@ -1162,7 +1162,7 @@ public sealed class Server
 	private async Task RepairMessageListener(NetworkData data)
 	{
 		Player pl = GetPlayer(data.Sender);
-		Item rTool = pl?.PlayerInventory.HandsSlot.Item;
+		Item rTool = pl?.PlayerInventory.ItemInHands;
 		if (rTool is not RepairTool rt)
 		{
 			return;
@@ -1338,7 +1338,7 @@ public sealed class Server
 					return Error("refill: expected no arguments.");
 				}
 
-				Item handsItem = player.PlayerInventory.HandsSlot.Item;
+				Item handsItem = player.PlayerInventory.ItemInHands;
 				if (handsItem is ICargo cargo)
 				{
 					foreach (CargoCompartmentData ccd in cargo.Compartments.Where((CargoCompartmentData m) => m.AllowOnlyOneType))
@@ -1351,11 +1351,11 @@ public sealed class Server
 						}
 					}
 				}
-				if (player.PlayerInventory.CurrOutfit != null)
+				if (player.PlayerInventory.CurrentOutfit is { } outfit)
 				{
-					foreach (InventorySlot os in player.PlayerInventory.CurrOutfit.InventorySlots.Values)
+					foreach (InventorySlotRule os in SolarSystem.State.InventorySlots(outfit.GUID))
 					{
-						Item item2 = os.Item;
+						Item item2 = Inventory.ItemIn(outfit.GUID, os.SlotId);
 						if (item2 is not ICargo cargo1)
 						{
 							continue;
@@ -1414,16 +1414,21 @@ public sealed class Server
 				{
 					tier = 1;
 				}
-				List<InventorySlot> inventorySlots = [player.PlayerInventory.OutfitSlot];
-				if (player.PlayerInventory.CurrOutfit != null)
-				{
-					inventorySlots.AddRange(player.PlayerInventory.CurrOutfit.InventorySlots.Values.Where((InventorySlot m) => m.SlotType == InventorySlotData.Type.Equip));
-				}
-				inventorySlots.Add(player.PlayerInventory.HandsSlot);
-				if (player.PlayerInventory.CurrOutfit != null)
-				{
-					inventorySlots.AddRange(player.PlayerInventory.CurrOutfit.InventorySlots.Values.Where((InventorySlot m) => m.SlotType == InventorySlotData.Type.General));
-				}
+				long playerKey = player.Key;
+				long outfitKey = player.PlayerInventory.CurrentOutfit?.GUID ?? 0;
+				InventorySlotRule[] playerSlots = SolarSystem.State.InventorySlots(playerKey);
+				InventorySlotRule[] outfitSlots = SolarSystem.State.InventorySlots(outfitKey);
+				List<(long Owner, InventorySlotRule Slot)> inventorySlots =
+				[
+					.. playerSlots.Where(m => m.SlotId == Inventory.OutfitSlotID).Select(m => (playerKey, m)),
+					.. outfitSlots.Where(m => m.SlotType == (byte)InventorySlotData.Type.Equip).Select(m => (outfitKey, m)),
+					.. playerSlots.Where(m => m.SlotId == Inventory.HandsSlotID).Select(m => (playerKey, m)),
+					.. outfitSlots.Where(m => m.SlotType == (byte)InventorySlotData.Type.General).Select(m => (outfitKey, m))
+				];
+				short FreeSlotFor(ItemType itemType) => inventorySlots
+					.Where(m => Inventory.ItemIn(m.Owner, m.Slot.SlotId) == null && Inventory.CanStoreItem(m.Slot, itemType))
+					.Select(m => m.Slot.SlotId)
+					.FirstOrDefault(Inventory.NoneSlotID);
 				foreach (DynamicObjectData dod in StaticData.DynamicObjectsDataList.Values)
 				{
 					if (!dod.PrefabPath.ToLower().EndsWith(parts[1].ToLower()))
@@ -1432,18 +1437,18 @@ public sealed class Server
 					}
 					if (dod.ItemType == ItemType.GenericItem)
 					{
-						InventorySlot slot = inventorySlots.FirstOrDefault((InventorySlot m) => m.Item == null && m.CanStoreItem(ItemType.GenericItem));
-						await DynamicObject.SpawnDynamicObject(dod.ItemType, (dod.DefaultAuxData as GenericItemData).SubType, MachineryPartType.None, parent, -1, spawnItemPosition, null, null, tier, slot, refill: true);
+						short slot = FreeSlotFor(ItemType.GenericItem);
+						await DynamicObject.SpawnDynamicObject(dod.ItemType, (dod.DefaultAuxData as GenericItemData).SubType, MachineryPartType.None, parent, -1, spawnItemPosition, null, null, tier, player.PlayerInventory, slot, refill: true);
 					}
 					else if (dod.ItemType == ItemType.MachineryPart)
 					{
-						InventorySlot slot2 = inventorySlots.FirstOrDefault((InventorySlot m) => m.Item == null && m.CanStoreItem(ItemType.MachineryPart));
-						await DynamicObject.SpawnDynamicObject(dod.ItemType, GenericItemSubType.None, (dod.DefaultAuxData as MachineryPartData).PartType, parent, -1, spawnItemPosition, null, null, tier, slot2, refill: true);
+						short slot2 = FreeSlotFor(ItemType.MachineryPart);
+						await DynamicObject.SpawnDynamicObject(dod.ItemType, GenericItemSubType.None, (dod.DefaultAuxData as MachineryPartData).PartType, parent, -1, spawnItemPosition, null, null, tier, player.PlayerInventory, slot2, refill: true);
 					}
 					else
 					{
-						InventorySlot slot3 = inventorySlots.FirstOrDefault((InventorySlot m) => m.Item == null && m.CanStoreItem(dod.ItemType));
-						await DynamicObject.SpawnDynamicObject(dod.ItemType, GenericItemSubType.None, MachineryPartType.None, parent, -1, spawnItemPosition, null, null, tier, slot3, refill: true);
+						short slot3 = FreeSlotFor(dod.ItemType);
+						await DynamicObject.SpawnDynamicObject(dod.ItemType, GenericItemSubType.None, MachineryPartType.None, parent, -1, spawnItemPosition, null, null, tier, player.PlayerInventory, slot3, refill: true);
 					}
 					return Ok("spawn: spawned " + dod.ItemType + ".");
 				}
@@ -1451,8 +1456,8 @@ public sealed class Server
 				{
 					if (v.ToString().Contains(parts[1], StringComparison.CurrentCultureIgnoreCase))
 					{
-						InventorySlot slot4 = inventorySlots.FirstOrDefault((InventorySlot m) => m.Item == null && m.CanStoreItem(v));
-						await DynamicObject.SpawnDynamicObject(v, GenericItemSubType.None, MachineryPartType.None, parent, -1, spawnItemPosition, null, null, tier, slot4, refill: true);
+						short slot4 = FreeSlotFor(v);
+						await DynamicObject.SpawnDynamicObject(v, GenericItemSubType.None, MachineryPartType.None, parent, -1, spawnItemPosition, null, null, tier, player.PlayerInventory, slot4, refill: true);
 						return Ok("spawn: spawned " + v + ".");
 					}
 				}
@@ -1460,8 +1465,8 @@ public sealed class Server
 				{
 					if (v4.ToString().Contains(parts[1], StringComparison.CurrentCultureIgnoreCase))
 					{
-						InventorySlot slot5 = inventorySlots.FirstOrDefault((InventorySlot m) => m.Item == null && m.CanStoreItem(ItemType.GenericItem));
-						await DynamicObject.SpawnDynamicObject(ItemType.GenericItem, v4, MachineryPartType.None, parent, -1, spawnItemPosition, null, null, tier, slot5, refill: true);
+						short slot5 = FreeSlotFor(ItemType.GenericItem);
+						await DynamicObject.SpawnDynamicObject(ItemType.GenericItem, v4, MachineryPartType.None, parent, -1, spawnItemPosition, null, null, tier, player.PlayerInventory, slot5, refill: true);
 						return Ok("spawn: spawned " + v4 + ".");
 					}
 				}
@@ -1469,8 +1474,8 @@ public sealed class Server
 				{
 					if (v5.ToString().Contains(parts[1], StringComparison.CurrentCultureIgnoreCase))
 					{
-						InventorySlot slot6 = inventorySlots.FirstOrDefault((InventorySlot m) => m.Item == null && m.CanStoreItem(ItemType.MachineryPart));
-						await DynamicObject.SpawnDynamicObject(ItemType.MachineryPart, GenericItemSubType.None, v5, parent, -1, spawnItemPosition, null, null, tier, slot6, refill: true);
+						short slot6 = FreeSlotFor(ItemType.MachineryPart);
+						await DynamicObject.SpawnDynamicObject(ItemType.MachineryPart, GenericItemSubType.None, v5, parent, -1, spawnItemPosition, null, null, tier, player.PlayerInventory, slot6, refill: true);
 						return Ok("spawn: spawned " + v5 + ".");
 					}
 				}
@@ -1803,9 +1808,9 @@ public sealed class Server
 				{
 					return Error("sethealth: expected <health>.");
 				}
-				if (player.PlayerInventory.HandsSlot.Item != null)
+				if (player.PlayerInventory.ItemInHands != null)
 				{
-					player.PlayerInventory.HandsSlot.Item.Health = health;
+					player.PlayerInventory.ItemInHands.Health = health;
 					return Ok("sethealth: held item set to " + health + ".");
 				}
 				if (parent is not SpaceObjectVessel parentVessel)

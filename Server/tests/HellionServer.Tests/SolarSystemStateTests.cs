@@ -25,6 +25,11 @@ public class SolarSystemStateTests
 	private const long Player = 5_000_000_000_000;
 	private const long Vessel = 2_000_000;
 
+	private static void RegisterInventorySlots(SolarSystemState state, long owner, params short[] slotIds)
+	{
+		state.SetInventorySlots(owner, slotIds.Select(slotId => new InventorySlotRule(slotId, 0, null, false)).ToArray());
+	}
+
 	private static List<long> Children(SolarSystemState state, long parent)
 	{
 		List<long> guids = [];
@@ -41,6 +46,7 @@ public class SolarSystemStateTests
 		SolarSystemState state = new();
 		ItemId gun = state.CreateItem(1001, 10);
 		ItemId magazine = state.CreateItem(1002, 11);
+		RegisterInventorySlots(state, Player, -1);
 
 		Assert.That(state.TryMoveItem(gun, new ItemLocation(LocationKind.Inventory, Player, -1)), Is.True);
 		Assert.That(state.TryMoveItem(magazine, new ItemLocation(LocationKind.ItemSlot, 1001, 1)), Is.True);
@@ -68,6 +74,7 @@ public class SolarSystemStateTests
 		ItemId gun = state.CreateItem(1004, 13);
 		ItemId magazine = state.CreateItem(1005, 14);
 		ItemId elsewhere = state.CreateItem(1006, 15);
+		RegisterInventorySlots(state, Player, -2, -1, 1);
 		state.TryMoveItem(outfit, new ItemLocation(LocationKind.Inventory, Player, -2));
 		state.TryMoveItem(helmet, new ItemLocation(LocationKind.Inventory, Player, 1));
 		state.TryMoveItem(battery, new ItemLocation(LocationKind.ItemSlot, 1002, 1));
@@ -94,6 +101,7 @@ public class SolarSystemStateTests
 		SolarSystemState state = new();
 		ItemId first = state.CreateItem(1001, 10);
 		ItemId second = state.CreateItem(1002, 10);
+		RegisterInventorySlots(state, Player, 3);
 		state.TryMoveItem(first, new ItemLocation(LocationKind.Inventory, Player, 3));
 		state.TryMoveItem(second, new ItemLocation(LocationKind.Loose, Vessel, 0));
 
@@ -104,11 +112,29 @@ public class SolarSystemStateTests
 	}
 
 	[Test]
+	public void InventorySlotsMustBeRegisteredAndGoAwayWithTheirOwnerItem()
+	{
+		SolarSystemState state = new();
+		ItemId outfit = state.CreateItem(1001, 10);
+		ItemId helmet = state.CreateItem(1002, 11);
+		RegisterInventorySlots(state, 1001, 1);
+
+		Assert.That(state.TryMoveItem(helmet, new ItemLocation(LocationKind.Inventory, 1001, 2)), Is.False);
+		Assert.That(state.TryMoveItem(helmet, new ItemLocation(LocationKind.Inventory, 1001, 1)), Is.True);
+
+		state.TryMoveItem(helmet, new ItemLocation(LocationKind.Floating, 0, 0));
+		state.DestroyItem(outfit);
+		Assert.That(state.InventorySlots(1001), Is.Empty);
+		Assert.That(state.ValidateInvariants(), Is.Null);
+	}
+
+	[Test]
 	public void MoveIntoOwnDescendantIsRejected()
 	{
 		SolarSystemState state = new();
 		ItemId outfit = state.CreateItem(1001, 10);
 		ItemId bag = state.CreateItem(1002, 11);
+		RegisterInventorySlots(state, 1001, 1);
 		state.TryMoveItem(bag, new ItemLocation(LocationKind.Inventory, 1001, 1));
 
 		Assert.That(state.TryMoveItem(outfit, new ItemLocation(LocationKind.ItemSlot, 1002, 1)), Is.False);
@@ -165,6 +191,7 @@ public class SolarSystemStateTests
 		SolarSystemState state = new();
 		ItemId gun = state.CreateItem(1001, 10);
 		ItemLocation hands = new(LocationKind.Inventory, Player, -1);
+		RegisterInventorySlots(state, Player, -1);
 		ItemLocation loose = new(LocationKind.Loose, Vessel, 0);
 		ItemLocation floating = new(LocationKind.Floating, 0, 0);
 		state.TryMoveItem(gun, hands);
@@ -333,6 +360,10 @@ public class SolarSystemStateTests
 		for (int i = 0; i < 300; i++)
 		{
 			items.Add(state.CreateItem(10_000 + i, 1));
+		}
+		for (long owner = Player; owner < Player + 3; owner++)
+		{
+			RegisterInventorySlots(state, owner, -2, -1, 0, 1, 2, 3, 4, 5);
 		}
 
 		for (int step = 0; step < 5000; step++)

@@ -244,7 +244,7 @@ public class SolarSystem
 		}
 		bool reachable = (holder.Kind != LocationKind.Inventory || holder.ParentKey == sender.Key || Server.Instance.ResolveKey(holder.ParentKey) is not Player)
 			&& !(item is PortableTurret turret && turret.IsHostileTo(sender));
-		bool held = location.Kind == LocationKind.Inventory && (location.ParentKey == sender.Key || location.ParentKey == sender.PlayerInventory.CurrOutfit?.GUID);
+		bool held = location.Kind == LocationKind.Inventory && (location.ParentKey == sender.Key || location.ParentKey == sender.PlayerInventory.CurrentOutfit?.GUID);
 
 		try
 		{

@@ -49,7 +49,7 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 
 	public bool IsAttached => State.Location(Row).IsSlot;
 
-	public short InvSlotID => State.Location(Row) is { Kind: LocationKind.Inventory } location ? location.SlotId : InventorySlot.NoneSlotID;
+	public short InvSlotID => State.Location(Row) is { Kind: LocationKind.Inventory } location ? location.SlotId : Inventory.NoneSlotID;
 
 	public double LastChangeTime;
 
@@ -216,7 +216,7 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 		long parentGuid = location.Kind == LocationKind.Floating ? Guid : location.ParentKey;
 		SpaceObject parent = Parent;
 		if (location.Kind == LocationKind.Inventory && State.TryGetItem(location.ParentKey, out ItemId outfit)
-			&& State.Location(outfit) is { Kind: LocationKind.Inventory, SlotId: InventorySlot.OutfitSlotID } wornOutfitLocation)
+			&& State.Location(outfit) is { Kind: LocationKind.Inventory, SlotId: Inventory.OutfitSlotID } wornOutfitLocation)
 		{
 			parentGuid = wornOutfitLocation.ParentKey;
 			parent = Server.Instance.ResolveKey(wornOutfitLocation.ParentKey);
@@ -257,7 +257,7 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 	public bool IsVisibleTo(Player viewer)
 	{
 		return Parent is not DynamicObject holder
-			|| (holder is not { Item: Outfit outfit, Parent: Player wearer } || wearer == viewer || outfit.InventorySlots.GetValueOrDefault(InvSlotID)?.SlotType != InventorySlotData.Type.General) && holder.IsVisibleTo(viewer);
+			|| (holder is not { Item: Outfit outfit, Parent: Player wearer } || wearer == viewer || !State.TryGetInventorySlot(outfit.GUID, InvSlotID, out InventorySlotRule slot) || slot.SlotType != (byte)InventorySlotData.Type.General) && holder.IsVisibleTo(viewer);
 	}
 
 	/// <summary>
@@ -371,7 +371,7 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 		return Task.CompletedTask;
 	}
 
-	public static async Task<bool> SpawnDynamicObject(ItemType itemType, GenericItemSubType subType, MachineryPartType mpType, SpaceObject parent, int apId = -1, Vector3D? position = null, Vector3D? forward = null, Vector3D? up = null, int tier = 1, InventorySlot inventorySlot = null, ItemSlot itemSlot = null, bool refill = false)
+	public static async Task<bool> SpawnDynamicObject(ItemType itemType, GenericItemSubType subType, MachineryPartType mpType, SpaceObject parent, int apId = -1, Vector3D? position = null, Vector3D? forward = null, Vector3D? up = null, int tier = 1, Inventory targetInventory = null, short targetInventorySlotId = Inventory.NoneSlotID, ItemSlot itemSlot = null, bool refill = false)
 	{
 		DynamicObjectData dod = null;
 		dod = itemType == ItemType.GenericItem
@@ -385,10 +385,10 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 		{
 			return false;
 		}
-		return await SpawnDynamicObject(dod, parent, apId, position, forward, up, tier, inventorySlot, itemSlot, refill);
+		return await SpawnDynamicObject(dod, parent, apId, position, forward, up, tier, targetInventory, targetInventorySlotId, itemSlot, refill);
 	}
 
-	public static async Task<bool> SpawnDynamicObject(DynamicObjectData data, SpaceObject parent, int apId = -1, Vector3D? position = null, Vector3D? forward = null, Vector3D? up = null, int tier = 1, InventorySlot inventorySlot = null, ItemSlot itemSlot = null, bool refill = false)
+	public static async Task<bool> SpawnDynamicObject(DynamicObjectData data, SpaceObject parent, int apId = -1, Vector3D? position = null, Vector3D? forward = null, Vector3D? up = null, int tier = 1, Inventory targetInventory = null, short targetInventorySlotId = Inventory.NoneSlotID, ItemSlot itemSlot = null, bool refill = false)
 	{
 		DynamicObjectSceneData sceneData = new DynamicObjectSceneData
 		{
@@ -420,12 +420,9 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 				InSceneID = apId
 			};
 		}
-		if (inventorySlot != null)
+		if (targetInventory != null && targetInventorySlotId != Inventory.NoneSlotID)
 		{
-			if (inventorySlot.Item == null)
-			{
-				inventorySlot.Inventory.AddItemToInventory(dobj.Item, inventorySlot.SlotID);
-			}
+			targetInventory.AddItemToInventory(dobj.Item, targetInventorySlotId);
 		}
 		else
 		{

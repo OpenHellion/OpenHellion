@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenHellion.State;
@@ -7,52 +8,65 @@ namespace ZeroGravity.Objects;
 
 public class Inventory
 {
+	public const short NoneSlotID = -1111;
+
+	public const short HandsSlotID = -1;
+
+	public const short OutfitSlotID = -2;
+
+	private static readonly InventorySlotRule[] HandsAndOutfitSlots =
+	[
+		new InventorySlotRule(HandsSlotID, (byte)InventorySlotData.Type.Hands, null, mustBeEmptyToRemoveOutfit: true),
+		new InventorySlotRule(OutfitSlotID, (byte)InventorySlotData.Type.Equip, null, mustBeEmptyToRemoveOutfit: false)
+	];
+
 	private Player parentPlayer;
 
 	private Corpse parentCorpse;
 
-	public Outfit CurrOutfit => OutfitSlot.Item as Outfit;
+	private static SolarSystemState State => Server.Instance.SolarSystem.State;
 
-	public InventorySlot HandsSlot { get; private set; }
+	public Outfit CurrentOutfit => ItemIn(Parent.Key, OutfitSlotID) as Outfit;
 
-	public InventorySlot OutfitSlot { get; private set; }
+	public Item ItemInHands => ItemIn(Parent.Key, HandsSlotID);
 
 	public SpaceObject Parent => (SpaceObject)parentPlayer ?? parentCorpse;
-
-	public Inventory()
-	{
-		HandsSlot = new InventorySlot(InventorySlotData.Type.Hands, -1, null, mustBeEmptyToRemoveOutfit: true, null, this);
-		OutfitSlot = new InventorySlot(InventorySlotData.Type.Equip, -2, null, mustBeEmptyToRemoveOutfit: false, null, this);
-	}
 
 	public Inventory(Player pl)
 	{
 		parentPlayer = pl;
 		parentCorpse = null;
-		HandsSlot = new InventorySlot(InventorySlotData.Type.Hands, -1, null, mustBeEmptyToRemoveOutfit: true, null, this);
-		OutfitSlot = new InventorySlot(InventorySlotData.Type.Equip, -2, null, mustBeEmptyToRemoveOutfit: false, null, this);
+		State.SetInventorySlots(pl.Key, HandsAndOutfitSlots);
+	}
+
+	public static Item ItemIn(long ownerKey, short slotId)
+	{
+		ItemId item = State.ItemInSlot(ownerKey, LocationKind.Inventory, slotId);
+		return item.IsValid ? Server.Instance.GetItem(State.Guid(item)) : null;
+	}
+
+	public static bool CanStoreItem(InventorySlotRule slot, ItemType itemType)
+	{
+		return slot.SlotType == (byte)InventorySlotData.Type.Hands
+			|| (slot.SlotId == OutfitSlotID && itemType is >= ItemType.AltairPressurisedSuit and <= (ItemType)399)
+			|| (slot.AcceptedItemTypes != null && Array.IndexOf(slot.AcceptedItemTypes, (int)itemType) >= 0);
 	}
 
 	public T Equipped<T>() where T : Item
 	{
-		return CurrOutfit?.InventorySlots.Values.Where(m => m.SlotType == InventorySlotData.Type.Equip).Select(m => m.Item).OfType<T>().FirstOrDefault();
-	}
-
-	public InventorySlot GetSlot(short slotId)
-	{
-		return slotId switch
+		if (CurrentOutfit is not { } outfit)
 		{
-			InventorySlot.HandsSlotID => HandsSlot,
-			InventorySlot.OutfitSlotID => OutfitSlot,
-			_ => CurrOutfit?.InventorySlots.GetValueOrDefault(slotId)
-		};
+			return null;
+		}
+		return State.InventorySlots(outfit.GUID).Where(m => m.SlotType == (byte)InventorySlotData.Type.Equip).Select(m => ItemIn(outfit.GUID, m.SlotId)).OfType<T>().FirstOrDefault();
 	}
 
 	public void ChangeParent(Corpse corpse)
 	{
-		List<(Item Item, short Slot)> carried = [(HandsSlot.Item, HandsSlot.SlotID), (OutfitSlot.Item, OutfitSlot.SlotID)];
+		List<(Item Item, short Slot)> carried = [(ItemInHands, HandsSlotID), (ItemIn(Parent.Key, OutfitSlotID), OutfitSlotID)];
 		parentPlayer = null;
 		parentCorpse = corpse;
+		State.SetInventorySlots(corpse.Key, HandsAndOutfitSlots);
 		foreach ((Item item, short slot) in carried.Where(m => m.Item != null))
 		{
 			item.DynamicObj.MoveTo(new ItemLocation(LocationKind.Inventory, corpse.Key, slot));
@@ -61,16 +75,16 @@ public class Inventory
 
 	public Item GetHandsItemIfType<T>()
 	{
-		if (HandsSlot.Item != null && typeof(T).IsAssignableFrom(HandsSlot.Item.GetType()))
+		if (ItemInHands != null && typeof(T).IsAssignableFrom(ItemInHands.GetType()))
 		{
-			return HandsSlot.Item;
+			return ItemInHands;
 		}
 		return null;
 	}
 
 	private bool EquipOutfit(Outfit outfit)
 	{
-		if (CurrOutfit != null || !outfit.DynamicObj.MoveTo(new ItemLocation(LocationKind.Inventory, Parent.Key, InventorySlot.OutfitSlotID)))
+		if (CurrentOutfit != null || !outfit.DynamicObj.MoveTo(new ItemLocation(LocationKind.Inventory, Parent.Key, OutfitSlotID)))
 		{
 			return false;
 		}
@@ -84,34 +98,38 @@ public class Inventory
 
 	public bool AddItemToInventory(Item item, short slotID)
 	{
-		if (item is Outfit outfit && slotID == InventorySlot.OutfitSlotID)
+		if (item is Outfit outfit && slotID == OutfitSlotID)
 		{
 			return EquipOutfit(outfit);
 		}
-		InventorySlot newSlot = slotID == InventorySlot.HandsSlotID ? HandsSlot : CurrOutfit?.InventorySlots.GetValueOrDefault(slotID);
-		if (newSlot == null || !newSlot.CanStoreItem(item))
+		long ownerKey = slotID == HandsSlotID ? Parent.Key : CurrentOutfit?.GUID ?? 0;
+		bool slotFound = State.TryGetInventorySlot(ownerKey, slotID, out InventorySlotRule newSlot);
+		if (!slotFound || !CanStoreItem(newSlot, item.Type))
 		{
 			Debug.LogWarning("AddItemToInventory refused", item.GUID, item.Type, "requestedSlot", slotID,
-				"slotFound", newSlot != null, "canStore", newSlot != null && newSlot.CanStoreItem(item),
-				"hasOutfit", CurrOutfit != null,
-				"outfitSlotIds", CurrOutfit == null ? "none" : string.Join(",", CurrOutfit.InventorySlots.Keys));
+				"slotFound", slotFound, "canStore", slotFound && CanStoreItem(newSlot, item.Type),
+				"hasOutfit", CurrentOutfit != null,
+				"outfitSlotIds", CurrentOutfit == null ? "none" : string.Join(",", State.InventorySlots(CurrentOutfit.GUID).Select(m => m.SlotId)));
 			return false;
 		}
 
-		ItemLocation destination = new(LocationKind.Inventory, newSlot.GetParent().Key, slotID);
-		Item displaced = newSlot.Item;
+		ItemLocation destination = new(LocationKind.Inventory, ownerKey, slotID);
+		Item displaced = ItemIn(ownerKey, slotID);
 		if (displaced == item)
 		{
 			return true;
 		}
 		if (displaced != null)
 		{
-			ItemLocation origin = Server.Instance.SolarSystem.State.Location(item.DynamicObj.Row);
+			ItemLocation origin = State.Location(item.DynamicObj.Row);
 			ItemLocation refuge = origin.Kind switch
 			{
 				LocationKind.ItemSlot when origin.ParentKey != displaced.GUID && item.DynamicObj.Parent is DynamicObject { Item.Slots: { } slots } && slots.TryGetValue(origin.SlotId, out ItemSlot containerSlot) && containerSlot.CanFitItem(displaced) => origin,
-				LocationKind.Inventory when item.Slot is { SlotID: not InventorySlot.OutfitSlotID } originSlot && originSlot.CanStoreItem(displaced) => origin,
-				LocationKind.Inventory when CurrOutfit?.InventorySlots.Values.FirstOrDefault(m => m.Item == null && m.CanStoreItem(displaced)) is { } freeSlot => new ItemLocation(LocationKind.Inventory, freeSlot.GetParent().Key, freeSlot.SlotID),
+				LocationKind.Inventory when origin.SlotId != OutfitSlotID && State.TryGetInventorySlot(origin.ParentKey, origin.SlotId, out InventorySlotRule originSlot) && CanStoreItem(originSlot, displaced.Type) => origin,
+				LocationKind.Inventory when CurrentOutfit is { } currentOutfit => State.InventorySlots(currentOutfit.GUID)
+					.Where(m => ItemIn(currentOutfit.GUID, m.SlotId) == null && CanStoreItem(m, displaced.Type))
+					.Select(m => new ItemLocation(LocationKind.Inventory, currentOutfit.GUID, m.SlotId))
+					.FirstOrDefault(),
 				_ => default
 			};
 			if (refuge.Kind == LocationKind.None)

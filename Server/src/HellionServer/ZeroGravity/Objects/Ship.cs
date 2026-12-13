@@ -1813,11 +1813,11 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		Debug.LogFormat("Recycling item {0} for player {1}.", item.TypeName, pl.Name);
 		if (item is Outfit outfit)
 		{
-			foreach (InventorySlot invSlot in outfit.InventorySlots.Values)
+			foreach (InventorySlotRule invSlot in Server.Instance.SolarSystem.State.InventorySlots(outfit.GUID))
 			{
-				if (invSlot.Item != null)
+				if (Inventory.ItemIn(outfit.GUID, invSlot.SlotId) is { } carriedItem)
 				{
-					await RecycleItem(invSlot.Item, mode, pl);
+					await RecycleItem(carriedItem, mode, pl);
 				}
 			}
 		}

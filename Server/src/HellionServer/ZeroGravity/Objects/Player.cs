@@ -9,6 +9,7 @@ using OpenHellion.Net;
 using OpenHellion.Network.Messages;
 using OpenHellion.Data;
 using OpenHellion.Math;
+using OpenHellion.State;
 using OpenHellion.Utility;
 using ZeroGravity.ShipComponents;
 
@@ -202,7 +203,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 
 	public Jetpack CurrentJetpack => PlayerInventory.Equipped<Jetpack>();
 
-	public Item ItemInHands => PlayerInventory.HandsSlot.Item;
+	public Item ItemInHands => PlayerInventory.ItemInHands;
 
 	public float Health { get; private set; }
 
@@ -240,9 +241,9 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 	{
 		get
 		{
-			if (PlayerInventory.CurrOutfit != null)
+			if (PlayerInventory.CurrentOutfit != null)
 			{
-				return PlayerInventory.CurrOutfit.InternalTemperature;
+				return PlayerInventory.CurrentOutfit.InternalTemperature;
 			}
 			if (Parent is SpaceObjectVessel)
 			{
@@ -306,17 +307,20 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		{
 			return player;
 		}
-		if (clone.PlayerInventory.OutfitSlot.Item != null)
+		if (clone.PlayerInventory.CurrentOutfit is { } cloneOutfit)
 		{
-			player.PlayerInventory.AddItemToInventory(await clone.PlayerInventory.OutfitSlot.Item.GetCopy(), clone.PlayerInventory.OutfitSlot.SlotID);
-			foreach (InventorySlot sl in clone.PlayerInventory.CurrOutfit.InventorySlots.Values.Where((InventorySlot m) => m.Item != null))
+			player.PlayerInventory.AddItemToInventory(await cloneOutfit.GetCopy(), Inventory.OutfitSlotID);
+			foreach (InventorySlotRule slot in Server.Instance.SolarSystem.State.InventorySlots(cloneOutfit.GUID))
 			{
-				player.PlayerInventory.AddItemToInventory(await clone.PlayerInventory.CurrOutfit.InventorySlots[sl.SlotID].Item.GetCopy(), sl.SlotID);
+				if (Inventory.ItemIn(cloneOutfit.GUID, slot.SlotId) is { } carriedItem)
+				{
+					player.PlayerInventory.AddItemToInventory(await carriedItem.GetCopy(), slot.SlotId);
+				}
 			}
 		}
-		if (clone.PlayerInventory.HandsSlot.Item != null)
+		if (clone.PlayerInventory.ItemInHands is { } handsItem)
 		{
-			player.PlayerInventory.AddItemToInventory(await clone.PlayerInventory.HandsSlot.Item.GetCopy(), clone.PlayerInventory.HandsSlot.SlotID);
+			player.PlayerInventory.AddItemToInventory(await handsItem.GetCopy(), Inventory.HandsSlotID);
 		}
 
 		return player;
@@ -990,7 +994,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 				suffocateDamage = 1f * (1f - CurrentRoom.Breathability) * (float)deltaTime;
 			}
 		}
-		if (((CurrentRoom == null && Parent is not Ship) || CurrentRoom is { AirPressure: < 0.3f }) && (PlayerInventory.CurrOutfit == null || CurrentHelmet == null || (CurrentHelmet.IsVisorToggleable && !CurrentHelmet.IsVisorActive)))
+		if (((CurrentRoom == null && Parent is not Ship) || CurrentRoom is { AirPressure: < 0.3f }) && (PlayerInventory.CurrentOutfit == null || CurrentHelmet == null || (CurrentHelmet.IsVisorToggleable && !CurrentHelmet.IsVisorActive)))
 		{
 			pressureDamage = 2f * (float)deltaTime;
 		}
@@ -1071,6 +1075,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		{
 			await dobj.Destroy();
 		}
+		Server.Instance.SolarSystem.State.RemoveInventorySlots(Key);
 		foreach (SpaceObjectVessel ves in Server.Instance.AllVessels)
 		{
 			if (ves is Ship ship)
@@ -1097,7 +1102,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 
 	private void UpdateOutfitTemperature(double deltaTime)
 	{
-		Outfit outfit = PlayerInventory.CurrOutfit;
+		Outfit outfit = PlayerInventory.CurrentOutfit;
 		if (outfit != null)
 		{
 			if (Parent is Pivot)
@@ -1311,7 +1316,9 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 
 		Guid = data.GUID;
+		Server.Instance.SolarSystem.State.RemoveInventorySlots(Key);
 		FakeGuid = data.FakeGUID;
+		PlayerInventory = new Inventory(this);
 		LocalPosition = data.LocalPosition.ToVector3D();
 		LocalRotation = data.LocalRotation.ToQuaternionD();
 		IsAlive = data.IsAlive;
@@ -1524,9 +1531,9 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 
 		float unarmoured = damages.Where((PlayerDamage m) => m.Amount > 0f && m.HurtType is HurtType.Suffocate or HurtType.Pressure).Sum((PlayerDamage m) => m.Amount);
 		float armoured = damages.Where((PlayerDamage m) => m.Amount > 0f && m.HurtType is not (HurtType.Suffocate or HurtType.Pressure)).Sum((PlayerDamage m) => m.Amount);
-		if (PlayerInventory.CurrOutfit != null)
+		if (PlayerInventory.CurrentOutfit != null)
 		{
-			armoured = MathHelper.Clamp(armoured - PlayerInventory.CurrOutfit.Armor * deltaTime, 0f, float.MaxValue);
+			armoured = MathHelper.Clamp(armoured - PlayerInventory.CurrentOutfit.Armor * deltaTime, 0f, float.MaxValue);
 		}
 		float amount = unarmoured + armoured;
 		if (amount <= float.Epsilon)
@@ -1622,14 +1629,14 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		float hp = 0f;
 		if (speed >= threshold)
 		{
-			hp = (float)((speed - threshold) * (speed - threshold) / 10.0 + speed) * (PlayerInventory.CurrOutfit != null ? PlayerInventory.CurrOutfit.CollisionResistance : 1f);
+			hp = (float)((speed - threshold) * (speed - threshold) / 10.0 + speed) * (PlayerInventory.CurrentOutfit != null ? PlayerInventory.CurrentOutfit.CollisionResistance : 1f);
 		}
 		return TakeDamage(HurtType.Impact, hp, source);
 	}
 
 	public async Task<float> TakeHitDamage(float damage, HitBoxType hitType, bool isMelee, Vector3D? direction = null, float duration = 1f, string source = "shot")
 	{
-		Outfit outfit = PlayerInventory.CurrOutfit;
+		Outfit outfit = PlayerInventory.CurrentOutfit;
 		Helmet helmet = CurrentHelmet;
 		float resistanceMulti = 1f;
 		float reductionValue = 0f;

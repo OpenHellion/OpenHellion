@@ -403,7 +403,7 @@ public class Persistence
 			{
 				player.PlayerInventory.AddItemToInventory(dobj.Item, data.SlotID.Value);
 			}
-			else if (data.SlotID.HasValue && parent is DynamicObject { Item: Outfit outfit } && outfit.InventorySlots.ContainsKey(data.SlotID.Value))
+			else if (data.SlotID.HasValue && parent is DynamicObject { Item: Outfit outfit } && Server.Instance.SolarSystem.State.TryGetInventorySlot(outfit.GUID, data.SlotID.Value, out _))
 			{
 				dobj.MoveTo(new ItemLocation(LocationKind.Inventory, outfit.GUID, data.SlotID.Value));
 			}
