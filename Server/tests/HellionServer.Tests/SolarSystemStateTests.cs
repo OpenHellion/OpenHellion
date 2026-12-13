@@ -263,6 +263,68 @@ public class SolarSystemStateTests
 	}
 
 	[Test]
+	public void ResourceChangesAreFlaggedOnlyWhenCrossingAStepOrReachingZero()
+	{
+		SolarSystemState state = new();
+		ItemId jetpack = state.CreateItem(1001, 10);
+		state.SetResource(jetpack, 1, 4, 2.55f);
+		state.ClearChanges();
+
+		state.SetResource(jetpack, 1, 4, 2.52f);
+
+		Assert.That(state.Changes(jetpack), Is.EqualTo(ItemChanges.None));
+		Assert.That(state.ResourceQuantity(jetpack, 1, 4), Is.EqualTo(2.52f));
+
+		state.SetResource(jetpack, 1, 4, 2.49f);
+
+		Assert.That(state.Changes(jetpack), Is.EqualTo(ItemChanges.Resources));
+
+		state.ClearChanges();
+		state.SetResource(jetpack, 1, 4, 0.05f);
+		state.ClearChanges();
+		state.SetResource(jetpack, 1, 4, 0.03f);
+
+		Assert.That(state.Changes(jetpack), Is.EqualTo(ItemChanges.None));
+
+		state.SetResource(jetpack, 1, 4, 0f);
+
+		Assert.That(state.Changes(jetpack), Is.EqualTo(ItemChanges.Resources));
+	}
+
+	[Test]
+	public void PowerChangesAreFlaggedOnlyWhenCrossingAWholeNumberOrReachingEmptyOrFull()
+	{
+		SolarSystemState state = new();
+		ItemId battery = state.CreateItem(1001, 10);
+		state.SetMaxPower(battery, 99.5f);
+		state.SetPower(battery, 50.5f);
+		state.ClearChanges();
+
+		state.SetPower(battery, 50.2f);
+
+		Assert.That(state.Changes(battery), Is.EqualTo(ItemChanges.None));
+		Assert.That(state.Power(battery), Is.EqualTo(50.2f));
+
+		state.SetPower(battery, 49.9f);
+
+		Assert.That(state.Changes(battery), Is.EqualTo(ItemChanges.Power));
+
+		state.ClearChanges();
+		state.SetPower(battery, 0.5f);
+		state.ClearChanges();
+		state.SetPower(battery, 0f);
+
+		Assert.That(state.Changes(battery), Is.EqualTo(ItemChanges.Power));
+
+		state.ClearChanges();
+		state.SetPower(battery, 99.2f);
+		state.ClearChanges();
+		state.SetPower(battery, 99.5f);
+
+		Assert.That(state.Changes(battery), Is.EqualTo(ItemChanges.Power));
+	}
+
+	[Test]
 	public void StateStaysConsistentAfterMixedOperations()
 	{
 		SolarSystemState state = new();
