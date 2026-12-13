@@ -176,7 +176,7 @@ Short-term:
 [x] Fix walking off ladder into 0G not enabling jetpack
 [x] Fix agressive URP small-mesh culling (small objects are only visbile within 1-2m)
 [ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
-[ ] Fix the crosshair (for some reason comes back when changing jetpack auto-stabilisation setting)
+[x] Fix the dot crosshair (for some reason comes back when changing jetpack auto-stabilisation setting)
 [ ] Find the reason for vessel teleports after stall
 [x] Server list scan for local servers like minecraft
 [ ] Make server send game port from social port (make users not need to handle two ports)

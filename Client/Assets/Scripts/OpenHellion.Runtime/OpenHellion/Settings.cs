@@ -42,8 +42,6 @@ namespace OpenHellion
 
 		public static SettingsData SettingsData = new SettingsData();
 
-		public static Action OnSaveAction;
-
 		public static void LoadSettings()
 		{
 			SettingsData loadedSettings = null;
@@ -127,7 +125,6 @@ namespace OpenHellion
 		public static void SaveSettings()
 		{
 			JsonSerialiser.SerializePersistent(SettingsData, SettingsFileName);
-			OnSaveAction?.Invoke();
 		}
 	}
 }

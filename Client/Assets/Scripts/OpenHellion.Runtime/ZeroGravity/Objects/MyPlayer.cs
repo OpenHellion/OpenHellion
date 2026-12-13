@@ -519,10 +519,6 @@ namespace ZeroGravity.Objects
 			PlayerStance? playerStance = _currentStance;
 			animatorHelper.SetParameter(null, null, null, null, null, null, null, null, null, null, null, null, null,
 				null, null, null, null, playerStance);
-			if (newStance == PlayerStance.Special)
-			{
-				World.InGameGUI.ToggleCrosshair(false);
-			}
 		}
 
 		public void Attack(ShotData shotData, Item activeItem, float thrust, float rotation, bool otherPlayer = false)
