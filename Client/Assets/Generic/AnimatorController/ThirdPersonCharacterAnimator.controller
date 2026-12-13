@@ -450,7 +450,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: StanceLayer
     m_StateMachine: {fileID: 1107769059832915503}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: 6985421212214fd8aa691ea27d379f8d, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 0
@@ -474,7 +474,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: 0G_LegLayer
     m_StateMachine: {fileID: 1107514704408810459}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: 552f23c6fbcc4c5d9cae6b967ee33104, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 0
@@ -486,7 +486,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: WeaponInteractions
     m_StateMachine: {fileID: 1107805926993117414}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: 6985421212214fd8aa691ea27d379f8d, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 0
@@ -510,7 +510,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: ShootingLayer
     m_StateMachine: {fileID: 1107344993265763922}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: 6985421212214fd8aa691ea27d379f8d, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 1
@@ -522,7 +522,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: MeleeLayer
     m_StateMachine: {fileID: 1107350825249599724}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: 6985421212214fd8aa691ea27d379f8d, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 0
@@ -546,7 +546,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: MouseLookVertical
     m_StateMachine: {fileID: 1107891641805734171}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: 577e4ca1141d47949518e0337e1c1cc6, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 1
@@ -558,7 +558,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: FreeLookHorizontal
     m_StateMachine: {fileID: 1107338728475448017}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: 8b6b602bae604e7f8f170f5668932aaa, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 1
@@ -570,7 +570,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: FreeLookVertical
     m_StateMachine: {fileID: 1107130656804247204}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: 8b6b602bae604e7f8f170f5668932aaa, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 1
@@ -582,7 +582,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: EquipLayer
     m_StateMachine: {fileID: 1107063681864234587}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: 6985421212214fd8aa691ea27d379f8d, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 0
@@ -594,7 +594,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: ToolUseLayer
     m_StateMachine: {fileID: 1107863622948906241}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: 6985421212214fd8aa691ea27d379f8d, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 0
@@ -606,7 +606,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: ConsumableLayer
     m_StateMachine: {fileID: 1107484853178017762}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: 6985421212214fd8aa691ea27d379f8d, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 0
@@ -618,7 +618,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: EmoteLayer
     m_StateMachine: {fileID: 1107307878113958287}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: a0482d7ca4bf4f3fa627a538c5c50805, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 0

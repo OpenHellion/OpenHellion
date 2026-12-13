@@ -30,7 +30,7 @@ AnimatorController:
   - serializedVersion: 5
     m_Name: Hands
     m_StateMachine: {fileID: 1107448041235783184}
-    m_Mask: {fileID: 0}
+    m_Mask: {fileID: 31900000, guid: 6985421212214fd8aa691ea27d379f8d, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 0
