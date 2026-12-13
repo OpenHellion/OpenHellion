@@ -15,8 +15,6 @@ namespace ZeroGravity.UI
 
 		public static bool DisableGameMenu;
 
-		public Text LogoutMainMenu;
-
 		[Title("Game menu options")] public GameObject InGameMenuScreen;
 
 		[Title("Server info")] public GameObject ServerInfoScreen;
@@ -72,7 +70,6 @@ namespace ZeroGravity.UI
 			{
 				ServerInfoScreen.SetActive(false);
 				InGameMenuScreen.SetActive(true);
-				LogoutMainMenu.text = Localization.Logout.ToUpper();
 			}
 		}
 
