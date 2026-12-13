@@ -1,11 +1,11 @@
 using System.Collections;
 using OpenHellion;
+using OpenHellion.Graphics;
 using UnityEngine;
 using OpenHellion.Math;
 using ZeroGravity.Objects;
 
-[ImageEffectAllowedInSceneView]
-public class EnterAtmosphereEffect : MonoBehaviour
+public class EnterAtmosphereEffect : CameraImageEffect
 {
 	private Material mat;
 
@@ -48,19 +48,17 @@ public class EnterAtmosphereEffect : MonoBehaviour
 		}
 	}
 
-	private void OnRenderImage(RenderTexture src, RenderTexture dst)
+	public override Material GetMaterial()
 	{
-		if ((bool)shader && (bool)mat)
+		if (!shader || !mat || Intensity == 0f)
 		{
-			mat.SetTexture("_noise", noise);
-			mat.SetColor("_heat", heat);
-			mat.SetFloat("_height", Intensity);
-			Graphics.Blit(src, dst, mat);
+			return null;
 		}
-		else
-		{
-			Graphics.Blit(src, dst);
-		}
+
+		mat.SetTexture("_noise", noise);
+		mat.SetColor("_heat", heat);
+		mat.SetFloat("_height", Intensity);
+		return mat;
 	}
 
 	private void OnDisable()

@@ -1,10 +1,13 @@
 using System;
 using System.Collections;
+using OpenHellion.Graphics;
 using UnityEngine;
 
-[ExecuteInEditMode]
-[ImageEffectAllowedInSceneView]
-public class HealthPostEffect : MonoBehaviour
+/// <summary>
+/// 	The player's damage overlay over MainCamera's image: hit blood, low-health desaturation and vignette, veins
+/// 	and suffocation blur (shader Hid/HealthEffects).
+/// </summary>
+public class HealthPostEffect : CameraImageEffect
 {
 	public enum side
 	{
@@ -90,24 +93,22 @@ public class HealthPostEffect : MonoBehaviour
 		}
 	}
 
-	private void OnRenderImage(RenderTexture src, RenderTexture dst)
+	public override Material GetMaterial()
 	{
-		if ((bool)m_Shader && (bool)material)
+		if (!m_Shader || !material)
 		{
-			material.SetFloat("_HitFront", HitFront);
-			material.SetFloat("_HitBack", HitBack);
-			material.SetFloat("_HitLeft", HitLeft);
-			material.SetFloat("_HitRight", HitRight);
-			material.SetFloat("_Health", LerpedHealth / 100f);
-			material.SetFloat("_VeinsAppear", LerpedVeins);
-			material.SetFloat("_BlurAmount", BlurAmount);
-			material.SetFloat("_BlurIterations", BlurIterations);
-			Graphics.Blit(src, dst, material);
+			return null;
 		}
-		else
-		{
-			Graphics.Blit(src, dst);
-		}
+
+		material.SetFloat("_HitFront", HitFront);
+		material.SetFloat("_HitBack", HitBack);
+		material.SetFloat("_HitLeft", HitLeft);
+		material.SetFloat("_HitRight", HitRight);
+		material.SetFloat("_Health", LerpedHealth / 100f);
+		material.SetFloat("_VeinsAppear", LerpedVeins);
+		material.SetFloat("_BlurAmount", BlurAmount);
+		material.SetFloat("_BlurIterations", BlurIterations);
+		return material;
 	}
 
 	private void OnDisable()
