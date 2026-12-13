@@ -178,6 +178,7 @@ namespace ZeroGravity
 		public void SelectItem(Item itm)
 		{
 			UpdateSelectedItemInfo(itm);
+			SelectedItemData.ShowRecycleResources(itm);
 			RefreshSlots();
 		}
 
@@ -185,7 +186,7 @@ namespace ZeroGravity
 		{
 			SelectedItem = itm;
 			SelectedItemData.CurrentItem = itm;
-			SelectedItemData.FillData(itm, recycle: true);
+			SelectedItemData.FillData(itm);
 			SelectedItemHolder.Activate(value: true);
 			RemoveOutfitButton.SetActive(SelectedItem == SuitSlot.GetComponentInChildren<InventorySlotUI>().Item);
 			RemoveOutfitButton.GetComponent<Button>().interactable = itm is Outfit && (itm as Outfit).CanRemoveOutfit();

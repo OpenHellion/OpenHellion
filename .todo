@@ -63,7 +63,6 @@ Movement:
 [x] Fix moving from 0g to 1g fast triggering infinite falling bug
 [x] Fix items, corpses and other players sliding when the anchor changes
 [ ] Fix moving from 0g to 1g with ragdoll making you stand sideways/upside down
-[ ] Landing on asteroid is impossible (because object spins)
 [ ] Fix parent flipping on border between two ships
 [ ] Harden collision damage
 [ ] Fix running into walls causing collision damage
@@ -251,3 +250,4 @@ Later:
 [ ] Merge InWorldPanels and InGameGUI
 [ ] Items in attach points should not have position and rotation stored
 [ ] Fix invited player getting quests the inviter has completed on a ship that was spawned by a quest (Haven)
+[ ] Fix movement on the surface of rotating objects

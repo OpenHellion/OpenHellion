@@ -30,6 +30,8 @@ namespace OpenHellion.State
 	/// </summary>
 	public sealed class SolarSystemState
 	{
+		private const int ResourceQuantityStepsPerUnit = 10;
+
 		private int _itemCapacity;
 		private int _itemRows;
 		private int[] _freeItems = new int[16];
@@ -429,9 +431,14 @@ namespace OpenHellion.State
 
 		public void SetPower(ItemId item, float value)
 		{
-			if (_power[item.Row] != value)
+			float previousPower = _power[item.Row];
+			if (previousPower == value)
 			{
-				_power[item.Row] = value;
+				return;
+			}
+			_power[item.Row] = value;
+			if ((int)previousPower != (int)value || value == 0f || value == _maxPower[item.Row])
+			{
 				MarkChanged(item.Row, ItemChanges.Power);
 			}
 		}
@@ -514,12 +521,16 @@ namespace OpenHellion.State
 			int resource = FindResource(row, compartment, type);
 			if (resource >= 0)
 			{
-				if (_resourceQuantity[resource] == quantity)
+				float previousQuantity = _resourceQuantity[resource];
+				if (previousQuantity == quantity)
 				{
 					return;
 				}
 				_resourceQuantity[resource] = quantity;
-				MarkChanged(row, ItemChanges.Resources);
+				if ((int)(previousQuantity * ResourceQuantityStepsPerUnit) != (int)(quantity * ResourceQuantityStepsPerUnit) || quantity == 0f)
+				{
+					MarkChanged(row, ItemChanges.Resources);
+				}
 				return;
 			}
 

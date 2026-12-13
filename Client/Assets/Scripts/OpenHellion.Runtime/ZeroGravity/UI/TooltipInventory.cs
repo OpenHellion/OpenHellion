@@ -55,15 +55,15 @@ namespace ZeroGravity.UI
 			CurrentItem = null;
 		}
 
-		public void SetTooltip(Item item, bool recycle = false)
+		public void SetTooltip(Item item)
 		{
 			if (!(item == CurrentItem))
 			{
-				FillData(item, recycle);
+				FillData(item);
 			}
 		}
 
-		public void FillData(Item item, bool recycle)
+		public void FillData(Item item)
 		{
 			StatusBarUI[] componentsInChildren = Root.GetComponentsInChildren<StatusBarUI>(true);
 			foreach (StatusBarUI statusBarUI in componentsInChildren)
@@ -71,25 +71,6 @@ namespace ZeroGravity.UI
 				DestroyImmediate(statusBarUI.gameObject);
 			}
 
-			IEnumerator enumerator = ResourcesTransform.GetComponentInChildren<Transform>(true).GetEnumerator();
-			try
-			{
-				while (enumerator.MoveNext())
-				{
-					Transform transform = (Transform)enumerator.Current;
-					Destroy(transform.gameObject);
-				}
-			}
-			finally
-			{
-				IDisposable disposable;
-				if ((disposable = enumerator as IDisposable) != null)
-				{
-					disposable.Dispose();
-				}
-			}
-
-			RecycleResourcesHolder.gameObject.SetActive(false);
 			if (item == null)
 			{
 				return;
@@ -208,14 +189,9 @@ namespace ZeroGravity.UI
 				Ammo.Activate(true);
 				ItemAmmo.text = (item as Magazine).QuantityCheck();
 			}
-
-			if (recycle)
-			{
-				GetRecycleResources(item);
-			}
 		}
 
-		private void GetRecycleResources(Item itm)
+		public void ShowRecycleResources(Item itm)
 		{
 			IEnumerator enumerator = ResourcesTransform.GetComponentInChildren<Transform>(true).GetEnumerator();
 			try
