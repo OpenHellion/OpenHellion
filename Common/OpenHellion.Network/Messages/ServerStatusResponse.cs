@@ -42,5 +42,7 @@ namespace OpenHellion.Network.Messages
 		public bool IsPrivate;
 
 		public string CharacterName;
+
+		public long ServerId;
 	}
 }

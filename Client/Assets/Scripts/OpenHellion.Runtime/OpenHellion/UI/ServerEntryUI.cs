@@ -70,6 +70,10 @@ namespace OpenHellion.UI
 
 		public short CurrentPlayers { get; private set; }
 
+		public long ServerId { get; private set; }
+
+		public float LastAnnouncement { get; set; }
+
 		public void Initialise(ServerConnectionInfo server, Action<ServerEntryUI> onConnect,
 			Action<ServerEntryUI> onDeleteCharacter, Action<ServerEntryUI> onRemove)
 		{
@@ -113,6 +117,7 @@ namespace OpenHellion.UI
 			IsPrivate = status is { IsPrivate: true };
 			PingMs = ping;
 			CurrentPlayers = status?.CurrentPlayers ?? 0;
+			ServerId = status?.ServerId ?? 0;
 
 			Name.text = DisplayName;
 
