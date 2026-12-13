@@ -170,9 +170,9 @@ namespace OpenHellion.UI
 			Application.OpenURL("https://discord.gg/9nGWgQ8Uyf");
 		}
 
-		public void GamepediaButton()
+		public void ReportIssueButton()
 		{
-			Application.OpenURL("https://hellion.gamepedia.com/Hellion_Wiki");
+			Application.OpenURL("https://github.com/OpenHellion/OpenHellion/issues/new/choose");
 		}
 
 		/// <param name="pollInvitesCallback">Polled while the screen is open.</param>

@@ -2,9 +2,8 @@
 name: Feature request
 about: Suggest a new feature
 title: ''
-labels: enhancement
+type: feature
 assignees: ''
-
 ---
 
 ## Background
