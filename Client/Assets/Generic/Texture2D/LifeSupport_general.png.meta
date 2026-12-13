@@ -112,31 +112,27 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 512
+        width: 511.42996
         height: 294
-      alignment: 9
-      pivot: {x: 0.49944332, y: 0.5}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline:
-      - - {x: 255.71498, y: -147}
-        - {x: -256.28503, y: -147}
-        - {x: -256.28503, y: 147}
-        - {x: 255.71498, y: 147}
+      - - {x: 256, y: -147}
+        - {x: -256, y: -147}
+        - {x: -256, y: 147}
+        - {x: 256, y: 147}
       physicsShape:
-      - - {x: -256.28503, y: 147}
-        - {x: -256.28503, y: -147}
-        - {x: 255.71498, y: -147}
-        - {x: 255.71498, y: 147}
+      - - {x: -256, y: 147}
+        - {x: -256, y: -147}
+        - {x: 256, y: -147}
+        - {x: 256, y: 147}
       tessellationDetail: 0
       bones: []
       spriteID: 00290ee401e543deabc2d255c2ffc90a
       internalID: 21300000
-      vertices:
-      - {x: -0.28501892, y: 294}
-      - {x: 511.71497, y: 0}
-      - {x: 511.71497, y: 294}
-      - {x: -0.28501892, y: 0}
-      indices: 030000000000000001000000020000000100000000000000
+      vertices: []
+      indices: 
       edges: []
       weights: []
     outline: []

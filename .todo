@@ -100,11 +100,11 @@ Graphics:
 [x] Fix very slow compile times on many shaders
 [x] Fix blocky pressure particles
 [x] Fix quest indicators not showing on map
-[ ] Fix fire extinguisher not having icon or picked up model
+[ ] Fix fire extinguisher not having model
 [ ] Readd eye adaptation, screen-space reflections and volumetric fog
 [ ] Fix ship pilot seat ui animations
 [ ] Find out why MainCamera needs Stop NaN
-[ ] Fix dimensions of all UI icons against vanilla
+[x] Fix dimensions of all UI icons against vanilla
 [x] Convert all StandardDD shaders into URP/Lit (by converting to standard and using URP converter)
 
 Short-term:
