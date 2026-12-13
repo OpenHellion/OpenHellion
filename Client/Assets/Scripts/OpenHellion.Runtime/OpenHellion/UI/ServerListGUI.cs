@@ -19,11 +19,14 @@
 
 using System;
 using System.Collections.Generic;
+using System.Net;
+using System.Net.Sockets;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
 using OpenHellion.Social;
+using OpenHellion.Social.Discovery;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -77,6 +80,10 @@ namespace OpenHellion.UI
 
 		private CancellationTokenSource _polling;
 
+		private CancellationTokenSource _lanListening;
+
+		private readonly HashSet<ServerConnectionInfo> _lanServersAwaitingFirstStatus = new();
+
 		private string _search = string.Empty;
 
 		private SortKey _sort = SortKey.Name;
@@ -95,6 +102,7 @@ namespace OpenHellion.UI
 			}
 
 			Rebuild();
+			StartLanListening();
 		}
 
 		public void Close()
@@ -105,12 +113,42 @@ namespace OpenHellion.UI
 			}
 
 			StopStatusUpdate();
+			StopLanListening();
 			Screen.SetActive(false);
 		}
 
 		private void OnDisable()
 		{
 			StopStatusUpdate();
+			StopLanListening();
+		}
+
+		private void Update()
+		{
+			if (_lanListening is null)
+			{
+				return;
+			}
+
+			bool removedExpiredLanServer = false;
+			for (int i = _entries.Count - 1; i >= 0; i--)
+			{
+				ServerEntryUI entry = _entries[i];
+				if (Profile.Servers.Contains(entry.Server) ||
+				    Time.realtimeSinceStartup - entry.LastAnnouncement < LanDiscovery.ServerExpiryMilliseconds / 1000f)
+				{
+					continue;
+				}
+
+				Destroy(entry.gameObject);
+				_entries.RemoveAt(i);
+				removedExpiredLanServer = true;
+			}
+
+			if (removedExpiredLanServer)
+			{
+				ApplyFilterAndSort();
+			}
 		}
 
 		private void Rebuild()
@@ -185,6 +223,63 @@ namespace OpenHellion.UI
 				System.Diagnostics.Stopwatch.Frequency));
 		}
 
+		private void StartLanListening()
+		{
+			StopLanListening();
+			_lanListening = new CancellationTokenSource();
+			LanDiscovery.Listen(OnLanServerAnnounced, OnLanInterfaceFailed, _lanListening.Token).AsUniTask().Forget();
+		}
+
+		private void StopLanListening()
+		{
+			_lanListening?.Cancel();
+			_lanListening?.Dispose();
+			_lanListening = null;
+		}
+
+		private void OnLanServerAnnounced(ServerConnectionInfo server)
+		{
+			if (Profile.Servers.Contains(server))
+			{
+				return;
+			}
+
+			ServerEntryUI entry = _entries.Find(existing => existing.Server.Equals(server));
+			if (entry != null)
+			{
+				entry.LastAnnouncement = Time.realtimeSinceStartup;
+				return;
+			}
+
+			if (_lanServersAwaitingFirstStatus.Add(server))
+			{
+				AddServerAfterInfoReceived(server).Forget();
+			}
+		}
+
+		private async UniTaskVoid AddServerAfterInfoReceived(ServerConnectionInfo server)
+		{
+			(ServerStatusResponse status, int ping) = await FetchStatus(server);
+			_lanServersAwaitingFirstStatus.Remove(server);
+
+			if (_lanListening is null || Profile.Servers.Contains(server))
+			{
+				return;
+			}
+
+			ServerEntryUI entry = Instantiate(EntryPrefab, EntryHolder);
+			entry.Initialise(server, m => RequestJoin(m.Server, null).Forget(), DeleteCharacter, Remove);
+			entry.Render(status, ping);
+			entry.LastAnnouncement = Time.realtimeSinceStartup;
+			_entries.Add(entry);
+			ApplyFilterAndSort();
+		}
+
+		private static void OnLanInterfaceFailed(IPAddress interfaceAddress, SocketException fault)
+		{
+			Debug.LogWarning($"Could not listen for servers on the local network through {interfaceAddress}: {fault.Message}");
+		}
+
 		/// <summary>
 		/// 	Wired to the search field's value changed event.
 		/// </summary>
@@ -235,13 +330,17 @@ namespace OpenHellion.UI
 		private void ApplyFilterAndSort()
 		{
 			List<ServerEntryUI> visible = new();
+			HashSet<long> listedServerIds = new();
 
+			// Saved servers come first in the entries, so a LAN entry is what gives way to a saved one.
 			foreach (ServerEntryUI entry in _entries)
 			{
-				bool matches = _search.IsNullOrEmpty()
+				bool isLanServerAlreadyListed = entry.ServerId != 0 && !listedServerIds.Add(entry.ServerId) &&
+				                                !Profile.Servers.Contains(entry.Server);
+				bool matches = !isLanServerAlreadyListed && (_search.IsNullOrEmpty()
 					|| entry.DisplayName.IndexOf(_search, StringComparison.OrdinalIgnoreCase) >= 0
 					|| (entry.Server.IpAddress is not null &&
-					    entry.Server.IpAddress.IndexOf(_search, StringComparison.OrdinalIgnoreCase) >= 0);
+					    entry.Server.IpAddress.IndexOf(_search, StringComparison.OrdinalIgnoreCase) >= 0));
 
 				entry.gameObject.SetActive(matches);
 				if (matches)

@@ -17,6 +17,9 @@ public class StatusConnection
 
 	private const int RequestTimeoutMilliseconds = 10000;
 
+	// TODO not persisted (replace when social is rebuilt)
+	private static readonly long ServerId = Random.Shared.NextInt64(1, long.MaxValue);
+
 	private readonly Socket _socket;
 
 	private Thread _listeningThread;
@@ -92,7 +95,8 @@ public class StatusConnection
 						MaxPlayers = (short)NetworkController.MaxPlayers,
 						Hash = Server.CombinedHash,
 						IsPrivate = isPrivate,
-						CharacterName = player?.Name
+						CharacterName = player?.Name,
+						ServerId = ServerId
 					}));
 					return;
 				}

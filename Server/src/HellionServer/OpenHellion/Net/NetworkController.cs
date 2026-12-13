@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Sockets;
+using System.Threading;
 using System.Threading.Tasks;
 using OpenHellion.IO;
 using ZeroGravity;
 using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using OpenHellion.Network.Transport;
+using OpenHellion.Social.Discovery;
 
 namespace OpenHellion.Net;
 
@@ -17,6 +20,8 @@ public static class NetworkController
 	private static readonly ServerTransport _transport;
 
 	private static StatusConnectionListener _statusPortConnectionListener;
+
+	private static CancellationTokenSource _lanAnnouncementCancellation;
 
 	public static int MaxPlayers = 100;
 
@@ -105,6 +110,10 @@ public static class NetworkController
 		_statusPortConnectionListener = new StatusConnectionListener();
 		_statusPortConnectionListener.Start(Server.StatusPort);
 		_transport.Start(Server.GamePort);
+		_lanAnnouncementCancellation = new CancellationTokenSource();
+		LanDiscovery.Announce(Server.GamePort, Server.StatusPort, OnLanAnnouncementFailed, _lanAnnouncementCancellation.Token)
+			.ContinueWith(static announcing => Debug.LogError("Stopped announcing the server on the local network.", announcing.Exception),
+				TaskContinuationOptions.OnlyOnFaulted);
 		Debug.Log("Started looking for connections.");
 	}
 
@@ -242,6 +251,11 @@ public static class NetworkController
 		Debug.LogError($"Network fault for client {guid}.", fault);
 	}
 
+	private static void OnLanAnnouncementFailed(IPAddress interfaceAddress, SocketException fault)
+	{
+		Debug.LogWarning("Could not announce the server on the local network through", interfaceAddress, fault.Message);
+	}
+
 	private static async Task OnDisconnected(long guid, Exception reason)
 	{
 		if (reason is IOException || reason is OperationCanceledException)
@@ -270,6 +284,7 @@ public static class NetworkController
 	public static void Stop()
 	{
 		DisconnectAllClients();
+		_lanAnnouncementCancellation.Cancel();
 		_statusPortConnectionListener.Stop();
 		_transport.Stop();
 		Debug.Log("Stopped looking for connections.");
