@@ -1,6 +1,6 @@
-using System.Collections;
 using OpenHellion.Graphics;
 using UnityEngine;
+using ZeroGravity.Objects;
 
 public class GlassPostEffect : CameraImageEffect
 {
@@ -26,7 +26,7 @@ public class GlassPostEffect : CameraImageEffect
 
 	public float ReflectionSaturation;
 
-	[Space(20f)] [ContextMenuItem("Raise", "Raise")] [ContextMenuItem("Lower", "Lower")] [Range(0f, 1f)]
+	[Space(20f)] [Range(0f, 1f)]
 	public float LowerVisor;
 
 	private void OnEnable()
@@ -44,7 +44,26 @@ public class GlassPostEffect : CameraImageEffect
 			enabled = false;
 		}
 
-		LowerVisor = 0f;
+		LowerVisor = IsLocalPlayerVisorDown() ? 1f : 0f;
+		AkSoundEngine.SetRTPCValue(SoundManager.HelmetOn, LowerVisor);
+	}
+
+	private void Update()
+	{
+		float targetLowerVisor = IsLocalPlayerVisorDown() ? 1f : 0f;
+		if (LowerVisor == targetLowerVisor)
+		{
+			return;
+		}
+
+		LowerVisor = Mathf.MoveTowards(LowerVisor, targetLowerVisor, 5f * Time.deltaTime);
+		AkSoundEngine.SetRTPCValue(SoundManager.HelmetOn, LowerVisor);
+	}
+
+	private static bool IsLocalPlayerVisorDown()
+	{
+		Helmet helmet = MyPlayer.Instance != null ? MyPlayer.Instance.CurrentHelmet : null;
+		return helmet != null && helmet.IsVisorToggable && helmet.IsVisorActive;
 	}
 
 	public override Material GetMaterial()
@@ -73,44 +92,5 @@ public class GlassPostEffect : CameraImageEffect
 		{
 			DestroyImmediate(mat);
 		}
-	}
-
-	public void Raise()
-	{
-		StartCoroutine(nameof(RaiseLowerVisor), true);
-	}
-
-	public void Lower()
-	{
-		StartCoroutine(nameof(RaiseLowerVisor), false);
-	}
-
-	private IEnumerator RaiseLowerVisor(bool raise)
-	{
-		while ((raise && LowerVisor > 0f) || (!raise && LowerVisor < 1f))
-		{
-			if (raise && LowerVisor > 0f)
-			{
-				LowerVisor -= 5f * Time.deltaTime;
-			}
-			else if (!raise && LowerVisor < 1f)
-			{
-				LowerVisor += 5f * Time.deltaTime;
-			}
-
-			AkSoundEngine.SetRTPCValue(SoundManager.HelmetOn, LowerVisor);
-			yield return new WaitForEndOfFrame();
-		}
-
-		if (raise)
-		{
-			LowerVisor = 0f;
-		}
-		else
-		{
-			LowerVisor = 1f;
-		}
-
-		AkSoundEngine.SetRTPCValue(SoundManager.HelmetOn, LowerVisor);
 	}
 }
