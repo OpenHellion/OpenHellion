@@ -182,7 +182,8 @@ namespace OpenHellion.Net
 		public static async UniTask<NetworkData> SendTcp(NetworkData data, string address, int port,
 			bool getResponse = true, int timeoutMs = 4000)
 		{
-			using CancellationTokenSource timeout = new CancellationTokenSource(timeoutMs);
+			using CancellationTokenSource timeout = new CancellationTokenSource();
+			using IDisposable timeoutTimerOnMainThread = timeout.CancelAfterSlim(timeoutMs, DelayType.Realtime);
 
 			try
 			{
