@@ -1053,20 +1053,38 @@ namespace ZeroGravity.Objects
 				Temperature = shipStatsMessage.Temperature.Value;
 			}
 
-			DoorEnviormentPanel[] doorEnviormentPanels = null;
-			if (shipStatsMessage.Health.HasValue || shipStatsMessage.Armor.HasValue)
+			if (shipStatsMessage.Health.HasValue)
 			{
-				doorEnviormentPanels = GeometryRoot.GetComponentsInChildren<DoorEnviormentPanel>();
+				Health = shipStatsMessage.Health.Value;
+			}
+
+			if (shipStatsMessage.Armor.HasValue)
+			{
+				Armor = shipStatsMessage.Armor.Value;
+			}
+
+			if (shipStatsMessage.SelfDestructTime.HasValue)
+			{
+				if (shipStatsMessage.SelfDestructTime.Value >= 0f)
+				{
+					SelfDestructTimer = shipStatsMessage.SelfDestructTime.Value;
+				}
+				else
+				{
+					SelfDestructTimer = null;
+				}
+			}
+
+			if (shipStatsMessage.Health.HasValue || shipStatsMessage.Armor.HasValue || shipStatsMessage.SelfDestructTime.HasValue)
+			{
+				foreach (DoorEnviormentPanel doorEnviormentPanel in GeometryRoot.GetComponentsInChildren<DoorEnviormentPanel>())
+				{
+					doorEnviormentPanel.DoorEnviormentUpdateUI();
+				}
 			}
 
 			if (shipStatsMessage.Health.HasValue)
 			{
-				Health = shipStatsMessage.Health.Value;
-				foreach (DoorEnviormentPanel doorEnviormentPanel in doorEnviormentPanels)
-				{
-					doorEnviormentPanel.DoorEnviormentUpdateUI();
-				}
-
 				foreach (VesselHealthDecal vesselHealthDecal in GeometryRoot.GetComponentsInChildren<VesselHealthDecal>(
 							 includeInactive: true))
 				{
@@ -1083,56 +1101,25 @@ namespace ZeroGravity.Objects
 				{
 					this.CancelInvoke(ActivateDamagePoints);
 				}
-
-				if (MyPlayer.Instance.LockedToTrigger is SceneTriggerLifeSupportPanel)
-				{
-					(MyPlayer.Instance.LockedToTrigger as SceneTriggerLifeSupportPanel).MyLifeSupport
-						.UpdateConnectedVesselsHealth();
-				}
 			}
 
 			if (shipStatsMessage.Armor.HasValue)
 			{
-				Armor = shipStatsMessage.Armor.Value;
-				foreach (DoorEnviormentPanel doorEnviormentPanel2 in doorEnviormentPanels)
-				{
-					doorEnviormentPanel2.DoorEnviormentUpdateUI();
-				}
-
 				foreach (VesselArmorDecal vesselArmorDecal in GeometryRoot.GetComponentsInChildren<VesselArmorDecal>())
 				{
 					vesselArmorDecal.UpdateDecals();
 				}
-
-				if (MyPlayer.Instance.LockedToTrigger is SceneTriggerLifeSupportPanel)
-				{
-					(MyPlayer.Instance.LockedToTrigger as SceneTriggerLifeSupportPanel).MyLifeSupport
-						.UpdateConnectedVesselsHealth();
-				}
 			}
 
-			if (shipStatsMessage.SelfDestructTime.HasValue)
+			if ((shipStatsMessage.Health.HasValue || shipStatsMessage.Armor.HasValue) &&
+			    MyPlayer.Instance.LockedToTrigger is SceneTriggerLifeSupportPanel lockedLifeSupportPanel)
 			{
-				if (shipStatsMessage.SelfDestructTime.Value >= 0f)
-				{
-					SelfDestructTimer = shipStatsMessage.SelfDestructTime.Value;
-				}
-				else
-				{
-					SelfDestructTimer = null;
-				}
+				lockedLifeSupportPanel.MyLifeSupport.UpdateConnectedVesselsHealth();
+			}
 
-				DoorEnviormentPanel[] componentsInChildren5 =
-					GeometryRoot.GetComponentsInChildren<DoorEnviormentPanel>();
-				foreach (DoorEnviormentPanel doorEnviormentPanel3 in componentsInChildren5)
-				{
-					doorEnviormentPanel3.DoorEnviormentUpdateUI();
-				}
-
-				if (SecuritySystem != null)
-				{
-					SecuritySystem.UpdateSelfDestructTimer();
-				}
+			if (shipStatsMessage.SelfDestructTime.HasValue && SecuritySystem != null)
+			{
+				SecuritySystem.UpdateSelfDestructTimer();
 			}
 		}
 
