@@ -1,7 +1,5 @@
 name: Bug report
 description: Report a bug in the game
-title: ""
-assignees: ''
 type: bug
 body:
   - type: markdown
@@ -33,7 +31,6 @@ body:
     attributes:
       label: Expected behavior
       description: Explain what should have happened instead of what did happen.
-      placeholder: ''
     validations:
       required: true
   - type: dropdown
