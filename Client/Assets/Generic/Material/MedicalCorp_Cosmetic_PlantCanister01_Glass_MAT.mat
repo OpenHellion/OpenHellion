@@ -24,6 +24,7 @@ Material:
   disabledShaderPasses:
   - MOTIONVECTORS
   - DepthOnly
+  - SHADOWCASTER
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -131,7 +132,7 @@ Material:
     - _AlbedoTint3B: {r: 1, g: 1, b: 1, a: 1}
     - _AlbedoTint4A: {r: 1, g: 1, b: 1, a: 1}
     - _BaseColor: {r: 0.85183716, g: 0.32844937, b: 0.992647, a: 0}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 0.85183716, g: 0.32844934, b: 0.992647, a: 0}
     - _EmissionColor: {r: 0.263, g: 0.046411734, b: 0.25433648, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
