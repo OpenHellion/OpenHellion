@@ -110,13 +110,13 @@ TextureImporter:
       name: Background
       rect:
         serializedVersion: 2
-        x: 0.026750982
-        y: 0.05131668
-        width: 31.946499
-        height: 31.897366
-      alignment: 9
-      pivot: {x: 0.5, y: 0.50000006}
-      border: {x: 9.973249, y: 9.948684, z: 9.973249, w: 9.948682}
+        x: 0
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 10, y: 10, z: 10, w: 10}
       outline:
       - - {x: -15.000001, y: -15.999998}
         - {x: -16, y: -9.999998}
@@ -136,15 +136,8 @@ TextureImporter:
       bones: []
       spriteID: b1080d21a44440d9bc4df8adabcc111f
       internalID: 21300000
-      vertices:
-      - {x: 26, y: 32}
-      - {x: 32, y: 0}
-      - {x: 32, y: 31}
-      - {x: 2, y: 32}
-      - {x: 0.99999905, y: 0}
-      - {x: 0, y: 30}
-      - {x: 0, y: 6}
-      indices: 060000000500000004000000030000000400000005000000010000000400000003000000000000000100000003000000020000000100000000000000
+      vertices: []
+      indices: 
       edges: []
       weights: []
     outline: []
