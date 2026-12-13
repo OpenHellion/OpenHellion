@@ -164,14 +164,20 @@ namespace OpenHellion.UI
 
 			foreach (ServerConnectionInfo server in Profile.Servers)
 			{
-				ServerEntryUI entry = Instantiate(EntryPrefab, EntryHolder);
-				entry.Initialise(server, m => RequestJoin(m.Server, null).Forget(), DeleteCharacter, Remove);
-				_entries.Add(entry);
+				CreateEntry(server);
 			}
 
 			ApplyFilterAndSort();
 
 			StartStatusUpdate().Forget();
+		}
+
+		private ServerEntryUI CreateEntry(ServerConnectionInfo server)
+		{
+			ServerEntryUI entry = Instantiate(EntryPrefab, EntryHolder);
+			entry.Initialise(server, m => RequestJoin(m.Server, null).Forget(), DeleteCharacter, Remove);
+			_entries.Add(entry);
+			return entry;
 		}
 
 		private async UniTaskVoid StartStatusUpdate()
@@ -188,12 +194,12 @@ namespace OpenHellion.UI
 						return;
 					}
 
+					(ServerStatusResponse status, int ping) = await FetchStatus(entry.Server);
 					if (entry == null)
 					{
 						continue;
 					}
 
-					(ServerStatusResponse status, int ping) = await FetchStatus(entry.Server);
 					entry.Render(status, ping);
 				}
 
@@ -221,6 +227,18 @@ namespace OpenHellion.UI
 
 			return (status, (int)((System.Diagnostics.Stopwatch.GetTimestamp() - start) * 1000L /
 				System.Diagnostics.Stopwatch.Frequency));
+		}
+
+		private async UniTaskVoid FetchAndRenderStatus(ServerEntryUI entry)
+		{
+			(ServerStatusResponse status, int ping) = await FetchStatus(entry.Server);
+			if (entry == null)
+			{
+				return;
+			}
+
+			entry.Render(status, ping);
+			ApplyFilterAndSort();
 		}
 
 		private void StartLanListening()
@@ -267,11 +285,9 @@ namespace OpenHellion.UI
 				return;
 			}
 
-			ServerEntryUI entry = Instantiate(EntryPrefab, EntryHolder);
-			entry.Initialise(server, m => RequestJoin(m.Server, null).Forget(), DeleteCharacter, Remove);
+			ServerEntryUI entry = CreateEntry(server);
 			entry.Render(status, ping);
 			entry.LastAnnouncement = Time.realtimeSinceStartup;
-			_entries.Add(entry);
 			ApplyFilterAndSort();
 		}
 
@@ -331,12 +347,18 @@ namespace OpenHellion.UI
 		{
 			List<ServerEntryUI> visible = new();
 			HashSet<long> listedServerIds = new();
-
-			// Saved servers come first in the entries, so a LAN entry is what gives way to a saved one.
 			foreach (ServerEntryUI entry in _entries)
 			{
-				bool isLanServerAlreadyListed = entry.ServerId != 0 && !listedServerIds.Add(entry.ServerId) &&
-				                                !Profile.Servers.Contains(entry.Server);
+				if (entry.ServerId != 0 && Profile.Servers.Contains(entry.Server))
+				{
+					listedServerIds.Add(entry.ServerId);
+				}
+			}
+
+			foreach (ServerEntryUI entry in _entries)
+			{
+				bool isLanServerAlreadyListed = entry.ServerId != 0 && !Profile.Servers.Contains(entry.Server) &&
+				                                !listedServerIds.Add(entry.ServerId);
 				bool matches = !isLanServerAlreadyListed && (_search.IsNullOrEmpty()
 					|| entry.DisplayName.IndexOf(_search, StringComparison.OrdinalIgnoreCase) >= 0
 					|| (entry.Server.IpAddress is not null &&
@@ -396,17 +418,31 @@ namespace OpenHellion.UI
 				statusPort = gamePort + 1;
 			}
 
-			Profile.Servers.Add(new ServerConnectionInfo
+			ServerConnectionInfo server = new ServerConnectionInfo
 			{
 				IpAddress = AddAddress.text,
 				GamePort = gamePort,
 				StatusPort = statusPort
-			});
-			Profile.Save();
+			};
 
 			AddAddress.text = string.Empty;
 
-			Rebuild();
+			if (Profile.Servers.Contains(server))
+			{
+				return;
+			}
+
+			Profile.Servers.Add(server);
+			Profile.Save();
+
+			ServerEntryUI entry = _entries.Find(existing => existing.Server.Equals(server));
+			if (entry == null)
+			{
+				entry = CreateEntry(server);
+			}
+
+			ApplyFilterAndSort();
+			FetchAndRenderStatus(entry).Forget();
 		}
 
 		private void Remove(ServerEntryUI entry)
@@ -416,7 +452,9 @@ namespace OpenHellion.UI
 				{
 					Profile.Servers.Remove(entry.Server);
 					Profile.Save();
-					Rebuild();
+					_entries.Remove(entry);
+					Destroy(entry.gameObject);
+					ApplyFilterAndSort();
 				});
 		}
 
