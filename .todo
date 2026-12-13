@@ -1,253 +1,76 @@
-Spawn:
-[x] Simplify PlayerSpawnResponse and make spawning of nearby artifical bodies use ObjectsInfoRequest
-[x] PlayerSpawnResponse do not send child docked vessels in station
-[x] Spawn docked vessels and add them to artificial bodies array
-[x] Load all docked vessel data from server
-[x] Implement ObjectsInfoRequest and response on server
-[x] Figure out how to properly spawn pivots
-[x] Create new flow for map spawning
-[x] Spawn corpse on server
-[x] Fix spawning with dynamicobjects not working on relogging
-[x] Fix orbits in visible system always being at the origin of the map, which can be moved
-[x] Fix old orbits not despawning
-[x] Fix outfit sent twice on join
-[x] Fix bug where deleting character from server screen would crash server
-[x] Rejoining a server in the same session on the client always breaks the second time
-[x] Adding item to inventory using console doesn't update the client
-[x] Fix not spawning inside cryopod.
-[x] Implement respawn without needing to rejoin
 
 New central world state system:
-[x] Create a world state class to store basic data about dynamic objects (test the system)
-[x] Make syncronisation of changes in the state automatic (client never writes state but sends commands)
-[x] Corridor doors do not sync with the outer doors of other modules
 [ ] Merge spatial index and state
 [ ] State changes marks that object dirty and calls a callback from the state (subscribe to state updates/replace EventSystem for state changes)
 [ ] Put all space objects and their contents into state (decouple state from logic)
-[ ] Gradually remove objects, so state is only source of truth for game data
-[ ] Remove all stats and details messages and put into StatsUpdateMessage/StatsUpdateRequest.
-[ ] Serve state as parameter instead of as a variable
+[ ] Remove all stats and details messages and put into StatsUpdateMessage/StatsUpdateRequest
 [ ] Rewrite trigger executors to use state
-[ ] Split World.cs and Server.cs into correct classes
 [ ] Make saving simply writing and reading stored state on disk (server)
-[x] Give pivots their own guid
 [ ] Queue state update messages when loading, and apply after loading is done (remove EnvironmentReadyMessage)
 [ ] Move collections of all space objects into SolarSystem.cs on the server and only allow access trough getters and setters
 [ ] Fix refused state request echoing back same request instead of sending actual state or error
-[ ] Make OrbitParameters and common math into a library and use state to keep ingame orbits in sync
 
 Movement:
-[x] Made world use local space, derived from anchor
-[x] Remove orbit calculations from space objects
-[x] Implement ImpactVelocity calculation on server
-[x] Player knows its global position
-[x] Create new flow for map movement, stream map objects separately
-[x] Properly set velocity for all objects in MovementMessage (some variables in the message are not read)
-[x] Delete objects far away by using new spawn mechanic
-[x] Link velocity to actual rigidbody velocty for all space objects
-[x] Fix sticking to vessel when in EVA makes you permanentely stuck
-[x] Fix rebasing from EVA back to vessel adds significant velocity relative to vessel
-[x] Fix ship controls visibly doing nothing (then exiting ship pilot seat putting you sideways/upside down)
-[x] Make ship controls smooth
-[x] Fix ejection bug from ship when piloting by making position in MovementMessage parent-relative instead of anchor relative.
-[x] Fix snap when flying back into range of a vessel
-[x] Fix gravity changing direction randomly on the client
-[x] Fix parent-change rubberbanding
-[x] Fix changing parent deals damage
-[x] Fix turrets
-[x] Remove subscribe/unsubscribe, and only use player view
-[x] Fix docking mode ship piloting
-[x] Send faraway "known" vessels to client, but only on map and radar position (subscibe objects and known vessels rewrite)
-[x] Fix stabilising on hull of ship causing jumping around
-[x] Fix vessels jump along their orbit (position discontinuity) as quest ships around Haven moved 80,000 km (surfaced after save and load)
-[x] Fix moving from 0g to 1g fast triggering infinite falling bug
-[x] Fix items, corpses and other players sliding when the anchor changes
-[ ] Fix moving from 0g to 1g with ragdoll making you stand sideways/upside down
-[ ] Fix parent flipping on border between two ships
 [ ] Harden collision damage
 [ ] Fix running into walls causing collision damage
 [ ] Make sure stabilisation doesn't make you immune to depressurisation movement
-[ ] Piloting on a laggy server is almost impossible (implement object borrowing first)
 [ ] Fix walls on some modules not having collisions
-[x] Fix bug with inverted y-axis on ship movement when docked
-[x] Fix movement only on jump and slite like ice inside ship 1G
-[x] Fix spawning on rotating ship making the player spawn sideways.
-
-Debugging/diagnostics:
-[x] Fix console (add errors and make player admin)
-[x] Set up unity test framework
-[x] Add test to ZeroGravity math
-[x] Organise client code into assemblies
-[x] Implement TestShip spawn setup as testing spawn
-[x] Show game state info in console and log to file
-[x] Add assertions in code
-[x] Test ship: Needs space suits and nanite cores
-[x] Build a `Common` project for compiling both of the projects at the same time, adding common tests and ensuring common dependencies
-[x] Add -nosave program argument on server
-[ ] Move static data to common
-[ ] Debug menu: world position is really solar system position, local is really Unity world (anchor-relative), and there is no parent-local position.
-[ ] Find areas where risk of race conditions are high
-
-Graphics:
-[x] Recreate post processing using URP volumes
-[ ] Fix flickering decals by adding support for LimitTo (or find a better solution)
-[x] Fix planets on map having no texture
-[x] Enable helmet shader
-[ ] Fix health shader in UI
-[x] Fix custom camera effects (HealthPostEffect, GlassPostEffect, EnterAtmosphereEffect, Lens, SunFlarePostEffect)
-[ ] NavMapObject draws below planets (or planets draw above)
-[ ] Fix quests having no fade-in animation
-[x] Fix very slow compile times on many shaders
-[x] Fix blocky pressure particles
-[x] Fix quest indicators not showing on map
-[ ] Fix fire extinguisher not having model
-[ ] Readd eye adaptation, screen-space reflections and volumetric fog
-[ ] Fix ship pilot seat ui animations
-[ ] Find out why MainCamera needs Stop NaN
-[x] Fix dimensions of all UI icons against vanilla
-[x] Convert all StandardDD shaders into URP/Lit (by converting to standard and using URP converter)
-
-Short-term:
-[x] Update to Unity 6.3
-[x] Fix steam rich presence
-[x] Fix discord rich presence
-[x] Fix player position is too low in CryoPod
-[x] Collect all network messages and flush on tick
-[x] Fix quest indicators and other indicators that do not work (always work fine second time logging in on same session)
-[x] Fix all sound located at 0, 0, 0.
-[x] Fix inventory disappearing when EVAing
-[x] Fix that the in space overlay is only enabled after walking out of ship and in again, being enabled at the wrong place
-[x] Fix player health is always 0
-[x] Send child dynamic objects (especially inventory of the player) as properties of its parent instead of as independent objects
-[x] Fix picking up suit in fresh start failing
-[x] Fix circular reference breaking ClassHasher
-[x] Fix vessel destruction crashing the server
-[x] Fix spawn setup station crashing into planet ejects player and crashes server on disconnect
-[x] Fix dropped items disappearing
-[x] Readd server list menu, spawn and start point selection
-[x] Make it possible to favourite, sort and search for servers
-[x] Readd server passwords
-[x] Add an offline mode for connections without main server
-[x] Add automatic retry to initialising menu
-[x] Fix warping menu
-[x] Fix failing to interact with newly spawned vessels
-[x] Fix switching to docking camera softlocking the game
-[x] Fix bug where direction of gravity in crew quarters module changes direction on entry at angle
-[x] Fix bug where direction of gravity in crew quarters module shifts by 90 degrees on an error causing ragdoll
-[x] Fix docking panels are inaccessible
-[x] Implement the unfinished passive and active radars, and make them server-authoratative
-[x] Fix quests not continuing properly from save (lost progress, no current quest log in top right)
-[x] Make scanning system use physical units instead of designer units
-[x] Fix breaking bug where docking a ship kills the player
-[x] Fix names and icons not showing on radar GUI elements on map and ship lists
-[x] Fix ship radar element under quest indicator (not selectable)
-[x] Test playing multiplayer still works
-[ ] Crashing into a planet when on a pivot does not kill the player
-[ ] Only use timeout for non-sensitive network messages (implement reliable/unreliable send mode in GameTransport)
-[ ] Fix deleting character logging into game
-[x] Fix all broken code references from the animators (move functionality from animators to script)
-[x] Fix active quest being the one you last selected in journal screen (vanilla behaviour)
-[x] Use lever to deploy solar panels in A safe haven quest not registering lever pull
-[x] Fix server player count not correct
+[ ] Look into warping sometimes moving another ship into current ship
 [ ] Fix undocking causing undocked ship's movement to be jittery
 [ ] Fix reanchoring to a moving object causing world to jitter (make reanchoring less frequent, this also makes the object move some)
-[x] Fix canisters only working once, not filling up oxygen more than 25%
-[x] Fix FlexibleUIButton errors
-[x] Fix welder not working on repair points outside ship
-[x] Add settings option for auto-stabilising using jetpack
-[x] Make zero-g control sensistivity higher
-[x] Search through each commit and find current features that may have been changed a lot from vanilla (especially graphics)
-[x] Make it possible to invite players waiting in "choose spawn point" menu, enabling invite screen when invite is received
-[x] Remove invite cancel menu
-[x] Fix connect -> create player -> choose starting point -> reconnect -> create player -> choose starting point empty
-[x] Fix invite box empty after invite received
-[x] Fix respawn button opening loading screen, but never closing it (pressing a button exits it, must be done together with fixing respawn itself)
-[x] Fix invited player not spawning in cryopod (on inviter side, the player spawn fails, and on the invitee spawning at anchor (logging out and in works))
-[x] Fix default resolution not matching screen
-[x] Fix opening server on server list ui opening under other elements
-[x] Fix opening and closing helmet not updating OtherPlayer
-[x] Panels/screens should hide quest indicators (quest UI should be below panels)
-[x] Fix item info screen going outside screen
-[x] Fix other character being unable to go into EVA (stuck in door)
-[x] Fix venting room failing on the client
-[x] Fix missing localisation fallback freezing when connecting to game
-[x] Fix iron bars blocking cargo bay SARA
-[x] Fix walking off ladder into 0G not enabling jetpack
-[x] Fix agressive URP small-mesh culling (small objects are only visbile within 1-2m)
-[ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
-[x] Fix the dot crosshair (for some reason comes back when changing jetpack auto-stabilisation setting)
 [ ] Find the reason for vessel teleports after stall
-[x] Server list scan for local servers like minecraft
-[ ] Make server send game port from social port (make users not need to handle two ports)
 
-Server:
-[x] Remove VesselData
-[x] Make sure inventory is sent to the player on spawn
-[x] Make all rotations be quaternion
-[x] Implement server-side resimulation of jetpack movement to properly verify consumption.
-[x] Check ObjectMoveRequest if valid
-[x] Only send MovementMessage when positions were changed
-[x] Fix main loop watcher
-[x] Make admin mode on for all debug builds
-[x] Add assert to Debug.cs
-[x] Collect all network messages and flush on tick
-[x] Fix server constantly being over tick time budget
-[x] Fix Euler - Radians conversion (make conversion use the same values as Unity)
-[ ] Respawn command does not work
+Debugging/diagnostics:
+[ ] Move static data to common
+[ ] Debug menu: world position is really solar system position, local is really Unity world (anchor-relative), and there is no parent-local position.
+
+Graphics:
+[ ] Fix flickering decals by adding support for LimitTo (or find a better solution)
+[ ] Fix health shader in UI
+[ ] NavMapObject draws below planets (or planets draw above)
+[ ] Fix quests having no fade-in animation
+[ ] Fix blocky pressure particles
+[ ] Fix fire extinguisher not having model
+[ ] Fix ship pilot seat ui animations
+
+Short-term:
+[ ] Crashing into a planet when on a pivot does not kill the player
+[ ] Only use timeout for non-sensitive network messages (implement reliable/unreliable send mode in GameTransport)
+[ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
+[ ] Fix SOE start throwing exceptions on every stats message because of an unconfigured environment panel
+[ ] Fix editing ship name and emblem
+[ ] Fix editing room name tag
+[ ] Fix second time connecting to invite failing
+[ ] Disallow spaces and symbols in usernames
+[ ] Fix other players not showing taking damage
 
 Later:
-[x] Remove GameStarter.FixCryoPodState
-[x] Make map support fuzzy objects (objects where location is uncertain)
-[x] Fix logging in on same session breaking scene loading
-[x] Fix sounds playing based on selected target when EVAing
-[x] Fix alarm not running and sounds playing in ships where they should not
-[x] Sound does not mute when in 0G
-[x] Make ambience sound persist between main menu and world menu
 [ ] Make ShipStatsMessage send deltas
-[ ] Do an examination on EventSystem to find likely weaknesses
-[ ] Fix audio continuing after exiting game
 [ ] Remove ImpactDetector.cs
 [ ] Figure out what Effects/DefaultBloodEffects can be used for.
-[ ] Figure out what to do with spawn rules
-[ ] Automatically generate data files from scene state
-[ ] Saving scene generates new static data
 [ ] Add hashing to static data
-[x] Fix settings menu (especially controls binding)
 [ ] Readd sound effect to RepairPointParticleEffect.cs (serialised property removed in scene data)
-[ ] Search through all used scripts on monobehaviours and see if they have been deleted accidentaly
-[ ] See if auto sync transforms in physics settings can be turned off
-[ ] New space object hirearchy
-[ ] Inventory should not rely on dynamic objects
-[x] Remove VoiceCommTransmitter and linked files and add github issue about voice chat in the future
-[ ] Finish StructureDataGenerator for all types of scene data
-[ ] Remove lineEdit.cs
 [ ] Remove FakeGuid on player
-[x] Fix space particles moving when selecting new object
 [ ] Find other ways than hashing username to get a player id when in offline mode
 [ ] Fix server accepting unauthenticated character deletion
-[ ] Update to use Discord Social SDK
-[ ] Add support for joining friends via Discord Social SDK
 [ ] Game transport has no encryption, so server passwords and player ids are sent insecure
-[ ] Deduce IsOffline from main server in cases where the server is connected to a main server (check if player id is same)
-[ ] Don't stop warp with movement, disable movement and add separate button to cancel warp
+[ ] Disable movement in warp and add separate button to cancel warp
 [ ] Hide quest indicators when close to it
-[ ] Fix shaders that were removed from materials in commit Add ShaderForge plugin (d310531)
 [ ] Implement leasing of space objects (security against hacking a vessel, only one player may lease an object at a time)
 [ ] Server-authortative view, push full state of object in view instead client requesting it
-[ ] Parent onto moving platform
 [ ] Fix quest markers disappearing when ship is more than 10km away
-[ ] Rip out bullet physics and only rely on local client-side micro-level physics simulation and orbital calculations on the server
 [ ] Enable movement when hooked onto panel (so that you can't stop collision by opening the ship door panel)
-[ ] Evaluate what to do with ship engines vs RCS
 [ ] Delete ControlsSubsystem.cs and create a new OpenHellion.Input assembly for default bindings and game input handling
 [ ] Add a noclip camera
-[ ] Make error handling in the game transports consistent
 [ ] Review nanite and radiation damage
-[ ] Implement spawn point invites from Steam, Discord and social server, and create an inbox in main menu
+[ ] Implement invites from Steam, Discord and social server, and create an inbox in main menu
 [ ] Add notice when warp is cancelled
 [ ] Add close button to CryoPodUI on invited player
-[ ] Make Haven spawn with all of the objects stabilised to eachother
-[ ] Merge InWorldPanels and InGameGUI
+[ ] Make Haven spawn with all of the modules stabilised to eachother
 [ ] Items in attach points should not have position and rotation stored
 [ ] Fix invited player getting quests the inviter has completed on a ship that was spawned by a quest (Haven)
-[ ] Fix movement on the surface of rotating objects
+[ ] Make server send game port from social port (make users not need to handle two ports)
+[ ] Readd eye adaptation, screen-space reflections and volumetric fog
+[ ] Find out why MainCamera needs Stop NaN
+[ ] Piloting on a laggy server is almost impossible (implement object borrowing first)
+[ ] Split World.cs and Server.cs into correct classes
