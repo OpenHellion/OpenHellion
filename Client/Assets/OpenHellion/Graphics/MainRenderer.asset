@@ -1,5 +1,18 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-4858436254590828918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9489e2e7f3a61694c9ca698c6ac544df, type: 3}
+  m_Name: CameraImageEffectFeature
+  m_EditorClassIdentifier: OpenHellion.Graphics::OpenHellion.Graphics.CameraImageEffectFeature
+  m_Active: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26,9 +39,9 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 0}
   m_RendererFeatures:
   - {fileID: 4158617562523173380}
-  m_RendererFeatureMap: 0402e5caa360b639
+  - {fileID: -4858436254590828918}
+  m_RendererFeatureMap: 0402e5caa360b6398afe3bb1f75d93bc
   m_UseNativeRenderPass: 0
-  xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
   m_PrepassLayerMask:

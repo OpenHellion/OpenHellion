@@ -1,5 +1,15 @@
 using UnityEngine;
 
+/// <summary>
+/// 	Gravitational lensing around a warp's black hole (shader "Gravitation Lensing Shader"). WarpEffect assigns BH
+/// 	and enables it on FarCamera while a warp runs.
+/// </summary>
+/// <remarks>
+/// 	Vanilla drew it from FarCamera's OnRenderImage. FarCamera drew after the sun and planets cameras and before
+/// 	MainCamera, so only the sun, the planets and objects beyond 10 km were bent. URP never calls OnRenderImage and
+/// 	never renders FarCamera, so <see cref="LensRelay"/> on PlanetsCamera draws this into the space background
+/// 	instead. The black hole's screen position still comes from FarCamera, which looks the way MainCamera does.
+/// </remarks>
 public class Lens : MonoBehaviour
 {
 	public Shader shader;
@@ -11,6 +21,13 @@ public class Lens : MonoBehaviour
 	public GameObject BH;
 
 	private Material _material;
+
+	private Camera _camera;
+
+	/// <summary>
+	/// 	The enabled lens, if any. WarpEffect enables only the local player's.
+	/// </summary>
+	public static Lens Active { get; private set; }
 
 	protected Material material
 	{
@@ -26,26 +43,45 @@ public class Lens : MonoBehaviour
 		}
 	}
 
+	private void OnEnable()
+	{
+		Active = this;
+	}
+
 	protected virtual void OnDisable()
 	{
+		if (Active == this)
+		{
+			Active = null;
+		}
+
 		if ((bool)_material)
 		{
 			DestroyImmediate(_material);
 		}
 	}
 
-	private void OnRenderImage(RenderTexture source, RenderTexture destination)
+	/// <summary>
+	/// 	The material to draw the image through, set up for this frame, or null when there is nothing to bend.
+	/// </summary>
+	public Material GetMaterial()
 	{
-		if ((bool)shader && (bool)material && BH != null)
+		// Vanilla drew nothing without a black hole; WarpEffect assigns one before enabling this.
+		if (!shader || BH == null || !material)
 		{
-			Vector3 vector = GetComponent<Camera>().WorldToScreenPoint(BH.transform.position);
-			material.SetVector("_Position",
-				new Vector2(vector.x / GetComponent<Camera>().pixelWidth,
-					vector.y / GetComponent<Camera>().pixelHeight));
-			material.SetFloat("_Ratio", ratio);
-			material.SetFloat("_Rad", (!(vector.z > 0f)) ? 0f : radius);
-			material.SetFloat("_Distance", Vector3.Distance(BH.transform.position, transform.position));
-			Graphics.Blit(source, destination, material);
+			return null;
 		}
+
+		if (_camera == null)
+		{
+			_camera = GetComponent<Camera>();
+		}
+
+		Vector3 vector = _camera.WorldToScreenPoint(BH.transform.position);
+		material.SetVector("_Position", new Vector2(vector.x / _camera.pixelWidth, vector.y / _camera.pixelHeight));
+		material.SetFloat("_Ratio", ratio);
+		material.SetFloat("_Rad", (!(vector.z > 0f)) ? 0f : radius);
+		material.SetFloat("_Distance", Vector3.Distance(BH.transform.position, transform.position));
+		return material;
 	}
 }

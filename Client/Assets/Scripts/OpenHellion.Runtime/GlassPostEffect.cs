@@ -1,9 +1,8 @@
 using System.Collections;
+using OpenHellion.Graphics;
 using UnityEngine;
 
-[ExecuteInEditMode]
-[ImageEffectAllowedInSceneView]
-public class GlassPostEffect : MonoBehaviour
+public class GlassPostEffect : CameraImageEffect
 {
 	public Shader shader;
 
@@ -48,26 +47,24 @@ public class GlassPostEffect : MonoBehaviour
 		LowerVisor = 0f;
 	}
 
-	private void OnRenderImage(RenderTexture src, RenderTexture dst)
+	public override Material GetMaterial()
 	{
-		if ((bool)shader && (bool)mat)
+		if (!shader || !mat || LowerVisor == 0f)
 		{
-			mat.SetTexture("_DisplacementTexture", DisplacementTexture);
-			mat.SetTexture("_DirtTexture", DirtTexture);
-			mat.SetColor("_GlassTint", GlassTint);
-			mat.SetFloat("_RefractionIntensity", RefractionIntensity);
-			mat.SetFloat("_RefractionStrength", RefractionStrength);
-			mat.SetFloat("_ReflectionCap", ReflectionContrast);
-			mat.SetFloat("_ReflectionIntensity", ReflectionIntensity);
-			mat.SetFloat("_DirtIntensity", DirtIntensity);
-			mat.SetFloat("_ReflectionSaturation", ReflectionSaturation);
-			mat.SetFloat("_LowerHelmet", LowerVisor);
-			Graphics.Blit(src, dst, mat);
+			return null;
 		}
-		else
-		{
-			Graphics.Blit(src, dst);
-		}
+
+		mat.SetTexture("_DisplacementTexture", DisplacementTexture);
+		mat.SetTexture("_DirtTexture", DirtTexture);
+		mat.SetColor("_GlassTint", GlassTint);
+		mat.SetFloat("_RefractionIntensity", RefractionIntensity);
+		mat.SetFloat("_RefractionStrength", RefractionStrength);
+		mat.SetFloat("_ReflectionCap", ReflectionContrast);
+		mat.SetFloat("_ReflectionIntensity", ReflectionIntensity);
+		mat.SetFloat("_DirtIntensity", DirtIntensity);
+		mat.SetFloat("_ReflectionSaturation", ReflectionSaturation);
+		mat.SetFloat("_LowerHelmet", LowerVisor);
+		return mat;
 	}
 
 	private void OnDisable()
