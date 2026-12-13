@@ -149,7 +149,7 @@ Short-term:
 [x] Fix all broken code references from the animators (move functionality from animators to script)
 [x] Fix active quest being the one you last selected in journal screen (vanilla behaviour)
 [x] Use lever to deploy solar panels in A safe haven quest not registering lever pull
-[ ] Fix server player count not correct
+[x] Fix server player count not correct
 [ ] Fix undocking causing undocked ship's movement to be jittery
 [ ] Fix reanchoring to a moving object causing world to jitter (make reanchoring less frequent, this also makes the object move some)
 [x] Fix canisters only working once, not filling up oxygen more than 25%
@@ -157,7 +157,7 @@ Short-term:
 [x] Fix welder not working on repair points outside ship
 [x] Add settings option for auto-stabilising using jetpack
 [x] Make zero-g control sensistivity higher
-[ ] Search through each commit and find current features that may have been changed a lot from vanilla (especially graphics)
+[x] Search through each commit and find current features that may have been changed a lot from vanilla (especially graphics)
 [x] Make it possible to invite players waiting in "choose spawn point" menu, enabling invite screen when invite is received
 [x] Remove invite cancel menu
 [x] Fix connect -> create player -> choose starting point -> reconnect -> create player -> choose starting point empty

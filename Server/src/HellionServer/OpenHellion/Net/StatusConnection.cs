@@ -87,7 +87,7 @@ public class StatusConnection
 					{
 						Name = Server.ServerName,
 						Description = Server.ServerDescription,
-						CurrentPlayers = (short)Server.Instance.AllPlayers.Count(),
+						CurrentPlayers = (short)NetworkController.Connections,
 						AlivePlayers = (short)Server.Instance.AllPlayers.Count(static (Player m) => m.IsAlive),
 						MaxPlayers = (short)NetworkController.MaxPlayers,
 						Hash = Server.CombinedHash,
