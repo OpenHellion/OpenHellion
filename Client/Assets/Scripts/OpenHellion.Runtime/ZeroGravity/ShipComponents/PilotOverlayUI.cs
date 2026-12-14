@@ -556,13 +556,13 @@ namespace ZeroGravity.ShipComponents
 				? SelectedMapObject.MainObject.Position
 				: SelectedMapObject.Orbit.Position;
 			Vector3 offsetFromShip =
-				(targetPosition - _world.LocalToWorldPosition(ParentShip.transform.position)).ToVector3();
+				(targetPosition - _world.SolarSystemPosition(ParentShip.transform.position)).ToVector3();
 
 			MapObject.transform.position = GetPositionOnOverlay(
 				offsetFromShip + ParentShip.GeometryRoot.transform.position, out var _);
 			MapObjectName.text = SelectedMapObject.Name.ToUpper();
 			MapObjectDistance.text = FormatHelper.DistanceFormat(
-				(targetPosition - _world.LocalToWorldPosition(ParentShip.MainVessel.transform.position)).Magnitude);
+				(targetPosition - _world.SolarSystemPosition(ParentShip.MainVessel.transform.position)).Magnitude);
 			MapObject.Activate(value: true);
 		}
 

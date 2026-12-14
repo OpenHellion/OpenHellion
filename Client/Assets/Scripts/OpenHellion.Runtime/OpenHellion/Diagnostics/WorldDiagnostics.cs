@@ -41,7 +41,7 @@ namespace OpenHellion.Diagnostics
 			public string ControlMode;
 			public int Health;
 			public Vector3 LocalPosition;
-			public Vector3D WorldPosition;
+			public Vector3D SolarSystemPosition;
 			public Vector3 Velocity;
 			public int LatencyMs;
 			public int MessagesReceived;
@@ -60,7 +60,7 @@ namespace OpenHellion.Diagnostics
 		public const int HealthRow = 5;
 		public const int GravityRow = 6;
 		public const int LocalRow = 7;
-		public const int WorldRow = 8;
+		public const int SolarSystemRow = 8;
 		public const int VelocityRow = 9;
 		public const int ParentHealthRow = 10;
 		public const int ParentDockingRow = 11;
@@ -115,8 +115,8 @@ namespace OpenHellion.Diagnostics
 				GravityChangeRagdolled = player.FpsController.IsGravityChangeRagdolled,
 				ControlMode = player.ShipControlMode.ToString(),
 				Health = player.Health,
-				LocalPosition = player.transform.localPosition,
-				WorldPosition = world.LocalToWorldPosition(player.transform.position),
+				LocalPosition = player.transform.position,
+				SolarSystemPosition = world.SolarSystemPosition(player.transform.position),
 				Velocity = player.FpsController.Velocity,
 				LatencyMs = world.LatencyMs,
 				MessagesReceived = NetworkController.MessagesReceived,
@@ -184,7 +184,7 @@ namespace OpenHellion.Diagnostics
 			HealthRow => $"health   {state.Health}",
 			GravityRow => $"gravity  {state.Gravity:F2} in parent frame",
 			LocalRow => $"local    {state.LocalPosition:F2}",
-			WorldRow => $"world    {state.WorldPosition.ToString("F1")}",
+			SolarSystemRow => $"solar    {state.SolarSystemPosition.ToString("F1")}",
 			VelocityRow => $"velocity {state.Velocity:F2} |{state.Velocity.magnitude:F2}|",
 			ParentHealthRow => state.ParentIsVessel ? $"health   {state.ParentHealth:F0}/{state.ParentMaxHealth:F0}" : "health   n/a",
 			ParentDockingRow => !state.ParentIsVessel ? "docking  n/a" : state.ParentDockedTo != 0 ? $"docking  docked to {state.ParentDockedTo}" : "docking  not docked",
@@ -210,7 +210,7 @@ namespace OpenHellion.Diagnostics
 			ParentRow => !state.ParentKnown,
 			GravityRow => !float.IsFinite(state.Gravity.sqrMagnitude),
 			LocalRow => !float.IsFinite(state.LocalPosition.sqrMagnitude),
-			WorldRow => !double.IsFinite(state.WorldPosition.X + state.WorldPosition.Y + state.WorldPosition.Z),
+			SolarSystemRow => !double.IsFinite(state.SolarSystemPosition.X + state.SolarSystemPosition.Y + state.SolarSystemPosition.Z),
 			VelocityRow => !float.IsFinite(state.Velocity.sqrMagnitude),
 			ParentVelocityRow => !float.IsFinite(state.ParentVelocity.sqrMagnitude),
 			ParentSpinRow => !float.IsFinite(state.ParentAngularVelocity.sqrMagnitude),

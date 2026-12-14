@@ -144,7 +144,7 @@ namespace ZeroGravity.UI
 				{
 					if (MyPlayer.Instance.CurrentOutfit.Armor >
 						MyPlayer.Instance.World.GetPlayerExposureDamage(
-							MyPlayer.Instance.World.LocalToWorldPosition(MyPlayer.Instance.transform.position).Magnitude))
+							MyPlayer.Instance.World.SolarSystemPosition(MyPlayer.Instance.transform.position).Magnitude))
 					{
 						return true;
 					}

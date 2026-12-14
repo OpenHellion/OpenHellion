@@ -117,7 +117,7 @@ namespace ZeroGravity.Objects
 		{
 			return (!checkStation || (checkStation && StationMainVesselGUID == vessel.MainVessel.Guid)) &&
 			       (!checkCelestial || world.SolarSystem.GetParentCelestialBody(
-				       world.LocalToWorldPosition(vessel.transform.position))?.Guid == (long)CelestialGUID) &&
+				       world.SolarSystemPosition(vessel.transform.position))?.Guid == (long)CelestialGUID) &&
 			       (!checkTag || (checkTag && SceneHelper.CompareTags(vessel.Tag, Tag)));
 		}
 	}

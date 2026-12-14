@@ -51,7 +51,7 @@ namespace ZeroGravity.ShipComponents
 
 		public double GetSensitivityMultiplier()
 		{
-			Vector3D position = World.LocalToWorldPosition(ParentVessel.transform.position);
+			Vector3D position = World.SolarSystemPosition(ParentVessel.transform.position);
 			double planetZoneSensitivity = 1.0;
 			foreach (CelestialBody body in World.SolarSystem.GetCelestialBodies())
 			{

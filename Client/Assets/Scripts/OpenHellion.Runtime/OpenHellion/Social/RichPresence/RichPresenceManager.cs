@@ -142,7 +142,7 @@ namespace OpenHellion.Social.RichPresence
 
 				if (world != null && MyPlayer.Instance.Parent
 				    && world.SolarSystem.GetParentCelestialBody(
-					    world.LocalToWorldPosition(MyPlayer.Instance.Parent.transform.position)) is var parentCelestialBody)
+					    world.SolarSystemPosition(MyPlayer.Instance.Parent.transform.position)) is var parentCelestialBody)
 				{
 					if (Planets.TryGetValue(parentCelestialBody.Guid, out var value))
 					{
