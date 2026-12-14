@@ -122,7 +122,7 @@ public static class StaticData
 
 	public static void LoadData()
 	{
-		string dir = !Server.ConfigDir.IsNullOrEmpty() && Directory.Exists(Server.ConfigDir + "Data") ? Server.ConfigDir : "";
+		string dir = !Server.ConfigDir.IsNullOrEmpty() && Directory.Exists(Server.ConfigDir + "Data") ? Server.ConfigDir : System.AppContext.BaseDirectory;
 		_SolarSystem = JsonSerialiser.Load<SolarSystemData>(dir + "Data/SolarSystem.json");
 		_StructuresDataList = JsonSerialiser.Load<List<StructureSceneData>>(dir + "Data/Structures.json");
 		_collisionDataList = new Dictionary<string, ServerCollisionData>();

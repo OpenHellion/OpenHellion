@@ -18,9 +18,6 @@ Movement:
 [ ] Fix reanchoring to a moving object causing world to jitter (make reanchoring less frequent, this also makes the object move some)
 [ ] Find the reason for vessel teleports after stall
 
-Debugging/diagnostics:
-[ ] Move static data to common
-
 Graphics:
 [ ] Fix health shader in UI
 [ ] NavMapObject draws below planets (or planets draw above)

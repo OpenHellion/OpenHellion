@@ -97,7 +97,7 @@ public class StationBlueprint
 	{
 		if (Server.ConfigDir.IsNullOrEmpty() || !Directory.Exists(Server.ConfigDir + "Data"))
 		{
-			configDir = "";
+			configDir = AppContext.BaseDirectory;
 		}
 		else
 		{
