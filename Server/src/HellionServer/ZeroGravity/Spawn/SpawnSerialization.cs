@@ -144,7 +144,7 @@ public static class SpawnSerialization
 	{
 		if (Server.ConfigDir.IsNullOrEmpty() || !Directory.Exists(Server.ConfigDir + "Data"))
 		{
-			return "";
+			return AppContext.BaseDirectory;
 		}
 		return Server.ConfigDir;
 	}

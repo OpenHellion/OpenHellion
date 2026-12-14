@@ -2953,7 +2953,7 @@ public sealed class Server
 	private void InitializeDebrisFields()
 	{
 		Debug.Log("Initialising debris fields...");
-		string dir = !ConfigDir.IsNullOrEmpty() && Directory.Exists(ConfigDir + "Data") ? ConfigDir : "";
+		string dir = !ConfigDir.IsNullOrEmpty() && Directory.Exists(ConfigDir + "Data") ? ConfigDir : AppContext.BaseDirectory;
 		List<DebrisField.DebrisFieldData> list = JsonSerialiser.Load<List<DebrisField.DebrisFieldData>>(dir + "Data/DebrisFields.json");
 		foreach (DebrisField.DebrisFieldData dfd in list)
 		{

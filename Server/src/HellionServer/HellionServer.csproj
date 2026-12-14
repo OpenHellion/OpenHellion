@@ -31,6 +31,7 @@
     <ItemGroup>
         <None Include="Data\**" CopyToPublishDirectory="PreserveNewest"/>
         <None Update="GameServer.ini;Data\**" CopyToOutputDirectory="PreserveNewest"/>
+        <None Include="..\..\..\Common\OpenHellion.Data\Resources\Data\*.json" Link="Data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
         <PackageReference Include="Newtonsoft.Json" Version="13.0.4"/>
         <PackageReference Include="protobuf-net" Version="3.4.51"/>
     </ItemGroup>
