@@ -68,7 +68,7 @@ namespace ZeroGravity.Objects
 		public bool CheckObject(ArtificialBody ab, out Vector3D orbitVelocity)
 		{
 			orbitVelocity = Vector3D.Zero;
-			Vector3D abWorldPosition = _world.LocalToWorldPosition(ab.transform.position);
+			Vector3D abWorldPosition = _world.SolarSystemPosition(ab.transform.position);
 			if (_world.SolarSystem.GetParentCelestialBody(abWorldPosition) != Orbit.Parent.CelestialBody)
 			{
 				return false;

@@ -251,7 +251,7 @@ namespace ZeroGravity.Objects
 				return;
 			}
 
-			Vector3D playerVesselPosition = _world.LocalToWorldPosition(playerVessel.transform.position);
+			Vector3D playerVesselPosition = _world.SolarSystemPosition(playerVessel.transform.position);
 			if (_celestialBodyReferences.Count > 0)
 			{
 				foreach (CelestialBody celestialBody in _celestialBodyReferences)

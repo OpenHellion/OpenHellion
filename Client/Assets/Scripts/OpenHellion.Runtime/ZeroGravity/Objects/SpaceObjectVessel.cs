@@ -213,7 +213,7 @@ namespace ZeroGravity.Objects
 		public bool IsOutpostOrStation => AllDockedVessels.Count > 0;
 
 		public float ExposureDamage =>
-			World.GetVesselExposureDamage(World.LocalToWorldPosition(MainVessel.transform.position).Magnitude);
+			World.GetVesselExposureDamage(World.SolarSystemPosition(MainVessel.transform.position).Magnitude);
 
 		protected override bool ShouldSetLocalTransform => !IsDocked && base.ShouldSetLocalTransform;
 

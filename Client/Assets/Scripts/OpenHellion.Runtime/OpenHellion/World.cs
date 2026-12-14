@@ -67,7 +67,7 @@ namespace OpenHellion
 
 		public Transform PlanetsSunLightTransform;
 
-		public Vector3D OriginWorldPosition { get; private set; }
+		public Vector3D OriginSolarSystemPosition { get; private set; }
 
 		public long AnchorGuid { get; private set; }
 
@@ -648,7 +648,7 @@ namespace OpenHellion
 
 				if (movementMessage.OriginWorldPosition != null)
 				{
-					OriginWorldPosition = movementMessage.OriginWorldPosition.ToVector3D();
+					OriginSolarSystemPosition = movementMessage.OriginWorldPosition.ToVector3D();
 
 					// Every body is restated relative to the anchor as it was at this instant, so the
 					// deviation predicted up to here is now accounted for.
@@ -1316,7 +1316,7 @@ namespace OpenHellion
 				AnchorGuid = spawnResponse.AnchorGuid;
 				if (spawnResponse.OriginWorldPosition != null)
 				{
-					OriginWorldPosition = spawnResponse.OriginWorldPosition.ToVector3D();
+					OriginSolarSystemPosition = spawnResponse.OriginWorldPosition.ToVector3D();
 				}
 
 				SolarSystemRoot.SetActive(true);
@@ -1501,11 +1501,11 @@ namespace OpenHellion
 
 		/// <summary>
 		/// 	Converts a client-space (local) position into an absolute solar-system position using the
-		/// 	world transform of the client-space origin. See <see cref="OriginWorldPosition" />.
+		/// 	world transform of the client-space origin. See <see cref="OriginSolarSystemPosition" />.
 		/// </summary>
-		public Vector3D LocalToWorldPosition(Vector3 localPosition)
+		public Vector3D SolarSystemPosition(Vector3 localPosition)
 		{
-			return OriginWorldPosition + localPosition.ToVector3D();
+			return OriginSolarSystemPosition + localPosition.ToVector3D();
 		}
 	}
 }

@@ -20,7 +20,6 @@ Movement:
 
 Debugging/diagnostics:
 [ ] Move static data to common
-[ ] Debug menu: world position is really solar system position, local is really Unity world (anchor-relative), and there is no parent-local position.
 
 Graphics:
 [ ] Fix health shader in UI

@@ -973,7 +973,7 @@ namespace ZeroGravity.Objects
 		{
 			if (Parent != null)
 			{
-				Vector3D currentWorldPosition = World.LocalToWorldPosition(transform.position);
+				Vector3D currentWorldPosition = World.SolarSystemPosition(transform.position);
 				SunCameraRoot.position = (currentWorldPosition / 149597870.7).ToVector3();
 				_sunCamera.localRotation = FpsController.MainCamera.transform.rotation;
 				SunCameraRoot.rotation = Quaternion.identity;

@@ -76,7 +76,7 @@ public class EnterAtmosphereEffect : CameraImageEffect
 			try
 			{
 				ArtificialBody artificialBody = MyPlayer.Instance.Parent as ArtificialBody;
-				Vector3D worldPosition = _world.LocalToWorldPosition(artificialBody.transform.position);
+				Vector3D worldPosition = _world.SolarSystemPosition(artificialBody.transform.position);
 				CelestialBody parentCelesitalBody = _world.SolarSystem.GetParentCelestialBody(worldPosition);
 				float num = (float)((worldPosition - parentCelesitalBody.Position).Magnitude -
 				                    parentCelesitalBody.Radius);

@@ -54,7 +54,7 @@ namespace ZeroGravity.LevelDesign
 			MaxQuantity = ampd.MaxQuantity;
 			HurtTrigger[] componentsInChildren = GetComponentsInChildren<HurtTrigger>(true);
 			CelestialBody parentCelestialBody = _world.SolarSystem.GetParentCelestialBody(
-				_world.LocalToWorldPosition(ParentVessel.transform.position));
+				_world.SolarSystemPosition(ParentVessel.transform.position));
 			if (parentCelestialBody != null)
 			{
 				foreach (HurtTrigger hurtTrigger in componentsInChildren)
