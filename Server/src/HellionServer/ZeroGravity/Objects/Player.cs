@@ -117,8 +117,6 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 
 	public Vector3D? LastReportedVelocity;
 
-	private SpaceObject _parentBeforeChange;
-
 	private const double MaxResimDeltaTime = 0.5;
 
 	private const double ResimPositionSlack = 2.0;
@@ -219,7 +217,6 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 			{
 				Debug.State($"player {Guid} parent {_parent?.Guid ?? 0} -> {value?.Guid ?? 0} {value?.GetType().Name}" +
 					$" old parent velocity {_parent?.Velocity} new parent velocity {value?.Velocity} by {Debug.Callers(1)}");
-				_parentBeforeChange = _parent;
 			}
 			if (_parent is SpaceObjectVessel vessel)
 			{
@@ -880,21 +877,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 						"parent", Parent.Guid);
 					continue;
 				}
-
-				float impactSpeed = (float)(newVelocity - LocalVelocity).Magnitude;
-				if (impactSpeed > 0f)
-				{
-					if (impactSpeed >= 6.5f)
-					{
-						Debug.State(_parentBeforeChange != null
-							? $"player {Guid} desync {impactSpeed:F2} on first move after parent change {_parentBeforeChange.Guid} {_parentBeforeChange.GetType().Name} -> {Parent.Guid} {Parent.GetType().Name}: reported velocity {newVelocity} server velocity {LocalVelocity} old parent velocity {_parentBeforeChange.Velocity} new parent velocity {Parent.Velocity} dt {deltaTime:F3}"
-							: $"player {Guid} move-impact {impactSpeed:F2}: reported velocity {newVelocity} server velocity {LocalVelocity} parent {Parent.Guid} {Parent.GetType().Name} parent velocity {Parent.Velocity} dt {deltaTime:F3}");
-					}
-
-					await DoCollisionDamage(impactSpeed, "move-impact");
-				}
 			}
-			_parentBeforeChange = null;
 
 			double acceptedJump = (reportedPosition - LocalPosition).Magnitude;
 			if (acceptedJump > AcceptedJumpWarningDistance)
@@ -909,9 +892,9 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 			LocalVelocity = newVelocity;
 			acceptedAny = true;
 
-			if (message.HitDebrisField)
+			if (message.ImpactVelocity > 0f)
 			{
-				await DoCollisionDamage(9f, "debris-field");
+				await DoCollisionDamage(message.ImpactVelocity, "impact");
 			}
 
 			PlayerReady = true;

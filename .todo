@@ -11,8 +11,6 @@ New central world state system:
 [ ] Fix refused state request echoing back same request instead of sending actual state or error
 
 Movement:
-[ ] Harden collision damage
-[ ] Fix running into walls causing collision damage
 [ ] Make sure stabilisation doesn't make you immune to depressurisation movement
 [ ] Fix walls on some modules not having collisions
 [ ] Look into warping sometimes moving another ship into current ship
@@ -25,13 +23,13 @@ Debugging/diagnostics:
 [ ] Debug menu: world position is really solar system position, local is really Unity world (anchor-relative), and there is no parent-local position.
 
 Graphics:
-[ ] Fix flickering decals by adding support for LimitTo (or find a better solution)
 [ ] Fix health shader in UI
 [ ] NavMapObject draws below planets (or planets draw above)
 [ ] Fix quests having no fade-in animation
 [ ] Fix blocky pressure particles
 [ ] Fix fire extinguisher not having model
 [ ] Fix ship pilot seat ui animations
+[ ] Make player collisions, no oxygen and no pressure deal more damage
 
 Short-term:
 [ ] Crashing into a planet when on a pivot does not kill the player
@@ -46,7 +44,6 @@ Short-term:
 
 Later:
 [ ] Make ShipStatsMessage send deltas
-[ ] Remove ImpactDetector.cs
 [ ] Figure out what Effects/DefaultBloodEffects can be used for.
 [ ] Add hashing to static data
 [ ] Readd sound effect to RepairPointParticleEffect.cs (serialised property removed in scene data)
@@ -74,3 +71,4 @@ Later:
 [ ] Find out why MainCamera needs Stop NaN
 [ ] Piloting on a laggy server is almost impossible (implement object borrowing first)
 [ ] Split World.cs and Server.cs into correct classes
+[ ] Fix flickering decals by adding support for LimitTo (or find a better solution)

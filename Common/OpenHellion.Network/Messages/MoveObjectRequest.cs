@@ -43,8 +43,6 @@ namespace OpenHellion.Network.Messages
 		// in zero-G).
 		public long StabiliseToTargetGuid;
 
-		// TODO probaly needs a more permanent solution.
-		// Debris particles do not slow the player down, so the server's velocity-delta impact path cannot detect them.
-		public bool HitDebrisField;
+		public float ImpactVelocity;
 	}
 }

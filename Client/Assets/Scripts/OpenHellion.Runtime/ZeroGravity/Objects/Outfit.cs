@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenHellion.IO;
+using OpenHellion.Objects;
 using UnityEngine;
 using OpenHellion.Data;
 

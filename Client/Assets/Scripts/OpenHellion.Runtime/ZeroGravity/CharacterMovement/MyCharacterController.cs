@@ -1827,8 +1827,9 @@ namespace ZeroGravity.CharacterMovement
 		{
 			if ((bool)other.GetComponentInParent<DebrisFieldEffect>())
 			{
+				const float DebrisFieldImpactVelocity = 9f;
 				CameraController.cameraShakeController.CamShake(0.2f, 0.05f, 15f, 15f);
-				_myPlayer.DebrisFieldImpactPending = true;
+				_myPlayer.ImpactVelocity = Mathf.Max(_myPlayer.ImpactVelocity, DebrisFieldImpactVelocity);
 			}
 		}
 

@@ -7,6 +7,7 @@ using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
+using OpenHellion.Objects;
 using OpenHellion.Social.RichPresence;
 using OpenHellion.UI;
 using UnityEngine;
@@ -48,9 +49,7 @@ namespace ZeroGravity.Objects
 
 		private float _sendMovementTime;
 
-		/// <summary>Set by <see cref="MyCharacterController"/> on the frame a debris field particle hits the player;
-		/// consumed and cleared by the next <see cref="MoveObjectRequest"/>.</summary>
-		internal bool DebrisFieldImpactPending;
+		internal float ImpactVelocity;
 
 		[HideInInspector] public InteractLockDelegate OnIteractStart;
 
@@ -726,7 +725,7 @@ namespace ZeroGravity.Objects
 					|| reportedRotation != _lastSentRotation
 					|| reportedVelocity != _lastSentVelocity;
 
-				if (moved || stickToVesselChanged || DebrisFieldImpactPending)
+				if (moved || stickToVesselChanged || ImpactVelocity > 0f)
 				{
 					_lastSentPosition = reportedPosition;
 					_lastSentRotation = reportedRotation;
@@ -740,9 +739,9 @@ namespace ZeroGravity.Objects
 						Rotation = reportedRotation.ToArray(),
 						Velocity = reportedVelocity.ToArray(),
 						StabiliseToTargetGuid = FpsController.StickToVessel != null ? FpsController.StickToVessel.Guid : 0L,
-						HitDebrisField = DebrisFieldImpactPending
+						ImpactVelocity = ImpactVelocity
 					};
-					DebrisFieldImpactPending = false;
+					ImpactVelocity = 0f;
 					NetworkController.SendAndForget(moveRequest);
 				}
 
