@@ -544,6 +544,7 @@ public class SolarSystem
 			: null;
 		if (anchor == null)
 		{
+			Debug.LogError($"Player {player.Guid} has anchor {player.AnchorGuid}, which is not a registered artificial body. Parent {player.Parent?.Guid}. No movement message sent.");
 			return;
 		}
 
