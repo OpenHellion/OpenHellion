@@ -8,6 +8,7 @@ using OpenHellion;
 using OpenHellion.Data;
 using OpenHellion.Math;
 using OpenHellion.Network.Messages;
+using OpenHellion.Network.Transport;
 using OpenHellion.Utility;
 using ZeroGravity.ShipComponents;
 using ZeroGravity.Spawn;
@@ -392,8 +393,7 @@ public class SolarSystem
 			{
 				await NetworkController.SendAsync(player.Guid, new StateUpdateMessage
 				{
-					DynamicObjects = known,
-					ExpirationUtc = System.DateTime.MaxValue
+					DynamicObjects = known
 				});
 			}
 		}
@@ -420,7 +420,7 @@ public class SolarSystem
 			Velocity = mainVessel.Velocity.ToFloatArray(),
 			Rotation = mainVessel.Rotation.ToFloatArray(),
 			AngularVelocity = (mainVessel.AngularVelocity * (System.Math.PI / 180.0)).ToFloatArray(),
-		});
+		}, Delivery.Unreliable);
 	}
 
 	/// <summary>

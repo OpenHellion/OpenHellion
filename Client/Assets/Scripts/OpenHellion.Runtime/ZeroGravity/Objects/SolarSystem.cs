@@ -108,8 +108,7 @@ namespace ZeroGravity.Objects
 				Torque = torque?.ToArray(),
 				ThrowForce = throwForce?.ToArray(),
 				Value = value,
-				Number = number,
-				ExpirationUtc = DateTime.MaxValue
+				Number = number
 			}).Forget();
 		}
 

@@ -40,6 +40,8 @@ namespace OpenHellion.Network.Transport
 	{
 		private const int DefaultTimeoutMilliseconds = 4000;
 
+		private const int UnreliableExpiryMilliseconds = 1000;
+
 		private const int MaxMessageSize = 16000000;
 
 		private readonly Action<Exception> _onDisconnected;
@@ -150,7 +152,7 @@ namespace OpenHellion.Network.Transport
 						onInvalidSyncResponseMessage(data.ConversationGuid);
 					}
 				}
-				else if (received.ReceivedUtc <= data.ExpirationUtc)
+				else if (data.ExpirationUtc == default || received.ReceivedUtc <= data.ExpirationUtc)
 				{
 					dispatchEvent(data);
 				}
@@ -191,7 +193,7 @@ namespace OpenHellion.Network.Transport
 			}
 		}
 
-		public async Task SendAsync(NetworkData data)
+		public async Task SendAsync(NetworkData data, Delivery delivery = Delivery.Reliable)
 		{
 			NetworkStream stream = _connectionStream;
 			if (!_isConnectionOpen || stream == null)
@@ -199,10 +201,7 @@ namespace OpenHellion.Network.Transport
 				return;
 			}
 
-			if (data.ExpirationUtc != DateTime.MaxValue)
-			{
-				data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(DefaultTimeoutMilliseconds);
-			}
+			data.ExpirationUtc = delivery == Delivery.Unreliable ? DateTime.UtcNow.AddMilliseconds(UnreliableExpiryMilliseconds) : default;
 
 			byte[] packedData = await ProtoSerialiser.Pack(data);
 			try
@@ -224,7 +223,7 @@ namespace OpenHellion.Network.Transport
 			}
 
 			data.SyncRequest = true;
-			data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(timeoutMilliseconds);
+			data.ExpirationUtc = default;
 
 			PendingRequest pending = new PendingRequest
 			{

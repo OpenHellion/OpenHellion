@@ -121,10 +121,10 @@ namespace OpenHellion.Net
 		/// 	Use this for non-critical data that does not require a response.
 		/// </summary>
 		/// <param name="data">The data to send.</param>
-		public static void SendAndForget(NetworkData data)
+		public static void SendAndForget(NetworkData data, Delivery delivery = Delivery.Reliable)
 		{
 			if (_gameTransport == null) return;
-			_gameTransport.SendAsync(data).AsUniTask().Forget();
+			_gameTransport.SendAsync(data, delivery).AsUniTask().Forget();
 		}
 
 		/// <summary>
@@ -132,10 +132,10 @@ namespace OpenHellion.Net
 		/// 	Useful when you need to ensure the data is sent before continuing.
 		/// </summary>
 		/// <param name="data">The data to send.</param>
-		public static async UniTask SendAsync(NetworkData data)
+		public static async UniTask SendAsync(NetworkData data, Delivery delivery = Delivery.Reliable)
 		{
 			if (_gameTransport == null) return;
-			await _gameTransport.SendAsync(data);
+			await _gameTransport.SendAsync(data, delivery);
 		}
 
 		/// <summary>
