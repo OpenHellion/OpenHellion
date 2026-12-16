@@ -661,8 +661,10 @@ namespace ZeroGravity.LevelDesign
 			}
 			else
 			{
+				bool failedWhileOutOfSync = details.IsFail && details.CurrentStateID != _currentState.StateID &&
+				                            _states.ContainsKey(details.CurrentStateID);
 				if (!_states.ContainsKey(details.NewStateID) ||
-				    (checkCurrentState && _currentState.StateID == details.NewStateID))
+				    (checkCurrentState && _currentState.StateID == details.NewStateID && !failedWhileOutOfSync))
 				{
 					return;
 				}
@@ -699,6 +701,11 @@ namespace ZeroGravity.LevelDesign
 					}
 
 					RunActions(_states[details.NewStateID], details.IsFail, isInstant);
+					if (failedWhileOutOfSync)
+					{
+						_currentState = _states[details.CurrentStateID];
+						_currentState.InstantActions.Invoke();
+					}
 				}
 
 				if (_childExecutor != null)
