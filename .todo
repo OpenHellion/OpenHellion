@@ -1,15 +1,3 @@
-
-New central world state system:
-[ ] Merge spatial index and state
-[ ] State changes marks that object dirty and calls a callback from the state (subscribe to state updates/replace EventSystem for state changes)
-[ ] Put all space objects and their contents into state (decouple state from logic)
-[ ] Remove all stats and details messages and put into StatsUpdateMessage/StatsUpdateRequest
-[ ] Rewrite trigger executors to use state
-[ ] Make saving simply writing and reading stored state on disk (server)
-[ ] Queue state update messages when loading, and apply after loading is done (remove EnvironmentReadyMessage)
-[ ] Move collections of all space objects into SolarSystem.cs on the server and only allow access trough getters and setters
-[ ] Fix refused state request echoing back same request instead of sending actual state or error
-
 Movement:
 [ ] Make sure stabilisation doesn't make you immune to depressurisation movement
 [ ] Fix walls on some modules not having collisions
