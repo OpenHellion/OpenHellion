@@ -23,12 +23,7 @@ namespace ZeroGravity.UI
 
 		private SceneNameTag _nameTag;
 
-		private World _world;
-
-		private void Awake()
-		{
-			_world ??= GameObject.Find("/World").GetComponent<World>();
-		}
+		[SerializeField] private World _world;
 
 		private void Update()
 		{
