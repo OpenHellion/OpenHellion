@@ -838,6 +838,8 @@ namespace ZeroGravity.Objects
 					{
 						SceneTriggerExecutor structureObject7 =
 							GetStructureObject<SceneTriggerExecutor>(sceneTriggerExecuter.InSceneID);
+						DiagnosticsLog.Assert(isInitialize || structureObject7.CurrentStateID == sceneTriggerExecuter.CurrentStateID,
+							$"Scene trigger executor desync on vessel {Guid} executor {sceneTriggerExecuter.InSceneID}: client state {structureObject7.CurrentStateID}, server state {sceneTriggerExecuter.CurrentStateID}, requested state {sceneTriggerExecuter.NewStateID}, failed {sceneTriggerExecuter.IsFail}");
 						structureObject7.SetExecutorDetails(sceneTriggerExecuter, isInitialize);
 					}
 					catch (Exception ex7)

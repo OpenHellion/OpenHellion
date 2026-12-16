@@ -99,33 +99,32 @@ public class SceneTriggerExecutor : IPersistantObject
 	}
 
 	/// <summary>
-	/// 	Changes this executor's state if provided data is valid.
+	/// 	Changes this executor's state if the request is valid.
 	/// </summary>
 	/// <param name="sender">The GUID of the player that activated the trigger.</param>
-	/// <param name="data">Data to fill the new state.</param>
-	public SceneTriggerExecutorDetails ChangeState(long sender, SceneTriggerExecutorDetails data)
+	/// <param name="request">The state change the client asked for.</param>
+	public SceneTriggerExecutorDetails ChangeState(long sender, SceneTriggerExecutorDetails request)
 	{
-		Player pl = null;
-		try
-		{
-			pl = Server.Instance.GetPlayer(sender);
-			data.PlayerThatActivated = pl.FakeGuid;
-		}
-		catch
-		{
-			data.PlayerThatActivated = 0L;
-		}
+		Player pl = Server.Instance.GetPlayer(sender);
+		long senderFakeGuid = pl?.FakeGuid ?? 0L;
+		bool isFail = request.IsFail;
 
-		if (data.ProximityTriggerID.HasValue)
+		if (request.ProximityTriggerID.HasValue)
 		{
-			if (ProximityTriggers == null || !ProximityTriggers.TryGetValue(data.ProximityTriggerID.Value, out SceneTriggerProximity value))
+			if (ProximityTriggers == null || !ProximityTriggers.TryGetValue(request.ProximityTriggerID.Value, out SceneTriggerProximity value))
 			{
-				data.IsFail = true;
-				Debug.LogWarning($"SceneTriggerExecutor.ChangeState failed for player {sender} in scene {InSceneID} with state {StateID} to new state {data.NewStateID}. Proximity trigger not found.");
-				return data;
+				Debug.LogWarning($"SceneTriggerExecutor.ChangeState failed for player {sender} in scene {InSceneID} with state {StateID} to new state {request.NewStateID}. Proximity trigger not found.");
+				return new SceneTriggerExecutorDetails
+				{
+					InSceneID = InSceneID,
+					IsFail = true,
+					CurrentStateID = StateID,
+					NewStateID = request.NewStateID,
+					PlayerThatActivated = senderFakeGuid
+				};
 			}
 			bool containsGUID = value.ObjectsInTrigger.Contains(sender);
-			if (data.ProximityIsEnter.Value)
+			if (request.ProximityIsEnter.Value)
 			{
 				if (!containsGUID)
 				{
@@ -133,7 +132,7 @@ public class SceneTriggerExecutor : IPersistantObject
 				}
 				if (value.ObjectsInTrigger.Count == 0)
 				{
-					data.IsFail = true;
+					isFail = true;
 				}
 			}
 			else
@@ -144,27 +143,45 @@ public class SceneTriggerExecutor : IPersistantObject
 				}
 				if (value.ObjectsInTrigger.Count > 0)
 				{
-					data.IsFail = true;
+					isFail = true;
 				}
 			}
 		}
 
-		if (StateID == data.NewStateID && (!data.IsImmediate.HasValue || !data.IsImmediate.Value))
+		if (StateID == request.NewStateID && request.IsImmediate != true)
 		{
-			data.IsFail = true;
+			return new SceneTriggerExecutorDetails
+			{
+				InSceneID = InSceneID,
+				IsFail = false,
+				CurrentStateID = StateID,
+				NewStateID = StateID,
+				IsImmediate = true,
+				PlayerThatActivated = PlayerThatActivated
+			};
 		}
-		if (!States.ContainsKey(data.NewStateID))
+		if (!States.ContainsKey(request.NewStateID))
 		{
-			data.IsFail = true;
+			isFail = true;
 		}
 		if (SpawnPoint != null && sender != 0 && ((SpawnPoint.Type == SpawnPointType.WithAuthorization && SpawnPoint.State == SpawnPointState.Locked) || (SpawnPoint.Player != null && SpawnPoint.Player != pl) || SpawnPoint.Player == null))
 		{
-			data.IsFail = true;
+			isFail = true;
 		}
 
-		if (!data.IsFail)
+		SceneTriggerExecutorDetails reply = new SceneTriggerExecutorDetails
 		{
-			StateID = data.NewStateID;
+			InSceneID = InSceneID,
+			IsFail = isFail,
+			CurrentStateID = StateID,
+			NewStateID = request.NewStateID,
+			IsImmediate = request.IsImmediate,
+			PlayerThatActivated = senderFakeGuid
+		};
+
+		if (!isFail)
+		{
+			StateID = request.NewStateID;
 			if (SpawnPoint is { Player: not null })
 			{
 				if (StateID == SpawnPoint.ExecutorStateID || (SpawnPoint.ExecutorOccupiedStateIDs != null && SpawnPoint.ExecutorOccupiedStateIDs.Contains(StateID)))
@@ -178,21 +195,14 @@ public class SceneTriggerExecutor : IPersistantObject
 					SpawnPoint.IsPlayerInSpawnPoint = false;
 				}
 			}
-			try
-			{
-				PlayerThatActivated = Server.Instance.GetPlayer(sender).FakeGuid;
-			}
-			catch
-			{
-				PlayerThatActivated = 0L;
-			}
+			PlayerThatActivated = senderFakeGuid;
 		}
 		else
 		{
-			Debug.LogWarning($"SceneTriggerExecutor.ChangeState failed for player {sender} in scene {InSceneID} with state {StateID} to new state {data.NewStateID}. IsFail: {data.IsFail}");
+			Debug.LogWarning($"SceneTriggerExecutor.ChangeState failed for player {sender} in scene {InSceneID} with state {StateID} to new state {request.NewStateID}.");
 		}
 
-		return data;
+		return reply;
 	}
 
 	public SceneTriggerExecutorDetails RemovePlayerFromExecutor(Player pl)
