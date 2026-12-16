@@ -598,7 +598,7 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		if (ap != null)
 		{
 			ap.PlayerId = pl.PlayerId;
-			ap.Name = pl.Name;
+			ap.Name = pl.DisplayName;
 		}
 	}
 
@@ -741,7 +741,7 @@ public abstract class SpaceObjectVessel : ArtificialBody
 			authPersonel.Add(new VesselSecurityAuthorizedPerson
 			{
 				PlayerId = per.PlayerId,
-				Name = pl != null ? pl.Name : per.Name,
+				Name = pl != null ? pl.DisplayName : per.Name,
 				Rank = per.Rank
 			});
 		}
@@ -1622,7 +1622,7 @@ public abstract class SpaceObjectVessel : ArtificialBody
 				NewState = sp.State,
 				NewType = sp.Type,
 				PlayerGUID = sp.Player != null ? sp.Player.FakeGuid : 0,
-				PlayerName = sp.Player != null ? sp.Player.Name : null,
+				PlayerName = sp.Player != null ? sp.Player.DisplayName : null,
 				PlayerId = sp.Player != null ? sp.Player.PlayerId : null
 			});
 		}

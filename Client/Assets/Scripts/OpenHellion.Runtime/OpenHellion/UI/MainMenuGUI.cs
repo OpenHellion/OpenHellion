@@ -268,7 +268,7 @@ namespace OpenHellion.UI
 
 			onCreated?.Invoke(new CharacterData
 			{
-				Name = CharacterInputField.text,
+				DisplayName = CharacterInputField.text,
 				Gender = _currentGenderGUI,
 				HeadType = 1,
 				HairType = 1

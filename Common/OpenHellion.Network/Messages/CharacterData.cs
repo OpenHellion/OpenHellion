@@ -5,7 +5,7 @@ namespace OpenHellion.Network.Messages
 	[ProtoContract(ImplicitFields = ImplicitFields.AllPublic)]
 	public class CharacterData
 	{
-		public string Name;
+		public string DisplayName;
 
 		public Gender Gender;
 

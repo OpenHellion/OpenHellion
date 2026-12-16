@@ -93,7 +93,7 @@ public class ShipSpawnPoint
 					InSceneID = SpawnPointID,
 					NewState = State,
 					PlayerGUID = Player is not null ? Player.FakeGuid : 0,
-					PlayerName = Player is not null ? Player.Name : "",
+					PlayerName = Player is not null ? Player.DisplayName : "",
 					PlayerId = Player is not null ? Player.PlayerId : "",
 					InvitedPlayerName = InvitedPlayerName,
 					InvitedPlayerId = InvitedPlayerId
@@ -147,7 +147,7 @@ public class ShipSpawnPoint
 					InSceneID = SpawnPointID,
 					NewState = State,
 					PlayerGUID = sender.FakeGuid,
-					PlayerName = sender.Name,
+					PlayerName = sender.DisplayName,
 					PlayerId = sender.PlayerId
 				};
 			}
@@ -171,7 +171,7 @@ public class ShipSpawnPoint
 									InSceneID = sender.AuthorizedSpawnPoint.SpawnPointID,
 									NewState = sender.AuthorizedSpawnPoint.State,
 									PlayerGUID = sender.FakeGuid,
-									PlayerName = sender.Name,
+									PlayerName = sender.DisplayName,
 									PlayerId = sender.PlayerId
 								},
 							]
@@ -188,7 +188,7 @@ public class ShipSpawnPoint
 					InSceneID = SpawnPointID,
 					NewState = State,
 					PlayerGUID = sender.FakeGuid,
-					PlayerName = sender.Name,
+					PlayerName = sender.DisplayName,
 					PlayerId = sender.PlayerId
 				};
 			}
@@ -219,7 +219,7 @@ public class ShipSpawnPoint
 								InSceneID = SpawnPointID,
 								NewState = State,
 								PlayerGUID = Player is not null ? Player.FakeGuid : 0,
-								PlayerName = Player is not null ? Player.Name : "",
+								PlayerName = Player is not null ? Player.DisplayName : "",
 								PlayerId = Player is not null ? Player.PlayerId : "",
 								PlayerInvite = true,
 								InvitedPlayerName = InvitedPlayerName,
@@ -258,7 +258,7 @@ public class ShipSpawnPoint
 								InSceneID = SpawnPointID,
 								NewState = State,
 								PlayerGUID = Player.FakeGuid,
-								PlayerName = Player.Name,
+								PlayerName = Player.DisplayName,
 								PlayerId = Player.PlayerId
 							},
 						]

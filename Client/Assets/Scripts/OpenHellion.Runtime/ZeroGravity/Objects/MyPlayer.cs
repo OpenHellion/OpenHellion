@@ -2412,7 +2412,7 @@ namespace ZeroGravity.Objects
 				myPlayer.FpsController.AnimatorHelper.GetBone(AnimatorHelper.HumanBones.Spine2);
 			myPlayer.RefreshOutfitData();
 			myPlayer.Guid = guid;
-			myPlayer.PlayerName = character.Name;
+			myPlayer.PlayerName = character.DisplayName;
 			myPlayer.PlayerId = Profile.PlayerId;
 			myPlayer.SunCameraRoot = world.SunCameraRootTransform;
 			myPlayer._sunCamera = world.SunCameraTransform;

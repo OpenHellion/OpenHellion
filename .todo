@@ -25,18 +25,15 @@ Graphics:
 [ ] Fix blocky pressure particles
 [ ] Fix fire extinguisher not having model
 [ ] Fix ship pilot seat ui animations
-[ ] Make player collisions, no oxygen and no pressure deal more damage
 
 Short-term:
 [ ] Crashing into a planet when on a pivot does not kill the player
 [ ] Only use timeout for non-sensitive network messages (implement reliable/unreliable send mode in GameTransport)
 [ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
-[ ] Fix SOE start throwing exceptions on every stats message because of an unconfigured environment panel
 [ ] Fix editing ship name and emblem
 [ ] Fix editing room name tag
 [ ] Fix second time connecting to invite failing
-[ ] Disallow spaces and symbols in usernames
-[ ] Fix other players not showing taking damage
+[ ] Make player collisions, no oxygen and no pressure deal more damage
 
 Later:
 [ ] Make ShipStatsMessage send deltas
@@ -68,3 +65,4 @@ Later:
 [ ] Piloting on a laggy server is almost impossible (implement object borrowing first)
 [ ] Split World.cs and Server.cs into correct classes
 [ ] Fix flickering decals by adding support for LimitTo (or find a better solution)
+[ ] Fix SOE start throwing exceptions on every stats message because of an unconfigured environment panel

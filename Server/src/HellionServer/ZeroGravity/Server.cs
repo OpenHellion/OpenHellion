@@ -953,7 +953,7 @@ public sealed class Server
 			};
 			foreach (Player item in sp.Ship.VesselCrew)
 			{
-				spd.PlayersOnShip.Add(item.Name);
+				spd.PlayersOnShip.Add(item.DisplayName);
 			}
 			retVal.Add(spd);
 		}
@@ -1214,7 +1214,7 @@ public sealed class Server
 		var relayedMessage = new ChatMessage
 		{
 			Channel = receivedMessage.Channel,
-			SenderName = sender.Name,
+			SenderName = sender.DisplayName,
 			Text = receivedMessage.Text.Length > ChatMessage.MaximumTextLength
 				? receivedMessage.Text.Substring(0, ChatMessage.MaximumTextLength)
 				: receivedMessage.Text
@@ -1305,7 +1305,8 @@ public sealed class Server
 					"selfdestruct <seconds>               arm self destruct on this vessel",
 					"collision <0|1>                      toggle collision on this vessel",
 					"blink <km>                           jump this vessel forward",
-					"teleport <player|vessel>             move to a player or vessel",
+					"teleport <username|vessel>           move to a player or vessel",
+					"players                              list every player on this server as username (character name)",
 					"whereami                             print your player location",
 					"countships [range|celestial body]    count spawned ships",
 					"countitems [range|celestial body]    count spawned items",
@@ -1738,15 +1739,24 @@ public sealed class Server
 				// The client keys its god mode toggle on this exact text, so don't change.
 				return Ok("God mode: " + (player.GodMode ? "ON" : "OFF"));
 			}
+			case "players":
+			{
+				if (parts.Length != 1)
+				{
+					return Error("players: expected no arguments.");
+				}
+
+				return Ok(string.Join("\r\n", AllPlayers.Select((Player m) => m.Username + " (" + m.DisplayName + ")")));
+			}
 			case "teleport":
 			{
 				if (parts.Length != 2)
 				{
-					return Error("teleport: expected <player name|vessel name>.");
+					return Error("teleport: expected <username|vessel name>.");
 				}
 
 				ArtificialBody target = null;
-				Player p = _players.Values.FirstOrDefault((Player m) => m.PlayerId == parts[1] || m.Name.ToLower() == parts[1].ToLower());
+				Player p = _players.Values.FirstOrDefault((Player m) => m.PlayerId == parts[1] || m.Username == parts[1]);
 				if (p is { Parent: ArtificialBody body })
 				{
 					target = body is not SpaceObjectVessel vessel ? body : vessel.MainVessel;
@@ -2749,12 +2759,12 @@ public sealed class Server
 					res.PlayersOnServer.Add(new PlayerOnServerData
 					{
 						PlayerId = pl.PlayerId,
-						Name = pl.Name
+						Name = pl.DisplayName
 					});
 				}
 				if (pl.PlayerId.IsNullOrEmpty())
 				{
-					Debug.LogError("Player ID is null or empty", pl.Guid, pl.Name);
+					Debug.LogError("Player ID is null or empty", pl.Guid, pl.DisplayName);
 				}
 			}
 		}
@@ -2775,12 +2785,12 @@ public sealed class Server
 					res.PlayersOnServer.Add(new PlayerOnServerData
 					{
 						PlayerId = pl.PlayerId,
-						Name = pl.Name
+						Name = pl.DisplayName
 					});
 				}
 				if (pl.PlayerId.IsNullOrEmpty())
 				{
-					Debug.LogError("Player ID is null or empty", pl.Guid, pl.Name);
+					Debug.LogError("Player ID is null or empty", pl.Guid, pl.DisplayName);
 				}
 			}
 		}
@@ -2892,7 +2902,7 @@ public sealed class Server
 		{
 			invitedPlayer.SpawnPointInvites = [.. invitedPlayer.SpawnPointInvites, sp];
 		}
-		await sp.SetInvitation(invitedPlayer?.PlayerId ?? "", invitedPlayer?.Name ?? "", sendMessage: true);
+		await sp.SetInvitation(invitedPlayer?.PlayerId ?? "", invitedPlayer?.DisplayName ?? "", sendMessage: true);
 		return true;
 	}
 

@@ -149,9 +149,10 @@ namespace OpenHellion.UI
 
 		private void ConfirmUsername()
 		{
-			string username = _usernameField.value?.Trim();
-			if (username.IsNullOrEmpty())
+			string username = _usernameField.value?.Trim().ToLowerInvariant();
+			if (!UsernameRules.IsValid(username))
 			{
+				GlobalGUI.ShowErrorMessage(Localization.Error, Localization.InvalidUsername, null);
 				return;
 			}
 
@@ -218,7 +219,7 @@ namespace OpenHellion.UI
 			string email = _createScreenEmail.value;
 			string password = _createScreenPassword.value;
 
-			if (Regex.IsMatch(username, "[^a-z0-9_.]"))
+			if (!UsernameRules.IsValid(username))
 			{
 				GlobalGUI.ShowErrorMessage(Localization.Error, Localization.InvalidUsername, null);
 				return;

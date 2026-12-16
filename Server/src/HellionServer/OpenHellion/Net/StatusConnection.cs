@@ -8,6 +8,7 @@ using OpenHellion.Network.Messages;
 using ZeroGravity;
 using ZeroGravity.Objects;
 using OpenHellion.Network.Serialisation;
+using OpenHellion.Social;
 
 namespace OpenHellion.Net;
 
@@ -95,7 +96,7 @@ public class StatusConnection
 						MaxPlayers = (short)NetworkController.MaxPlayers,
 						Hash = Server.CombinedHash,
 						IsPrivate = isPrivate,
-						CharacterName = player?.Name,
+						CharacterName = player?.DisplayName,
 						ServerId = ServerId
 					}));
 					return;
@@ -114,14 +115,18 @@ public class StatusConnection
 				{
 					bool passwordAccepted = Server.ServerPassword.IsNullOrEmpty() || ccr.Password == Server.ServerPassword;
 					Player player = null;
-					if (passwordAccepted && Guid.TryParse(ccr.PlayerId, out Guid parsedPlayerId) && ccr.CharacterData is not null && !ccr.CharacterData.Name.IsNullOrEmpty())
+					if (passwordAccepted && Guid.TryParse(ccr.PlayerId, out Guid parsedPlayerId) && ccr.CharacterData is not null && !ccr.CharacterData.DisplayName.IsNullOrEmpty())
 					{
 						player = Server.Instance.GetPlayerFromPlayerId(ccr.PlayerId);
-						if (player is null)
+						if (player is null && !UsernameRules.IsValid(ccr.Username))
+						{
+							Debug.LogWarning("Refused to create character, invalid username.", ccr.Username);
+						}
+						else if (player is null)
 						{
 							long guid = GUIDFactory.PlayerIdToGuid(parsedPlayerId);
-							Debug.Log("Creating character.", guid, ccr.CharacterData.Name);
-							player = await Player.CreatePlayerAsync(guid, Vector3D.Zero, QuaternionD.Identity, ccr.CharacterData.Name, ccr.PlayerId,
+							Debug.Log("Creating character.", guid, ccr.Username, ccr.CharacterData.DisplayName);
+							player = await Player.CreatePlayerAsync(guid, Vector3D.Zero, QuaternionD.Identity, ccr.CharacterData.DisplayName, ccr.Username, ccr.PlayerId,
 								ccr.CharacterData.Gender, ccr.CharacterData.HeadType, ccr.CharacterData.HairType);
 						}
 					}
@@ -161,7 +166,7 @@ public class StatusConnection
 				? null
 				: new CharacterData
 				{
-					Name = player.Name,
+					DisplayName = player.DisplayName,
 					Gender = player.Gender,
 					HeadType = player.HeadType,
 					HairType = player.HairType
