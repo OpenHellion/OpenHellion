@@ -39,7 +39,7 @@ namespace OpenHellion.Network.Transport
 	/// </remarks>
 	public sealed class ServerTransport
 	{
-		private const int DefaultTimeoutMilliseconds = 4000;
+		private const int UnreliableExpiryMilliseconds = 1000;
 
 		private const int MaxMessageSize = 16000000;
 
@@ -216,7 +216,7 @@ namespace OpenHellion.Network.Transport
 					NetworkData networkData = await ProtoSerialiser.Unpack(data.Stream, MaxMessageSize, data.CancellationToken.Token);
 					networkData.Sender = guid;
 
-					if (networkData.SyncRequest || DateTime.UtcNow <= networkData.ExpirationUtc)
+					if (networkData.ExpirationUtc == default || DateTime.UtcNow <= networkData.ExpirationUtc)
 					{
 						_received.Enqueue((guid, networkData));
 					}
@@ -331,24 +331,18 @@ namespace OpenHellion.Network.Transport
 			}
 		}
 
-		public void Send(long guid, NetworkData data)
+		public void Send(long guid, NetworkData data, Delivery delivery = Delivery.Reliable)
 		{
 			if (_connections.TryGetValue(guid, out var connectionData))
 			{
-				if (data.ExpirationUtc != DateTime.MaxValue)
-				{
-					data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(DefaultTimeoutMilliseconds);
-				}
+				data.ExpirationUtc = delivery == Delivery.Unreliable ? DateTime.UtcNow.AddMilliseconds(UnreliableExpiryMilliseconds) : default;
 				connectionData.Outbound.Enqueue(data);
 			}
 		}
 
-		public void SendToAll(NetworkData data, long skipPlayerGuid = 0L)
+		public void SendToAll(NetworkData data, long skipPlayerGuid = 0L, Delivery delivery = Delivery.Reliable)
 		{
-			if (data.ExpirationUtc != DateTime.MaxValue)
-			{
-				data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(DefaultTimeoutMilliseconds);
-			}
+			data.ExpirationUtc = delivery == Delivery.Unreliable ? DateTime.UtcNow.AddMilliseconds(UnreliableExpiryMilliseconds) : default;
 			foreach (var connection in _connections)
 			{
 				if (connection.Key != skipPlayerGuid)
@@ -370,10 +364,7 @@ namespace OpenHellion.Network.Transport
 			{
 			}
 
-			if (data.ExpirationUtc != DateTime.MaxValue)
-			{
-				data.ExpirationUtc = DateTime.UtcNow.AddMilliseconds(DefaultTimeoutMilliseconds);
-			}
+			data.ExpirationUtc = default;
 
 			byte[] packedData;
 			try

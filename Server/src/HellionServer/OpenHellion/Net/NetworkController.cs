@@ -153,9 +153,9 @@ public static class NetworkController
 	/// </summary>
 	/// <param name="guid">Guid of client.</param>
 	/// <param name="data">Data to send.</param>
-	public static Task SendAsync(long guid, NetworkData data)
+	public static Task SendAsync(long guid, NetworkData data, Delivery delivery = Delivery.Reliable)
 	{
-		_transport.Send(guid, data);
+		_transport.Send(guid, data, delivery);
 		return Task.CompletedTask;
 	}
 
@@ -165,9 +165,9 @@ public static class NetworkController
 	/// </summary>
 	/// <param name="data">The data to send.</param>
 	/// <param name="skipPlayerGuid">Guid of a player to skip.</param>
-	public static Task SendToAllAsync(NetworkData data, long skipPlayerGuid = 0L)
+	public static Task SendToAllAsync(NetworkData data, long skipPlayerGuid = 0L, Delivery delivery = Delivery.Reliable)
 	{
-		_transport.SendToAll(data, skipPlayerGuid);
+		_transport.SendToAll(data, skipPlayerGuid, delivery);
 		return Task.CompletedTask;
 	}
 

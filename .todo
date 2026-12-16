@@ -27,7 +27,6 @@ Graphics:
 [ ] Fix ship pilot seat ui animations
 
 Short-term:
-[ ] Only use timeout for non-sensitive network messages (implement reliable/unreliable send mode in GameTransport)
 [ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
 [ ] Fix second time connecting to invite failing
 [ ] Make player collisions, no oxygen and no pressure deal more damage
