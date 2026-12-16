@@ -88,7 +88,7 @@ public static class NetworkController
 			GUID = player.FakeGuid,
 			Data = new CharacterData
 			{
-				Name = player.Name,
+				DisplayName = player.DisplayName,
 				Gender = player.Gender,
 				HairType = player.HairType,
 				HeadType = player.HeadType
@@ -278,7 +278,7 @@ public static class NetworkController
 		player.LogoutDisconnectReset();
 		player.DisconnectFromNetworkController();
 
-		Debug.LogInfo("Player disconnected:", player.Name, guid);
+		Debug.LogInfo("Player disconnected:", player.DisplayName, guid);
 	}
 
 	public static void Stop()

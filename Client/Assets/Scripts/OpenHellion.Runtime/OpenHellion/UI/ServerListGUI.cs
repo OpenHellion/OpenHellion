@@ -515,6 +515,7 @@ namespace OpenHellion.UI
 			JoinInfoResponse joinInfo = await NetworkController.SendTcp(new CreateCharacterRequest
 			{
 				PlayerId = Profile.PlayerId,
+				Username = Profile.Username,
 				Password = password,
 				CharacterData = character
 			}, server.IpAddress, server.StatusPort) as JoinInfoResponse;

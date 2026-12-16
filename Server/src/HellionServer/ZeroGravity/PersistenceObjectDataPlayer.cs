@@ -34,7 +34,9 @@ public class PersistenceObjectDataPlayer : PersistenceObjectData
 
 	public bool IsAlive;
 
-	public string Name;
+	public string DisplayName;
+
+	public string Username;
 
 	public string PlayerId;
 

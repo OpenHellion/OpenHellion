@@ -69,7 +69,7 @@ namespace OpenHellion
 
 		public static Action<Action> OnRequireSignIn;
 
-		public static bool HasUsername => !Username.IsNullOrEmpty();
+		public static bool HasUsername => UsernameRules.IsValid(Username);
 
 		public static bool HasIdentity => !PlayerId.IsNullOrEmpty();
 

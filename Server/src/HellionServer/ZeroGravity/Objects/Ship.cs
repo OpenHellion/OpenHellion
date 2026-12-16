@@ -1810,7 +1810,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 
 	private async Task RecycleItem(Item item, RecycleMode mode, Player pl)
 	{
-		Debug.LogFormat("Recycling item {0} for player {1}.", item.TypeName, pl.Name);
+		Debug.LogFormat("Recycling item {0} for player {1}.", item.TypeName, pl.DisplayName);
 		if (item is Outfit outfit)
 		{
 			foreach (InventorySlotRule invSlot in Server.Instance.SolarSystem.State.InventorySlots(outfit.GUID))

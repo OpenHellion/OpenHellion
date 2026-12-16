@@ -47,7 +47,9 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 
 	private bool _playerReady;
 
-	public string Name;
+	public string DisplayName;
+
+	public string Username;
 
 	public string PlayerId;
 
@@ -283,12 +285,13 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		};
 	}
 
-	public static async Task<Player> CreatePlayerAsync(long guid, Vector3D localPosition, QuaternionD localRotation, string name, string playerId, Gender gender, byte headType, byte hairType, bool addToServerList = true, Player clone = null)
+	public static async Task<Player> CreatePlayerAsync(long guid, Vector3D localPosition, QuaternionD localRotation, string displayName, string username, string playerId, Gender gender, byte headType, byte hairType, bool addToServerList = true, Player clone = null)
 	{
 		var player = new Player(guid, localPosition, localRotation)
 		{
 			FakeGuid = GUIDFactory.NextGuid(),
-			Name = name,
+			DisplayName = displayName,
+			Username = username,
 			PlayerId = playerId,
 			Gender = gender,
 			HeadType = headType,
@@ -723,7 +726,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		{
 			if (Parent is not SpaceObjectVessel vesselLeft)
 			{
-				Debug.LogWarning("Cannot create a pivot without a vessel to leave", Guid, Name,
+				Debug.LogWarning("Cannot create a pivot without a vessel to leave", Guid, DisplayName,
 					"parent", Parent.Guid, "type", Parent.GetType().Name);
 				return;
 			}
@@ -739,7 +742,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		else
 		{
 			Debug.LogWarning("Ignored a parent change naming a parent nothing can be measured against",
-				Guid, Name, "requested", message.ParentGuid);
+				Guid, DisplayName, "requested", message.ParentGuid);
 			return;
 		}
 
@@ -872,7 +875,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 
 				if ((reportedPosition - drainStartPosition).Magnitude > allowedDistance)
 				{
-					Debug.LogWarning("Refused implausible movement", Guid, Name, "reported", reportedPosition,
+					Debug.LogWarning("Refused implausible movement", Guid, DisplayName, "reported", reportedPosition,
 						"previous", drainStartPosition, "dt", deltaTime, "allowed", allowedDistance,
 						"parent", Parent.Guid);
 					continue;
@@ -882,7 +885,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 			double acceptedJump = (reportedPosition - LocalPosition).Magnitude;
 			if (acceptedJump > AcceptedJumpWarningDistance)
 			{
-				Debug.LogWarning("Accepted large movement", Guid, Name, "jump", acceptedJump, "reported",
+				Debug.LogWarning("Accepted large movement", Guid, DisplayName, "jump", acceptedJump, "reported",
 					reportedPosition, "previous", LocalPosition, "dt", deltaTime, "gate",
 					gateArmed ? "armed" : "disarmed", "parent", Parent.Guid);
 			}
@@ -1044,7 +1047,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 			Gender = Gender,
 			HeadType = HeadType,
 			HairType = HairType,
-			Name = Name,
+			Name = DisplayName,
 			DynamicObjects = DynamicObject.GetCarriedDetails(this, pl),
 			AnimationStatsMask = AnimationStatsMask,
 			LockedToTriggerID = LockedToTriggerID
@@ -1252,7 +1255,8 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		data.LocalPosition = LocalPosition.ToArray();
 		data.LocalRotation = LocalRotation.ToArray();
 		data.IsAlive = IsAlive;
-		data.Name = Name;
+		data.DisplayName = DisplayName;
+		data.Username = Username;
 		data.PlayerId = PlayerId;
 		data.Gender = Gender;
 		data.HeadType = HeadType;
@@ -1305,7 +1309,8 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		LocalPosition = data.LocalPosition.ToVector3D();
 		LocalRotation = data.LocalRotation.ToQuaternionD();
 		IsAlive = data.IsAlive;
-		Name = data.Name;
+		DisplayName = data.DisplayName;
+		Username = data.Username;
 		PlayerId = data.PlayerId;
 		Gender = data.Gender;
 		HeadType = data.HeadType;
@@ -1427,7 +1432,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 	{
 		return new CharacterData
 		{
-			Name = Name,
+			DisplayName = DisplayName,
 			Gender = Gender,
 			HeadType = HeadType,
 			HairType = HairType

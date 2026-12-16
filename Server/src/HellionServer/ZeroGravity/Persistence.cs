@@ -288,7 +288,7 @@ public class Persistence
 				foreach (var data in persistence.Players)
 				{
 					var playerData = data as PersistenceObjectDataPlayer;
-					Player player = await Player.CreatePlayerAsync(playerData.GUID, Vector3D.Zero, QuaternionD.Identity, "PersistenceLoad", "", playerData.Gender, playerData.HeadType, playerData.HairType, addToServerList: false);
+					Player player = await Player.CreatePlayerAsync(playerData.GUID, Vector3D.Zero, QuaternionD.Identity, "PersistenceLoad", "", "", playerData.Gender, playerData.HeadType, playerData.HairType, addToServerList: false);
 					await player.LoadPersistenceData(playerData);
 				};
 			}

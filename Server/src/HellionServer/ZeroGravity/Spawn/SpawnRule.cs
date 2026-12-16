@@ -325,7 +325,7 @@ public class SpawnRule
 				Debug.State($"player {questTrigger.Quest.Player.Guid} quest {questTrigger.Quest.ID} trigger {questTrigger.ID} spawned '{StationName}' main vessels [{string.Join(", ", mainVessels.Select(m => $"{m.Guid} '{m.VesselName}'"))}]");
 				AuthorizedPerson ap = new AuthorizedPerson
 				{
-					Name = questTrigger.Quest.Player.Name,
+					Name = questTrigger.Quest.Player.DisplayName,
 					Rank = AuthorizedPersonRank.Crewman,
 					PlayerId = questTrigger.Quest.Player.PlayerId
 				};
