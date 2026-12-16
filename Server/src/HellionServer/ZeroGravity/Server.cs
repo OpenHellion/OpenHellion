@@ -2252,7 +2252,6 @@ public sealed class Server
 		foreach (Player player in AllPlayers)
 		{
 			await player.ApplyPendingMoveRequests();
-			player.UpdateAnchor();
 		}
 
 		(List<VesselPhysicsWorld.Contact> contacts, List<VesselPhysicsWorld.CollidedVesselMotion> collidedVesselMotions) = Physics.Step();
@@ -2342,6 +2341,7 @@ public sealed class Server
 			Player[] players = [.. AllPlayers.Where((Player m) => m.EnvironmentReady && m.IsAlive)];
 			foreach (Player player in players)
 			{
+				player.UpdateAnchor();
 				await SolarSystem.SendMovementMessageToPlayer(player);
 			}
 			await SolarSystem.SendStateMessages(players);
@@ -2416,6 +2416,14 @@ public sealed class Server
 				}, 0L, ves);
 			}
 			await ves.Destroy();
+		}
+		else if (ab is Pivot { Child: Player pivotPlayer })
+		{
+			await pivotPlayer.KillPlayer(HurtType.Heat, createCorpse: false);
+		}
+		else if (ab is Pivot { Child: DynamicObject pivotDynamicObject })
+		{
+			await pivotDynamicObject.Destroy();
 		}
 		else
 		{

@@ -27,7 +27,6 @@ Graphics:
 [ ] Fix ship pilot seat ui animations
 
 Short-term:
-[ ] Crashing into a planet when on a pivot does not kill the player
 [ ] Only use timeout for non-sensitive network messages (implement reliable/unreliable send mode in GameTransport)
 [ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
 [ ] Fix editing ship name and emblem
