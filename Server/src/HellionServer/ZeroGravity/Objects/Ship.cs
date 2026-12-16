@@ -1711,21 +1711,6 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		Player sender = Server.Instance.GetPlayer(request.Sender);
 		if (sender != null)
 		{
-			// Get player.
-			Player pl;
-			if (!request.AddPlayerId.IsNullOrEmpty())
-			{
-				pl = Server.Instance.GetPlayerFromPlayerId(request.AddPlayerId);
-			}
-			else if (!request.RemovePlayerId.IsNullOrEmpty())
-			{
-				pl = Server.Instance.GetPlayerFromPlayerId(request.RemovePlayerId);
-			}
-			else
-			{
-				return;
-			}
-
 			bool sendSecurityResponse = false;
 
 			// Change name.
@@ -1735,13 +1720,13 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			}
 
 			// Add player.
-			if (!request.AddPlayerId.IsNullOrEmpty() && request.AddPlayerRank.HasValue && AddAuthorizedPerson(sender, pl, request.AddPlayerName, request.AddPlayerRank.Value))
+			if (!request.AddPlayerId.IsNullOrEmpty() && request.AddPlayerRank.HasValue && AddAuthorizedPerson(sender, Server.Instance.GetPlayerFromPlayerId(request.AddPlayerId), request.AddPlayerName, request.AddPlayerRank.Value))
 			{
 				sendSecurityResponse = true;
 			}
 
 			// Removing player.
-			if (!request.RemovePlayerId.IsNullOrEmpty() && RemoveAuthorizedPerson(sender, pl))
+			if (!request.RemovePlayerId.IsNullOrEmpty() && RemoveAuthorizedPerson(sender, Server.Instance.GetPlayerFromPlayerId(request.RemovePlayerId)))
 			{
 				sendSecurityResponse = true;
 			}
