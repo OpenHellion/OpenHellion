@@ -1031,13 +1031,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 0
   ParticleSystem: {fileID: 0}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 0
 --- !u!114 &782725099529651846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1112,13 +1110,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 0
   ParticleSystem: {fileID: 0}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 0
 --- !u!114 &1075229936559669225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1193,13 +1189,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 0
   ParticleSystem: {fileID: 0}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 0
 --- !u!114 &261191752884751692
 MonoBehaviour:
   m_ObjectHideFlags: 0

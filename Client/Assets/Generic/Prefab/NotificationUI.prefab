@@ -386,13 +386,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 0
   ParticleSystem: {fileID: 0}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 1
 --- !u!114 &907942002750300339
 MonoBehaviour:
   m_ObjectHideFlags: 0

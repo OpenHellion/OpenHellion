@@ -1328,6 +1328,8 @@ namespace OpenHellion
 				await MassSpawn(spawnResponse.AllNearbySpaceObjects, spawnResponse.ParentGuid);
 				DiagnosticsLog.Write("login: mass spawn done");
 
+				ReOrigin();
+
 				if (TryGetSpaceObject(spawnResponse.ParentGuid, out SpaceObject parent))
 				{
 					MyPlayer.Instance.Parent = parent;

@@ -5,14 +5,6 @@ using ZeroGravity.Objects;
 [RequireComponent(typeof(AkGameObj))]
 public class SoundEffect : MonoBehaviour
 {
-	public enum Listener
-	{
-		MyPlayer = 0,
-		UiCamera = 1,
-		Default = 2,
-		Custom = 3
-	}
-
 	public string DefaultEnvironment;
 
 	public uint DefaultEnvironmentID;
@@ -20,8 +12,6 @@ public class SoundEffect : MonoBehaviour
 	public List<SoundEvent> SoundEvents = new List<SoundEvent>();
 
 	public List<SoundEvent> FpsSoundEvents = new List<SoundEvent>();
-
-	public List<AkAudioListener> Listeners = new List<AkAudioListener>();
 
 	public bool UseFPSSounds;
 
@@ -32,8 +22,6 @@ public class SoundEffect : MonoBehaviour
 	public bool CanPlay = true;
 
 	public bool MustPlay;
-
-	public Listener ListenerType;
 
 	private bool _startHasRun;
 
@@ -75,10 +63,6 @@ public class SoundEffect : MonoBehaviour
 		}
 
 		SetEnvironment(DefaultEnvironment);
-		if (ListenerType != Listener.Default)
-		{
-			SetListeners();
-		}
 
 		PlayOnAwake();
 	}
@@ -100,10 +84,6 @@ public class SoundEffect : MonoBehaviour
 		}
 
 		SetEnvironment(DefaultEnvironment);
-		if (ListenerType != Listener.Default)
-		{
-			SetListeners();
-		}
 
 		PlayOnAwake();
 	}
@@ -133,78 +113,6 @@ public class SoundEffect : MonoBehaviour
 			{
 				Play(soundEvent);
 			}
-		}
-	}
-
-	public void SetListeners()
-	{
-		if (ListenerType == Listener.Custom)
-		{
-			if (Listeners.Count <= 0)
-			{
-				return;
-			}
-
-			ulong[] array = new ulong[Listeners.Count];
-			for (int i = 0; i < Listeners.Count; i++)
-			{
-				if (Listeners[i] != null)
-				{
-					array[i] = AkSoundEngine.GetAkGameObjectID(Listeners[i].gameObject);
-				}
-				else
-				{
-					array[i] = 0uL;
-				}
-			}
-
-			foreach (SoundEvent soundEvent in SoundEvents)
-			{
-				if (soundEvent.Source != null)
-				{
-					AkSoundEngine.SetListeners(soundEvent.Source.gameObject, array, (uint)array.Length);
-				}
-			}
-
-			AkSoundEngine.SetListeners(gameObject, array, (uint)array.Length);
-		}
-		else if (ListenerType == Listener.MyPlayer)
-		{
-			if (!(MyPlayer.Instance != null))
-			{
-				return;
-			}
-
-			ulong[] array2 = new ulong[1]
-				{ AkSoundEngine.GetAkGameObjectID(MyPlayer.Instance.FpsController.MainCamera.gameObject) };
-			foreach (SoundEvent soundEvent2 in SoundEvents)
-			{
-				if (soundEvent2.Source != null)
-				{
-					AkSoundEngine.SetListeners(soundEvent2.Source.gameObject, array2, (uint)array2.Length);
-				}
-			}
-
-			AkSoundEngine.SetListeners(gameObject, array2, (uint)array2.Length);
-		}
-		else
-		{
-			if (ListenerType != Listener.UiCamera)
-			{
-				return;
-			}
-
-			Debug.Assert(Camera.main != null);
-			ulong[] array3 = new ulong[1] { AkSoundEngine.GetAkGameObjectID(Camera.main.gameObject) };
-			foreach (SoundEvent soundEvent3 in SoundEvents)
-			{
-				if (soundEvent3.Source != null)
-				{
-					AkSoundEngine.SetListeners(soundEvent3.Source.gameObject, array3, (uint)array3.Length);
-				}
-			}
-
-			AkSoundEngine.SetListeners(gameObject, array3, (uint)array3.Length);
 		}
 	}
 
