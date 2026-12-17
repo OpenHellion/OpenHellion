@@ -40,7 +40,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.2215591299
+    attribute: material._EmissionAmount
     path: 
     classID: 23
     script: {fileID: 0}
@@ -54,7 +54,7 @@ AnimationClip:
     genericBindings:
     - serializedVersion: 2
       path: 0
-      attribute: 2315840592
+      attribute: 2215591299
       script: {fileID: 0}
       typeID: 23
       customType: 22

@@ -40,7 +40,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.1218664834
+    attribute: material._EmissionColor.r
     path: Screen
     classID: 23
     script: {fileID: 0}
@@ -68,7 +68,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.1487100290
+    attribute: material._EmissionColor.g
     path: Screen
     classID: 23
     script: {fileID: 0}
@@ -96,7 +96,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.1755535746
+    attribute: material._EmissionColor.b
     path: Screen
     classID: 23
     script: {fileID: 0}
@@ -124,7 +124,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: material.2023971202
+    attribute: material._EmissionColor.a
     path: Screen
     classID: 23
     script: {fileID: 0}
@@ -137,29 +137,29 @@ AnimationClip:
   m_ClipBindingConstant:
     genericBindings:
     - serializedVersion: 2
-      path: 2405514580
-      attribute: 2319135295
+      path: 3638584326
+      attribute: 1218664834
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
     - serializedVersion: 2
-      path: 2405514580
-      attribute: 2366954365
+      path: 3638584326
+      attribute: 1487100290
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
     - serializedVersion: 2
-      path: 2405514580
-      attribute: 2313826855
+      path: 3638584326
+      attribute: 1755535746
       script: {fileID: 0}
       typeID: 23
       customType: 22
       isPPtrCurve: 0
     - serializedVersion: 2
-      path: 2405514580
-      attribute: 2269375188
+      path: 3638584326
+      attribute: 2023971202
       script: {fileID: 0}
       typeID: 23
       customType: 22
