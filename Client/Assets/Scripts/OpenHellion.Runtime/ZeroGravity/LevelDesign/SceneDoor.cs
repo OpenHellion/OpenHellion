@@ -222,7 +222,9 @@ namespace ZeroGravity.LevelDesign
 			float num2 = !(num < DoorOpenDuration) || !(DoorOpenDuration > 0f)
 				? 1f
 				: DoorOpenCurve.Evaluate(num / DoorOpenDuration);
-			Vector3 fLine = DoorPassageTrigger.transform.rotation * Vector3.forward;
+			Vector3 airflowDirection = _airFlowDirection == 1
+				? DoorPassageTrigger.transform.forward
+				: -DoorPassageTrigger.transform.forward;
 			float fIntensity = _airSpeed * _airSpeed * 0.3311f * num2;
 			_pressureEqualisationTime -= Time.deltaTime * num2;
 			float num3 = !(Room1 != null) ? 0f : Room1.AirPressure;
@@ -239,10 +241,10 @@ namespace ZeroGravity.LevelDesign
 				}
 			}
 
-			AffectMyPlayer(fLine, fIntensity);
-			AffectInsideDynamicObjects(fLine, fIntensity);
+			AffectMyPlayer(airflowDirection, fIntensity);
+			AffectInsideDynamicObjects(airflowDirection, fIntensity);
 			AffectOutsideDynamicObjects(fIntensity);
-			AffectInsideCorpses(fLine, fIntensity);
+			AffectInsideCorpses(airflowDirection, fIntensity);
 			AffectOutsideCorpses(fIntensity);
 		}
 
@@ -262,7 +264,7 @@ namespace ZeroGravity.LevelDesign
 			}
 		}
 
-		private void AffectInsideCorpses(Vector3 fLine, float fIntensity)
+		private void AffectInsideCorpses(Vector3 airflowDirection, float fIntensity)
 		{
 			Corpse[] componentsInChildren = ParentVessel.TransferableObjectsRoot.GetComponentsInChildren<Corpse>();
 			foreach (Corpse corpse in componentsInChildren)
@@ -276,14 +278,9 @@ namespace ZeroGravity.LevelDesign
 				if (vector.sqrMagnitude < 25f)
 				{
 					Vector3 vector2 = Vector3.zero;
-					Vector3 vector3 = Vector3.Project(vector, fLine);
-					if (corpse.CurrentRoomTrigger == Room1)
+					if (corpse.CurrentRoomTrigger == Room1 || corpse.CurrentRoomTrigger == Room2)
 					{
-						vector2 = ((_airFlowDirection != 1) ? 1 : (-1)) * fIntensity * vector3.normalized;
-					}
-					else if (corpse.CurrentRoomTrigger == Room2)
-					{
-						vector2 = ((_airFlowDirection != 2) ? 1 : (-1)) * fIntensity * vector3.normalized;
+						vector2 = airflowDirection * fIntensity;
 					}
 
 					Vector3 vector4 = Vector3.ProjectOnPlane(vector, vector2);
@@ -320,7 +317,7 @@ namespace ZeroGravity.LevelDesign
 			}
 		}
 
-		private void AffectInsideDynamicObjects(Vector3 fLine, float fIntensity)
+		private void AffectInsideDynamicObjects(Vector3 airflowDirection, float fIntensity)
 		{
 			DynamicObject[] componentsInChildren =
 				ParentVessel.TransferableObjectsRoot.GetComponentsInChildren<DynamicObject>();
@@ -335,14 +332,9 @@ namespace ZeroGravity.LevelDesign
 				if (vector.sqrMagnitude < 25f)
 				{
 					Vector3 vector2 = Vector3.zero;
-					Vector3 vector3 = Vector3.Project(vector, fLine);
-					if (dynamicObject.CurrentRoomTrigger == Room1)
+					if (dynamicObject.CurrentRoomTrigger == Room1 || dynamicObject.CurrentRoomTrigger == Room2)
 					{
-						vector2 = ((_airFlowDirection != 1) ? 1 : (-1)) * fIntensity * vector3.normalized;
-					}
-					else if (dynamicObject.CurrentRoomTrigger == Room2)
-					{
-						vector2 = ((_airFlowDirection != 2) ? 1 : (-1)) * fIntensity * vector3.normalized;
+						vector2 = airflowDirection * fIntensity;
 					}
 
 					Vector3 vector4 = Vector3.ProjectOnPlane(vector, vector2);
@@ -363,7 +355,7 @@ namespace ZeroGravity.LevelDesign
 			}
 		}
 
-		private void AffectMyPlayer(Vector3 fLine, float fIntensity)
+		private void AffectMyPlayer(Vector3 airflowDirection, float fIntensity)
 		{
 			Vector3 vector = MyPlayer.Instance.transform.position - DoorPassageTrigger.transform.position;
 			if (!(vector.sqrMagnitude < 25f) || MyPlayer.Instance.IsLockedToTrigger ||
@@ -375,14 +367,9 @@ namespace ZeroGravity.LevelDesign
 			Vector3 vector2 = Vector3.zero;
 			if (MyPlayer.Instance.CurrentRoomTrigger != null)
 			{
-				Vector3 vector3 = Vector3.Project(vector, fLine);
-				if (MyPlayer.Instance.CurrentRoomTrigger == Room1)
+				if (MyPlayer.Instance.CurrentRoomTrigger == Room1 || MyPlayer.Instance.CurrentRoomTrigger == Room2)
 				{
-					vector2 = ((_airFlowDirection != 1) ? 1 : (-1)) * fIntensity * vector3.normalized;
-				}
-				else if (MyPlayer.Instance.CurrentRoomTrigger == Room2)
-				{
-					vector2 = ((_airFlowDirection != 2) ? 1 : (-1)) * fIntensity * vector3.normalized;
+					vector2 = airflowDirection * fIntensity;
 				}
 
 				Vector3 vector4 = Vector3.ProjectOnPlane(vector, vector2);
@@ -408,11 +395,6 @@ namespace ZeroGravity.LevelDesign
 			}
 
 			float num = (!(MyPlayer.Instance.rigidBody.mass > 0f)) ? 10f : MyPlayer.Instance.rigidBody.mass;
-			if (ControlsSubsystem.GetButton(ControlsSubsystem.ConfigAction.Sprint) && MyPlayer.Instance.FpsController.CanGrabWall)
-			{
-				num *= 100f;
-			}
-
 			MyPlayer.Instance.rigidBody.linearVelocity =
 				Vector3.ClampMagnitude(MyPlayer.Instance.rigidBody.linearVelocity + vector2 / num * Time.deltaTime, 10f);
 		}
