@@ -365,8 +365,6 @@ namespace ZeroGravity.CharacterMovement
 
 		public float JetpackFuel => (!(CurrentJetpack != null)) ? 0f : CurrentJetpack.CurrentFuel;
 
-		public bool CanGrabWall => _canGrabWall;
-
 		public bool CanLockToPoint
 		{
 			get { return _canLockToPoint; }
@@ -1184,7 +1182,7 @@ namespace ZeroGravity.CharacterMovement
 					{
 						StickToVessel = null;
 						RigidBody.linearDamping = _zgGrabDrag;
-						RigidBody.linearVelocity *= 0.9f;
+						RigidBody.linearVelocity *= 0.95f;
 					}
 				}
 				else if (_myPlayer.IsInsideSpaceObject && _myPlayer.CurrentRoomTrigger != null &&

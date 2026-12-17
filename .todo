@@ -1,5 +1,4 @@
 Movement:
-[ ] Make sure stabilisation doesn't make you immune to depressurisation movement
 [ ] Fix walls on some modules not having collisions
 [ ] Look into warping sometimes moving another ship into current ship
 [ ] Fix undocking causing undocked ship's movement to be jittery
@@ -18,6 +17,7 @@ Short-term:
 [ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
 [ ] Fix second time connecting to invite failing
 [ ] Make player collisions, no oxygen and no pressure deal more damage
+[ ] Fix self destruct timer (also log on server when it is done)
 
 Later:
 [ ] Make ShipStatsMessage send deltas
