@@ -6,29 +6,32 @@ Movement:
 [ ] Find the reason for vessel teleports after stall
 
 Graphics:
-[ ] Fix health shader in UI
 [ ] NavMapObject draws below planets (or planets draw above)
-[ ] Fix quests having no fade-in animation
 [ ] Fix blocky pressure particles
-[ ] Fix fire extinguisher not having model
-[ ] Fix ship pilot seat ui animations
+[ ] Fix black background behind inventory character
 
 Short-term:
 [ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
 [ ] Fix second time connecting to invite failing
 [ ] Make player collisions, no oxygen and no pressure deal more damage
 [ ] Fix self destruct timer (also log on server when it is done)
+[ ] Fix player weight no longer affecting sound like in vanilla
+[ ] Fix crashing into ship as a ship, dying, waiting a bit, and respawning locking you in loading screen
+[ ] Ensure that the server/client drops no messages that are reliable and rewrite reliable messages to be deltas (delta compression)
+[ ] Fix bullethiteffect nullreferenceexception
+[ ] Fixed equiped gun shooting in respawn menu
 
 Later:
+[ ] Fix shaft doors not letting air through
 [ ] Make ShipStatsMessage send deltas
 [ ] Figure out what Effects/DefaultBloodEffects can be used for.
 [ ] Add hashing to static data
 [ ] Readd sound effect to RepairPointParticleEffect.cs (serialised property removed in scene data)
 [ ] Remove FakeGuid on player
-[ ] Find other ways than hashing username to get a player id when in offline mode
 [ ] Fix server accepting unauthenticated character deletion
 [ ] Game transport has no encryption, so server passwords and player ids are sent insecure
 [ ] Disable movement in warp and add separate button to cancel warp
+[ ] Add notice when warp is cancelled
 [ ] Hide quest indicators when close to it
 [ ] Implement leasing of space objects (security against hacking a vessel, only one player may lease an object at a time)
 [ ] Server-authortative view, push full state of object in view instead client requesting it
@@ -38,13 +41,11 @@ Later:
 [ ] Add a noclip camera
 [ ] Review nanite and radiation damage
 [ ] Implement invites from Steam, Discord and social server, and create an inbox in main menu
-[ ] Add notice when warp is cancelled
 [ ] Add close button to CryoPodUI on invited player
 [ ] Make Haven spawn with all of the modules stabilised to eachother
 [ ] Items in attach points should not have position and rotation stored
 [ ] Fix invited player getting quests the inviter has completed on a ship that was spawned by a quest (Haven)
 [ ] Make server send game port from social port (make users not need to handle two ports)
-[ ] Readd eye adaptation, screen-space reflections and volumetric fog
 [ ] Find out why MainCamera needs Stop NaN
 [ ] Piloting on a laggy server is almost impossible (implement object borrowing first)
 [ ] Split World.cs and Server.cs into correct classes
