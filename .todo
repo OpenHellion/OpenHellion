@@ -13,7 +13,6 @@ Short-term:
 [ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
 [ ] Fix second time connecting to invite failing
 [ ] Make player collisions, no oxygen and no pressure deal more damage
-[ ] Fix self destruct timer (also log on server when it is done)
 [ ] Fix player weight no longer affecting sound like in vanilla
 [ ] Fix crashing into ship as a ship, dying, waiting a bit, and respawning locking you in loading screen
 [ ] Ensure that the server/client drops no messages that are reliable and rewrite reliable messages to be deltas (delta compression)

@@ -673,6 +673,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			else
 			{
 				SelfDestructTimer = null;
+				retMsg.SelfDestructTime = -1f;
 			}
 			sendShipStatsMsg = true;
 		}
@@ -1197,6 +1198,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			SelfDestructTimer.Update();
 			if (SelfDestructTimer.Time == 0f)
 			{
+				Debug.LogFormat("Self destruct timer of vessel {0} ({1}) completed.", VesselName, Guid);
 				SelfDestructTimer = null;
 				if (DockedToVessel is Ship)
 				{

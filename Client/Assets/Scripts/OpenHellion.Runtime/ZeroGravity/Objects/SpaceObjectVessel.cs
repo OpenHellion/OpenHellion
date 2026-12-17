@@ -79,7 +79,7 @@ namespace ZeroGravity.Objects
 
 		public AnimationCurve DamagePointEffectFrequency;
 
-		public float? SelfDestructTimer;
+		public double? SelfDestructSolarSystemTime;
 
 		public SubSystemEngine Engine;
 
@@ -517,7 +517,7 @@ namespace ZeroGravity.Objects
 		{
 			if (time >= 0f)
 			{
-				SelfDestructTimer = time;
+				SelfDestructSolarSystemTime = World.SolarSystem.CurrentTime + time;
 				float? selfDestructTime = time;
 				ChangeStats(null, null, null, null, null, null, null, null, null, null, null, null, null,
 					selfDestructTime);
@@ -526,7 +526,7 @@ namespace ZeroGravity.Objects
 
 		public void CancelSelfDestruct()
 		{
-			SelfDestructTimer = null;
+			SelfDestructSolarSystemTime = null;
 			ChangeStats(null, null, null, null, null, null, null, null, null, null, null, null, null, -1f);
 		}
 
