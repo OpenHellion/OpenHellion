@@ -1347,7 +1347,7 @@ namespace ZeroGravity.Objects
 
 		private void UpdateInput()
 		{
-			if (World.InGameGUI.DeadScreen.activeInHierarchy || World.IsChatOpened ||
+			if (!IsAlive || World.IsChatOpened ||
 				World.InGameGUI.IsInputFieldIsActive || World.InGameGUI.ConsoleIsUp)
 			{
 				return;
@@ -1867,7 +1867,7 @@ namespace ZeroGravity.Objects
 
 		private void UpdateShipInput()
 		{
-			if (World.InGameGUI.DeadScreen.activeInHierarchy || World.IsChatOpened ||
+			if (!IsAlive || World.IsChatOpened ||
 				World.InGameGUI.IsInputFieldIsActive || World.InGameGUI.ConsoleIsUp)
 			{
 				return;
