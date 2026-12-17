@@ -130,7 +130,7 @@ namespace ZeroGravity.UI
 				this.CancelInvoke(DoorEnviormentUpdateUI);
 			}
 
-			this.InvokeRepeating(DoorEnviormentUpdateUI, 3f, 3f);
+			this.InvokeRepeating(DoorEnviormentUpdateUI, 1f, 1f);
 			if (!MyPlayer.Instance.IsInVesselHierarchy(ParentShip))
 			{
 				return;
@@ -172,10 +172,11 @@ namespace ZeroGravity.UI
 				}
 
 				UpdateArmor();
-				float? selfDestructTimer = Room.ParentVessel.SelfDestructTimer;
-				if (selfDestructTimer.HasValue)
+				double? selfDestructSolarSystemTime = Room.ParentVessel.SelfDestructSolarSystemTime;
+				if (selfDestructSolarSystemTime.HasValue)
 				{
-					TimeSpan timeSpan = TimeSpan.FromSeconds(Room.ParentVessel.SelfDestructTimer.Value);
+					TimeSpan timeSpan = TimeSpan.FromSeconds(System.Math.Max(0.0,
+						selfDestructSolarSystemTime.Value - Room.ParentVessel.World.SolarSystem.CurrentTime));
 					string text = $"{timeSpan.TotalHours:n0} : {timeSpan.Minutes:n0} : {timeSpan.Seconds:n0}";
 					SelfDestructActive.SetActive(value: true);
 					SelfDestructTime.text = text;

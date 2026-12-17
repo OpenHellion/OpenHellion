@@ -1069,11 +1069,11 @@ namespace ZeroGravity.Objects
 			{
 				if (shipStatsMessage.SelfDestructTime.Value >= 0f)
 				{
-					SelfDestructTimer = shipStatsMessage.SelfDestructTime.Value;
+					SelfDestructSolarSystemTime = World.SolarSystem.CurrentTime + shipStatsMessage.SelfDestructTime.Value;
 				}
 				else
 				{
-					SelfDestructTimer = null;
+					SelfDestructSolarSystemTime = null;
 				}
 			}
 

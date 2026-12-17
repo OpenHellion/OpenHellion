@@ -116,6 +116,7 @@ namespace ZeroGravity.UI
 
 		private void Update()
 		{
+			RefreshSelfDestructTimer();
 			if (EnterCustomNamePopUp.activeInHierarchy)
 			{
 				if (Keyboard.current.tabKey.wasPressedThisFrame || Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -147,7 +148,7 @@ namespace ZeroGravity.UI
 			{
 				PlayerName.text = commandingOfficer.Name;
 				PlayerImage.texture = Player.GetAvatar(commandingOfficer.PlayerId);
-				if (!SecuritySystem.ParentShip.SelfDestructTimer.HasValue)
+				if (!SecuritySystem.ParentShip.SelfDestructSolarSystemTime.HasValue)
 				{
 					ResignButton.gameObject.SetActive(SecuritySystem.GetPlayerRank(MyPlayer.Instance) !=
 					                                  AuthorizedPersonRank.None);
@@ -171,7 +172,7 @@ namespace ZeroGravity.UI
 				}
 
 				SelfDestructState.text =
-					((!SecuritySystem.ParentShip.SelfDestructTimer.HasValue)
+					((!SecuritySystem.ParentShip.SelfDestructSolarSystemTime.HasValue)
 						? Localization.Activate.ToUpper()
 						: Localization.Cancel.ToUpper()) + " " + Localization.SelfDestruct.ToUpper();
 			}
@@ -448,7 +449,7 @@ namespace ZeroGravity.UI
 
 		public void SelfDestructAction()
 		{
-			float? selfDestructTimer = SecuritySystem.ParentShip.SelfDestructTimer;
+			double? selfDestructTimer = SecuritySystem.ParentShip.SelfDestructSolarSystemTime;
 			if (selfDestructTimer.HasValue)
 			{
 				ToggleSelfDestruct();
@@ -461,7 +462,7 @@ namespace ZeroGravity.UI
 
 		public void ToggleSelfDestruct()
 		{
-			float? selfDestructTimer = SecuritySystem.ParentShip.SelfDestructTimer;
+			double? selfDestructTimer = SecuritySystem.ParentShip.SelfDestructSolarSystemTime;
 			if (selfDestructTimer.HasValue)
 			{
 				SecuritySystem.ParentShip.CancelSelfDestruct();
@@ -476,7 +477,7 @@ namespace ZeroGravity.UI
 
 			RefreshSelfDestructTimer();
 			Text selfDestructState = SelfDestructState;
-			float? selfDestructTimer2 = SecuritySystem.ParentShip.SelfDestructTimer;
+			double? selfDestructTimer2 = SecuritySystem.ParentShip.SelfDestructSolarSystemTime;
 			selfDestructState.text =
 				((!selfDestructTimer2.HasValue) ? Localization.Activate.ToUpper() : Localization.Cancel.ToUpper()) +
 				" " + Localization.SelfDestruct.ToUpper();
@@ -485,10 +486,11 @@ namespace ZeroGravity.UI
 
 		public void RefreshSelfDestructTimer()
 		{
-			float? selfDestructTimer = SecuritySystem.ParentShip.SelfDestructTimer;
-			if (selfDestructTimer.HasValue)
+			double? selfDestructSolarSystemTime = SecuritySystem.ParentShip.SelfDestructSolarSystemTime;
+			if (selfDestructSolarSystemTime.HasValue)
 			{
-				TimeSpan timeSpan = TimeSpan.FromSeconds(SecuritySystem.ParentShip.SelfDestructTimer.Value);
+				TimeSpan timeSpan = TimeSpan.FromSeconds(System.Math.Max(0.0,
+					selfDestructSolarSystemTime.Value - _world.SolarSystem.CurrentTime));
 				string text = $"{timeSpan.TotalHours:n0} : {timeSpan.Minutes:n0} : {timeSpan.Seconds:n0}";
 				SelfDestructTimer.text = text;
 			}
