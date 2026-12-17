@@ -1860,13 +1860,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 0
   ParticleSystem: {fileID: 0}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 0
 --- !u!114 &858377619791339590
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1941,13 +1939,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 0
   ParticleSystem: {fileID: 0}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 0
 --- !u!114 &118737129265770396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2022,13 +2018,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 0
   ParticleSystem: {fileID: 0}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 0
 --- !u!114 &323292007789736058
 MonoBehaviour:
   m_ObjectHideFlags: 0

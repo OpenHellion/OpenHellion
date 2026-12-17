@@ -747835,13 +747835,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 1
   ParticleSystem: {fileID: 5421}
   CanPlay: 0
   MustPlay: 0
-  ListenerType: 0
 --- !u!114 &690493399073059911
 MonoBehaviour:
   m_ObjectHideFlags: 0

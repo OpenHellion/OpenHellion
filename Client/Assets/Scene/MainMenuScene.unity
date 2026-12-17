@@ -39521,13 +39521,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 1
   ParticleSystem: {fileID: 4300}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 0
 --- !u!114 &10058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42281,13 +42279,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 1
   ParticleSystem: {fileID: 4317}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 0
 --- !u!114 &11290
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43250,13 +43246,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 1
   ParticleSystem: {fileID: 4311}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 0
 --- !u!114 &11816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43558,13 +43552,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 0
   ParticleSystem: {fileID: 0}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 1
 --- !u!114 &11992
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43932,13 +43924,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 1
   ParticleSystem: {fileID: 4299}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 0
 --- !u!114 &12126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44650,13 +44640,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 0
   ParticleSystem: {fileID: 0}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 1
 --- !u!114 &12457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45235,13 +45223,11 @@ MonoBehaviour:
     ShowRadius: 0
     AttenuationRadius: 0
   FpsSoundEvents: []
-  Listeners: []
   UseFPSSounds: 0
   UseParticleEvents: 0
   ParticleSystem: {fileID: 0}
   CanPlay: 1
   MustPlay: 0
-  ListenerType: 1
 --- !u!114 &12835
 MonoBehaviour:
   m_ObjectHideFlags: 0
