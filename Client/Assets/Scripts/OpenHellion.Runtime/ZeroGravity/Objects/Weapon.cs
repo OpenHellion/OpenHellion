@@ -188,22 +188,17 @@ namespace ZeroGravity.Objects
 							CalculateRecoil(CurrentRecoil.x, CurrentRecoil.y) - TipOfItem.position;
 					}
 
-					SpaceObject spaceObject = MyPlayer.Instance.Parent is not SpaceObjectVessel
-						? MyPlayer.Instance.Parent
-						: (MyPlayer.Instance.Parent as SpaceObjectVessel).MainVessel;
+					Transform shooterParent = MyPlayer.Instance.Parent.transform;
+					Transform shooterCamera = MyPlayer.Instance.FpsController.MainCamera.transform;
 					ShotData shotData = new ShotData
 					{
-						Position = (spaceObject.transform.rotation *
-											 MyPlayer.Instance.FpsController.MainCamera.transform.position).ToArray(),
-						Orientation = (spaceObject.transform.rotation *
-												MyPlayer.Instance.FpsController.MainCamera.transform.forward.normalized)
-							.ToArray(),
-						parentGUID = spaceObject.Guid,
-						parentType = spaceObject.Type,
+						Position = shooterParent.InverseTransformPoint(shooterCamera.position).ToArray(),
+						Orientation = shooterCamera.forward.ToArray(),
+						parentGUID = MyPlayer.Instance.Parent.Guid,
+						parentType = MyPlayer.Instance.Parent.Type,
 						Range = Range
 					};
-					ShotData shotData2 = shotData;
-					MyPlayer.Instance.Attack(shotData2, this, CurrentWeaponMod.ThrustPerShot,
+					MyPlayer.Instance.Attack(shotData, this, CurrentWeaponMod.ThrustPerShot,
 						CurrentWeaponMod.RotationPerShot);
 					animHelper.SetParameterTrigger(AnimatorHelper.Triggers.Shoot);
 					StartCoroutine(MyPlayer.Instance.FpsController.AddCharacterRotationByTime(euler, 0.2f));
@@ -257,11 +252,6 @@ namespace ZeroGravity.Objects
 				component.transform.forward = forward;
 				if (bulletImpact.Decal != null)
 				{
-					MeshRenderer componentInChildren =
-						component.Decal.GetComponentInChildren<MeshRenderer>(includeInactive: true);
-					MeshRenderer componentInChildren2 =
-						bulletImpact.Decal.GetComponentInChildren<MeshRenderer>(includeInactive: true);
-					componentInChildren.sharedMaterial = componentInChildren2.sharedMaterial;
 					component.Decal.transform.SetParent(hitInfo.transform);
 				}
 

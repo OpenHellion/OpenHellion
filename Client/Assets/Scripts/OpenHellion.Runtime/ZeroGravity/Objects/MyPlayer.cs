@@ -529,18 +529,23 @@ namespace ZeroGravity.Objects
 				shotData.IsMeleeAttack = true;
 			}
 
-			SpaceObject parentSpaceObject = World.GetObject(shotData.parentGUID, shotData.parentType);
-			SpaceObject spaceObject =
-				Parent is not SpaceObjectVessel ? Parent : (Parent as SpaceObjectVessel).MainVessel;
-			Vector3 vector =
-				spaceObject.transform.rotation.Inverse() * shotData.Position.ToVector3() +
-				parentSpaceObject.transform.position;
-			Vector3 vector2 = spaceObject.transform.rotation.Inverse() *
-							  shotData.Orientation.ToVector3();
+			Vector3 shotPosition;
+			Vector3 shotRotation;
+			if (otherPlayer)
+			{
+				Transform shooterParent = World.GetObject(shotData.parentGUID, shotData.parentType).transform;
+				shotPosition = shooterParent.TransformPoint(shotData.Position.ToVector3());
+				shotRotation = shotData.Orientation.ToVector3();
+			}
+			else
+			{
+				shotPosition = FpsController.MainCamera.transform.position;
+				shotRotation = FpsController.MainCamera.transform.forward;
+			}
 			float range = shotData.Range;
 			if (!UseGravity)
 			{
-				FpsController.AddForce(vector2.normalized * thrust, ForceMode.Acceleration);
+				FpsController.AddForce(shotRotation.normalized * thrust, ForceMode.Acceleration);
 				FpsController.AddTorque(transform.up * (rotation * (Mathf.PI / 180f)),
 					ForceMode.Acceleration);
 			}
@@ -551,14 +556,14 @@ namespace ZeroGravity.Objects
 			RaycastHit[] array;
 			if (shotData.IsMeleeAttack)
 			{
-				array = (from x in Physics.SphereCastAll(vector, 0.1f, vector2, range, _shootingRaycastMask)
+				array = (from x in Physics.SphereCastAll(shotPosition, 0.1f, shotRotation, range, _shootingRaycastMask)
 					orderby x.distance
 					select x).ToArray();
 			}
 			else
 			{
-				Debug.DrawRay(vector, vector2 * range, Color.gray, 2f);
-				array = (from x in Physics.RaycastAll(vector, vector2, range, _shootingRaycastMask,
+				Debug.DrawRay(shotPosition, shotRotation * range, Color.gray, 2f);
+				array = (from x in Physics.RaycastAll(shotPosition, shotRotation, range, _shootingRaycastMask,
 						QueryTriggerInteraction.Collide)
 					orderby x.distance
 					select x).ToArray();
@@ -592,7 +597,7 @@ namespace ZeroGravity.Objects
 
 						if (activeItem is Weapon weapon)
 						{
-							weapon.ConsumeShotAndPlayEffect(hit, BulletImpact.BulletImpactType.Flesh, vector2);
+							weapon.ConsumeShotAndPlayEffect(hit, BulletImpact.BulletImpactType.Flesh, shotRotation);
 						}
 
 						if (corpseHit)
@@ -625,23 +630,23 @@ namespace ZeroGravity.Objects
 								ForceMode.Force);
 							if (activeItem is Weapon weapon)
 							{
-								weapon.ConsumeShotAndPlayEffect(hit, BulletImpact.BulletImpactType.Object, vector2);
+								weapon.ConsumeShotAndPlayEffect(hit, BulletImpact.BulletImpactType.Object, shotRotation);
 							}
 						}
 						else if (activeItem is Weapon weapon)
 						{
-							weapon.ConsumeShotAndPlayEffect(hit, BulletImpact.BulletImpactType.Metal, vector2);
+							weapon.ConsumeShotAndPlayEffect(hit, BulletImpact.BulletImpactType.Metal, shotRotation);
 						}
 					}
 				}
 				else if (activeItem is Weapon weapon)
 				{
-					weapon.ConsumeShotAndPlayEffect(hit, BulletImpact.BulletImpactType.Object, vector2);
+					weapon.ConsumeShotAndPlayEffect(hit, BulletImpact.BulletImpactType.Object, shotRotation);
 				}
 			}
 			else if (activeItem is Weapon weapon)
 			{
-				weapon.ConsumeShotAndPlayEffect(default(RaycastHit), BulletImpact.BulletImpactType.Object, vector2);
+				weapon.ConsumeShotAndPlayEffect(default(RaycastHit), BulletImpact.BulletImpactType.Object, shotRotation);
 			}
 
 			if (!otherPlayer)

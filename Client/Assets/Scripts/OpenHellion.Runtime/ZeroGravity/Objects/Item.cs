@@ -1181,17 +1181,14 @@ namespace ZeroGravity.Objects
 
 		public virtual void AttackWithItem()
 		{
-			SpaceObject parentSpaceObject = MyPlayer.Instance.Parent is not SpaceObjectVessel
-				? MyPlayer.Instance.Parent
-				: (MyPlayer.Instance.Parent as SpaceObjectVessel).MainVessel;
+			Transform shooterParent = MyPlayer.Instance.Parent.transform;
+			Transform shooterCamera = MyPlayer.Instance.FpsController.MainCamera.transform;
 			ShotData shotData = new ShotData
 			{
-				Position = (parentSpaceObject.transform.rotation *
-									 MyPlayer.Instance.FpsController.MainCamera.transform.position).ToArray(),
-				Orientation = (parentSpaceObject.transform.rotation *
-										MyPlayer.Instance.FpsController.MainCamera.transform.forward.normalized).ToArray(),
-				parentGUID = parentSpaceObject.Guid,
-				parentType = parentSpaceObject.Type,
+				Position = shooterParent.InverseTransformPoint(shooterCamera.position).ToArray(),
+				Orientation = shooterCamera.forward.ToArray(),
+				parentGUID = MyPlayer.Instance.Parent.Guid,
+				parentType = MyPlayer.Instance.Parent.Type,
 				Range = MeleeRange,
 				IsMeleeAttack = true
 			};

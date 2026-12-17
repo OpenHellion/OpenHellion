@@ -16,7 +16,6 @@ Short-term:
 [ ] Fix player weight no longer affecting sound like in vanilla
 [ ] Fix crashing into ship as a ship, dying, waiting a bit, and respawning locking you in loading screen
 [ ] Ensure that the server/client drops no messages that are reliable and rewrite reliable messages to be deltas (delta compression)
-[ ] Fix bullethiteffect nullreferenceexception
 [ ] Fixed equiped gun shooting in respawn menu
 
 Later:
