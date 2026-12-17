@@ -2,8 +2,7 @@ using UnityEngine;
 
 namespace ZeroGravity.LevelDesign
 {
-	public class SceneColliderPlayer : MonoBehaviour, ISceneCollider
+	public class SceneColliderPlayer : MonoBehaviour
 	{
-		public SceneColliderType Type => SceneColliderType.Player;
 	}
 }
