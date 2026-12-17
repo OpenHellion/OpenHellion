@@ -1,5 +1,4 @@
 Movement:
-[ ] Fix walls on some modules not having collisions
 [ ] Look into warping sometimes moving another ship into current ship
 [ ] Fix undocking causing undocked ship's movement to be jittery
 [ ] Fix reanchoring to a moving object causing world to jitter (make reanchoring less frequent, this also makes the object move some)
