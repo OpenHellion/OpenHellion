@@ -12,30 +12,26 @@ namespace ZeroGravity.CharacterMovement
 
 		private void OnTriggerEnter(Collider coli)
 		{
-			SceneColliderPlayer component = coli.GetComponent<SceneColliderPlayer>();
-			if (!(component != null))
+			if (coli.TryGetComponent<SceneColliderPlayer>(out _))
 			{
-				return;
-			}
-
-			if (characterController != null && characterController.isActiveAndEnabled)
-			{
-				SpaceObjectVessel spaceObjectVessel =
-					coli.GetComponentInParent<GeometryRoot>().MainObject as SpaceObjectVessel;
-				characterController.NearbyVessel = ((!(spaceObjectVessel.DockedToMainVessel != null))
-					? spaceObjectVessel
-					: spaceObjectVessel.DockedToMainVessel);
-			}
-			else if (otherCharacterController != null && otherCharacterController.isActiveAndEnabled)
-			{
-				otherCharacterController.PlayerColliderToggle(true);
+				if (characterController != null && characterController.isActiveAndEnabled)
+				{
+					SpaceObjectVessel spaceObjectVessel =
+						coli.GetComponentInParent<GeometryRoot>().MainObject as SpaceObjectVessel;
+					characterController.NearbyVessel = (!(spaceObjectVessel.DockedToMainVessel != null))
+						? spaceObjectVessel
+						: spaceObjectVessel.DockedToMainVessel;
+				}
+				else if (otherCharacterController != null && otherCharacterController.isActiveAndEnabled)
+				{
+					otherCharacterController.PlayerColliderToggle(true);
+				}
 			}
 		}
 
 		private void OnTriggerExit(Collider coli)
 		{
-			SceneColliderPlayer component = coli.GetComponent<SceneColliderPlayer>();
-			if (component != null)
+			if (coli.TryGetComponent<SceneColliderPlayer>(out _))
 			{
 				if (characterController != null && characterController.isActiveAndEnabled)
 				{
