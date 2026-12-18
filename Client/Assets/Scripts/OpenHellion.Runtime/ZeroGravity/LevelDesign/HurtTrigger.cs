@@ -89,7 +89,7 @@ namespace ZeroGravity.LevelDesign
 		{
 			if (!(duration <= float.Epsilon))
 			{
-				NetworkController.SendAndForget(new HurtPlayerMessage
+				NetworkController.Send(new HurtPlayerMessage
 				{
 					Damage = new PlayerDamage
 					{

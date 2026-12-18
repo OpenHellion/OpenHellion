@@ -39,7 +39,7 @@ namespace ZeroGravity.ShipComponents
 		{
 			if (_parentShip != null && !newName.IsNullOrEmpty())
 			{
-				NetworkController.SendAndForget(new VesselSecurityRequest
+				NetworkController.Send(new VesselSecurityRequest
 				{
 					VesselGUID = _parentShip.Guid,
 					VesselName = newName
@@ -55,7 +55,7 @@ namespace ZeroGravity.ShipComponents
 
 		public void AddPerson(AuthorizedPerson player, AuthorizedPersonRank newRank)
 		{
-			NetworkController.SendAndForget(new VesselSecurityRequest
+			NetworkController.Send(new VesselSecurityRequest
 			{
 				VesselGUID = _parentShip.Guid,
 				AddPlayerId = player.PlayerId,
@@ -66,7 +66,7 @@ namespace ZeroGravity.ShipComponents
 
 		public void RemovePerson(AuthorizedPerson player)
 		{
-			NetworkController.SendAndForget(new VesselSecurityRequest
+			NetworkController.Send(new VesselSecurityRequest
 			{
 				VesselGUID = _parentShip.Guid,
 				RemovePlayerId = player.PlayerId
@@ -79,7 +79,7 @@ namespace ZeroGravity.ShipComponents
 			if (MyPlayer.Instance.CurrentActiveItem != null &&
 			    ItemTypeRange.IsHackingTool(MyPlayer.Instance.CurrentActiveItem.Type))
 			{
-				NetworkController.SendAndForget(new VesselSecurityRequest
+				NetworkController.Send(new VesselSecurityRequest
 				{
 					VesselGUID = _parentShip.Guid,
 					HackPanel = true
@@ -116,7 +116,7 @@ namespace ZeroGravity.ShipComponents
 			if (getPlayerFromServer)
 			{
 				// TODO use sync message instead
-				NetworkController.SendAndForget(new PlayersOnServerRequest
+				NetworkController.Send(new PlayersOnServerRequest
 				{
 					SecuritySystemID = new VesselObjectID
 					{

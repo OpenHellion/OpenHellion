@@ -92,7 +92,10 @@ public class EventSystem
 		else
 		{
 			Debug.LogWarningFormat("Got sync request with type {0} with no registered listener.", data.GetType());
-			return null;
+			return Task.FromResult(new NetworkData
+			{
+				Status = NetworkData.MessageStatus.Unimplemented
+			});
 		}
 	}
 }

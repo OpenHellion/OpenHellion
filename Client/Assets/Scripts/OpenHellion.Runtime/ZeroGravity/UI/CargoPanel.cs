@@ -951,7 +951,7 @@ namespace ZeroGravity.UI
 
 		public void UnloadAttached()
 		{
-			bool flag = false;
+			bool updated = false;
 			ICargo cargo = AttachPoint.Item as ICargo;
 			foreach (CargoCompartment compartment in cargo.Compartments)
 			{
@@ -959,30 +959,26 @@ namespace ZeroGravity.UI
 				{
 					if (resource.Quantity > 0f)
 					{
-						TransferResourceMessage transferResourceMessage = null;
-						TransferResourceMessage transferResourceMessage2 = new TransferResourceMessage();
-						transferResourceMessage2.ToLocationType = ResourceLocationType.CargoBay;
-						transferResourceMessage2.ToVesselGuid = CurrentlySelectedCargoBay.ParentVessel.Guid;
-						transferResourceMessage2.ToInSceneID = CurrentlySelectedCargoBay.InSceneID;
-						transferResourceMessage2.ToCompartmentID = CurrentlySelectedCargoBay.Compartments[0].ID;
-						transferResourceMessage2.ResourceType = resource.ResourceType;
-						transferResourceMessage2.Quantity = resource.Quantity;
-						transferResourceMessage = transferResourceMessage2;
-						transferResourceMessage.FromLocationType = ResourceLocationType.ResourcesTransferPoint;
-						transferResourceMessage.FromVesselGuid = AttachPoint.ParentVessel.Guid;
-						transferResourceMessage.FromInSceneID = AttachPoint.InSceneID;
-						transferResourceMessage.FromCompartmentID = compartment.ID;
-						if (transferResourceMessage != null)
+						NetworkController.Send(new TransferResourceMessage
 						{
-							NetworkController.SendAndForget(transferResourceMessage);
-						}
+							ToLocationType = ResourceLocationType.CargoBay,
+							ToVesselGuid = CurrentlySelectedCargoBay.ParentVessel.Guid,
+							ToInSceneID = CurrentlySelectedCargoBay.InSceneID,
+							ToCompartmentID = CurrentlySelectedCargoBay.Compartments[0].ID,
+							ResourceType = resource.ResourceType,
+							Quantity = resource.Quantity,
+							FromLocationType = ResourceLocationType.ResourcesTransferPoint,
+							FromVesselGuid = AttachPoint.ParentVessel.Guid,
+							FromInSceneID = AttachPoint.InSceneID,
+							FromCompartmentID = compartment.ID
+						});
 
-						flag = true;
+						updated = true;
 					}
 				}
 			}
 
-			if (flag)
+			if (updated)
 			{
 				RefreshMainCargoResources();
 			}
@@ -990,7 +986,7 @@ namespace ZeroGravity.UI
 
 		public void FillAttached()
 		{
-			bool flag = false;
+			bool updated = false;
 			ICargo cargo = AttachPoint.Item as ICargo;
 			foreach (CargoCompartment cc in cargo.Compartments)
 			{
@@ -1009,26 +1005,22 @@ namespace ZeroGravity.UI
 						{
 							if (item.Quantity > 0f)
 							{
-								TransferResourceMessage transferResourceMessage = null;
-								TransferResourceMessage transferResourceMessage2 = new TransferResourceMessage();
-								transferResourceMessage2.ToLocationType = ResourceLocationType.ResourcesTransferPoint;
-								transferResourceMessage2.ToVesselGuid = AttachPoint.ParentVessel.Guid;
-								transferResourceMessage2.ToInSceneID = AttachPoint.InSceneID;
-								transferResourceMessage2.ToCompartmentID = cc.ID;
-								transferResourceMessage2.ResourceType = item.ResourceType;
-								transferResourceMessage2.Quantity = item.Quantity;
-								transferResourceMessage = transferResourceMessage2;
-								transferResourceMessage.FromLocationType = ResourceLocationType.CargoBay;
-								transferResourceMessage.FromVesselGuid = CurrentlySelectedCargoBay.ParentVessel.Guid;
-								transferResourceMessage.FromInSceneID = CurrentlySelectedCargoBay.InSceneID;
-								transferResourceMessage.FromCompartmentID =
-									CurrentlySelectedCargoBay.Compartments[0].ID;
-								if (transferResourceMessage != null)
+								NetworkController.Send(new TransferResourceMessage
 								{
-									NetworkController.SendAndForget(transferResourceMessage);
-								}
+									ToLocationType = ResourceLocationType.ResourcesTransferPoint,
+									ToVesselGuid = AttachPoint.ParentVessel.Guid,
+									ToInSceneID = AttachPoint.InSceneID,
+									ToCompartmentID = cc.ID,
+									ResourceType = item.ResourceType,
+									Quantity = item.Quantity,
+									FromLocationType = ResourceLocationType.CargoBay,
+									FromVesselGuid = CurrentlySelectedCargoBay.ParentVessel.Guid,
+									FromInSceneID = CurrentlySelectedCargoBay.InSceneID,
+									FromCompartmentID =
+										CurrentlySelectedCargoBay.Compartments[0].ID
+								});
 
-								flag = true;
+								updated = true;
 							}
 						}
 					}
@@ -1040,30 +1032,26 @@ namespace ZeroGravity.UI
 					{
 						if (item2.Quantity > 0f)
 						{
-							TransferResourceMessage transferResourceMessage3 = null;
-							TransferResourceMessage transferResourceMessage2 = new TransferResourceMessage();
-							transferResourceMessage2.ToLocationType = ResourceLocationType.ResourcesTransferPoint;
-							transferResourceMessage2.ToVesselGuid = AttachPoint.ParentVessel.Guid;
-							transferResourceMessage2.ToInSceneID = AttachPoint.InSceneID;
-							transferResourceMessage2.ToCompartmentID = cc.ID;
-							transferResourceMessage2.ResourceType = item2.ResourceType;
-							transferResourceMessage2.Quantity = item2.Quantity;
-							transferResourceMessage3 = transferResourceMessage2;
-							transferResourceMessage3.FromLocationType = ResourceLocationType.CargoBay;
-							transferResourceMessage3.FromVesselGuid = CurrentlySelectedCargoBay.ParentVessel.Guid;
-							transferResourceMessage3.FromInSceneID = CurrentlySelectedCargoBay.InSceneID;
-							transferResourceMessage3.FromCompartmentID = CurrentlySelectedCargoBay.Compartments[0].ID;
-							if (transferResourceMessage3 != null)
+							NetworkController.Send(new TransferResourceMessage
 							{
-								NetworkController.SendAndForget(transferResourceMessage3);
-							}
+								ToLocationType = ResourceLocationType.ResourcesTransferPoint,
+								ToVesselGuid = AttachPoint.ParentVessel.Guid,
+								ToInSceneID = AttachPoint.InSceneID,
+								ToCompartmentID = cc.ID,
+								ResourceType = item2.ResourceType,
+								Quantity = item2.Quantity,
+								FromLocationType = ResourceLocationType.CargoBay,
+								FromVesselGuid = CurrentlySelectedCargoBay.ParentVessel.Guid,
+								FromInSceneID = CurrentlySelectedCargoBay.InSceneID,
+								FromCompartmentID = CurrentlySelectedCargoBay.Compartments[0].ID
+							});
 
-							flag = true;
+							updated = true;
 						}
 					}
 				}
 
-				if (!flag)
+				if (!updated)
 				{
 					break;
 				}
@@ -1074,35 +1062,30 @@ namespace ZeroGravity.UI
 
 		public void UnloadRefinery()
 		{
-			bool flag = false;
-			ICargo currentlySelectedCargoBay = CurrentlySelectedCargoBay;
+			bool updated = false;
 			foreach (CargoResourceData resource in Refinery.CargoResources.Resources)
 			{
 				if (resource.Quantity > 0f)
 				{
-					TransferResourceMessage transferResourceMessage = null;
-					TransferResourceMessage transferResourceMessage2 = new TransferResourceMessage();
-					transferResourceMessage2.ToLocationType = ResourceLocationType.CargoBay;
-					transferResourceMessage2.ToVesselGuid = CurrentlySelectedCargoBay.ParentVessel.Guid;
-					transferResourceMessage2.ToInSceneID = CurrentlySelectedCargoBay.InSceneID;
-					transferResourceMessage2.ToCompartmentID = CurrentlySelectedCargoBay.Compartments[0].ID;
-					transferResourceMessage2.ResourceType = resource.ResourceType;
-					transferResourceMessage2.Quantity = resource.Quantity;
-					transferResourceMessage = transferResourceMessage2;
-					transferResourceMessage.FromLocationType = ResourceLocationType.Refinery;
-					transferResourceMessage.FromVesselGuid = Refinery.ParentVessel.Guid;
-					transferResourceMessage.FromInSceneID = Refinery.InSceneID;
-					transferResourceMessage.FromCompartmentID = Refinery.Compartments[0].ID;
-					if (transferResourceMessage != null)
+					NetworkController.Send(new TransferResourceMessage
 					{
-						NetworkController.SendAndForget(transferResourceMessage);
-					}
+						ToLocationType = ResourceLocationType.CargoBay,
+						ToVesselGuid = CurrentlySelectedCargoBay.ParentVessel.Guid,
+						ToInSceneID = CurrentlySelectedCargoBay.InSceneID,
+						ToCompartmentID = CurrentlySelectedCargoBay.Compartments[0].ID,
+						ResourceType = resource.ResourceType,
+						Quantity = resource.Quantity,
+						FromLocationType = ResourceLocationType.Refinery,
+						FromVesselGuid = Refinery.ParentVessel.Guid,
+						FromInSceneID = Refinery.InSceneID,
+						FromCompartmentID = Refinery.Compartments[0].ID
+					});
 
-					flag = true;
+					updated = true;
 				}
 			}
 
-			if (flag)
+			if (updated)
 			{
 				RefreshMainCargoResources();
 				UpdateRefineryResources();
@@ -1111,35 +1094,30 @@ namespace ZeroGravity.UI
 
 		public void UnloadCrafting()
 		{
-			bool flag = false;
-			ICargo currentlySelectedCargoBay = CurrentlySelectedCargoBay;
+			bool updated = false;
 			foreach (CargoResourceData resource in Fabricator.CargoResources.Resources)
 			{
 				if (resource.Quantity > 0f)
 				{
-					TransferResourceMessage transferResourceMessage = null;
-					TransferResourceMessage transferResourceMessage2 = new TransferResourceMessage();
-					transferResourceMessage2.ToLocationType = ResourceLocationType.CargoBay;
-					transferResourceMessage2.ToVesselGuid = CurrentlySelectedCargoBay.ParentVessel.Guid;
-					transferResourceMessage2.ToInSceneID = CurrentlySelectedCargoBay.InSceneID;
-					transferResourceMessage2.ToCompartmentID = CurrentlySelectedCargoBay.Compartments[0].ID;
-					transferResourceMessage2.ResourceType = resource.ResourceType;
-					transferResourceMessage2.Quantity = resource.Quantity;
-					transferResourceMessage = transferResourceMessage2;
-					transferResourceMessage.FromLocationType = ResourceLocationType.Fabricator;
-					transferResourceMessage.FromVesselGuid = Fabricator.ParentVessel.Guid;
-					transferResourceMessage.FromInSceneID = Fabricator.InSceneID;
-					transferResourceMessage.FromCompartmentID = Fabricator.Compartments[0].ID;
-					if (transferResourceMessage != null)
+					NetworkController.Send(new TransferResourceMessage
 					{
-						NetworkController.SendAndForget(transferResourceMessage);
-					}
+						ToLocationType = ResourceLocationType.CargoBay,
+						ToVesselGuid = CurrentlySelectedCargoBay.ParentVessel.Guid,
+						ToInSceneID = CurrentlySelectedCargoBay.InSceneID,
+						ToCompartmentID = CurrentlySelectedCargoBay.Compartments[0].ID,
+						ResourceType = resource.ResourceType,
+						Quantity = resource.Quantity,
+						FromLocationType = ResourceLocationType.Fabricator,
+						FromVesselGuid = Fabricator.ParentVessel.Guid,
+						FromInSceneID = Fabricator.InSceneID,
+						FromCompartmentID = Fabricator.Compartments[0].ID
+					});
 
-					flag = true;
+					updated = true;
 				}
 			}
 
-			if (flag)
+			if (updated)
 			{
 				RefreshMainCargoResources();
 				UpdateCraftingResources();
@@ -1242,13 +1220,15 @@ namespace ZeroGravity.UI
 			     toCompartment.ParentCargo is SubSystemRefinery || toCompartment.ParentCargo is SubSystemFabricator))
 			{
 				VesselComponent vesselComponent = toCompartment.ParentCargo as VesselComponent;
-				TransferResourceMessage transferResourceMessage2 = new TransferResourceMessage();
-				transferResourceMessage2.ToLocationType = VesselComponentLocationType(toCompartment.ParentCargo);
-				transferResourceMessage2.ToVesselGuid = toCompartment.ParentCargo.ParentVessel.Guid;
-				transferResourceMessage2.ToInSceneID = vesselComponent.InSceneID;
-				transferResourceMessage2.ToCompartmentID = toCompartment.ID;
-				transferResourceMessage2.ResourceType = component.FromResource.ResourceType;
-				transferResourceMessage2.Quantity = TransferSlider.value;
+				TransferResourceMessage transferResourceMessage2 = new TransferResourceMessage
+				{
+					ToLocationType = VesselComponentLocationType(toCompartment.ParentCargo),
+					ToVesselGuid = toCompartment.ParentCargo.ParentVessel.Guid,
+					ToInSceneID = vesselComponent.InSceneID,
+					ToCompartmentID = toCompartment.ID,
+					ResourceType = component.FromResource.ResourceType,
+					Quantity = TransferSlider.value
+				};
 				transferResourceMessage = transferResourceMessage2;
 				if (fromCompartment.ParentCargo.ParentVessel == null)
 				{
@@ -1272,13 +1252,15 @@ namespace ZeroGravity.UI
 			                                                 fromCompartment.ParentCargo is SubSystemFabricator))
 			{
 				VesselComponent vesselComponent3 = fromCompartment.ParentCargo as VesselComponent;
-				TransferResourceMessage transferResourceMessage2 = new TransferResourceMessage();
-				transferResourceMessage2.FromLocationType = VesselComponentLocationType(fromCompartment.ParentCargo);
-				transferResourceMessage2.FromVesselGuid = fromCompartment.ParentCargo.ParentVessel.Guid;
-				transferResourceMessage2.FromInSceneID = vesselComponent3.InSceneID;
-				transferResourceMessage2.FromCompartmentID = fromCompartment.ID;
-				transferResourceMessage2.ResourceType = component.FromResource.ResourceType;
-				transferResourceMessage2.Quantity = TransferSlider.value;
+				TransferResourceMessage transferResourceMessage2 = new TransferResourceMessage
+				{
+					FromLocationType = VesselComponentLocationType(fromCompartment.ParentCargo),
+					FromVesselGuid = fromCompartment.ParentCargo.ParentVessel.Guid,
+					FromInSceneID = vesselComponent3.InSceneID,
+					FromCompartmentID = fromCompartment.ID,
+					ResourceType = component.FromResource.ResourceType,
+					Quantity = TransferSlider.value
+				};
 				transferResourceMessage = transferResourceMessage2;
 				if (component.ToCompartment == null)
 				{
@@ -1303,7 +1285,7 @@ namespace ZeroGravity.UI
 
 			if (transferResourceMessage != null)
 			{
-				NetworkController.SendAndForget(transferResourceMessage);
+				NetworkController.Send(transferResourceMessage);
 			}
 
 			CancelTransfer();

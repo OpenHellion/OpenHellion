@@ -87,7 +87,7 @@ public class StatusConnection
 						? Server.Instance.GetPlayerFromPlayerId(ssr.PlayerId)
 						: null;
 
-					_socket.Send(await ProtoSerialiser.Pack(new ServerStatusResponse
+					_socket.Send(ProtoSerialiser.Pack(new ServerStatusResponse
 					{
 						Name = Server.ServerName,
 						Description = Server.ServerDescription,
@@ -108,7 +108,7 @@ public class StatusConnection
 						? Server.Instance.GetPlayerFromPlayerId(jir.PlayerId)
 						: null;
 
-					_socket.Send(await ProtoSerialiser.Pack(CreateJoinInfoResponse(passwordAccepted, player)));
+					_socket.Send(ProtoSerialiser.Pack(CreateJoinInfoResponse(passwordAccepted, player)));
 					return;
 				}
 				case CreateCharacterRequest ccr:
@@ -131,11 +131,11 @@ public class StatusConnection
 						}
 					}
 
-					_socket.Send(await ProtoSerialiser.Pack(CreateJoinInfoResponse(passwordAccepted, player)));
+					_socket.Send(ProtoSerialiser.Pack(CreateJoinInfoResponse(passwordAccepted, player)));
 					return;
 				}
 				case LatencyTestMessage:
-					_socket.Send(await ProtoSerialiser.Pack(data));
+					_socket.Send(ProtoSerialiser.Pack(data));
 					return;
 			}
 		}

@@ -467,8 +467,8 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 			PlayerDrillingMessage pdmForOtherChar = new PlayerDrillingMessage
 			{
 				DrillersGUID = FakeGuid,
-				dontPlayEffect = message.dontPlayEffect,
-				isDrilling = message.isDrilling
+				DontPlayEffect = message.DontPlayEffect,
+				IsDrilling = message.IsDrilling
 			};
 			await NetworkController.SendToClientsViewing(pdmForOtherChar, Guid, Parent);
 			if (drill.CanDrill && message.MiningPointID != null && Server.Instance.GetVessel(message.MiningPointID.VesselGUID) is Asteroid asteroid && asteroid.MiningPoints.TryGetValue(message.MiningPointID.InSceneID, out var miningPoint))

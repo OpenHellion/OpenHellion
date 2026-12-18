@@ -116,16 +116,15 @@ namespace OpenHellion.Network.Serialisation
 		/// <summary>
 		/// 	Pack NetworkData into a binary array.
 		/// </summary>
-		public static async Task<byte[]> Pack(NetworkData data, CancellationToken cancellationToken = default)
+		public static byte[] Pack(NetworkData data)
 		{
-			await using MemoryStream ms = new MemoryStream();
+			using MemoryStream ms = new MemoryStream();
 			Serializer.Serialize(ms, data);
 			ProcessStatistics(data, ms.Length, _sentStatistics);
 
-			await using MemoryStream outMs = new MemoryStream();
-			await outMs.WriteAsync(BitConverter.GetBytes((uint)ms.Length).AsMemory(0, 4), cancellationToken);
-			await outMs.WriteAsync(ms.ToArray().AsMemory(0, (int)ms.Length), cancellationToken);
-			await outMs.FlushAsync(cancellationToken);
+			using MemoryStream outMs = new MemoryStream();
+			outMs.Write(BitConverter.GetBytes((uint)ms.Length), 0, 4);
+			outMs.Write(ms.ToArray(), 0, (int)ms.Length);
 			return outMs.ToArray();
 		}
 

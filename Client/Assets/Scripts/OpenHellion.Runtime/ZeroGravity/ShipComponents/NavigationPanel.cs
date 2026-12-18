@@ -326,7 +326,7 @@ namespace ZeroGravity.ShipComponents
 			LongitudeOfAscendingNode.onEndEdit.AddListener(SetLoan);
 			PositionOnOrbit.onEndEdit.AddListener(SetOrbitPosition);
 			EventSystem.AddListener(typeof(AuthorizedVesselsResponse), AuthorizedVesselsResponseListener);
-			NetworkController.SendAndForget(new AuthorizedVesselsRequest());
+			NetworkController.Send(new AuthorizedVesselsRequest());
 			WarpButton.gameObject.Activate(
 				ParentVessel.SubSystems.Values.FirstOrDefault((SubSystem m) => m.Type == SubSystemType.FTL) != null);
 		}
@@ -856,7 +856,7 @@ namespace ZeroGravity.ShipComponents
 			                                         ParentVessel.RadarSystem.Status == SystemStatus.Cooldown))
 			{
 				ParentVessel.RadarSystem.ActiveScanPending = true;
-				NetworkController.SendAndForget(new ScanForObjectsRequest
+				NetworkController.Send(new ScanForObjectsRequest
 				{
 					ScanDirection = mos.ScanningCone.transform.forward.ToArray(),
 					ScanAngle = mos.ScanningConeAngle

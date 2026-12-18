@@ -144,14 +144,14 @@ namespace ZeroGravity.LevelDesign
 			}
 
 			DiagnosticsLog.Write($"quest trigger {QuestID}/{QuestTriggerID} on {name}: sent to server");
-			NetworkController.SendAndForget(new QuestTriggerMessage
+			NetworkController.Send(new QuestTriggerMessage
 			{
 				QuestID = QuestID,
 				TriggerID = QuestTriggerID
 			});
 			foreach (QuestTaskObject item in AdditionalTasksToComplete)
 			{
-				NetworkController.SendAndForget(new QuestTriggerMessage
+				NetworkController.Send(new QuestTriggerMessage
 				{
 					QuestID = item.QuestID,
 					TriggerID = item.QuestTriggerID

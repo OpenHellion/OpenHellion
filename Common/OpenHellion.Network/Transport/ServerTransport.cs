@@ -172,7 +172,7 @@ namespace OpenHellion.Network.Transport
 		{
 			try
 			{
-				byte[] packedResponse = await ProtoSerialiser.Pack(response);
+				byte[] packedResponse = ProtoSerialiser.Pack(response);
 				using var writeDeadline = new CancellationTokenSource(LoginTimeoutMilliseconds);
 				await stream.WriteAsync(packedResponse, 0, packedResponse.Length, writeDeadline.Token);
 			}
@@ -315,6 +315,15 @@ namespace OpenHellion.Network.Transport
 				catch (Exception ex)
 				{
 					_onError(received.Guid, ex);
+					if (received.Data.SyncRequest)
+					{
+						Send(received.Guid, new NetworkData
+						{
+							Status = NetworkData.MessageStatus.Internal,
+							ConversationGuid = received.Data.ConversationGuid,
+							SyncResponse = true
+						});
+					}
 				}
 			}
 
@@ -369,7 +378,7 @@ namespace OpenHellion.Network.Transport
 			byte[] packedData;
 			try
 			{
-				packedData = await ProtoSerialiser.Pack(data);
+				packedData = ProtoSerialiser.Pack(data);
 			}
 			catch (Exception ex)
 			{
@@ -406,7 +415,7 @@ namespace OpenHellion.Network.Transport
 				byte[] packedData;
 				try
 				{
-					packedData = await ProtoSerialiser.Pack(data).ConfigureAwait(false);
+					packedData = ProtoSerialiser.Pack(data);
 				}
 				catch (Exception ex)
 				{

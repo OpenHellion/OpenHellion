@@ -164,7 +164,7 @@ namespace ZeroGravity.Objects
 					!Mathf.Approximately(EngineThrustPercentage, _sentEngineThrustPercentage) ||
 					_inputAutoStabilise.HasValue)
 				{
-					NetworkController.SendAndForget(new ShipThrustMessage
+					NetworkController.Send(new ShipThrustMessage
 					{
 						VesselGuid = Guid,
 						Sequence = ++_inputSequence,
@@ -212,7 +212,7 @@ namespace ZeroGravity.Objects
 
 			if (_shipStatsChanged)
 			{
-				NetworkController.SendAndForget(_shipStatsMsg);
+				NetworkController.Send(_shipStatsMsg);
 				_shipStatsMsg = new ShipStatsMessage
 				{
 					Guid = Guid,
@@ -317,7 +317,7 @@ namespace ZeroGravity.Objects
 			{
 				maneuverCourseRequestData.ShipGUID = Guid;
 				maneuverCourseRequestData.Activate = false;
-				NetworkController.SendAndForget(maneuverCourseRequestData);
+				NetworkController.Send(maneuverCourseRequestData);
 			}
 		}
 
@@ -328,7 +328,7 @@ namespace ZeroGravity.Objects
 			if (maneuverCourseRequestData != null)
 			{
 				maneuverCourseRequestData.ShipGUID = Guid;
-				NetworkController.SendAndForget(maneuverCourseRequestData);
+				NetworkController.Send(maneuverCourseRequestData);
 			}
 		}
 
@@ -336,7 +336,7 @@ namespace ZeroGravity.Objects
 		{
 			if (CourseWaitingActivation > 0)
 			{
-				NetworkController.SendAndForget(new ManeuverCourseRequest
+				NetworkController.Send(new ManeuverCourseRequest
 				{
 					CourseGUID = CourseWaitingActivation,
 					ShipGUID = Guid,

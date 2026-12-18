@@ -84,7 +84,7 @@ namespace OpenHellion.Network.Messages
 	[ProtoInclude(1034, typeof(CreateCharacterRequest))]
 	[ProtoInclude(1040, typeof(ChatMessage))]
 	[ProtoInclude(1041, typeof(ServerRestartWarningMessage))]
-	public abstract class NetworkData
+	public class NetworkData
 	{
 		public enum MessageStatus : byte
 		{
@@ -95,6 +95,8 @@ namespace OpenHellion.Network.Messages
 			Shutdown = 8,
 			Heartbeat = 9,
 			Timeout = 10,
+			Internal = 11,
+			Unimplemented = 12,
 		}
 
 		public long Sender;

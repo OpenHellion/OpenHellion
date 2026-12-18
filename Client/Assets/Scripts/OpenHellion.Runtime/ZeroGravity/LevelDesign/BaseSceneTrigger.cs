@@ -80,7 +80,7 @@ namespace ZeroGravity.LevelDesign
 		{
 			if (!CheckAuthorization())
 			{
-				NetworkController.SendAndForget(new LockToTriggerMessage
+				NetworkController.Send(new LockToTriggerMessage
 				{
 					TriggerID = null
 				});

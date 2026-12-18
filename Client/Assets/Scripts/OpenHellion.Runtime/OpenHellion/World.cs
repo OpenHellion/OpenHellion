@@ -278,7 +278,7 @@ namespace OpenHellion
 			if (!_logoutRequestSent)
 			{
 				_logoutRequestSent = true;
-				NetworkController.SendAndForget(new LogOutRequest());
+				NetworkController.Send(new LogOutRequest());
 			}
 		}
 
@@ -529,7 +529,7 @@ namespace OpenHellion
 
 		public void SendVesselRequest(SpaceObjectVessel obj, float time, GameScenes.SceneId sceneID, string tag)
 		{
-			NetworkController.SendAndForget(new VesselRequest
+			NetworkController.Send(new VesselRequest
 			{
 				GUID = obj.Guid,
 				Time = time,
@@ -540,7 +540,7 @@ namespace OpenHellion
 
 		public void SendDistressCall(ArtificialBody body, bool isDistressActive)
 		{
-			NetworkController.SendAndForget(new DistressCallRequest
+			NetworkController.Send(new DistressCallRequest
 			{
 				GUID = body.Guid,
 				IsDistressActive = isDistressActive
@@ -1388,7 +1388,7 @@ namespace OpenHellion
 				Settings.ApplyToMainCamera(MyPlayer.Instance.FpsController.MainCamera, Settings.SettingsData);
 				Globals.ToggleCursor(false);
 				MyPlayer.Instance.ActivatePlayer(spawnResponse);
-				await NetworkController.SendAsync(new EnvironmentReadyMessage());
+				NetworkController.Send(new EnvironmentReadyMessage());
 				MyPlayer.Instance.PlayerReady = true;
 				RichPresenceManager.UpdateStatus(this);
 

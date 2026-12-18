@@ -326,7 +326,7 @@ namespace ZeroGravity.UI
 
 		public void ConfirmPlayerPromotion()
 		{
-			NetworkController.SendAndForget(new VesselSecurityRequest
+			NetworkController.Send(new VesselSecurityRequest
 			{
 				VesselGUID = SecuritySystem.ParentShip.Guid,
 				AddPlayerId = _selectedCrewman.PlayerId,
@@ -349,7 +349,7 @@ namespace ZeroGravity.UI
 				m.Rank == AuthorizedPersonRank.CommandingOfficer);
 			if (commandingOfficer == null || commandingOfficer.PlayerId == MyPlayer.Instance.PlayerId)
 			{
-				NetworkController.SendAndForget(new VesselSecurityRequest
+				NetworkController.Send(new VesselSecurityRequest
 				{
 					VesselGUID = SecuritySystem.ParentShip.Guid,
 					AddPlayerId = MyPlayer.Instance.PlayerId,
@@ -389,7 +389,7 @@ namespace ZeroGravity.UI
 			SecuritySystem.RemovePerson(ourPerson);
 			AuthorizedPerson crewman =
 				SecuritySystem.AuthorizedPlayers.Find((AuthorizedPerson m) => m.Rank == AuthorizedPersonRank.Crewman);
-			NetworkController.SendAndForget(new VesselSecurityRequest
+			NetworkController.Send(new VesselSecurityRequest
 			{
 				VesselGUID = SecuritySystem.ParentShip.Guid,
 				AddPlayerId = crewman.PlayerId,

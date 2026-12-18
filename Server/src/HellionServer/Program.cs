@@ -201,7 +201,7 @@ public static class Program
 			ns.ReadTimeout = 1000;
 			ns.WriteTimeout = 1000;
 			ServerShutDownMessage msg = new ServerShutDownMessage();
-			byte[] buffer = await ProtoSerialiser.Pack(msg);
+			byte[] buffer = ProtoSerialiser.Pack(msg);
 			ns.Write(buffer, 0, buffer.Length);
 			ns.Flush();
 			ns.Close();
