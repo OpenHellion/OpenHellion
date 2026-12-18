@@ -75,15 +75,18 @@ namespace OpenHellion.Net
 		internal static void Dispatch(NetworkData data)
 		{
 			FlightRecorder.Record(FlightRecorder.FlightEventKind.MessageDispatched, 0, 0, data.GetType().Name);
-			if (_networkDataListeners.TryGetValue(data.GetType(), out Action<NetworkData> listener))
+			if (_networkDataListeners.TryGetValue(data.GetType(), out Action<NetworkData> listeners))
 			{
-				try
+				foreach (Action<NetworkData> listener in listeners.GetInvocationList())
 				{
-					listener(data);
-				}
-				catch (Exception ex)
-				{
-					Debug.LogError($"Listener for {data.GetType().Name} threw, the remaining listeners for this message were skipped: {ex}");
+					try
+					{
+						listener(data);
+					}
+					catch (Exception ex)
+					{
+						Debug.LogError($"Listener {listener.Method.DeclaringType?.Name}.{listener.Method.Name} for {data.GetType().Name} threw: {ex}");
+					}
 				}
 			}
 			else
