@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Cysharp.Threading.Tasks;
 using OpenHellion;
 using OpenHellion.IO;
 using OpenHellion.Map;
@@ -96,7 +95,7 @@ namespace ZeroGravity.Objects
 			Vector3? position = null, Quaternion? rotation = null, Vector3? velocity = null, Vector3? torque = null,
 			Vector3? throwForce = null, bool value = false, int number = 0)
 		{
-			NetworkController.SendAsync(new StateUpdateRequest
+			NetworkController.Send(new StateUpdateRequest
 			{
 				Type = type,
 				Subject = subject,
@@ -109,7 +108,7 @@ namespace ZeroGravity.Objects
 				ThrowForce = throwForce?.ToArray(),
 				Value = value,
 				Number = number
-			}).Forget();
+			});
 		}
 
 		public void SendMoveCommand(DynamicObject item, SpaceObject newParent, IItemSlot slot, Vector3? localPosition = null,

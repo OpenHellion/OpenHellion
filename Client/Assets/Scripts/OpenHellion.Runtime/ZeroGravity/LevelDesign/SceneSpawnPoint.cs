@@ -307,7 +307,7 @@ namespace ZeroGravity.LevelDesign
 
 			if (getPlayerFromServer)
 			{
-				NetworkController.SendAndForget(new PlayersOnServerRequest
+				NetworkController.Send(new PlayersOnServerRequest
 				{
 					SpawnPointID = new VesselObjectID
 					{

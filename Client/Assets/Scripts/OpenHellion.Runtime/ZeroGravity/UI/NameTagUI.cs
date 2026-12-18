@@ -63,14 +63,15 @@ namespace ZeroGravity.UI
 
 		public void ConfirmInput()
 		{
-			NameTagMessage nameTagMessage = new NameTagMessage();
-			nameTagMessage.ID = new VesselObjectID
+			NetworkController.Send(new NameTagMessage
 			{
-				VesselGUID = _currentParentVessel.Guid,
-				InSceneID = _currentSceneId
-			};
-			nameTagMessage.NameTagText = CustomInputField.text;
-			NetworkController.SendAndForget(nameTagMessage);
+				ID = new VesselObjectID
+				{
+					VesselGUID = _currentParentVessel.Guid,
+					InSceneID = _currentSceneId
+				},
+				NameTagText = CustomInputField.text
+			});
 			ToggleNameCanvas(_nameTag, false, _currentParentVessel, _currentSceneId);
 		}
 

@@ -377,7 +377,7 @@ namespace ZeroGravity.Objects
 
 				if (PlayerReady && previousParent != null && value != null && previousParent != value)
 				{
-					NetworkController.SendAndForget(new ChangeParentMessage
+					NetworkController.Send(new ChangeParentMessage
 					{
 						Guid = Guid,
 						ParentGuid = value.Guid,
@@ -658,7 +658,7 @@ namespace ZeroGravity.Objects
 					GUID = Guid
 				};
 				PlayerShootingMessage data = playerShootingMessage;
-				NetworkController.SendAndForget(data);
+				NetworkController.Send(data);
 			}
 		}
 
@@ -712,7 +712,7 @@ namespace ZeroGravity.Objects
 
 				playerStatsMessage.IsDrivingShip = IsDrivingShip;
 
-				NetworkController.SendAndForget(playerStatsMessage);
+				NetworkController.Send(playerStatsMessage);
 			}
 
 			ResetTriggerBools();
@@ -748,7 +748,7 @@ namespace ZeroGravity.Objects
 						ImpactVelocity = ImpactVelocity
 					};
 					ImpactVelocity = 0f;
-					NetworkController.SendAndForget(moveRequest);
+					NetworkController.Send(moveRequest);
 				}
 
 				// Cosmetic state the server only relays to other players (never affects legality).
@@ -781,7 +781,7 @@ namespace ZeroGravity.Objects
 					animationMessage.RagdollData = GetRagdollData();
 				}
 
-				NetworkController.SendAndForget(animationMessage, Delivery.Unreliable);
+				NetworkController.Send(animationMessage, Delivery.Unreliable);
 			}
 
 			if (FpsController.StickToVessel != null && CurrentRoomTrigger == null)
@@ -1644,7 +1644,7 @@ namespace ZeroGravity.Objects
 					$"interacting with trigger '{LookingAtTrigger.name}' ({LookingAtTrigger.TriggerType}) whose vessel is missing or not loaded: {LookingAtTrigger.GetComponentInParent<GeometryRoot>()?.MainObject?.Guid ?? 0}");
 				if (LookingAtTrigger.ExclusivePlayerLocking)
 				{
-					NetworkController.SendAndForget(new LockToTriggerMessage
+					NetworkController.Send(new LockToTriggerMessage
 					{
 						TriggerID = LookingAtTrigger.GetID()
 					});
@@ -2445,7 +2445,7 @@ namespace ZeroGravity.Objects
 				playerRoomMessage.ID = null;
 			}
 
-			NetworkController.SendAndForget(playerRoomMessage);
+			NetworkController.Send(playerRoomMessage);
 		}
 
 		protected override void OnDestroy()
@@ -3259,7 +3259,7 @@ namespace ZeroGravity.Objects
 
 		public void Suicide()
 		{
-			NetworkController.SendAndForget(new SuicideRequest());
+			NetworkController.Send(new SuicideRequest());
 		}
 
 		public void CheckCameraShake()

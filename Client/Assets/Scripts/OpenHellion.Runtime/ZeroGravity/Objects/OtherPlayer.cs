@@ -496,8 +496,8 @@ namespace ZeroGravity.Objects
 			if (playerDrillingMessage.DrillersGUID == Guid && Inventory.CheckIfItemInHandsIsType<HandDrill>())
 			{
 				HandDrill handDrill = Inventory.ItemInHands as HandDrill;
-				isDrilling = playerDrillingMessage.isDrilling;
-				handDrill.effectScript.ToggleEffect(!playerDrillingMessage.dontPlayEffect);
+				isDrilling = playerDrillingMessage.IsDrilling;
+				handDrill.effectScript.ToggleEffect(!playerDrillingMessage.DontPlayEffect);
 				handDrill.HurtTrigger.Activate(isDrilling);
 				handDrill.drillAnimator.SetBool("Drilling", isDrilling);
 			}

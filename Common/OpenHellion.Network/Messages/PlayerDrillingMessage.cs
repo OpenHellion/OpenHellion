@@ -5,11 +5,11 @@ namespace OpenHellion.Network.Messages
 	[ProtoContract(ImplicitFields = ImplicitFields.AllPublic)]
 	public class PlayerDrillingMessage : NetworkData
 	{
-		public bool isDrilling;
+		public bool IsDrilling;
 
 		public long DrillersGUID;
 
-		public bool dontPlayEffect;
+		public bool DontPlayEffect;
 
 		public VesselObjectID MiningPointID;
 

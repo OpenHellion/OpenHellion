@@ -73,7 +73,7 @@ namespace OpenHellion.Net
 
 		private void Update()
 		{
-			_gameTransport?.Tick(EventSystem.Dispatch, OnExpiredMessage, OnMalformedMessage, OnInvalidSyncResponseMessage);
+			_gameTransport?.Tick(EventSystem.Dispatch, OnExpiredMessage, OnMalformedMessage, OnUnserialisableMessage, OnInvalidSyncResponseMessage);
 		}
 
 		public async static UniTask ConnectToGame(string ipAddress, int port, Action onDisconnected)
@@ -114,28 +114,14 @@ namespace OpenHellion.Net
 			Debug.LogWarning($"Received a sync response for conversation '{conversationGuid}' with no matching pending request. It likely already timed out; ignoring.");
 		}
 
-
-		/// <summary>
-		/// 	Send network data to the server.
-		/// 	This method does not wait for the server to receive the data.
-		/// 	Use this for non-critical data that does not require a response.
-		/// </summary>
-		/// <param name="data">The data to send.</param>
-		public static void SendAndForget(NetworkData data, Delivery delivery = Delivery.Reliable)
+		private static void OnUnserialisableMessage(NetworkData data, Exception reason)
 		{
-			if (_gameTransport == null) return;
-			_gameTransport.SendAsync(data, delivery).AsUniTask().Forget();
+			Debug.LogError($"Dropped a {data.GetType().Name} that could not be serialised: {reason}");
 		}
 
-		/// <summary>
-		/// 	Send network data to the server and wait for it to complete.
-		/// 	Useful when you need to ensure the data is sent before continuing.
-		/// </summary>
-		/// <param name="data">The data to send.</param>
-		public static async UniTask SendAsync(NetworkData data, Delivery delivery = Delivery.Reliable)
+		public static void Send(NetworkData data, Delivery delivery = Delivery.Reliable)
 		{
-			if (_gameTransport == null) return;
-			await _gameTransport.SendAsync(data, delivery);
+			_gameTransport?.Send(data, delivery);
 		}
 
 		/// <summary>
@@ -191,7 +177,7 @@ namespace OpenHellion.Net
 				await tcpClient.ConnectAsync(address, port).AsUniTask().AttachExternalCancellation(timeout.Token);
 
 				NetworkStream networkStream = tcpClient.GetStream();
-				byte[] rawData = await ProtoSerialiser.Pack(data, timeout.Token);
+				byte[] rawData = ProtoSerialiser.Pack(data);
 
 				await networkStream.WriteAsync(rawData, 0, rawData.Length, timeout.Token);
 				await networkStream.FlushAsync(timeout.Token);

@@ -91,7 +91,7 @@ namespace ZeroGravity.LevelDesign
 			yield return new WaitForSeconds(RecycleDelay);
 			if (BaseVesselSystem.Status == SystemStatus.Online && !(Item == null))
 			{
-				NetworkController.SendAndForget(new RecycleItemMessage
+				NetworkController.Send(new RecycleItemMessage
 				{
 					ID = new VesselObjectID(ParentVessel.Guid, InSceneID),
 					GUID = Item.GUID,
@@ -176,7 +176,7 @@ namespace ZeroGravity.LevelDesign
 			}
 
 			RecyclerUI.ShowResults(item);
-			NetworkController.SendAndForget(new RecycleItemMessage
+			NetworkController.Send(new RecycleItemMessage
 			{
 				ID = new VesselObjectID(ParentVessel.Guid, InSceneID),
 				GUID = item.GUID

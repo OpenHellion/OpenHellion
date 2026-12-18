@@ -140,7 +140,8 @@ namespace ZeroGravity.Objects
 		{
 			if (CanDrill)
 			{
-				PlayerDrillingMessage playerDrillingMessage = new PlayerDrillingMessage();
+				bool dontPlayEffect = false;
+				VesselObjectID miningPointID = null;
 				bool flag = !IsDrilling;
 				IsDrilling = true;
 				drillAnimator.SetBool("Drilling", IsDrilling);
@@ -150,7 +151,6 @@ namespace ZeroGravity.Objects
 					DrillSoundEffect.Play(0);
 				}
 
-				playerDrillingMessage.isDrilling = true;
 				AsteroidMiningPoint asteroidMiningPoint = null;
 				Collider[] array = Physics.OverlapSphere(drillTip.position, 0.05f);
 				foreach (Collider collider in array)
@@ -175,7 +175,7 @@ namespace ZeroGravity.Objects
 							RockDrillingSoundEffect.Play(0);
 						}
 
-						playerDrillingMessage.dontPlayEffect = false;
+						dontPlayEffect = false;
 					}
 					else if (effectScript != null)
 					{
@@ -186,7 +186,7 @@ namespace ZeroGravity.Objects
 						}
 
 						effectScript.ToggleEffect(false);
-						playerDrillingMessage.dontPlayEffect = true;
+						dontPlayEffect = true;
 					}
 
 					miningTime += Time.deltaTime;
@@ -202,13 +202,18 @@ namespace ZeroGravity.Objects
 
 					if (miningTime > 0.02)
 					{
-						playerDrillingMessage.MiningTime = miningTime;
-						playerDrillingMessage.MiningPointID = new VesselObjectID
+						miningPointID = new VesselObjectID
 						{
 							InSceneID = miningPoint.InSceneID,
 							VesselGUID = miningPoint.ParentVessel.Guid
 						};
-						NetworkController.SendAndForget(playerDrillingMessage);
+						NetworkController.Send(new PlayerDrillingMessage
+						{
+							IsDrilling = true,
+							DontPlayEffect = dontPlayEffect,
+							MiningPointID = miningPointID,
+							MiningTime = miningTime
+						});
 						miningTime = 0f;
 					}
 				}
@@ -216,12 +221,16 @@ namespace ZeroGravity.Objects
 				{
 					if (miningTime > 0f)
 					{
-						NetworkController.SendAndForget(playerDrillingMessage);
+						NetworkController.Send(new PlayerDrillingMessage
+						{
+							IsDrilling = true,
+							DontPlayEffect = dontPlayEffect
+						});
 					}
 
 					miningTime = 0f;
 					miningPoint = null;
-					playerDrillingMessage.dontPlayEffect = true;
+					dontPlayEffect = true;
 					effectScript.ToggleEffect(false);
 					if (isPlayingDrilling)
 					{
@@ -237,8 +246,13 @@ namespace ZeroGravity.Objects
 
 				if (miningTime > 0.02 || flag)
 				{
-					playerDrillingMessage.MiningTime = miningTime;
-					NetworkController.SendAndForget(playerDrillingMessage);
+					NetworkController.Send(new PlayerDrillingMessage
+					{
+						IsDrilling = true,
+						DontPlayEffect = dontPlayEffect,
+						MiningPointID = miningPointID,
+						MiningTime = miningTime
+					});
 					miningTime = 0f;
 				}
 			}
@@ -493,11 +507,12 @@ namespace ZeroGravity.Objects
 				MyPlayer.Instance.animHelper.SetParameter(null, null, null, null, null, null, null, null, null, null,
 					null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
 					null, null, null, null, null, null, null, null, null, null, null, null, null, null, false);
-				PlayerDrillingMessage playerDrillingMessage = new PlayerDrillingMessage();
-				playerDrillingMessage.isDrilling = false;
-				playerDrillingMessage.dontPlayEffect = true;
-				PlayerDrillingMessage data = playerDrillingMessage;
-				NetworkController.SendAndForget(data);
+				PlayerDrillingMessage playerDrillingMessage = new PlayerDrillingMessage
+				{
+					IsDrilling = false,
+					DontPlayEffect = true
+				};
+				NetworkController.Send(playerDrillingMessage);
 			}
 
 			UpdateUI();

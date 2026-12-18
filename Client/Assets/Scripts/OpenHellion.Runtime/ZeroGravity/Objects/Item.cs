@@ -1682,7 +1682,7 @@ namespace ZeroGravity.Objects
 				}
 			}
 
-			NetworkController.SendAndForget(new ExplosionMessage
+			NetworkController.Send(new ExplosionMessage
 			{
 				AffectedGUIDs = hashSet.ToArray(),
 				ItemGUID = GUID,

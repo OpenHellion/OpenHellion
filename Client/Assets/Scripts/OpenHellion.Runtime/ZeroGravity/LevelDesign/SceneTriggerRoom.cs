@@ -323,7 +323,7 @@ namespace ZeroGravity.LevelDesign
 
 		public void ChangeAirPressure(float pressure)
 		{
-			NetworkController.SendAndForget(new RoomPressureMessage
+			NetworkController.Send(new RoomPressureMessage
 			{
 				ID = new VesselObjectID(ParentVessel.Guid, InSceneID),
 				TargetPressure = pressure
@@ -332,7 +332,7 @@ namespace ZeroGravity.LevelDesign
 
 		public void ChangeAirPressure(SceneTriggerRoom room)
 		{
-			NetworkController.SendAndForget(new RoomPressureMessage
+			NetworkController.Send(new RoomPressureMessage
 			{
 				ID = new VesselObjectID(ParentVessel.Guid, InSceneID),
 				TargetRoomID = ((!(room == null)) ? new VesselObjectID(room.ParentVessel.Guid, room.InSceneID) : null)

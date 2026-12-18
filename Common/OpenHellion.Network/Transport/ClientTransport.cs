@@ -59,6 +59,10 @@ namespace OpenHellion.Network.Transport
 
 		private readonly ConcurrentQueue<Exception> _malformedMessages = new ConcurrentQueue<Exception>();
 
+		private readonly ConcurrentQueue<(NetworkData Data, Exception Reason)> _unserialisableMessages = new ConcurrentQueue<(NetworkData, Exception)>();
+
+		private readonly BlockingCollection<NetworkData> _outboundQueue = new BlockingCollection<NetworkData>();
+
 		// Requests awaiting a matching sync response from the server, keyed by conversation.
 		private readonly ConcurrentDictionary<Guid, PendingRequest> _pendingRequests = new ConcurrentDictionary<Guid, PendingRequest>();
 
@@ -98,6 +102,8 @@ namespace OpenHellion.Network.Transport
 
 			CancellationToken token = _cancellationToken.Token;
 			_ = Task.Run(() => ListenLoop(token));
+			NetworkStream stream = _connectionStream;
+			new Thread(() => WriteLoop(stream, token)) { IsBackground = true, Name = "ClientTransport writer" }.Start();
 		}
 
 		private async Task ListenLoop(CancellationToken token)
@@ -128,14 +134,64 @@ namespace OpenHellion.Network.Transport
 			}
 		}
 
+		private void WriteLoop(NetworkStream stream, CancellationToken token)
+		{
+			using MemoryStream batch = new MemoryStream();
+			try
+			{
+				while (_outboundQueue.TryTake(out NetworkData data, Timeout.Infinite, token))
+				{
+					batch.SetLength(0);
+					do
+					{
+						try
+						{
+							byte[] packedData = ProtoSerialiser.Pack(data);
+							batch.Write(packedData, 0, packedData.Length);
+						}
+						catch (Exception ex)
+						{
+							_unserialisableMessages.Enqueue((data, ex));
+						}
+					}
+					while (_outboundQueue.TryTake(out data));
+
+					if (batch.Length > 0)
+					{
+						stream.Write(batch.GetBuffer(), 0, (int)batch.Length);
+					}
+				}
+
+				CloseConnection(null);
+			}
+			catch (OperationCanceledException)
+			{
+				// The connection was closed elsewhere.
+			}
+			catch (Exception ex) when (ex is IOException || ex is SocketException || ex is ObjectDisposedException)
+			{
+				CloseConnection(ex);
+			}
+		}
+
 		/// <summary>
 		/// 	Dispatch everything received since the last tick on the main thread.
 		/// </summary>
-		public void Tick(Action<NetworkData> dispatchEvent, Action<NetworkData, TimeSpan> onExpiredMessage, Action<Exception> onMalformedMessage, Action<Guid> onInvalidSyncResponseMessage)
+		public void Tick(Action<NetworkData> dispatchEvent, Action<NetworkData, TimeSpan> onExpiredMessage, Action<Exception> onMalformedMessage,
+			Action<NetworkData, Exception> onUnserialisableMessage, Action<Guid> onInvalidSyncResponseMessage)
 		{
 			while (_malformedMessages.TryDequeue(out Exception malformedMessage))
 			{
 				onMalformedMessage(malformedMessage);
+			}
+
+			while (_unserialisableMessages.TryDequeue(out (NetworkData Data, Exception Reason) unserialisable))
+			{
+				onUnserialisableMessage(unserialisable.Data, unserialisable.Reason);
+				if (unserialisable.Data.SyncRequest && _pendingRequests.TryRemove(unserialisable.Data.ConversationGuid, out PendingRequest pending))
+				{
+					pending.Completion.TrySetException(unserialisable.Reason);
+				}
 			}
 
 			while (_inboundQueue.TryDequeue(out (NetworkData Data, DateTime ReceivedUtc) received))
@@ -193,33 +249,22 @@ namespace OpenHellion.Network.Transport
 			}
 		}
 
-		public async Task SendAsync(NetworkData data, Delivery delivery = Delivery.Reliable)
+		public void Send(NetworkData data, Delivery delivery = Delivery.Reliable)
 		{
-			NetworkStream stream = _connectionStream;
-			if (!_isConnectionOpen || stream == null)
+			if (!_isConnectionOpen || _outboundQueue.IsAddingCompleted)
 			{
 				return;
 			}
 
 			data.ExpirationUtc = delivery == Delivery.Unreliable ? DateTime.UtcNow.AddMilliseconds(UnreliableExpiryMilliseconds) : default;
-
-			byte[] packedData = await ProtoSerialiser.Pack(data);
-			try
-			{
-				await stream.WriteAsync(packedData, 0, packedData.Length);
-			}
-			catch (Exception ex) when (ex is IOException || ex is SocketException || ex is ObjectDisposedException)
-			{
-				CloseConnection(ex);
-			}
+			_outboundQueue.Add(data);
 		}
 
-		public async Task<NetworkData> SendReceiveAsync(NetworkData data, int timeoutMilliseconds = DefaultTimeoutMilliseconds)
+		public Task<NetworkData> SendReceiveAsync(NetworkData data, int timeoutMilliseconds = DefaultTimeoutMilliseconds)
 		{
-			NetworkStream stream = _connectionStream;
-			if (!_isConnectionOpen || stream == null)
+			if (!_isConnectionOpen || _outboundQueue.IsAddingCompleted)
 			{
-				return null;
+				return Task.FromResult<NetworkData>(null);
 			}
 
 			data.SyncRequest = true;
@@ -231,33 +276,14 @@ namespace OpenHellion.Network.Transport
 				ExpiresUtc = DateTime.UtcNow.AddMilliseconds(timeoutMilliseconds)
 			};
 			_pendingRequests[data.ConversationGuid] = pending;
+			_outboundQueue.Add(data);
 
-			byte[] packedData;
-			try
-			{
-				packedData = await ProtoSerialiser.Pack(data);
-			}
-			catch
-			{
-				_pendingRequests.TryRemove(data.ConversationGuid, out _);
-				throw;
-			}
-
-			try
-			{
-				await stream.WriteAsync(packedData, 0, packedData.Length);
-			}
-			catch (Exception ex) when (ex is IOException || ex is SocketException || ex is ObjectDisposedException)
-			{
-				CloseConnection(ex);
-			}
-
-			return await pending.Completion.Task;
+			return pending.Completion.Task;
 		}
 
 		public void Disconnect()
 		{
-			CloseConnection(null);
+			_outboundQueue.CompleteAdding();
 		}
 
 		public void DisconnectImmediate()
