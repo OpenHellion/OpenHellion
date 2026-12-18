@@ -74,7 +74,14 @@ public class EventSystem
 		{
 			foreach (Func<NetworkData, Task> listener in listeners.GetInvocationList())
 			{
-				await listener(data);
+				try
+				{
+					await listener(data);
+				}
+				catch (Exception ex)
+				{
+					Debug.LogError($"Listener {listener.Method.DeclaringType?.Name}.{listener.Method.Name} for {data.GetType().Name} from client {data.Sender} threw.", ex);
+				}
 			}
 		}
 		else
