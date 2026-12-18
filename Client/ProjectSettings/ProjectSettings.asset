@@ -700,7 +700,7 @@ PlayerSettings:
   gcIncremental: 1
   gcWBarrierValidation: 0
   apiCompatibilityLevelPerPlatform:
-    Standalone: 3
+    Standalone: 6
   editorAssembliesCompatibilityLevel: 2
   m_RenderingPath: 0
   m_MobileRenderingPath: 0
