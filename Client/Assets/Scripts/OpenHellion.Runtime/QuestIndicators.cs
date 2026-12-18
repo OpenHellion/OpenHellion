@@ -206,7 +206,7 @@ public class QuestIndicators : MonoBehaviour
 
 	private void Update()
 	{
-		if (IndicatorParent.gameObject.activeSelf && SceneQuestTriggers.Count > 0 && MyPlayer.Instance.IsAlive &&
+		if (IndicatorParent.gameObject.activeSelf && SceneQuestTriggers.Count > 0 && MyPlayer.Instance.PlayerReady &&
 		    MyPlayer.Instance.FpsController.MainCamera != null)
 		{
 			foreach (SceneQuestTrigger key in SceneQuestTriggers.Keys)

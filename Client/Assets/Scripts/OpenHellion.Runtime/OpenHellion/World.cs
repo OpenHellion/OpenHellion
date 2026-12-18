@@ -328,11 +328,15 @@ namespace OpenHellion
 				return;
 			}
 
-			MyPlayer.Instance.IsAlive = false;
 			if (MyPlayer.Instance.LockedToTrigger != null)
 			{
-				MyPlayer.Instance.DetachFromPanel();
+				MyPlayer.Instance.LockedToTrigger.CancelInteract(MyPlayer.Instance);
 			}
+
+			long playerGuid = MyPlayer.Instance.Guid;
+			DestroyImmediate(MyPlayer.Instance.gameObject);
+			MyPlayer.SpawnMyPlayer(this, playerGuid, _characterData);
+
 			InGameGUI.ToggleDeadMsg(val: true);
 			if (message.CauseOfDeath == HurtType.Suicide)
 			{
@@ -861,7 +865,12 @@ namespace OpenHellion
 			foreach (var (guid, spaceObject) in _spaceObjects)
 			{
 				if (visible.Contains(guid)) continue;
-				if (MyPlayer.Instance != null && spaceObject == MyPlayer.Instance.Parent) continue; // TODO: Is this really neccessary?
+				if (spaceObject == MyPlayer.Instance.Parent)
+				{
+					// MyPlayer's pivot is created on on the client before the server. Other types are unexpected.
+					DiagnosticsLog.Assert(spaceObject.Type == SpaceObjectType.PlayerPivot, $"Server view left out the player's parent '{guid}'.");
+					continue;
+				}
 
 				toRemove ??= new();
 				toRemove.Add(spaceObject);
@@ -884,17 +893,6 @@ namespace OpenHellion
 			if (obj == null)
 			{
 				return;
-			}
-
-			if (MyPlayer.Instance != null)
-			{
-				if (obj == MyPlayer.Instance.Parent ||
-				    (obj is SpaceObjectVessel vessel && MyPlayer.Instance.Parent is SpaceObjectVessel parentVessel &&
-				     vessel.MainVessel == parentVessel.MainVessel))
-				{
-					Debug.LogWarning($"Refused to despawn '{obj.Guid}': the player is inside this vessel assembly.");
-					return;
-				}
 			}
 
 			bool isPivot = obj.Type is SpaceObjectType.PlayerPivot
@@ -1140,7 +1138,7 @@ namespace OpenHellion
 				_latencyMs = latency;
 			}
 
-			if (MyPlayer.Instance.IsAlive && latency >= 0)
+			if (MyPlayer.Instance.PlayerReady && latency >= 0)
 			{
 				if (LatencyMs > 120 && LatencyMs < 150)
 				{
@@ -1453,15 +1451,11 @@ namespace OpenHellion
 			GlobalGUI.ShowLoadingScreen(GlobalGUI.LoadingScreenType.LoadWorld);
 			InGameGUI.HelmetHud.gameObject.Activate(false);
 
-			// The old player is destroyed immediately so the new one exists before kept vessels next read it.
-			long playerGuid = MyPlayer.Instance.Guid;
-			DestroyImmediate(MyPlayer.Instance.gameObject);
 			foreach (SpaceObject spaceObject in _spaceObjects.Values.Where(spaceObject => spaceObject is not SpaceObjectVessel).ToArray())
 			{
 				DespawnObject(spaceObject);
 			}
 
-			MyPlayer.SpawnMyPlayer(this, playerGuid, _characterData);
 			await SpawnPlayer(new PlayerSpawnRequest
 			{
 				SpawnSetupType = chosenSpawn.SpawnSetupType,

@@ -111,11 +111,6 @@ namespace ZeroGravity.UI
 					text.text = value;
 				}
 			}
-
-			if (MyPlayer.Instance.IsAlive && GetComponentInChildren<Canvas>() != null)
-			{
-				GetComponentInChildren<Canvas>().worldCamera = MyPlayer.Instance.FpsController.MainCamera;
-			}
 		}
 
 		public void DoorEnviormentUpdateUI()
