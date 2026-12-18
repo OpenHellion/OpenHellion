@@ -70,7 +70,12 @@ namespace OpenHellion
 		[SerializeField]
 		private SoundEffect _uiSoundEffect;
 
+		[SerializeField]
+		private GameObject _globalCamera;
+
 		public static Globals Instance { get; private set; }
+
+		public static GameObject GlobalCamera => Instance._globalCamera;
 
 		public static SceneLoader SceneLoader
 		{

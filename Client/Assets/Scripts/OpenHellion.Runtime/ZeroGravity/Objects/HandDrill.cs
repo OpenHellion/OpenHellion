@@ -339,11 +339,6 @@ namespace ZeroGravity.Objects
 		protected override void Start()
 		{
 			base.Start();
-			if (MyPlayer.Instance.IsAlive)
-			{
-				DrillCanvas.GetComponent<Canvas>().worldCamera = MyPlayer.Instance.FpsController.MainCamera;
-			}
-
 			DrillCanvas.SetActive(Battery != null);
 		}
 

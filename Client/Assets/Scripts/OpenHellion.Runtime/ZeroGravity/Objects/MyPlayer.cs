@@ -281,8 +281,6 @@ namespace ZeroGravity.Objects
 
 		private Vector3 _lastSentVelocity;
 
-		[NonSerialized] public bool IsAlive = true;
-
 		public bool InIteractLayer { get; private set; }
 
 		public bool InLockState { get; private set; }
@@ -499,6 +497,20 @@ namespace ZeroGravity.Objects
 			Globals.SoundEffect.SwitchAmbience(SoundManager.SpaceAmbience);
 		}
 
+		private void OnEnable()
+		{
+			Globals.GlobalCamera.SetActive(false);
+		}
+
+		private void OnDisable()
+		{
+			// Globals are removed before this is called on quit. TODO?
+			if (Globals.Instance != null)
+			{
+				Globals.GlobalCamera.SetActive(true);
+			}
+		}
+
 		public void ItemAddedToHands(Item item)
 		{
 			animHelper.SetParameter(null, null, null, null, null, null, null, null, true);
@@ -674,7 +686,7 @@ namespace ZeroGravity.Objects
 
 		private void FixedUpdate()
 		{
-			if (!PlayerReady || !IsAlive)
+			if (!PlayerReady)
 			{
 				return;
 			}
@@ -1347,7 +1359,7 @@ namespace ZeroGravity.Objects
 
 		private void UpdateInput()
 		{
-			if (!IsAlive || World.IsChatOpened ||
+			if (!PlayerReady || World.IsChatOpened ||
 				World.InGameGUI.IsInputFieldIsActive || World.InGameGUI.ConsoleIsUp)
 			{
 				return;
@@ -1867,7 +1879,7 @@ namespace ZeroGravity.Objects
 
 		private void UpdateShipInput()
 		{
-			if (!IsAlive || World.IsChatOpened ||
+			if (!PlayerReady || World.IsChatOpened ||
 				World.InGameGUI.IsInputFieldIsActive || World.InGameGUI.ConsoleIsUp)
 			{
 				return;

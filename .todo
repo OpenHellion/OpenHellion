@@ -12,11 +12,11 @@ Short-term:
 [ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
 [ ] Fix second time connecting to invite failing
 [ ] Make player collisions, no oxygen and no pressure deal more damage
-[ ] Fix player weight no longer affecting sound like in vanilla
-[ ] Fix crashing into ship as a ship, dying, waiting a bit, and respawning locking you in loading screen
 [ ] Ensure that the server/client drops no messages that are reliable and rewrite reliable messages to be deltas (delta compression)
 
 Later:
+[ ] Fix player weight no longer affecting sound like in vanilla
+[ ] Fix pressurising/depressurising continuing even when door is opened
 [ ] Fix shaft doors not letting air through
 [ ] Make ShipStatsMessage send deltas
 [ ] Figure out what Effects/DefaultBloodEffects can be used for.

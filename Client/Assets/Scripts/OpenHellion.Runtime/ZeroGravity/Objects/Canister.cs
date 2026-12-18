@@ -91,10 +91,6 @@ namespace ZeroGravity.Objects
 			}
 
 			UpdateResources();
-			if (MyPlayer.Instance.IsAlive)
-			{
-				GetComponentInChildren<Canvas>().worldCamera = MyPlayer.Instance.FpsController.MainCamera;
-			}
 		}
 
 		public ICargoCompartment GetCompartment(short? id = null)
