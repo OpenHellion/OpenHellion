@@ -20,7 +20,7 @@
 using System;
 using System.Diagnostics;
 
-namespace OpenHellion
+namespace OpenHellion.Utility
 {
 	/// <summary>
 	/// 	High-Resolution time. Counts milliseconds and uses a long to store this.

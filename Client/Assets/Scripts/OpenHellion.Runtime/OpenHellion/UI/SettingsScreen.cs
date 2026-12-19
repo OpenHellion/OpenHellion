@@ -23,6 +23,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using OpenHellion.Data;
 using OpenHellion.IO;
+using OpenHellion.Data.Utility;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;

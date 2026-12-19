@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using OpenHellion;
-using OpenHellion.IO;
+using OpenHellion.Data.Utility;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using OpenHellion.Data;
@@ -50,7 +50,7 @@ namespace ZeroGravity
 
 			_geometryCacheTransform = transform.root;
 			List<StructureSceneData> structureJson =
-				JsonSerialiser.LoadResource<List<StructureSceneData>>("Data/Structures");
+				JsonSerialiser.Deserialize<List<StructureSceneData>>(Resources.Load("Data/Structures").ToString());
 			if (structureJson != null)
 			{
 				foreach (StructureSceneData item in structureJson)
@@ -60,7 +60,7 @@ namespace ZeroGravity
 			}
 
 			List<CelestialSceneData> celestialSceneJson =
-				JsonSerialiser.LoadResource<List<CelestialSceneData>>("Data/Asteroids");
+				JsonSerialiser.Deserialize<List<CelestialSceneData>>(Resources.Load("Data/Asteroids").ToString());
 			if (celestialSceneJson == null)
 			{
 				return;

@@ -13,6 +13,7 @@ using ZeroGravity;
 using OpenHellion.Data;
 using ZeroGravity.Effects;
 using OpenHellion.Math;
+using OpenHellion.Utility;
 using ZeroGravity.LevelDesign;
 using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
@@ -37,8 +38,6 @@ namespace OpenHellion
 		public static double CELESTIAL_BODY_RADIUS_MULTIPLIER = 1.0;
 
 		public static float DROP_THRESHOLD = 0.2f;
-
-		public static float DROP_MIN_FORCE = 0f;
 
 		public static float DROP_MAX_FORCE = 8f;
 
@@ -180,14 +179,14 @@ namespace OpenHellion
 
 		private void Awake()
 		{
-			RCS_THRUST_SENSITIVITY = Properties.GetProperty("rcs_thrust_sensitivity", RCS_THRUST_SENSITIVITY);
-			RCS_ROTATION_SENSITIVITY = Properties.GetProperty("rcs_rotation_sensitivity", RCS_ROTATION_SENSITIVITY);
+			Properties properties = new("Properties.ini");
+			RCS_THRUST_SENSITIVITY = properties.GetProperty("rcs_thrust_sensitivity", RCS_THRUST_SENSITIVITY);
+			RCS_ROTATION_SENSITIVITY = properties.GetProperty("rcs_rotation_sensitivity", RCS_ROTATION_SENSITIVITY);
 			CELESTIAL_BODY_RADIUS_MULTIPLIER =
-				Properties.GetProperty("celestial_body_radius_multiplier", CELESTIAL_BODY_RADIUS_MULTIPLIER);
-			DROP_THRESHOLD = Properties.GetProperty("drop_threshold", DROP_THRESHOLD);
-			DROP_MIN_FORCE = Properties.GetProperty("drop_min_force", DROP_MIN_FORCE);
-			DROP_MAX_FORCE = Properties.GetProperty("drop_max_force", DROP_MAX_FORCE);
-			DROP_MAX_TIME = Properties.GetProperty("drop_max_time", DROP_MAX_TIME);
+				properties.GetProperty("celestial_body_radius_multiplier", CELESTIAL_BODY_RADIUS_MULTIPLIER);
+			DROP_THRESHOLD = properties.GetProperty("drop_threshold", DROP_THRESHOLD);
+			DROP_MAX_FORCE = properties.GetProperty("drop_max_force", DROP_MAX_FORCE);
+			DROP_MAX_TIME = properties.GetProperty("drop_max_time", DROP_MAX_TIME);
 
 			StaticData.LoadData();
 			Application.runInBackground = true;

@@ -1,3 +1,4 @@
+using OpenHellion.Network.Messages;
 using UnityEngine;
 using ZeroGravity.Objects;
 
@@ -7,6 +8,6 @@ namespace ZeroGravity.CharacterMovement
 	{
 		public Corpse CorpseObject;
 
-		public HitBoxType ColType;
+		public ShotData.HitBoxType ColType;
 	}
 }

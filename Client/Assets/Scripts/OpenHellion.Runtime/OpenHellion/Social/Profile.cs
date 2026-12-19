@@ -23,7 +23,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using OpenHellion.IO;
+using OpenHellion.Data.Utility;
 using OpenHellion.Social;
 using UnityEngine;
 using ZeroGravity;
@@ -111,7 +111,7 @@ namespace OpenHellion
 
 			try
 			{
-				ProfileFile file = JsonSerialiser.LoadPersistent<ProfileFile>(FileName);
+				ProfileFile file = JsonSerialiser.Load<ProfileFile>(Path.Combine(Application.persistentDataPath, FileName));
 				if (file is null)
 				{
 					return;
@@ -140,14 +140,14 @@ namespace OpenHellion
 		{
 			try
 			{
-				JsonSerialiser.SerializePersistent(new ProfileFile
+				JsonSerialiser.SerializeToFile(new ProfileFile
 				{
 					Username = Username,
 					Servers = Servers.Select(static m => new SavedServer
 						{ IpAddress = m.IpAddress, GamePort = m.GamePort, StatusPort = m.StatusPort }).ToList(),
 					FavouriteServers = Favourites.Select(static m => new SavedServer
 						{ IpAddress = m.IpAddress, GamePort = m.GamePort, StatusPort = m.StatusPort }).ToList()
-				}, FileName);
+				}, Path.Combine(Application.persistentDataPath, FileName));
 			}
 			catch (Exception ex)
 			{

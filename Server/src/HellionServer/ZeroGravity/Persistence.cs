@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using OpenHellion.IO;
+using OpenHellion.Data.Utility;
 using OpenHellion.Data;
 using OpenHellion.Math;
 using OpenHellion.Network.Messages;
@@ -253,7 +254,7 @@ public class Persistence
 		loadFromFile = filename == null ? files.OrderByDescending((FileInfo m) => m.LastWriteTimeUtc).FirstOrDefault() : files.FirstOrDefault((FileInfo m) => m.Name.ToLower() == filename.ToLower());
 		if (loadFromFile != null)
 		{
-			PersistenceObject persistence = JsonSerialiser.Load<PersistenceObject>(loadFromFile.FullName);
+			PersistenceObject persistence = JsonSerialiser.Load<PersistenceObject>(loadFromFile.FullName, new PersistenceJsonConverter());
 			Server.Instance.SolarSystem.CalculatePositionsAfterTime(persistence.SolarSystemTime);
 			if (persistence.Asteroids != null)
 			{
