@@ -137,7 +137,7 @@ public class SolarSystem
 					string orbitBeforeUpdate = _vesselOrbitsBeforeUpdate.TryGetValue(ab.Guid, out var before)
 						? $"parent {before.ParentGuid} at {before.Distance / 1000.0:F0} km, eccentricity {before.Eccentricity:F6}, time since periapsis {before.TimeSincePeriapsis:F1} of period {before.OrbitalPeriod:F1}"
 						: "not recorded";
-					Debug.State($"vessel {vessel.Guid} '{vessel.VesselRegistration}' jumped {jump / 1000.0:F0} km in one tick; solar dt {solarDelta:F3}, tick dt {Server.Instance.DeltaTime:F3}, " +
+					Debug.State($"vessel {vessel.Guid} '{vessel.VesselRegistration}' jumped {jump / 1000.0:F0} km in one tick; age {Server.SolarSystemTime - vessel.CreationSolarSystemTime:F1} s, solar dt {solarDelta:F3}, tick dt {Server.Instance.DeltaTime:F3}, " +
 						$"moved {(ab.Position - previous).Magnitude / 1000.0:F1} km at {ab.Velocity.Magnitude / 1000.0:F2} km/s ({ab.Orbit.RelativeVelocity.Magnitude / 1000.0:F2} km/s relative), " +
 						$"parent {ab.Orbit.Parent.CelestialBody?.GUID} at {ab.Orbit.RelativePosition.Magnitude / 1000.0:F0} km, eccentricity {ab.Orbit.Eccentricity:F6}, " +
 						$"time since periapsis {ab.Orbit.TimeSincePeriapsis:F1} of period {ab.Orbit.OrbitalPeriod:F1}, main {vessel.IsMainVessel}, docked {vessel.AllDockedVessels.Count}, " +
