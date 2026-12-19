@@ -112,7 +112,7 @@ namespace ZeroGravity.ShipComponents
 			}
 
 			List<Vector3D> flightPathPositions =
-				base.Orbit.GetFlightPathPositions(World, NumberOfOrbitPositions, 60.0, out var parentChanged);
+				base.Orbit.GetFlightPathPositions(World.SolarSystem.GetCelestialBodies().ConvertAll(body => body.Orbit), World.SolarSystem.CurrentTime, NumberOfOrbitPositions, 60.0, out var parentChanged);
 			MyOrbitRenderer.positionCount = flightPathPositions.Count;
 			if (flightPathPositions.Count > 0)
 			{

@@ -202,6 +202,12 @@ public abstract class SpaceObjectVessel : ArtificialBody
 
 	public float Armor => BaseArmor + AddedArmor;
 
+	public override OrbitParameters Orbit
+	{
+		get => IsMainVessel ? base.Orbit : MainVessel.Orbit;
+		set => base.Orbit = value;
+	}
+
 	public override Vector3D Position
 	{
 		get
@@ -387,10 +393,22 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		};
 	}
 
+	private static OrbitData CreateOrbitDataTargeting(OrbitParameters orbit, SpaceObjectVessel targetVessel)
+	{
+		OrbitData orbitData = OrbitData.FromOrbit(orbit);
+		orbitData.GUID = targetVessel.Guid;
+		orbitData.ObjectType = targetVessel switch
+		{
+			Ship => SpaceObjectType.Ship,
+			Asteroid => SpaceObjectType.Asteroid,
+			_ => null
+		};
+		return orbitData;
+	}
+
 	public KnownVesselsMessage.KnownVessel DescribeForNavigationMap(OrbitParameters orbitToShow, double signatureToShow, bool isTracked)
 	{
-		OrbitData orbit = new();
-		orbitToShow.FillOrbitData(ref orbit, this);
+		OrbitData orbit = CreateOrbitDataTargeting(orbitToShow, this);
 		return new KnownVesselsMessage.KnownVessel
 		{
 			Guid = Guid,
@@ -432,6 +450,7 @@ public abstract class SpaceObjectVessel : ArtificialBody
 			if (port.DockedVessel != null && port.DockedVessel != parentVessel)
 			{
 				port.DockedVessel.DockedToMainVessel = mainVessel;
+				port.DockedVessel.Orbit = null;
 				port.DockedVessel.DockedToVessel = this;
 				mainVessel.AllDockedVessels.Add(port.DockedVessel);
 				DockedVessels.Add(port.DockedVessel);
@@ -1258,8 +1277,6 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		}
 		Vector3D resShipMineMPRelPos = resultVesselMine.RelativePositionFromMainParent;
 		Vector3D resShipOtherMPRelPos = resultVesselOther.RelativePositionFromMainParent;
-		resultVesselMine.Orbit.CopyDataFrom(oldMainVessel.Orbit, Server.SolarSystemTime, exactCopy: true);
-		resultVesselOther.Orbit.CopyDataFrom(oldMainVessel.Orbit, Server.SolarSystemTime, exactCopy: true);
 		if (resultVesselMine != oldMainVessel)
 		{
 			resultVesselMine.Rotation = oldMainVesselRot * resultVesselMine.RelativeRotationFromMainParent;
@@ -1270,6 +1287,16 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		}
 		resultVesselMine.RecreateDockedVesselsTree();
 		resultVesselOther.RecreateDockedVesselsTree();
+		if (resultVesselMine != oldMainVessel)
+		{
+			resultVesselMine.Orbit = new OrbitParameters();
+			resultVesselMine.Orbit.CopyDataFrom(oldMainVessel.Orbit, Server.SolarSystemTime, exactCopy: true);
+		}
+		if (resultVesselOther != oldMainVessel)
+		{
+			resultVesselOther.Orbit = new OrbitParameters();
+			resultVesselOther.Orbit.CopyDataFrom(oldMainVessel.Orbit, Server.SolarSystemTime, exactCopy: true);
+		}
 		bool simulated = Server.Instance.Physics.Remove(oldMainVessel.Guid);
 		resultVesselMine.ResetRelativePositionAndRotations();
 		resultVesselOther.ResetRelativePositionAndRotations();
@@ -1336,15 +1363,13 @@ public abstract class SpaceObjectVessel : ArtificialBody
 			details.RelativePositionUpdate.Add(s.Guid, s.RelativePositionFromParent.ToFloatArray());
 			details.RelativeRotationUpdate.Add(s.Guid, s.RelativeRotationFromParent.ToFloatArray());
 		}
-		details.VesselOrbit = new OrbitData();
-		resultVesselMine.Orbit.FillOrbitData(ref details.VesselOrbit, resultVesselMine);
-		details.VesselOrbitOther = new OrbitData();
-		resultVesselOther.Orbit.FillOrbitData(ref details.VesselOrbitOther, resultVesselOther);
+		details.VesselOrbit = CreateOrbitDataTargeting(resultVesselMine.Orbit, resultVesselMine);
+		details.VesselOrbitOther = CreateOrbitDataTargeting(resultVesselOther.Orbit, resultVesselOther);
 		if (resultVesselMine.IsPartOfSpawnSystem)
 		{
 			if (resultVesselMine.AllDockedVessels.Count == 0)
 			{
-				resultVesselMine.UpdateVesselData(null, Server.NameGenerator.GenerateObjectRegistration(resultVesselMine.ObjectType, resultVesselMine.Orbit.Parent.CelestialBody, resultVesselMine.SceneId));
+				resultVesselMine.UpdateVesselData(null, Server.NameGenerator.GenerateObjectRegistration(resultVesselMine.ObjectType, resultVesselMine.ParentCelestialBody, resultVesselMine.SceneId));
 			}
 			else if (resultVesselOther.AllDockedVessels.Count > 0 && !resultVesselMine.VesselRegistration.ToLower().EndsWith("segment"))
 			{
@@ -1355,7 +1380,7 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		{
 			if (resultVesselOther.AllDockedVessels.Count == 0)
 			{
-				resultVesselOther.UpdateVesselData(null, Server.NameGenerator.GenerateObjectRegistration(resultVesselOther.ObjectType, resultVesselOther.Orbit.Parent.CelestialBody, resultVesselOther.SceneId));
+				resultVesselOther.UpdateVesselData(null, Server.NameGenerator.GenerateObjectRegistration(resultVesselOther.ObjectType, resultVesselOther.ParentCelestialBody, resultVesselOther.SceneId));
 			}
 			else if (resultVesselMine.AllDockedVessels.Count > 0 && !resultVesselOther.VesselRegistration.ToLower().EndsWith("segment"))
 			{

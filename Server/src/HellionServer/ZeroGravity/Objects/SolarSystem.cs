@@ -116,7 +116,7 @@ public class SolarSystem
 #if DEBUG
 			if (checkJumps && ab is SpaceObjectVessel { IsDocked: false })
 			{
-				_vesselOrbitsBeforeUpdate[ab.Guid] = (ab.Orbit.Parent?.CelestialBody?.GUID, ab.Orbit.RelativePosition.Magnitude, ab.Orbit.Eccentricity, ab.Orbit.TimeSincePeriapsis, ab.Orbit.OrbitalPeriod);
+				_vesselOrbitsBeforeUpdate[ab.Guid] = (ab.Orbit.Parent?.Guid, ab.Orbit.RelativePosition.Magnitude, ab.Orbit.Eccentricity, ab.Orbit.TimeSincePeriapsis, ab.Orbit.OrbitalPeriod);
 			}
 #endif
 			await ab.Update();
@@ -139,7 +139,7 @@ public class SolarSystem
 						: "not recorded";
 					Debug.State($"vessel {vessel.Guid} '{vessel.VesselRegistration}' jumped {jump / 1000.0:F0} km in one tick; age {Server.SolarSystemTime - vessel.CreationSolarSystemTime:F1} s, solar dt {solarDelta:F3}, tick dt {Server.Instance.DeltaTime:F3}, " +
 						$"moved {(ab.Position - previous).Magnitude / 1000.0:F1} km at {ab.Velocity.Magnitude / 1000.0:F2} km/s ({ab.Orbit.RelativeVelocity.Magnitude / 1000.0:F2} km/s relative), " +
-						$"parent {ab.Orbit.Parent.CelestialBody?.GUID} at {ab.Orbit.RelativePosition.Magnitude / 1000.0:F0} km, eccentricity {ab.Orbit.Eccentricity:F6}, " +
+						$"parent {ab.Orbit.Parent.Guid} at {ab.Orbit.RelativePosition.Magnitude / 1000.0:F0} km, eccentricity {ab.Orbit.Eccentricity:F6}, " +
 						$"time since periapsis {ab.Orbit.TimeSincePeriapsis:F1} of period {ab.Orbit.OrbitalPeriod:F1}, main {vessel.IsMainVessel}, docked {vessel.AllDockedVessels.Count}, " +
 						$"course {ab.CurrentCourse != null}, stabilised to {ab.StabilizeToTargetObj?.Guid}, physics body {Server.Instance.Physics.Contains(vessel.Guid)}; " +
 						$"orbit before this tick's update: {orbitBeforeUpdate}");
@@ -772,8 +772,8 @@ public class SolarSystem
 			}
 			if (ab != null)
 			{
-				parentBody = ab.Orbit.Parent.CelestialBody;
-				position = ab.Orbit.RelativePosition + (positionOffset.HasValue ? positionOffset.Value : Vector3D.Zero);
+				parentBody = ab.ParentCelestialBody;
+				position = ab.Position - parentBody.Position + (positionOffset.HasValue ? positionOffset.Value : Vector3D.Zero);
 				velocity = ab.Orbit.RelativeVelocity;
 				if (position.SqrMagnitude > parentBody.Orbit.GravityInfluenceRadiusSquared * 0.9)
 				{

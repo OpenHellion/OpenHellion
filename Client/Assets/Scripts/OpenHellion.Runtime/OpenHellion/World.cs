@@ -179,6 +179,7 @@ namespace OpenHellion
 
 		private void Awake()
 		{
+			OrbitParameters.ReportInvalidState = message => DiagnosticsLog.Assert(false, message);
 			Properties properties = new("Properties.ini");
 			RCS_THRUST_SENSITIVITY = properties.GetProperty("rcs_thrust_sensitivity", RCS_THRUST_SENSITIVITY);
 			RCS_ROTATION_SENSITIVITY = properties.GetProperty("rcs_rotation_sensitivity", RCS_ROTATION_SENSITIVITY);

@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using OpenHellion;
+using OpenHellion.Math;
 using OpenHellion.Utility;
 using ZeroGravity;
 
@@ -34,6 +35,7 @@ public static class Program
 		// Enable debugger.
 		Debug.OutputDir = Server.ConfigDir;
 		Debug.Initialize();
+		OrbitParameters.ReportInvalidState = message => Debug.Assert(false, message);
 
 		Debug.Log("Starting server with args:", string.Join(" ", args));
 

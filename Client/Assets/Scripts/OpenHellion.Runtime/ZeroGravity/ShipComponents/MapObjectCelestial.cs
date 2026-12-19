@@ -41,7 +41,7 @@ namespace ZeroGravity.ShipComponents
 
 				text = empty;
 				empty = text + "\n<color=#74A1CA>" + Localization.Radius + ":</color> " +
-				        (Orbit.CelestialBody.Radius / 1000.0).ToString("0") + " km";
+				        (MainObject.Radius / 1000.0).ToString("0") + " km";
 				empty = empty + "\n" + Localization.DefauldMapCelestialDescription;
 				if (localizedField != null)
 				{
@@ -79,7 +79,7 @@ namespace ZeroGravity.ShipComponents
 				SphereOfInfluence.gameObject.GetComponent<MeshRenderer>().material.SetFloat("_Fade", OrbitAlpha);
 			}
 
-			if (Orbit.CelestialBody.Guid != 1 && Orbit.Parent.CelestialBody.Guid != 1)
+			if (Orbit.Guid != 1 && Orbit.Parent.Guid != 1)
 			{
 				if (OrbitAlpha < 0.999f)
 				{

@@ -1605,7 +1605,7 @@ public sealed class Server
 					}
 					CelestialBody cb = SolarSystem.GetCelestialBodies().FirstOrDefault((CelestialBody m) => m.GUID == cbd.GUID);
 					radius = cb.Orbit.GravityInfluenceRadius;
-					vessels = [.. from m in SolarSystem.GetNearbySpaceObjects(cb.Position, radius) where m is SpaceObjectVessel vessel && vessel.Orbit.Parent.CelestialBody == cb select m as SpaceObjectVessel];
+					vessels = [.. from m in SolarSystem.GetNearbySpaceObjects(cb.Position, radius) where m is SpaceObjectVessel vessel && vessel.Orbit.Parent == cb.Orbit select m as SpaceObjectVessel];
 					msg = cbd.Name + ", r=" + (int)(radius / 1000.0) + "km";
 				}
 				Dictionary<string, int> count = [];
@@ -1882,7 +1882,7 @@ public sealed class Server
 				string response = "At coordinates '" + player.Position + "', ";
 				if (parent is SpaceObjectVessel vessel)
 				{
-					response += "inside vessel '" + vessel.VesselName + "' near " + (CelestialBodyGUID)vessel.Orbit.Parent.CelestialBody.GUID;
+					response += "inside vessel '" + vessel.VesselName + "' near " + (CelestialBodyGUID)vessel.Orbit.Parent.Guid;
 					foreach (SpawnRule sr in SpawnManager.spawnRules)
 					{
 						if (sr.SpawnedVessels.FirstOrDefault((SpaceObjectVessel m) => m == vessel) != null)
@@ -1894,7 +1894,7 @@ public sealed class Server
 				}
 				else if (parent is Pivot pivot)
 				{
-					response += "near " + (CelestialBodyGUID)pivot.Orbit.Parent.CelestialBody.GUID;
+					response += "near " + (CelestialBodyGUID)pivot.Orbit.Parent.Guid;
 					return Ok(response);
 				}
 

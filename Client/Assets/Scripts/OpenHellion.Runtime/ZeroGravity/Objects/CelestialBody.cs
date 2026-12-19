@@ -31,18 +31,7 @@ namespace ZeroGravity.Objects
 
 		public Vector3D Position => Orbit.Position;
 
-		public CelestialBody ParentCelesitalBody
-		{
-			get
-			{
-				if (Orbit.Parent != null && Orbit.Parent.CelestialBody != null)
-				{
-					return Orbit.Parent.CelestialBody;
-				}
-
-				return null;
-			}
-		}
+		public CelestialBody ParentCelesitalBody { get; private set; }
 
 		public double MaxDistanceFromSun
 		{
@@ -63,8 +52,10 @@ namespace ZeroGravity.Objects
 		public CelestialBody(long guid)
 		{
 			Guid = guid;
-			Orbit = new OrbitParameters();
-			Orbit.SetCelestialBody(this);
+			Orbit = new OrbitParameters
+			{
+				Guid = guid
+			};
 		}
 
 		public bool Set(CelestialBody parent, string name, double mass, double radius, double rotPeriod,
@@ -73,6 +64,7 @@ namespace ZeroGravity.Objects
 		{
 			PrefabPath = prefabPath;
 			Name = name;
+			ParentCelesitalBody = parent;
 			Radius = radius;
 			if (parent != null)
 			{

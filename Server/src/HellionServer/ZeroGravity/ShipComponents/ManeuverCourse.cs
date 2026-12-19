@@ -231,7 +231,7 @@ public class ManeuverCourse
 		targetOrbit.UpdateOrbit(Server.SolarSystemTime);
 		double stopDist = 0.0;
 		ArtificialBody[] artificialBodies = [.. from m in Server.Instance.SolarSystem.GetNearbySpaceObjects(targetOrbit.RelativePosition, 5000.0)
-			where m is not SpaceObjectVessel vessel || vessel.MainVessel != parentShip.MainVessel && vessel.Orbit.Parent.CelestialBody == targetOrbit.Parent.CelestialBody
+			where m is not SpaceObjectVessel vessel || vessel.MainVessel != parentShip.MainVessel && vessel.Orbit.Parent == targetOrbit.Parent
 			select m as ArtificialBody];
 		Vector3D endPos;
 		while (true)
@@ -319,7 +319,7 @@ public class ManeuverCourse
 	{
 		startOrbit = parentShip.Orbit;
 		targetOrbit = new OrbitParameters();
-		targetOrbit.ParseNetworkData(data.EndOrbit);
+		data.EndOrbit.InitialiseOrbit(targetOrbit, Server.Instance.SolarSystem.GetCelestialBody(data.EndOrbit.ParentGUID).Orbit, Server.Instance.SolarSystem.CurrentTime);
 		startOrbit.FillPositionAndVelocityAfterTime(data.StartSolarSystemTime - Server.SolarSystemTime, fillRelativeData: true, ref startPos, ref startVel);
 		targetOrbit.FillPositionAndVelocityAfterTime(data.EndSolarSystemTime - Server.SolarSystemTime, fillRelativeData: true, ref targetPos, ref targetVel);
 		travelTime = data.EndSolarSystemTime - data.StartSolarSystemTime;

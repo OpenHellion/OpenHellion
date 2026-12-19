@@ -33,11 +33,7 @@ namespace ZeroGravity.Objects
 
 		public long Guid { get; set; }
 
-		public CelestialBody ParentCelesitalBody
-		{
-			get => Orbit.Parent.CelestialBody;
-			set { }
-		}
+		public CelestialBody ParentCelesitalBody => _world.SolarSystem.FindCelestialBody(Orbit.Parent.Guid);
 
 		public Vector3D Position => Orbit.Position;
 
@@ -47,7 +43,7 @@ namespace ZeroGravity.Objects
 		{
 			_world = world;
 			Orbit = new OrbitParameters();
-			Orbit.ParseNetworkData(world, data.Orbit);
+			data.Orbit.InitialiseOrbit(Orbit, world.SolarSystem.FindCelestialBody(data.Orbit.ParentGUID).Orbit, world.SolarSystem.CurrentTime);
 			Name = data.Name;
 			Type = data.Type;
 			Radius = data.Radius;
@@ -61,15 +57,14 @@ namespace ZeroGravity.Objects
 
 		public bool CheckObject(ArtificialBody ab)
 		{
-			Vector3D orbitVelocity;
-			return CheckObject(ab, out orbitVelocity);
+			return CheckObject(ab, out _);
 		}
 
 		public bool CheckObject(ArtificialBody ab, out Vector3D orbitVelocity)
 		{
 			orbitVelocity = Vector3D.Zero;
 			Vector3D abWorldPosition = _world.SolarSystemPosition(ab.transform.position);
-			if (_world.SolarSystem.GetParentCelestialBody(abWorldPosition) != Orbit.Parent.CelestialBody)
+			if (_world.SolarSystem.GetParentCelestialBody(abWorldPosition) != ParentCelesitalBody)
 			{
 				return false;
 			}

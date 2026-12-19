@@ -15,8 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-using System.Diagnostics;
-using ZeroGravity;
+using System;
 using OpenHellion.Math;
 
 namespace HellionServer.Tests;
@@ -33,7 +32,7 @@ public class OrbitParametersTests
 
 	private readonly System.Text.StringBuilder _assertFailures = new System.Text.StringBuilder();
 
-	private TraceListener[] _listeners = [];
+	private Action<string> _previousReportInvalidState;
 
 	private static readonly object[] NearParabolicOrbits =
 	[
@@ -73,17 +72,15 @@ public class OrbitParametersTests
 	[SetUp]
 	public void CaptureAssertFailures()
 	{
-		_listeners = Trace.Listeners.Cast<TraceListener>().ToArray();
+		_previousReportInvalidState = OrbitParameters.ReportInvalidState;
 		_assertFailures.Clear();
-		Trace.Listeners.Clear();
-		Trace.Listeners.Add(new TextWriterTraceListener(new StringWriter(_assertFailures)));
+		OrbitParameters.ReportInvalidState = message => _assertFailures.AppendLine(message);
 	}
 
 	[TearDown]
 	public void RestoreListeners()
 	{
-		Trace.Listeners.Clear();
-		Trace.Listeners.AddRange(_listeners);
+		OrbitParameters.ReportInvalidState = _previousReportInvalidState;
 		Assert.That(_assertFailures.ToString(), Is.Empty, "unexpected assert failures");
 	}
 
@@ -120,6 +117,34 @@ public class OrbitParametersTests
 		OrbitParameters moon = new OrbitParameters();
 		moon.InitFromElements(star, MoonMass, 1.0, 1.0, 0.0, 1.5E11, 0.0, 0.0, 0.0, 0.0, 0.0);
 		return moon;
+	}
+
+	private static OrbitParameters CreatePlanetOrbitingStar()
+	{
+		OrbitParameters star = new OrbitParameters();
+		star.InitFromElements(null, SunMass, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+		OrbitParameters planet = new OrbitParameters();
+		planet.InitFromElements(star, EarthMass, 1.0, 1.0, 0.0, 1.496E11, 0.0, 0.0, 0.0, 0.0, 0.0);
+		return planet;
+	}
+
+	private static double[] EllipticFlightPathTimes(OrbitParameters orbit, int numberOfPositions)
+	{
+		double eccentricity = orbit.Eccentricity;
+		double startMeanAnomaly = 2.0 * System.Math.PI * orbit.TimeSincePeriapsis / orbit.OrbitalPeriod;
+		double startEccentricAnomaly = eccentricity > 0.8 ? System.Math.PI : startMeanAnomaly;
+		for (int i = 0; i < 100; i++)
+		{
+			startEccentricAnomaly -= (startEccentricAnomaly - eccentricity * System.Math.Sin(startEccentricAnomaly) - startMeanAnomaly) / (1.0 - eccentricity * System.Math.Cos(startEccentricAnomaly));
+		}
+		double[] times = new double[numberOfPositions];
+		for (int step = 0; step < numberOfPositions; step++)
+		{
+			double eccentricAnomaly = startEccentricAnomaly + (step + 1) * 2.0 * System.Math.PI / numberOfPositions;
+			double meanAnomaly = eccentricAnomaly - eccentricity * System.Math.Sin(eccentricAnomaly);
+			times[step] = (meanAnomaly - startMeanAnomaly) / (2.0 * System.Math.PI) * orbit.OrbitalPeriod;
+		}
+		return times;
 	}
 
 	[TestCaseSource(nameof(EllipticOrbits))]
@@ -458,6 +483,110 @@ public class OrbitParametersTests
 					Assert.That(System.Math.Sign(Vector3D.Dot(orbit.RelativePosition, orbit.RelativeVelocity)), Is.EqualTo(System.Math.Sign(fraction)), $"moving towards periapsis before it and away after it, at {fraction} of period");
 				}
 			}
+		});
+	}
+
+	[TestCaseSource(nameof(EllipticOrbits))]
+	public void EllipticFlightPathFollowsOrbitInEqualEccentricAnomalySteps(double parentMass, double eccentricity, double semiMajorAxis, double inclination, double argumentOfPeriapsis, double longitudeOfAscendingNode)
+	{
+		const int numberOfPositions = 64;
+		double period = CreateOrbit(parentMass, eccentricity, semiMajorAxis, inclination, argumentOfPeriapsis, longitudeOfAscendingNode, 0.0).OrbitalPeriod;
+
+		Assert.Multiple(() =>
+		{
+			foreach (double fraction in PeriodFractions)
+			{
+				OrbitParameters orbit = CreateOrbit(parentMass, eccentricity, semiMajorAxis, inclination, argumentOfPeriapsis, longitudeOfAscendingNode, period * fraction);
+				List<Vector3D> positions = orbit.GetFlightPathPositions([], 0.0, numberOfPositions, 60.0, out bool parentChanged);
+				double[] times = EllipticFlightPathTimes(orbit, numberOfPositions);
+				Assert.That(parentChanged, Is.False, $"parent changed, starting at {fraction} of period");
+				Assert.That(positions, Has.Count.EqualTo(numberOfPositions), $"position count, starting at {fraction} of period");
+				for (int step = 0; step < positions.Count; step++)
+				{
+					double error = (positions[step] - orbit.PositionAfterTime(times[step], true)).Magnitude;
+					Assert.That(error, Is.LessThan(1E-5 * semiMajorAxis), $"position {step}, starting at {fraction} of period");
+				}
+			}
+		});
+	}
+
+	[Test]
+	public void HyperbolicFlightPathStepsByTimeStep()
+	{
+		const int numberOfPositions = 32;
+		const double timeStep = 600.0;
+		OrbitParameters orbit = new OrbitParameters();
+		orbit.InitFromPeriapsis(CreatePlanetOrbitingStar(), 1.0, 1.0, 1.0, 1.5, 1.0E7, 30.0, 60.0, 120.0, -3000.0, 0.0);
+
+		List<Vector3D> positions = orbit.GetFlightPathPositions([], 0.0, numberOfPositions, timeStep, out bool parentChanged);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(parentChanged, Is.False);
+			Assert.That(positions, Has.Count.EqualTo(numberOfPositions));
+			for (int step = 0; step < positions.Count; step++)
+			{
+				Vector3D expected = orbit.PositionAfterTime(step * timeStep, true);
+				Assert.That((positions[step] - expected).Magnitude, Is.LessThan(1E-6 * expected.Magnitude), $"position {step}");
+			}
+		});
+	}
+
+	[Test]
+	public void FlightPathLeavingPlanetSphereOfInfluenceSwitchesToStar()
+	{
+		const int numberOfPositions = 32;
+		const double timeStep = 20000.0;
+		OrbitParameters planet = CreatePlanetOrbitingStar();
+		OrbitParameters orbit = new OrbitParameters();
+		orbit.InitFromPeriapsis(planet, 1.0, 1.0, 1.0, 1.5, 1.0E7, 30.0, 60.0, 120.0, 0.0, 0.0);
+
+		List<Vector3D> positions = orbit.GetFlightPathPositions([], 0.0, numberOfPositions, timeStep, out bool parentChanged);
+		int exitStep = positions.FindIndex(position => position.Magnitude > planet.GravityInfluenceRadius);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(parentChanged, Is.True);
+			Assert.That(positions, Has.Count.EqualTo(numberOfPositions));
+			Assert.That(exitStep, Is.InRange(1, numberOfPositions - 2), "path leaves the sphere of influence before its end");
+			Assert.That(positions.TrueForAll(position => !position.IsNaN() && !position.IsInfinity()), Is.True, "positions are finite");
+			for (int step = 0; step <= exitStep; step++)
+			{
+				Vector3D expected = orbit.PositionAfterTime(step * timeStep, true);
+				Assert.That((positions[step] - expected).Magnitude, Is.LessThan(1E-6 * expected.Magnitude), $"position {step} up to the exit is on the hyperbola");
+			}
+		});
+	}
+
+	[Test]
+	public void FlightPathEnteringMoonSphereOfInfluenceSwitchesToMoonAndKeepsCrossingPoint()
+	{
+		const int numberOfPositions = 64;
+		const double moonDistance = 3.844E8;
+		const double periapsisDistance = 1.0E7;
+		OrbitParameters planet = CreatePlanetOrbitingStar();
+		OrbitParameters orbit = new OrbitParameters();
+		orbit.InitFromElements(planet, 1.0, 1.0, 1.0, (moonDistance - periapsisDistance) / (moonDistance + periapsisDistance), (moonDistance + periapsisDistance) / 2.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+		double moonPeriod = 2.0 * System.Math.PI * System.Math.Sqrt(System.Math.Pow(moonDistance, 3.0) / planet.GravParameter);
+		double moonTimeSincePeriapsisPastShipApoapsis = moonPeriod * 0.52 - orbit.OrbitalPeriod / 2.0;
+		OrbitParameters moon = new OrbitParameters();
+		moon.InitFromElements(planet, MoonMass, 1.0, 1.0, 0.0, moonDistance, 0.0, 0.0, 0.0, moonTimeSincePeriapsisPastShipApoapsis, 0.0);
+
+		List<Vector3D> positionsWithoutMoon = orbit.GetFlightPathPositions([], 0.0, numberOfPositions, 60.0, out bool parentChangedWithoutMoon);
+		List<Vector3D> positions = orbit.GetFlightPathPositions([moon], 0.0, numberOfPositions, 60.0, out bool parentChanged);
+		double[] times = EllipticFlightPathTimes(orbit, numberOfPositions);
+		int entryStep = Enumerable.Range(0, numberOfPositions).First(step => (positionsWithoutMoon[step] - moon.PositionAfterTime(times[step], true)).Magnitude < moon.GravityInfluenceRadius);
+
+		Assert.Multiple(() =>
+		{
+			Assert.That(parentChangedWithoutMoon, Is.False, "no switch when the moon is not passed in");
+			Assert.That(parentChanged, Is.True);
+			Assert.That(positions, Has.Count.EqualTo(numberOfPositions));
+			for (int step = 0; step <= entryStep; step++)
+			{
+				Assert.That((positions[step] - positionsWithoutMoon[step]).Magnitude, Is.LessThan(1.0), $"position {step} up to the entry is on the original orbit");
+			}
+			Assert.That((positions[entryStep + 1] - positions[entryStep]).Magnitude, Is.LessThan(1E-5 * moon.GravityInfluenceRadius), "the flyby starts at the crossing point");
 		});
 	}
 

@@ -559,7 +559,7 @@ public class SpawnRule
 		ves.IsInvulnerable = false;
 		ves.DockingControlsDisabled = false;
 		ves.AutoStabilizationDisabled = false;
-		ves.UpdateVesselData(vesselRegistration: Server.NameGenerator.GenerateObjectRegistration(ves.ObjectType, ves.Orbit.Parent.CelestialBody, ves.SceneId));
+		ves.UpdateVesselData(vesselRegistration: Server.NameGenerator.GenerateObjectRegistration(ves.ObjectType, ves.ParentCelestialBody, ves.SceneId));
 		ves.SpawnRuleId = 0L;
 		vesselsRemoved = true;
 		return true;
