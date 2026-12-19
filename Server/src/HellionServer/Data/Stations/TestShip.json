@@ -24,7 +24,7 @@
           {
             "OrderID": 1,
             "DockedStructureID": 1,
-            "Locked": true
+            "Locked": false
           }
         ]
       },
@@ -42,12 +42,12 @@
           {
             "OrderID": 2,
             "DockedStructureID": 0,
-            "Locked": true
+            "Locked": false
           },
           {
             "OrderID": 1,
             "DockedStructureID": 2,
-            "Locked": true
+            "Locked": false
           }
         ]
       },
@@ -65,7 +65,7 @@
           {
             "OrderID": 2,
             "DockedStructureID": 1,
-            "Locked": true
+            "Locked": false
           }
         ]
       }
