@@ -1408,7 +1408,6 @@ namespace OpenHellion
 
 		public async UniTaskVoid ShowRespawnSelection()
 		{
-			Globals.ToggleCursor(true);
 			try
 			{
 				if (await NetworkController.SendReceiveAsync(new AvailableSpawnPointsRequest()) is not AvailableSpawnPointsResponse response)

@@ -93,7 +93,7 @@ namespace OpenHellion.UI
 			if (!_world.IsChatOpened)
 			{
 				if (ControlsSubsystem.GetButtonDown(ControlsSubsystem.ConfigAction.Chat) && !Settings.SettingsData.DisableChat
-					&& MyPlayer.Instance != null && !_world.InGameGUI.ConsoleIsUp && !_world.InGameGUI.IsInputFieldIsActive
+					&& MyPlayer.Instance != null && MyPlayer.Instance.PlayerReady && !_world.InGameGUI.ConsoleIsUp && !_world.InGameGUI.IsInputFieldIsActive
 					&& !_world.InGameGUI.OverlayCanvasIsOn && !ControlsSubsystem.GetButton(ControlsSubsystem.ConfigAction.Drop))
 				{
 					Open();
