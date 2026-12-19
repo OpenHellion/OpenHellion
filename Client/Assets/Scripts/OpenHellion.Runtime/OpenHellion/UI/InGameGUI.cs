@@ -217,7 +217,7 @@ namespace OpenHellion.UI
 				{
 					Console.Close();
 				}
-				else if (!IsInputFieldIsActive)
+				else if (!IsInputFieldIsActive && MyPlayer.Instance.PlayerReady)
 				{
 					Console.Open();
 				}
@@ -289,7 +289,8 @@ namespace OpenHellion.UI
 				}
 			}
 
-			if (DeadScreen.activeInHierarchy && Keyboard.current.anyKey.isPressed &&
+			if (DeadScreen.activeInHierarchy &&
+			    (Keyboard.current.anyKey.wasPressedThisFrame || Mouse.current.leftButton.wasPressedThisFrame) &&
 			    Time.time - _showDeadMsgTime > 3f)
 			{
 				ToggleDeadMsg(val: false);
@@ -342,6 +343,7 @@ namespace OpenHellion.UI
 				_world.InWorldPanels.Detach();
 
 				PressAnyKey.Activate(true);
+				Globals.ToggleCursor(true);
 			}
 			else
 			{
