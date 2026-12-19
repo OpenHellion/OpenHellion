@@ -100,6 +100,8 @@ namespace OpenHellion.Network.Messages
 
 		public double[] OriginWorldPosition;
 
+		public double SolarSystemTime;
+
 		public long[] VisibleObjects;
 
 		public List<TransformInfo> ArtificialBodiesMovement;

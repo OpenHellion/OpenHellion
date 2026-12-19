@@ -94,12 +94,9 @@ namespace ZeroGravity.Objects
 				if (instant)
 				{
 					transform.localPosition = localPosition.Value;
-					TargetPosition = null;
 				}
-				else
-				{
-					TargetPosition = localPosition.Value;
-				}
+
+				TargetPosition = localPosition.Value;
 			}
 
 			if (!localRotation.HasValue)

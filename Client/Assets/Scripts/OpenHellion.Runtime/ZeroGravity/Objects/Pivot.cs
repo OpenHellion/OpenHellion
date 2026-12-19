@@ -63,7 +63,8 @@ namespace ZeroGravity.Objects
 		public override void SetTargetPositionAndRotation(Vector3? localPosition, Quaternion? localRotation,
 			bool instant = false)
 		{
-			base.SetTargetPositionAndRotation(localPosition, localRotation, true);
+			base.SetTargetPositionAndRotation(localPosition, null, instant);
+			base.SetTargetPositionAndRotation(null, localRotation, true);
 		}
 
 		private void OnDrawGizmos()

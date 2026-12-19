@@ -138,6 +138,12 @@ namespace OpenHellion
 
 		private long _lastAppliedParentGuid;
 
+		private const double ServerTimeOffsetMaxRisePerSecond = 0.01;
+
+		private double? _serverTimeOffset;
+
+		private double _serverTimeOffsetUpdateTime;
+
 		public double ExposureRange;
 
 		private float[] _vesselExposureValues;
@@ -641,6 +647,14 @@ namespace OpenHellion
 				bool parentChanged = movementMessage.ParentGuid != _lastAppliedParentGuid;
 				_lastAppliedParentGuid = movementMessage.ParentGuid;
 
+				double messageHandlingTime = Time.timeAsDouble + (Time.realtimeSinceStartupAsDouble - Time.unscaledTimeAsDouble);
+				_serverTimeOffset = _serverTimeOffset.HasValue
+					? System.Math.Min(messageHandlingTime - movementMessage.SolarSystemTime,
+						_serverTimeOffset.Value + ServerTimeOffsetMaxRisePerSecond * (messageHandlingTime - _serverTimeOffsetUpdateTime))
+					: messageHandlingTime - movementMessage.SolarSystemTime;
+				_serverTimeOffsetUpdateTime = messageHandlingTime;
+				float snapshotAgeSeconds = (float)(Time.fixedTimeAsDouble - (movementMessage.SolarSystemTime + _serverTimeOffset.Value));
+
 				bool anchorChanged = AnchorGuid != movementMessage.AnchorGuid;
 				if (anchorChanged)
 				{
@@ -708,7 +722,7 @@ namespace OpenHellion
 						else
 						{
 							artificialBody.DisableStabilization();
-							artificialBody.SetTargetPositionAndRotation(bodyTransform.Position.ToVector3(),
+							artificialBody.SetTargetPositionAndRotation(bodyTransform.Position.ToVector3() + bodyTransform.Velocity.ToVector3() * snapshotAgeSeconds,
 								bodyTransform.Rotation.ToQuaternion(), parentChanged || anchorChanged);
 						}
 
@@ -1475,20 +1489,15 @@ namespace OpenHellion
 		}
 
 		/// <summary>
-		/// 	Puts the new anchor at the client origin. Every other body, including the old anchor, takes
-		/// 	its position from the same message that caused this, already measured from the new anchor,
-		/// 	so nothing else has to be shifted.
+		/// 	Puts the new anchor at the client origin and updates planets.
 		/// </summary>
 		private void ReOrigin()
 		{
-			if (!TryGetSpaceObject(AnchorGuid, out ArtificialBody anchor))
+			if (TryGetSpaceObject(AnchorGuid, out ArtificialBody anchor))
 			{
-				Debug.LogError($"Rebased onto anchor {AnchorGuid}, which is not spawned.");
-				return;
+				anchor.transform.localPosition = Vector3.zero;
+				anchor.UpdateArtificialBodyPosition(updateChildren: true);
 			}
-
-			anchor.transform.localPosition = Vector3.zero;
-			anchor.UpdateArtificialBodyPosition(updateChildren: true);
 
 			SolarSystem.CenterPlanets();
 			MyPlayer.Instance.UpdateCameraPositions();
