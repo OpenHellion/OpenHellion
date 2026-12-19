@@ -45,14 +45,14 @@ public class Asteroid : SpaceObjectVessel, IPersistantObject
 		asteroid.InitializeOrbit(astPos, astVel, astRotation, orbit);
 		if (registration.IsNullOrEmpty())
 		{
-			asteroid.VesselRegistration = Server.NameGenerator.GenerateObjectRegistration(SpaceObjectType.Asteroid, asteroid.Orbit.Parent.CelestialBody, sceneID);
+			asteroid.VesselRegistration = Server.NameGenerator.GenerateObjectRegistration(SpaceObjectType.Asteroid, asteroid.ParentCelestialBody, sceneID);
 		}
 		if (asteroid.MiningPoints.Count > 0)
 		{
-			CelestialBody cb = asteroid.Orbit.Parent.CelestialBody;
+			CelestialBody cb = asteroid.ParentCelestialBody;
 			while (cb == null || cb.AsteroidResources == null || cb.AsteroidResources.Count == 0)
 			{
-				cb = cb.Orbit.Parent.CelestialBody;
+				cb = cb.Parent;
 			}
 			List<ResourceMinMax> asteroidResources = cb.AsteroidResources;
 			if (asteroidResources is { Count: > 0 })
@@ -182,8 +182,7 @@ public class Asteroid : SpaceObjectVessel, IPersistantObject
 
 	public PersistenceObjectData GetPersistenceData()
 	{
-		var orbitData = new OrbitData();
-		Orbit.FillOrbitData(ref orbitData);
+		var orbitData = OrbitData.FromOrbit(Orbit);
 		return new PersistenceObjectDataAsteroid
 		{
 			GUID = Guid,

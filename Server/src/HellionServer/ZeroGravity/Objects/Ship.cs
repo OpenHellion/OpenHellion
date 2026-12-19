@@ -1136,7 +1136,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		newShip.InitializeOrbit(shipPos, shipVel, shipRotation, orbit);
 		if (registration.IsNullOrEmpty())
 		{
-			newShip.VesselRegistration = Server.NameGenerator.GenerateObjectRegistration(SpaceObjectType.Ship, newShip.Orbit.Parent.CelestialBody, sceneID);
+			newShip.VesselRegistration = Server.NameGenerator.GenerateObjectRegistration(SpaceObjectType.Ship, newShip.ParentCelestialBody, sceneID);
 		}
 		await newShip.MainDistributionManager.UpdateSystems();
 		Server.Instance.Add(newShip);
@@ -1326,8 +1326,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 
 	public PersistenceObjectData GetPersistenceData()
 	{
-		var orbitData = new OrbitData();
-		Orbit.FillOrbitData(ref orbitData);
+		var orbitData = OrbitData.FromOrbit(Orbit);
 		PersistenceObjectDataShip data = new PersistenceObjectDataShip
 		{
 			GUID = Guid,

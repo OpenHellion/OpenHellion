@@ -458,7 +458,7 @@ namespace ZeroGravity.ShipComponents
 			if (mapObject is MapObjectCustomOrbit)
 			{
 				FocusToObject(AllMapObjects.FirstOrDefault((KeyValuePair<IMapMainObject, MapObject> m) =>
-					m.Key == (mapObject as MapObjectCustomOrbit).Orbit.Parent.CelestialBody).Value);
+					m.Key == _world.SolarSystem.FindCelestialBody((mapObject as MapObjectCustomOrbit).Orbit.Parent.Guid)).Value);
 			}
 			else
 			{
@@ -849,7 +849,7 @@ namespace ZeroGravity.ShipComponents
 				newCustomOrbit.CreateVisual();
 				SelectMapObject(newCustomOrbit);
 				FocusToObject(AllMapObjects.FirstOrDefault((KeyValuePair<IMapMainObject, MapObject> m) =>
-					m.Key == newCustomOrbit.Orbit.Parent.CelestialBody).Value);
+					m.Key == _world.SolarSystem.FindCelestialBody(newCustomOrbit.Orbit.Parent.Guid)).Value);
 			}
 		}
 
@@ -923,11 +923,14 @@ namespace ZeroGravity.ShipComponents
 				TravelTime = (WarpManeuver.Transfer.Type != ManeuverType.Transfer)
 					? 0f
 					: WarpManeuver.Transfer.TravelTime,
-				StartOrbit = new OrbitData(),
-				EndOrbit = new OrbitData()
+				StartOrbit = OrbitData.FromOrbit(WarpManeuver.StartOrbit),
+				EndOrbit = OrbitData.FromOrbit(WarpManeuver.EndOrbit)
 			};
-			WarpManeuver.StartOrbit.FillOrbitData(ref courseItemData.StartOrbit);
-			WarpManeuver.EndOrbit.FillOrbitData(ref courseItemData.EndOrbit, WarpManeuver.TargetGuid, WarpManeuver.TargetType);
+			if (WarpManeuver.TargetGuid != 0L)
+			{
+				courseItemData.EndOrbit.GUID = WarpManeuver.TargetGuid;
+				courseItemData.EndOrbit.ObjectType = WarpManeuver.TargetType;
+			}
 			maneuverCourseRequest.CourseItems.Add(courseItemData);
 			return maneuverCourseRequest;
 		}

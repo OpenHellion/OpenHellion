@@ -1271,8 +1271,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		data.LastKnownVessels = [];
 		foreach ((long vesselGuid, LastKnownVessel lastKnownVessel) in LastKnownVessels)
 		{
-			OrbitData lastKnownOrbit = new();
-			lastKnownVessel.LastKnownOrbit.FillOrbitData(ref lastKnownOrbit);
+			OrbitData lastKnownOrbit = OrbitData.FromOrbit(lastKnownVessel.LastKnownOrbit);
 			data.LastKnownVessels.Add(new PersistenceObjectDataPlayer.LastKnownVesselData
 			{
 				VesselGuid = vesselGuid,
@@ -1388,7 +1387,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		foreach (PersistenceObjectDataPlayer.LastKnownVesselData savedVessel in data.LastKnownVessels ?? [])
 		{
 			OrbitParameters lastKnownOrbit = new();
-			lastKnownOrbit.ParseNetworkData(savedVessel.LastKnownOrbit);
+			savedVessel.LastKnownOrbit.InitialiseOrbit(lastKnownOrbit, Server.Instance.SolarSystem.GetCelestialBody(savedVessel.LastKnownOrbit.ParentGUID).Orbit, Server.Instance.SolarSystem.CurrentTime);
 			LastKnownVessels[savedVessel.VesselGuid] = new LastKnownVessel
 			{
 				SpawnRuleId = savedVessel.SpawnRuleId,

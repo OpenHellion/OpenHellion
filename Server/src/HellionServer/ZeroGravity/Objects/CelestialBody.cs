@@ -31,7 +31,7 @@ public class CelestialBody
 	public CelestialBody(long guid)
 	{
 		GUID = guid;
-		Orbit.SetCelestialBody(this);
+		Orbit.Guid = guid;
 	}
 
 	public bool Set(CelestialBody parent, double mass, double radius, double rotationPeriod, double eccentricity, double semiMajorAxis, double inclination, double argumentOfPeriapsis, double longitudeOfAscendingNode, double solarSystemTime)

@@ -130,7 +130,7 @@ public class DebrisField
 			ScanningSensitivityMultiplier = Data.ScanningSensitivityMultiplier,
 			RadarSignatureMultiplier = Data.RadarSignatureMultiplier
 		};
-		Orbit.FillOrbitData(ref details.Orbit);
+		details.Orbit = OrbitData.FromOrbit(Orbit);
 		return details;
 	}
 

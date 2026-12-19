@@ -14,13 +14,16 @@ public class ArtificialBody : SpaceObject
 
 	private OrbitParameters _orbit = new OrbitParameters();
 
-	public OrbitParameters Orbit
+	public virtual OrbitParameters Orbit
 	{
 		get => _orbit;
 		set
 		{
 			_orbit = value;
-			_orbit.SetArtificialBody(this);
+			if (_orbit != null)
+			{
+				_orbit.Guid = Guid;
+			}
 		}
 	}
 
@@ -87,6 +90,8 @@ public class ArtificialBody : SpaceObject
 
 	public override Vector3D Position => Orbit.Position;
 
+	public CelestialBody ParentCelestialBody => Server.Instance.SolarSystem.GetCelestialBody(Orbit.Parent.Guid);
+
 	public override Vector3D Velocity => Orbit.Velocity;
 
 	public override QuaternionD Rotation
@@ -127,7 +132,7 @@ public class ArtificialBody : SpaceObject
 	public ArtificialBody(long guid, bool initializeOrbit, Vector3D position, Vector3D velocity, QuaternionD rotation)
 		: base(guid)
 	{
-		_orbit.SetArtificialBody(this);
+		_orbit.Guid = Guid;
 		if (initializeOrbit)
 		{
 			InitializeOrbit(position, velocity, rotation);
@@ -136,7 +141,7 @@ public class ArtificialBody : SpaceObject
 
 	public void InitializeOrbit(OrbitData orbitData, QuaternionD rotation)
 	{
-		Orbit.ParseNetworkData(orbitData);
+		orbitData.InitialiseOrbit(Orbit, Server.Instance.SolarSystem.GetCelestialBody(orbitData.ParentGUID).Orbit, Server.Instance.SolarSystem.CurrentTime);
 		Rotation = rotation;
 		Server.Instance.SolarSystem.AddArtificialBody(this);
 		RefreshSunlightExposure();
@@ -440,9 +445,9 @@ public class ArtificialBody : SpaceObject
 			Orbit.ChangeOrbitParent(Orbit.Parent.Parent);
 			return true;
 		}
-		if (Orbit.Parent.CelestialBody.ChildBodies.Count > 0)
+		if (ParentCelestialBody.ChildBodies.Count > 0)
 		{
-			foreach (CelestialBody cb in Orbit.Parent.CelestialBody.ChildBodies)
+			foreach (CelestialBody cb in ParentCelestialBody.ChildBodies)
 			{
 				if (Orbit.Position.DistanceSquared(cb.Position) < cb.Orbit.GravityInfluenceRadiusSquared)
 				{

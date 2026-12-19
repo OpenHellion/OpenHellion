@@ -50,7 +50,7 @@ namespace OpenHellion.Map
 
 		public OrbitParameters Orbit { get; private set; }
 
-		public CelestialBody ParentCelesitalBody => Orbit?.Parent?.CelestialBody;
+		public CelestialBody ParentCelesitalBody { get; private set; }
 
 		public double Radius => 30.0;
 
@@ -94,7 +94,8 @@ namespace OpenHellion.Map
 			IsAlwaysVisible = data.IsAlwaysVisible;
 			IsDistressSignalActive = data.IsDistressSignalActive;
 			Orbit ??= new OrbitParameters();
-			Orbit.ParseNetworkData(world, data.Orbit);
+			ParentCelesitalBody = world.SolarSystem.FindCelestialBody(data.Orbit.ParentGUID);
+			data.Orbit.InitialiseOrbit(Orbit, ParentCelesitalBody.Orbit, world.SolarSystem.CurrentTime);
 		}
 	}
 }
