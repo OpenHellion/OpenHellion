@@ -1,7 +1,5 @@
 Movement:
 [ ] Look into warping sometimes moving another ship into current ship
-[ ] Fix undocking causing undocked ship's movement to be jittery
-[ ] Fix reanchoring to a moving object causing world to jitter (make reanchoring less frequent, this also makes the object move some)
 [ ] Find the reason for vessel teleports after stall
 
 Graphics:

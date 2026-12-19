@@ -557,6 +557,7 @@ public class SolarSystem
 			ParentGuid = player.Parent.Guid,
 			PlayerAnimationData = player.AnimationData,
 			OriginWorldPosition = anchor.Position.ToArray(),
+			SolarSystemTime = CurrentTime,
 			VisibleObjects = [.. player.KnownView],
 			ArtificialBodiesMovement = [],
 			OtherPlayersMovement = [],
