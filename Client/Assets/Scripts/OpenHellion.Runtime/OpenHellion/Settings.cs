@@ -21,6 +21,7 @@ using System;
 using System.IO;
 using OpenHellion.Data;
 using OpenHellion.IO;
+using OpenHellion.Data.Utility;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -49,7 +50,7 @@ namespace OpenHellion
 			{
 				try
 				{
-					loadedSettings = JsonSerialiser.LoadPersistent<SettingsData>(SettingsFileName);
+					loadedSettings = JsonSerialiser.Load<SettingsData>(Path.Combine(Application.persistentDataPath, SettingsFileName));
 				}
 				catch (Exception exception)
 				{
@@ -124,7 +125,7 @@ namespace OpenHellion
 
 		public static void SaveSettings()
 		{
-			JsonSerialiser.SerializePersistent(SettingsData, SettingsFileName);
+			JsonSerialiser.SerializeToFile(SettingsData, Path.Combine(Application.persistentDataPath, SettingsFileName));
 		}
 	}
 }

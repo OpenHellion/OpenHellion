@@ -17,6 +17,7 @@ using ZeroGravity.UI;
 using OpenHellion.Net;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
+using OpenHellion.Math;
 
 namespace ZeroGravity.ShipComponents
 {

@@ -27,8 +27,6 @@ public abstract class SpaceObjectVessel : ArtificialBody
 
 	public float RadarCrossSection;
 
-	public static double ArenaRescueTime = TimeSpan.FromMinutes(30.0).TotalSeconds;
-
 	public Vector3D RelativePositionFromMainParent;
 
 	public QuaternionD RelativeRotationFromMainParent;

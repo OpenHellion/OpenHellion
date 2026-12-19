@@ -17,16 +17,6 @@ namespace ZeroGravity.Objects;
 
 public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 {
-	public enum HitBoxType
-	{
-		None = -1,
-		Head,
-		Torso,
-		Arms,
-		Legs,
-		Abdomen
-	}
-
 	public float MaxHealth = 100f;
 
 	private double _lastMeleeTime;
@@ -455,7 +445,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		if (Server.Instance.GetSpaceObject(message.HitGUID) is Player hitPlayer)
 		{
 			await NetworkController.SendToClientsViewing(message, Guid, Parent, hitPlayer.Parent);
-			await hitPlayer.TakeHitDamage(damage, (HitBoxType)message.ShotData.colliderType, message.ShotData.IsMeleeAttack, message.ShotData.Orientation.ToVector3D());
+			await hitPlayer.TakeHitDamage(damage, message.ShotData.colliderType, message.ShotData.IsMeleeAttack, message.ShotData.Orientation.ToVector3D());
 		}
 	}
 
@@ -1622,7 +1612,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		return TakeDamage(HurtType.Impact, hp, source);
 	}
 
-	public async Task<float> TakeHitDamage(float damage, HitBoxType hitType, bool isMelee, Vector3D? direction = null, float duration = 1f, string source = "shot")
+	public async Task<float> TakeHitDamage(float damage, ShotData.HitBoxType hitType, bool isMelee, Vector3D? direction = null, float duration = 1f, string source = "shot")
 	{
 		Outfit outfit = PlayerInventory.CurrentOutfit;
 		Helmet helmet = CurrentHelmet;
@@ -1631,16 +1621,16 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		float bodyDmgMulti = 1f;
 		switch (hitType)
 		{
-		case HitBoxType.None:
+		case ShotData.HitBoxType.None:
 			resistanceMulti = 0f;
 			Debug.LogError("UNKNOWN HITBOX TYPE", Guid);
 			break;
-		case HitBoxType.Head:
+		case ShotData.HitBoxType.Head:
 			bodyDmgMulti = 10f;
 			resistanceMulti = helmet?.DamageResistance ?? 1f;
 			reductionValue = helmet?.DamageReduction ?? 0f;
 			break;
-		case HitBoxType.Torso:
+		case ShotData.HitBoxType.Torso:
 			bodyDmgMulti = 5f;
 			if (outfit != null)
 			{
@@ -1648,7 +1638,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 				reductionValue = outfit.DamageReductionTorso;
 			}
 			break;
-		case HitBoxType.Arms:
+		case ShotData.HitBoxType.Arms:
 			bodyDmgMulti = 1f;
 			if (outfit != null)
 			{
@@ -1656,7 +1646,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 				reductionValue = outfit.DamageReductionArms;
 			}
 			break;
-		case HitBoxType.Legs:
+		case ShotData.HitBoxType.Legs:
 			bodyDmgMulti = 1f;
 			if (outfit != null)
 			{
@@ -1664,7 +1654,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 				reductionValue = outfit.DamageReductionLegs;
 			}
 			break;
-		case HitBoxType.Abdomen:
+		case ShotData.HitBoxType.Abdomen:
 			bodyDmgMulti = 2f;
 			if (outfit != null)
 			{

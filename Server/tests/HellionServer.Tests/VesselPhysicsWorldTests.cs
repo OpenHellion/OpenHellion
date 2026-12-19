@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 using OpenHellion.Data;
-using OpenHellion.IO;
+using OpenHellion.Data.Utility;
 using OpenHellion.Math;
 using OpenHellion.Physics;
 

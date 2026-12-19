@@ -1,6 +1,7 @@
 using System.Collections.Generic;
-using OpenHellion.IO;
+using OpenHellion.Data.Utility;
 using OpenHellion.Data;
+using UnityEngine;
 
 namespace ZeroGravity
 {
@@ -23,7 +24,7 @@ namespace ZeroGravity
 
 		public static void LoadData()
 		{
-			List<DynamicObjectData> list = JsonSerialiser.LoadResource<List<DynamicObjectData>>("Data/DynamicObjects");
+			List<DynamicObjectData> list = JsonSerialiser.Deserialize<List<DynamicObjectData>>(Resources.Load("Data/DynamicObjects").ToString());
 			_DynamicObjectsDataList = new Dictionary<short, DynamicObjectData>();
 			foreach (DynamicObjectData item in list)
 			{

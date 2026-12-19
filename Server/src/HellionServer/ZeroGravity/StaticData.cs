@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
-using OpenHellion.IO;
+using OpenHellion.Data.Utility;
 using OpenHellion.Data;
 using OpenHellion.Math;
 

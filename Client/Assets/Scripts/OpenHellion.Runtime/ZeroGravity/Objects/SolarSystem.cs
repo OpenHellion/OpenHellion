@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenHellion;
-using OpenHellion.IO;
+using OpenHellion.Data.Utility;
 using OpenHellion.Map;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
@@ -10,6 +10,7 @@ using UnityEngine;
 using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
 using OpenHellion.Math;
+using OpenHellion.Utility;
 using ZeroGravity.ShipComponents;
 
 namespace ZeroGravity.Objects
@@ -279,7 +280,7 @@ namespace ZeroGravity.Objects
 
 		public void LoadDataFromResources()
 		{
-			SolarSystemData solarSystemData = JsonSerialiser.LoadResource<SolarSystemData>("Data/SolarSystem");
+			SolarSystemData solarSystemData = JsonSerialiser.Deserialize<SolarSystemData>(Resources.Load("Data/SolarSystem").ToString());
 			foreach (CelestialBodyData data in solarSystemData.CelestialBodies)
 			{
 				CelestialBody celestialBody = new CelestialBody(data.GUID);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using OpenHellion.Data;
+using OpenHellion.Math;
 using OpenHellion.Network.Messages;
 using ZeroGravity.ShipComponents;
 

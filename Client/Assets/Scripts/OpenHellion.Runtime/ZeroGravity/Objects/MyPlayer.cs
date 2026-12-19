@@ -604,7 +604,7 @@ namespace ZeroGravity.Objects
 						RagdollCollider component = hit.transform.gameObject.GetComponent<RagdollCollider>();
 						if (component != null)
 						{
-							shotData.colliderType = (byte)component.ColType;
+							shotData.colliderType = component.ColType;
 						}
 
 						if (activeItem is Weapon weapon)

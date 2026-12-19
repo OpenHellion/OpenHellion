@@ -27,6 +27,7 @@ using ZeroGravity;
 using ZeroGravity.UI;
 using Cysharp.Threading.Tasks;
 using OpenHellion.Social.RichPresence;
+using OpenHellion.Utility;
 
 namespace OpenHellion
 {
@@ -58,7 +59,7 @@ namespace OpenHellion
 			}
 			else
 			{
-				int property = Properties.GetProperty("load_type", (int)SceneLoadType);
+				int property = new Properties("Properties.ini").GetProperty("load_type", (int)SceneLoadType);
 				if (Enum.IsDefined(typeof(SceneLoadTypeValue), property))
 				{
 					SceneLoadType = (SceneLoadTypeValue)property;

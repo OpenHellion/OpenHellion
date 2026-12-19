@@ -8,7 +8,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using OpenHellion;
-using OpenHellion.IO;
+using OpenHellion.Data.Utility;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
 using OpenHellion.State;
@@ -334,8 +334,6 @@ public sealed class Server
 
 	public static double VesselDecayRateMultiplier = 1.0;
 
-	public static double VesselDecayGracePeriod;
-
 	public static double VesselExplosionRadiusMultiplier = 1.0;
 
 	public static double VesselExplosionDamageMultiplier = 1.0;
@@ -353,8 +351,6 @@ public sealed class Server
 	public static double DebrisVesselCollisionDamageMultiplier = 1.0;
 
 	public static double ActivateRepairPointChanceMultiplier = 1.0;
-
-	public static float StartingSetDespawnTimeSec = 900f;
 
 	public static int JunkItemsCleanupScope = 1;
 
@@ -682,9 +678,6 @@ public sealed class Server
 	public static void InitProperties(string[] args)
 	{
 		// Parse arguments.
-		string gPort = null;
-		string sPort = null;
-		string randomShips = null;
 		for (int i = 0; i < args.Length; i++)
 		{
 			switch(args[i].ToLower()) {
@@ -721,100 +714,52 @@ public sealed class Server
 
 					_loadPersistenceFromFile = args[i];
 				break;
-				case "-randomships":
-					i++;
-
-					if (i >= args.Length)
-					{
-						Debug.LogError("-randomships was not supplied a number.");
-						break;
-					}
-
-					randomShips = args[++i];
-				break;
-				case "-gport":
-					i++;
-
-					if (i >= args.Length)
-					{
-						Debug.LogError("-gport was not supplied a port.");
-						break;
-					}
-
-					gPort = args[++i];
-				break;
-				case "-sport":
-					i++;
-
-					if (i >= args.Length)
-					{
-						Debug.LogError("-sport was not supplied a port.");
-						break;
-					}
-
-					sPort = args[++i];
-				break;
 			}
 		}
 
 		// Set properties.
 		Properties = new Properties(ConfigDir + "GameServer.ini");
-		if (gPort != null)
-		{
-			Properties.SetProperty("game_port", gPort);
-		}
-		if (sPort != null)
-		{
-			Properties.SetProperty("status_port", sPort);
-		}
-		if (randomShips != null)
-		{
-			Properties.SetProperty("spawn_random_ships_count", randomShips);
-		}
 	}
 
 	private void LoadServerSettings()
 	{
-		Properties.TryGetPropertySafe("server_tick_count", ref _numberOfTicks);
-		Properties.TryGetPropertySafe("game_port", ref GamePort);
-		Properties.TryGetPropertySafe("status_port", ref StatusPort);
-		Properties.TryGetPropertySafe("server_name", ref ServerName);
-		Properties.TryGetPropertySafe("server_description", ref ServerDescription);
-		Properties.TryGetPropertySafe("server_password", ref ServerPassword);
+		_numberOfTicks = Properties.GetProperty("server_tick_count", _numberOfTicks);
+		GamePort = Properties.GetProperty("game_port", GamePort);
+		StatusPort = Properties.GetProperty("status_port", StatusPort);
+		ServerName = Properties.GetProperty("server_name", ServerName);
+		ServerDescription = Properties.GetProperty("server_description", ServerDescription);
+		ServerPassword = Properties.GetProperty("server_password", ServerPassword);
 		if (Properties.TryGetProperty("server_admins", out string admins))
 		{
 			string[] adminsArray = admins.Split(',');
 			_serverAdmins = adminsArray.Where((string m) => m != "").ToList();
 		}
-		Properties.TryGetPropertySafe("solar_system_time", ref _solarSystemStartTime);
-		Properties.TryGetPropertySafe("save_interval", ref PersistenceSaveInterval);
-		Properties.TryGetPropertySafe("max_players", ref NetworkController.MaxPlayers);
-		Properties.TryGetPropertySafe("number_of_save_files", ref MaxNumberOfSaveFiles);
+		_solarSystemStartTime = Properties.GetProperty("solar_system_time", _solarSystemStartTime);
+		PersistenceSaveInterval = Properties.GetProperty("save_interval", PersistenceSaveInterval);
+		NetworkController.MaxPlayers = Properties.GetProperty("max_players", NetworkController.MaxPlayers);
+		MaxNumberOfSaveFiles = Properties.GetProperty("number_of_save_files", MaxNumberOfSaveFiles);
 		MaxNumberOfSaveFiles = MathHelper.Clamp(MaxNumberOfSaveFiles, 1, 100);
-		Properties.TryGetPropertySafe("vessel_decay_rate_multiplier", ref VesselDecayRateMultiplier);
-		Properties.TryGetPropertySafe("vessel_decay_grace_period", ref VesselDecayGracePeriod);
-		Properties.TryGetPropertySafe("vessel_explosion_radius_multiplier", ref VesselExplosionRadiusMultiplier);
-		Properties.TryGetPropertySafe("vessel_explosion_damage_multiplier", ref VesselExplosionDamageMultiplier);
-		Properties.TryGetPropertySafe("self_destruct_explosion_radius_multiplier", ref SelfDestructExplosionRadiusMultiplier);
-		Properties.TryGetPropertySafe("self_destruct_explosion_damage_multiplier", ref SelfDestructExplosionDamageMultiplier);
-		Properties.TryGetPropertySafe("vessel_collision_damage_multiplier", ref VesselCollisionDamageMultiplier);
-		Properties.TryGetPropertySafe("debris_vessel_explosion_radius_multiplier", ref DebrisVesselExplosionRadiusMultiplier);
-		Properties.TryGetPropertySafe("debris_vessel_explosion_damage_multiplier", ref DebrisVesselExplosionDamageMultiplier);
-		Properties.TryGetPropertySafe("debris_vessel_collision_damage_multiplier", ref DebrisVesselCollisionDamageMultiplier);
-		Properties.TryGetPropertySafe("activate_repair_point_chance_multiplier", ref ActivateRepairPointChanceMultiplier);
-		Properties.TryGetPropertySafe("starting_set_despawn_time", ref StartingSetDespawnTimeSec);
-		Properties.TryGetPropertySafe("server_restart_time", ref ServerRestartTimeSec);
-		Properties.TryGetPropertySafe("junk_items_cleanup_scope", ref JunkItemsCleanupScope);
-		Properties.TryGetPropertySafe("junk_items_time_to_live", ref JunkItemsTimeToLive);
-		Properties.TryGetPropertySafe("junk_items_cleanup_interval", ref JunkItemsCleanupInterval);
-		Properties.TryGetPropertySafe("can_warp_through_celestial_bodies", ref CanWarpThroughCelestialBodies);
-		Properties.TryGetPropertySafe("max_angular_velocity", ref MaxAngularVelocity);
-		Properties.TryGetPropertySafe("arena_ship_respawn_timer", ref SpaceObjectVessel.ArenaRescueTime);
-		Properties.TryGetPropertySafe("print_debug_objects", ref _printDebugObjects);
-		Properties.TryGetPropertySafe("spawn_manager_print_categories", ref SpawnManager.Settings.PrintCategories);
-		Properties.TryGetPropertySafe("spawn_manager_print_spawn_rules", ref SpawnManager.Settings.PrintSpawnRules);
-		Properties.TryGetPropertySafe("spawn_manager_print_item_attach_points", ref SpawnManager.Settings.PrintItemAttachPoints);
-		Properties.TryGetPropertySafe("spawn_manager_print_item_type_ids", ref SpawnManager.Settings.PrintItemTypeIDs);
+		VesselDecayRateMultiplier = Properties.GetProperty("vessel_decay_rate_multiplier", VesselDecayRateMultiplier);
+		VesselExplosionRadiusMultiplier = Properties.GetProperty("vessel_explosion_radius_multiplier", VesselExplosionRadiusMultiplier);
+		VesselExplosionDamageMultiplier = Properties.GetProperty("vessel_explosion_damage_multiplier", VesselExplosionDamageMultiplier);
+		SelfDestructExplosionRadiusMultiplier = Properties.GetProperty("self_destruct_explosion_radius_multiplier", SelfDestructExplosionRadiusMultiplier);
+		SelfDestructExplosionDamageMultiplier = Properties.GetProperty("self_destruct_explosion_damage_multiplier", SelfDestructExplosionDamageMultiplier);
+		VesselCollisionDamageMultiplier = Properties.GetProperty("vessel_collision_damage_multiplier", VesselCollisionDamageMultiplier);
+		DebrisVesselExplosionRadiusMultiplier = Properties.GetProperty("debris_vessel_explosion_radius_multiplier", DebrisVesselExplosionRadiusMultiplier);
+		DebrisVesselExplosionDamageMultiplier = Properties.GetProperty("debris_vessel_explosion_damage_multiplier", DebrisVesselExplosionDamageMultiplier);
+		DebrisVesselCollisionDamageMultiplier = Properties.GetProperty("debris_vessel_collision_damage_multiplier", DebrisVesselCollisionDamageMultiplier);
+		ActivateRepairPointChanceMultiplier = Properties.GetProperty("activate_repair_point_chance_multiplier", ActivateRepairPointChanceMultiplier);
+		ServerRestartTimeSec = Properties.GetProperty("server_restart_time", ServerRestartTimeSec);
+		JunkItemsCleanupScope = Properties.GetProperty("junk_items_cleanup_scope", JunkItemsCleanupScope);
+		JunkItemsTimeToLive = Properties.GetProperty("junk_items_time_to_live", JunkItemsTimeToLive);
+		JunkItemsCleanupInterval = Properties.GetProperty("junk_items_cleanup_interval", JunkItemsCleanupInterval);
+		CanWarpThroughCelestialBodies = Properties.GetProperty("can_warp_through_celestial_bodies", CanWarpThroughCelestialBodies);
+		MaxAngularVelocity = Properties.GetProperty("max_angular_velocity", MaxAngularVelocity);
+		_printDebugObjects = Properties.GetProperty("print_debug_objects", _printDebugObjects);
+		SpawnManager.Settings.PrintCategories = Properties.GetProperty("spawn_manager_print_categories", SpawnManager.Settings.PrintCategories);
+		SpawnManager.Settings.PrintSpawnRules = Properties.GetProperty("spawn_manager_print_spawn_rules", SpawnManager.Settings.PrintSpawnRules);
+		SpawnManager.Settings.PrintItemAttachPoints = Properties.GetProperty("spawn_manager_print_item_attach_points", SpawnManager.Settings.PrintItemAttachPoints);
+		SpawnManager.Settings.PrintItemTypeIDs = Properties.GetProperty("spawn_manager_print_item_type_ids", SpawnManager.Settings.PrintItemTypeIDs);
 	}
 
 	public async Task<Player> GetConnectingPlayerAsync(long guid)
