@@ -46503,8 +46503,7 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 0}
-  m_LightingSettings: {fileID: 4890085278179872738, guid: 9357103a7e3acdc40ac3c3c17862162a,
-    type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: f923a2a8f0b090a4e909890669dbe474, type: 2}
 --- !u!198 &2360
 ParticleSystem:
   m_ObjectHideFlags: 0
