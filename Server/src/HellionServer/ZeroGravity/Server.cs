@@ -11,7 +11,6 @@ using OpenHellion;
 using OpenHellion.IO;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
-using OpenHellion.Social.Message;
 using OpenHellion.State;
 using OpenHellion.Data;
 using OpenHellion.Math;
@@ -326,8 +325,6 @@ public sealed class Server
 	private float _solarSystemStartTime = -1f;
 
 	public static int MaxNumberOfSaveFiles = 10;
-
-	private IpAddressRange[] _adminIpAddressRanges = [];
 
 	public static readonly AutoResetEvent MainLoopEnded = new AutoResetEvent(initialState: false);
 
@@ -982,7 +979,6 @@ public sealed class Server
 		EventSystem.AddSyncRequestListener<ConsoleMessage>(ConsoleMessageListener);
 		EventSystem.AddListener<ExplosionMessage>(ExplosionMessageListener);
 		EventSystem.AddListener<LatencyTestMessage>(LatencyTestListener);
-		EventSystem.AddListener<ServerShutDownMessage>(ServerShutDownMessageListener);
 		EventSystem.AddListener<NameTagMessage>(NameTagMessageListener);
 	}
 
@@ -2822,11 +2818,6 @@ public sealed class Server
 		return Task.FromResult<NetworkData>(null);
 	}
 
-	public Task ServerShutDownMessageListener(NetworkData data)
-	{
-		return Task.CompletedTask;
-	}
-
 	private async Task NameTagMessageListener(NetworkData data)
 	{
 		var message = data as NameTagMessage;
@@ -2839,38 +2830,6 @@ public sealed class Server
 		catch
 		{
 		}
-	}
-
-	public bool IsAddressAutorized(string address)
-	{
-		try
-		{
-			if (address is "127.0.0.1" or "localhost")
-			{
-				return true;
-			}
-			byte[] bytes = System.Net.IPAddress.Parse(address).GetAddressBytes();
-			Array.Reverse(bytes);
-			uint addr = BitConverter.ToUInt32(bytes, 0);
-			IpAddressRange[] adminIpAddressRanges = _adminIpAddressRanges;
-			foreach (IpAddressRange range in adminIpAddressRanges)
-			{
-				byte[] sBytes = System.Net.IPAddress.Parse(range.StartAddress).GetAddressBytes();
-				Array.Reverse(sBytes);
-				byte[] eBytes = System.Net.IPAddress.Parse(range.EndAddress).GetAddressBytes();
-				Array.Reverse(eBytes);
-				uint start = BitConverter.ToUInt32(sBytes, 0);
-				uint end = BitConverter.ToUInt32(eBytes, 0);
-				if (addr >= start && addr <= end)
-				{
-					return true;
-				}
-			}
-		}
-		catch
-		{
-		}
-		return false;
 	}
 
 	public async Task ClearSpawnPointInvites(Player player)

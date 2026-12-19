@@ -41,7 +41,6 @@ namespace OpenHellion.Network.Messages
 	[ProtoInclude(326, typeof(RefineResourceMessage))]
 	[ProtoInclude(327, typeof(ShipCollisionMessage))]
 	[ProtoInclude(328, typeof(ResetBaseBuilding))]
-	[ProtoInclude(332, typeof(ServerShutDownMessage))]
 	[ProtoInclude(333, typeof(LatencyTestMessage))]
 	[ProtoInclude(334, typeof(ServerUpdateMessage))]
 	[ProtoInclude(335, typeof(NameTagMessage))]

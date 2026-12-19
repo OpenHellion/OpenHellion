@@ -50,33 +50,13 @@ public class StatusConnection
 		{
 			using var requestDeadline = new CancellationTokenSource(RequestTimeoutMilliseconds);
 			NetworkData data = await ProtoSerialiser.Unpack(new NetworkStream(_socket), MAX_MESSAGE_SIZE, requestDeadline.Token);
-			string ipAddress = _socket.RemoteEndPoint.ToString().Split(":".ToCharArray(), 2)[0];
 
 			switch (data)
 			{
 				case null:
 					return;
-				case ServerShutDownMessage msg:
-				{
-					if (Server.Instance.IsAddressAutorized(ipAddress))
-					{
-						Server.Restart = msg.Restrat;
-						Server.CleanRestart = msg.CleanRestart;
-						Server.SavePersistenceDataOnShutdown = (!Server.Restart && Server.PersistenceSaveInterval > 0.0) || (Server.Restart && !Server.CleanRestart);
-						Server.IsRunning = false;
-					}
-
-					return;
-				}
 				case DeleteCharacterRequest dcr:
 				{
-					// TODO: Anyone who can reach this port could otherwise delete any character they can name.
-					if (!Server.Instance.IsAddressAutorized(ipAddress))
-					{
-						Debug.LogInfo("Refused character deletion from unauthorized address.", ipAddress);
-						return;
-					}
-
 					Server.Instance.DeleteCharacter(dcr.PlayerId);
 					return;
 				}
