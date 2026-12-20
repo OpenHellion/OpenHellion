@@ -4,7 +4,6 @@ Movement:
 
 Graphics:
 [ ] NavMapObject draws below planets (or planets draw above)
-[ ] Fix blocky pressure particles
 
 Short-term:
 [ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
