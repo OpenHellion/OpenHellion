@@ -481,6 +481,19 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 
 		foreach (SpaceObjectVessel ves in KnownView.Select(Server.Instance.GetSpaceObject).OfType<SpaceObjectVessel>())
 		{
+			if (ves is Asteroid asteroid)
+			{
+				foreach (AsteroidMiningPoint miningPoint in asteroid.MiningPoints.Values)
+				{
+					await NetworkController.SendAsync(Guid, new MiningPointStatsMessage
+					{
+						ID = miningPoint.ID,
+						Quantity = miningPoint.Quantity
+					});
+				}
+				continue;
+			}
+
 			VesselObjects vesselObjects = ves.GetVesselObjects();
 			if (vesselObjects.SceneTriggerExecutors != null)
 			{
@@ -498,17 +511,6 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 				Armor = ves.Armor,
 				SelfDestructTime = ves.SelfDestructTimer?.Time ?? -1f
 			});
-			if (ves is Asteroid asteroid)
-			{
-				foreach (AsteroidMiningPoint miningPoint in asteroid.MiningPoints.Values)
-				{
-					await NetworkController.SendAsync(Guid, new MiningPointStatsMessage
-					{
-						ID = miningPoint.ID,
-						Quantity = miningPoint.Quantity
-					});
-				}
-			}
 		}
 		_lastMoveRequestTime = -1.0;
 		_lastAnimationMessageTime = -1.0;
