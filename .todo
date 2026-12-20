@@ -2,9 +2,6 @@ Movement:
 [ ] Look into warping sometimes moving another ship into current ship
 [ ] Find the reason for vessel teleports after stall
 
-Graphics:
-[ ] NavMapObject draws below planets (or planets draw above)
-
 Short-term:
 [ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
 [ ] Fix second time connecting to invite failing

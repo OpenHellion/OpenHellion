@@ -57,7 +57,7 @@ namespace ZeroGravity.ShipComponents
 				SetIcon();
 			}
 
-			int renderQueue = MathHelper.RandomRange(0, 2000);
+			int renderQueue = (int)UnityEngine.Rendering.RenderQueue.Overlay + MathHelper.RandomRange(0, 1000);
 			if ((IconRenderer != null ? IconRenderer.material : null) != null)
 			{
 				IconRenderer.material.renderQueue = renderQueue;
