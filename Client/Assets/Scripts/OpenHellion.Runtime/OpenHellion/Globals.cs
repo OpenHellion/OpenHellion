@@ -118,6 +118,9 @@ namespace OpenHellion
 				return;
 			}
 
+			// Off until we have stable releases.
+			Debug.developerConsoleEnabled = false;
+
 			DiagnosticsLog.Write($"combined hash: {CombinedHash}");
 
 			Instance = this;
