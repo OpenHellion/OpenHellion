@@ -948,7 +948,7 @@ namespace OpenHellion
 		{
 			try
 			{
-				await MassSpawn(guids);
+				await SpawnSpaceObjects(guids);
 			}
 			catch (Exception ex)
 			{
@@ -975,9 +975,8 @@ namespace OpenHellion
 			}
 		}
 
-		// TODO maybe this can use SceneLoader.LoadScenesWithIDs (see old PlayerSpawnResponse for inspiration)?
 		// Order of spawning is very important here. Do not move unless you know what you are doing.
-		public async UniTask MassSpawn(long[] guids, long mainObjectGuid = 0)
+		public async UniTask SpawnSpaceObjects(long[] guids, long mainObjectGuid = 0)
 		{
 			long[] unspawnedGuids = guids.Where(guid => !TryGetSpaceObject(guid, out SpaceObject _)).ToArray();
 			if (unspawnedGuids.Length == 0)
@@ -1337,7 +1336,7 @@ namespace OpenHellion
 					MyPlayer.Instance.HomeStationGUID = spawnResponse.HomeGuid.Value;
 				}
 
-				await MassSpawn(spawnResponse.AllNearbySpaceObjects, spawnResponse.ParentGuid);
+				await SpawnSpaceObjects(spawnResponse.AllNearbySpaceObjects, spawnResponse.ParentGuid);
 				DiagnosticsLog.Write("login: mass spawn done");
 
 				ReOrigin();
