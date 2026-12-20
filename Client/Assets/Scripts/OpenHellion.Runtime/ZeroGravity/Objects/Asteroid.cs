@@ -37,6 +37,10 @@ namespace ZeroGravity.Objects
 			string vesselName, string tag, GameScenes.SceneId sceneId, bool isDebrisFragment, bool isAlwaysVisible, double radius,
 			AsteroidMiningPointDetails[] miningPoints, bool isMainObject)
 		{
+			world.InGameGUI.ToggleBusyLoading(true);
+			await Globals.SceneLoader.LoadSceneAsync(SceneLoader.SceneType.CelestialBody, (long)sceneId);
+			world.InGameGUI.ToggleBusyLoading(false);
+
 			Asteroid asteroid = InitialiseArtificialBody(world, guid, SpaceObjectType.Asteroid, position, rotation) as Asteroid;
 			asteroid.VesselRegistration = vesselRegistration;
 			asteroid.VesselName = vesselName;
@@ -47,7 +51,7 @@ namespace ZeroGravity.Objects
 			asteroid.Radius = radius;
 			asteroid.SceneObjectsLoaded = false;
 			asteroid.gameObject.SetActive(true);
-			await asteroid.LoadInternalAsync(miningPoints);
+			asteroid.LoadInternal(miningPoints);
 			return asteroid;
 		}
 
@@ -62,13 +66,10 @@ namespace ZeroGravity.Objects
 			World.ActiveVessels.TryRemove(Guid, out _);
 		}
 
-		private async UniTask LoadInternalAsync(AsteroidMiningPointDetails[] miningPoints)
+		private void LoadInternal(AsteroidMiningPointDetails[] miningPoints)
 		{
-			World.InGameGUI.ToggleBusyLoading(true);
-			await Globals.SceneLoader.LoadSceneAsync(SceneLoader.SceneType.CelestialBody, (long)SceneId);
 			GameObject sceneRoot =
-				Globals.SceneLoader.GetLoadedScene(SceneLoader.SceneType.CelestialBody, SceneId);
-			sceneRoot.transform.SetParent(GeometryRoot.transform);
+				Globals.SceneLoader.GetLoadedScene(SceneLoader.SceneType.CelestialBody, SceneId, GeometryRoot.transform);
 			sceneRoot.transform.Reset();
 			RootObject = sceneRoot;
 			if (GeometryRoot != null)
@@ -90,7 +91,6 @@ namespace ZeroGravity.Objects
 			SceneHelper.CheckTags(sceneRoot, Tag);
 			SceneHelper.FillMiningPoints(this, gameObject, MiningPoints, miningPoints);
 			SceneObjectsLoaded = true;
-			World.InGameGUI.ToggleBusyLoading(false);
 		}
 	}
 }

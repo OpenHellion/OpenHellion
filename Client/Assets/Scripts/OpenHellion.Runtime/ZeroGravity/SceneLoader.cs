@@ -181,7 +181,7 @@ namespace ZeroGravity
 			}
 		}
 
-		public GameObject GetLoadedScene(SceneType type, GameScenes.SceneId sceneId)
+		public GameObject GetLoadedScene(SceneType type, GameScenes.SceneId sceneId, Transform parent)
 		{
 			SceneReference sceneItem = _loadedSceneReferences.Find((SceneReference m) => m.Guid == (long) sceneId && m.Type == type);
 			if (sceneItem == null)
@@ -189,20 +189,13 @@ namespace ZeroGravity
 				Debug.LogErrorFormat("Cannot find loaded scene of scene id {0}", sceneId);
 				return null;
 			}
-			_loadedSceneReferences.Remove(sceneItem);
 
-			if (InitialisingSceneManager.SceneLoadType == InitialisingSceneManager.SceneLoadTypeValue.PreloadWithCopy)
-			{
-				return Instantiate(sceneItem.RootObject);
-			}
-
-			return sceneItem.RootObject;
+			return Instantiate(sceneItem.RootObject, parent);
 		}
 
 		public async UniTask LoadSceneAsync(SceneType type, long sceneId)
 		{
-			if (InitialisingSceneManager.SceneLoadType == InitialisingSceneManager.SceneLoadTypeValue.PreloadWithCopy &&
-			    _loadedSceneReferences.Any((SceneReference m) => m.Guid == sceneId && m.Type == type))
+			if (_loadedSceneReferences.Any((SceneReference m) => m.Guid == sceneId && m.Type == type))
 			{
 				return;
 			}
@@ -215,6 +208,10 @@ namespace ZeroGravity
 			}
 
 			await UniTask.WaitWhile(() => _scenesCurrentlyLoading.Contains(sceneId));
+			if (_loadedSceneReferences.Any((SceneReference m) => m.Guid == sceneId && m.Type == type))
+			{
+				return;
+			}
 
 			_scenesCurrentlyLoading.Add(sceneId);
 			await SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);

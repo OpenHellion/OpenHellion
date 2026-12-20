@@ -112,6 +112,15 @@ namespace ZeroGravity.Objects
 			float[] collidersCenterOffset, bool isDebrisFragment, bool isDistressSignalActive, bool isAlwaysVisible,
 			bool dockingControlsDisabled, bool securityPanelLocked, VesselObjects vesselObjects, DockedVesselData[] dockedVessels, bool isMainObject)
 		{
+			world.InGameGUI.ToggleBusyLoading(true);
+			List<GameScenes.SceneId> sceneIds = new List<GameScenes.SceneId> { sceneId };
+			if (dockedVessels != null)
+			{
+				sceneIds.AddRange(dockedVessels.Select(dockedVessel => dockedVessel.SceneId));
+			}
+			await Globals.SceneLoader.LoadScenesWithIDs(sceneIds);
+			world.InGameGUI.ToggleBusyLoading(false);
+
 			Ship ship = InitialiseArtificialBody(world, guid, SpaceObjectType.Ship, position, rotation) as Ship;
 			ship.VesselRegistration = vesselRegistration;
 			ship.VesselName = vesselName;
@@ -124,7 +133,7 @@ namespace ZeroGravity.Objects
 			ship.DockingControlsDisabled = dockingControlsDisabled;
 			ship.SecurityPanelsLocked = securityPanelLocked;
 			ship.gameObject.SetActive(true);
-			await ship.LoadAllShipScenesAsync(vesselObjects, dockedVessels, !isMainObject);
+			ship.LoadAllShipScenes(vesselObjects, dockedVessels, !isMainObject);
 			return ship;
 		}
 
@@ -1132,16 +1141,16 @@ namespace ZeroGravity.Objects
 				: DamagePointEffectFrequency.Evaluate(Health / MaxHealth);
 		}
 
-		private async UniTask LoadAllShipScenesAsync(VesselObjects vesselObjects, DockedVesselData[] dockedVessels, bool optimise = true)
+		private void LoadAllShipScenes(VesselObjects vesselObjects, DockedVesselData[] dockedVessels, bool optimise = true)
 		{
-			await LoadInternalAsync(vesselObjects, optimise);
+			LoadInternal(vesselObjects, optimise);
 
 			// Docked vessels arrive embedded in their parent's spawn data and inherit the parent's transform.
 			if (dockedVessels != null)
 			{
 				foreach (DockedVesselData dockedVessel in dockedVessels)
 				{
-					await SpawnDockedVessel(dockedVessel, optimise);
+					SpawnDockedVessel(dockedVessel, optimise);
 				}
 			}
 
@@ -1182,7 +1191,7 @@ namespace ZeroGravity.Objects
 		/// <summary>
 		/// 	Spawns a single docked vessel as a child Ship and loads its scenes.
 		/// </summary>
-		private async UniTask SpawnDockedVessel(DockedVesselData dockedVessel, bool optimise)
+		private void SpawnDockedVessel(DockedVesselData dockedVessel, bool optimise)
 		{
 			Ship childShip = InitialiseArtificialBody(World, dockedVessel.Guid, SpaceObjectType.Ship,
 				transform.localPosition, transform.localRotation) as Ship;
@@ -1198,7 +1207,7 @@ namespace ZeroGravity.Objects
 			childShip.DockingControlsDisabled = dockedVessel.DockingControlsDisabled;
 			childShip.SecurityPanelsLocked = dockedVessel.SecurityPanelsLocked;
 			childShip.gameObject.SetActive(true);
-			await childShip.LoadInternalAsync(dockedVessel.VesselObjects, optimise);
+			childShip.LoadInternal(dockedVessel.VesselObjects, optimise);
 		}
 
 		/// <summary>
@@ -1225,13 +1234,10 @@ namespace ZeroGravity.Objects
 			}
 		}
 
-		private async UniTask LoadStructureScenesAsync(GameScenes.SceneId sceneID, Transform rootTransform,
+		private void LoadStructureScenes(GameScenes.SceneId sceneID, Transform rootTransform,
 			VesselObjects shipObjects)
 		{
-			await Globals.SceneLoader.LoadSceneAsync(SceneLoader.SceneType.Structure, (long)sceneID);
-
-			GameObject sceneRoot = Globals.SceneLoader.GetLoadedScene(SceneLoader.SceneType.Structure, sceneID);
-			sceneRoot.transform.SetParent(rootTransform);
+			GameObject sceneRoot = Globals.SceneLoader.GetLoadedScene(SceneLoader.SceneType.Structure, sceneID, rootTransform);
 			sceneRoot.transform.localRotation = Quaternion.identity;
 			RootObject = sceneRoot;
 			if (GeometryRoot != null)
@@ -1348,15 +1354,13 @@ namespace ZeroGravity.Objects
 				MathHelper.RandomRange(0f, MathHelper.Clamp(1f / damagePointsFrequency, 1f, 10f)));
 		}
 
-		private async UniTask LoadInternalAsync(VesselObjects shipObjects, bool optimise)
+		private void LoadInternal(VesselObjects shipObjects, bool optimise)
 		{
-			World.InGameGUI.ToggleBusyLoading(true);
 			DiagnosticsLog.Write($"ship load: '{VesselRegistration}' ({Guid}) loading structure scene {SceneId}");
-			await LoadStructureScenesAsync(SceneId, GeometryRoot.transform, shipObjects);
+			LoadStructureScenes(SceneId, GeometryRoot.transform, shipObjects);
 			DiagnosticsLog.Write($"ship load: '{VesselRegistration}' ({Guid}) structure scene {SceneId} loaded");
 			UpdateShipObjects(shipObjects, isInitialize: true);
 			DiagnosticsLog.Write($"ship load: '{VesselRegistration}' ({Guid}) ship objects updated");
-			World.InGameGUI.ToggleBusyLoading(false);
 
 			OnSceneLoaded();
 			if (shipObjects is { SecurityData: not null } && SecuritySystem != null)
