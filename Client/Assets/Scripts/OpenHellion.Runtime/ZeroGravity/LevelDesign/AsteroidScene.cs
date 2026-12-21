@@ -26,11 +26,6 @@ namespace ZeroGravity.LevelDesign
 			return true;
 		}
 
-		private void Awake()
-		{
-			gameObject.SetActive(false);
-		}
-
 		public float GetMass()
 		{
 			float triggerVolume = 0f;

@@ -6,10 +6,6 @@ namespace OpenHellion.Data
 	{
 		public short ItemID;
 
-		public string ScenePath;
-
-		public string SceneName;
-
 		public string GameName;
 
 		public float Radius;

@@ -59,9 +59,6 @@ namespace OpenHellion
 		public const int SettingsVersion = 1;
 
 		[SerializeField]
-		private SceneLoader _sceneLoader;
-
-		[SerializeField]
 		private SpriteManager _spriteManager;
 
 		[SerializeField]
@@ -76,14 +73,6 @@ namespace OpenHellion
 		public static Globals Instance { get; private set; }
 
 		public static GameObject GlobalCamera => Instance._globalCamera;
-
-		public static SceneLoader SceneLoader
-		{
-			get
-			{
-				return Instance._sceneLoader;
-			}
-		}
 
 		public static SpriteManager SpriteManager
 		{

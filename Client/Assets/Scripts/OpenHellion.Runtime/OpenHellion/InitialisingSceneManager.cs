@@ -18,6 +18,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using System;
 using OpenHellion.IO;
 using OpenHellion.Social;
@@ -47,6 +48,8 @@ namespace OpenHellion
 		private const int SocialServerAttempts = 3;
 
 		private const int SocialServerRetryDelayMs = 2000;
+
+		[SerializeField] private StartupGUI _startupGUI;
 
 		private void Awake()
 		{
@@ -96,9 +99,26 @@ namespace OpenHellion
 			}
 			else
 			{
-				await Globals.SceneLoader.InitializeScenes();
+				if (SceneLoadType == SceneLoadTypeValue.PreloadWithCopy)
+				{
+					_startupGUI.OpenPreloading();
+					try
+					{
+						await Addressables.LoadAssetsAsync<GameObject>("ArtificialBody", null)
+							.ToUniTask(Progress.Create<float>(_startupGUI.UpdateProgressBar));
+					}
+					catch (Exception exception)
+					{
+						Debug.LogError("Preloading artificial bodies failed. Exiting... " + exception);
+						GlobalGUI.ShowErrorMessage(Localization.SystemError, exception.Message, Application.Quit);
+						HiResTime.Stop();
+						return;
+					}
+					_startupGUI.ClosePreloading();
+				}
+
 				await ResolvePlayerIdentity();
-				await UniTask.WaitWhile(() => Globals.SceneLoader.IsPreloading || !Profile.HasIdentity);
+				await UniTask.WaitWhile(() => !Profile.HasIdentity);
 				await SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
 			}
 		}

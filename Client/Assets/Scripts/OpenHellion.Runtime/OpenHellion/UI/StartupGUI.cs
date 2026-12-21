@@ -71,15 +71,10 @@ namespace OpenHellion.UI
 		private IEnumerator<string> _shuffledTexts;
 		private IEnumerator<Sprite> _shuffledImages;
 
-		[SerializeField] private SceneLoader _sceneLoader;
-
 		private void Awake()
 		{
 			Profile.OnRequireSignIn += RequireSignIn;
 			Profile.OnRequireUsername += OpenUsernameScreen;
-			_sceneLoader.OnStartPreload += OpenPreloading;
-			_sceneLoader.OnEndPreload += ClosePreloading;
-			_sceneLoader.OnPreloadUpdate += UpdateProgressBar;
 
 			// The UXML is already instantiated by the UIDocument component
 			var uiDocument = GetComponent<UIDocument>();
