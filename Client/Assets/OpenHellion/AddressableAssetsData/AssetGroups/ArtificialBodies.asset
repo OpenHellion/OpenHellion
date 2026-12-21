@@ -1,0 +1,257 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: ArtificialBodies
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: ArtificialBodies
+  m_GUID: 72267a6bdd8f4ed4fbed4f582c9c689f
+  m_SerializeEntries:
+  - m_GUID: 0ab44a809c21c8743ace1004f6c34f65
+    m_Address: ALtCorp_PowerSupply_Module
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1965fe3dc881ca742873089756605014
+    m_Address: AltCorp_LifeSupportModule
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1a28457bee501464884eb8d13c51e18b
+    m_Address: AltCorp_AirLock
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1b9387127652c934bb224088861e38af
+    m_Address: AltCorp_Cargo_Module
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f425d0969b5e2a49bb6e683398fc350
+    m_Address: Asteroid03
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2133b3c3f3d050548ad7f37786bf9fe9
+    m_Address: Asteroid07
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2257c10f0012ce84fa4ea9dfba54de09
+    m_Address: AltCorp_CorridorIntersection_MKII
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 225b2f8f708ae4c418f8ed2ade69578b
+    m_Address: AltCorp_Corridor45TurnRightModule
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 25b2da00967e7ee4b932b1055f94472c
+    m_Address: Asteroid06
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2be99045d1cd809429c00e8cdfb387bb
+    m_Address: AltCorp_StartingModule
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2dd5595b491434748b4e3a7bd101d83a
+    m_Address: AlrCorp_Corridor_MKII
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 33f7b6fd817cbda4883920a75235ac81
+    m_Address: Generic_Debris_Spawn3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 352dfda2a84f44f4e9314212b7cd5d8e
+    m_Address: Asteroid01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3656c11e4204ea047b04fd916530ee02
+    m_Address: AltCorp_SolarPowerModule
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 371dfaa162993c643bce0c294573c245
+    m_Address: Generic_Debris_Corridor001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c561be3a02f2a64bb9df01d252ee301
+    m_Address: Asteroid05
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3e3a4406d80ae0649abab3184b396294
+    m_Address: AltCorp_FabricatorModule
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4aeb4a8b455f95844b1660dfe1efdcce
+    m_Address: AltCorp_Command_Module
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5988393984e6278468d12a3e8102f246
+    m_Address: Generic_Debris_Spawn1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b2bc293f75372448a73308dcedc0aed
+    m_Address: Asteroid02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7bd7455d555790c4cbe44f81fc61b141
+    m_Address: Generic_Debris_Spawn2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 85c5794974d53a84fb7a453b9dfb9075
+    m_Address: Generic_Debris_JuncRoom002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 87e78d53abf2ce44e9986b90750d5ce5
+    m_Address: AltCorp_Shuttle_SARA
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 93f44661292030c489bf0fe718f205f7
+    m_Address: SOE_Location002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 96c20c3d7d2eaec47a7a87ca7b9cbc17
+    m_Address: Asteroid04
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: abe1e672d5813254b862062dec65c2af
+    m_Address: AltCorp_CorridorModule
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad193c5fb13347b42979598f5d25c786
+    m_Address: AltCorp_CorridorIntersectionModule
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ae45d608916c3604a82800c8456d35f8
+    m_Address: AltCorp_DockableContainer
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b149919b30aef2e4a8ea4731a6b72581
+    m_Address: Generic_Debris_Outpost001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b46dee6a3206759478e9f9907c7d31ac
+    m_Address: Generic_Debris_Corridor002
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba6734180b3be214d84895afa0f45f79
+    m_Address: AltCorp_Corridor45TurnModule
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc4e7fed6cd40174ca4d0ed279ad2346
+    m_Address: AltCorp_Destroyed_Shuttle_CECA
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bd9547cf2e5603c4a81242f8c856d76c
+    m_Address: Asteroid08
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bdf3b3bc69d1db241a92125b60bf8a3f
+    m_Address: AltCorp_PatchModule
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c52f9aba25c26684b9cd0e66564a7c20
+    m_Address: AltCorp_Secure_Module
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c7ed351ebad82604188be9b96e9393da
+    m_Address: AltCorp_CorridorVertical
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d540513d84db4ff4c8913a46396dd7a5
+    m_Address: Generic_Debris_JuncRoom001
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ddca6ce856f33404fa5a286ab856a247
+    m_Address: AltCorp_CrewQuarters_Module
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e69d80dbfd4824147900edea32247bd1
+    m_Address: AltCorp_Shuttle_CECA
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ArtificialBody
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 088c7562b20dbc74faa9cf4e180a6590, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 56b8af4cd5ba1de4780ff25454f20baf, type: 2}
+    - {fileID: 11400000, guid: 82a17b9cdbb7f3743a8f1981f0d04bef, type: 2}

@@ -1,8 +1,6 @@
 [
   {
     "ItemID": 1000,
-    "ScenePath": "Assets/Scene/Environment/SolarSystem/Asteroids/Asteroid01/Asteroid01.unity",
-    "SceneName": "Asteroid01",
     "GameName": "Asteroid_A002",
     "Radius": 288.153,
     "RadarCrossSection": 155000.0,
@@ -769,8 +767,6 @@
   },
   {
     "ItemID": 1001,
-    "ScenePath": "Assets/Scene/Environment/SolarSystem/Asteroids/Asteroid02/Asteroid02.unity",
-    "SceneName": "Asteroid02",
     "GameName": "Asteroid_A003",
     "Radius": 189.693,
     "RadarCrossSection": 66000.0,
@@ -1456,8 +1452,6 @@
   },
   {
     "ItemID": 1002,
-    "ScenePath": "Assets/Scene/Environment/SolarSystem/Asteroids/Asteroid03/Asteroid03.unity",
-    "SceneName": "Asteroid03",
     "GameName": "Asteroid_A005",
     "Radius": 284.05954,
     "RadarCrossSection": 145000.0,
@@ -2143,8 +2137,6 @@
   },
   {
     "ItemID": 1003,
-    "ScenePath": "Assets/Scene/Environment/SolarSystem/Asteroids/Asteroid04/Asteroid04.unity",
-    "SceneName": "Asteroid04",
     "GameName": "Asteroid_A006",
     "Radius": 224.400925,
     "RadarCrossSection": 91000.0,
@@ -2830,8 +2822,6 @@
   },
   {
     "ItemID": 1004,
-    "ScenePath": "Assets/Scene/Environment/SolarSystem/Asteroids/Asteroid05/Asteroid05.unity",
-    "SceneName": "Asteroid05",
     "GameName": "Asteroid_A008",
     "Radius": 396.927551,
     "RadarCrossSection": 340000.0,
@@ -4111,8 +4101,6 @@
   },
   {
     "ItemID": 1005,
-    "ScenePath": "Assets/Scene/Environment/SolarSystem/Asteroids/Asteroid06/Asteroid06.unity",
-    "SceneName": "Asteroid06",
     "GameName": "Asteroid_A009",
     "Radius": 149.69101,
     "RadarCrossSection": 51000.0,
@@ -4672,8 +4660,6 @@
   },
   {
     "ItemID": 1006,
-    "ScenePath": "Assets/Scene/Environment/SolarSystem/Asteroids/Asteroid07/Asteroid07.unity",
-    "SceneName": "Asteroid07",
     "GameName": "Asteroid_A011",
     "Radius": 57.45203,
     "RadarCrossSection": 6600.0,
@@ -4945,8 +4931,6 @@
   },
   {
     "ItemID": 1007,
-    "ScenePath": "Assets/Scene/Environment/SolarSystem/Asteroids/Asteroid08/Asteroid08.unity",
-    "SceneName": "Asteroid08",
     "GameName": "Asteroid_A017",
     "Radius": 431.4959,
     "RadarCrossSection": 380000.0,

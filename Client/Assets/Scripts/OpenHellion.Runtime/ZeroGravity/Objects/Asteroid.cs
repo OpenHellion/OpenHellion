@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using OpenHellion;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
 using OpenHellion.Network.Messages;
@@ -38,7 +39,7 @@ namespace ZeroGravity.Objects
 			AsteroidMiningPointDetails[] miningPoints, bool isMainObject)
 		{
 			world.InGameGUI.ToggleBusyLoading(true);
-			await Globals.SceneLoader.LoadSceneAsync(SceneLoader.SceneType.CelestialBody, (long)sceneId);
+			GameObject template = await Addressables.LoadAssetAsync<GameObject>(sceneId.ToString());
 			world.InGameGUI.ToggleBusyLoading(false);
 
 			Asteroid asteroid = InitialiseArtificialBody(world, guid, SpaceObjectType.Asteroid, position, rotation) as Asteroid;
@@ -51,7 +52,7 @@ namespace ZeroGravity.Objects
 			asteroid.Radius = radius;
 			asteroid.SceneObjectsLoaded = false;
 			asteroid.gameObject.SetActive(true);
-			asteroid.LoadInternal(miningPoints);
+			asteroid.LoadInternal(template, miningPoints);
 			return asteroid;
 		}
 
@@ -66,10 +67,9 @@ namespace ZeroGravity.Objects
 			World.ActiveVessels.TryRemove(Guid, out _);
 		}
 
-		private void LoadInternal(AsteroidMiningPointDetails[] miningPoints)
+		private void LoadInternal(GameObject template, AsteroidMiningPointDetails[] miningPoints)
 		{
-			GameObject sceneRoot =
-				Globals.SceneLoader.GetLoadedScene(SceneLoader.SceneType.CelestialBody, SceneId, GeometryRoot.transform);
+			GameObject sceneRoot = Instantiate(template, GeometryRoot.transform);
 			sceneRoot.transform.Reset();
 			RootObject = sceneRoot;
 			if (GeometryRoot != null)
@@ -86,7 +86,6 @@ namespace ZeroGravity.Objects
 				SetTargetPositionAndRotation(null, TargetRotation.Value, true);
 			}
 			World.ActiveVessels.TryAdd(Guid, this);
-			sceneRoot.SetActive(true);
 			SceneHelper.FillCubemapProbes(sceneRoot, World);
 			SceneHelper.CheckTags(sceneRoot, Tag);
 			SceneHelper.FillMiningPoints(this, gameObject, MiningPoints, miningPoints);

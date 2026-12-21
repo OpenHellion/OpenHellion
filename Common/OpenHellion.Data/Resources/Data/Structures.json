@@ -1,8 +1,6 @@
 [
   {
     "ItemID": 3,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_CorridorModule/AltCorp_CorridorModule.unity",
-    "SceneName": "AltCorp_CorridorModule",
     "GameName": "AltCorp_CorridorModule",
     "Mass": 55228.582,
     "RadarCrossSection": 50.0,
@@ -944,8 +942,6 @@
   },
   {
     "ItemID": 4,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_CorridorIntersectionModule/AltCorp_CorridorIntersectionModule.unity",
-    "SceneName": "AltCorp_CorridorIntersectionModule",
     "GameName": "AltCorp_CorridorIntersectionModule",
     "Mass": 32275.23,
     "RadarCrossSection": 70.0,
@@ -2326,8 +2322,6 @@
   },
   {
     "ItemID": 5,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/Altcorp_Corridor45TurnModule/AltCorp_Corridor45TurnModule.unity",
-    "SceneName": "AltCorp_Corridor45TurnModule",
     "GameName": "AltCorp_Corridor45TurnModule",
     "Mass": 32784.7734,
     "RadarCrossSection": 50.0,
@@ -3263,8 +3257,6 @@
   },
   {
     "ItemID": 6,
-    "ScenePath": "Assets/Scene/Environment/Ship/AltCorp_Shuttle_SARA/AltCorp_Shuttle_SARA.unity",
-    "SceneName": "AltCorp_Shuttle_SARA",
     "GameName": "AltCorp_Shuttle_SARA",
     "Mass": 1698122.38,
     "RadarCrossSection": 870.0,
@@ -13198,8 +13190,6 @@
   },
   {
     "ItemID": 7,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/ALtCorp_PowerSupply_Module/ALtCorp_PowerSupply_Module.unity",
-    "SceneName": "ALtCorp_PowerSupply_Module",
     "GameName": "ALtCorp_PowerSupply_Module",
     "Mass": 1142899.75,
     "RadarCrossSection": 705.0,
@@ -17825,8 +17815,6 @@
   },
   {
     "ItemID": 8,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_LifeSupportModule/AltCorp_LifeSupportModule.unity",
-    "SceneName": "AltCorp_LifeSupportModule",
     "GameName": "AltCorp_LifeSupportModule",
     "Mass": 671741.4,
     "RadarCrossSection": 480.0,
@@ -24360,8 +24348,6 @@
   },
   {
     "ItemID": 9,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_Cargo_Module/AltCorp_Cargo_Module.unity",
-    "SceneName": "AltCorp_Cargo_Module",
     "GameName": "AltCorp_Cargo_Module",
     "Mass": 1292254.0,
     "RadarCrossSection": 650.0,
@@ -32673,8 +32659,6 @@
   },
   {
     "ItemID": 10,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_CorridorVertical/AltCorp_CorridorVertical.unity",
-    "SceneName": "AltCorp_CorridorVertical",
     "GameName": "AltCorp_CorridorVertical",
     "Mass": 77141.71,
     "RadarCrossSection": 100.0,
@@ -33536,8 +33520,6 @@
   },
   {
     "ItemID": 11,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_Command_Module/AltCorp_Command_Module.unity",
-    "SceneName": "AltCorp_Command_Module",
     "GameName": "AltCorp_Command_Module",
     "Mass": 619721.2,
     "RadarCrossSection": 400.0,
@@ -38271,8 +38253,6 @@
   },
   {
     "ItemID": 12,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_Corridor45TurnRightModule/AltCorp_Corridor45TurnRightModule.unity",
-    "SceneName": "AltCorp_Corridor45TurnRightModule",
     "GameName": "AltCorp_Corridor45TurnRightModule",
     "Mass": 29956.5879,
     "RadarCrossSection": 50.0,
@@ -39176,8 +39156,6 @@
   },
   {
     "ItemID": 13,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_StartingModule/AltCorp_StartingModule.unity",
-    "SceneName": "AltCorp_StartingModule",
     "GameName": "AltCorp_StartingModule",
     "Mass": 429607.469,
     "RadarCrossSection": 285.0,
@@ -45823,8 +45801,6 @@
   },
   {
     "ItemID": 14,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_Airlock_Module/AltCorp_Airlock_Module.unity",
-    "SceneName": "AltCorp_Airlock_Module",
     "GameName": "AltCorp_Airlock_Module",
     "Mass": 62759.0039,
     "RadarCrossSection": 65.0,
@@ -48909,8 +48885,6 @@
   },
   {
     "ItemID": 15,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/Generic/Generic_Debris_Module_JuncRoom001/Generic_Debris_Module_JuncRoom001.unity",
-    "SceneName": "Generic_Debris_Module_JuncRoom001",
     "GameName": "Generic_Debris_Module_JuncRoom001",
     "Mass": 182489.938,
     "RadarCrossSection": 795.0,
@@ -50573,8 +50547,6 @@
   },
   {
     "ItemID": 16,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/Generic/Generic_Debris_Module_JuncRoom002/Generic_Debris_Module_JuncRoom002.unity",
-    "SceneName": "Generic_Debris_Module_JuncRoom002",
     "GameName": "Generic_Debris_Module_JuncRoom002",
     "Mass": 145426.5,
     "RadarCrossSection": 630.0,
@@ -51464,8 +51436,6 @@
   },
   {
     "ItemID": 17,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/Generic/Generic_Debris_Module_Corridor001/Generic_Debris_Module_Corridor001.unity",
-    "SceneName": "Generic_Debris_Module_Corridor001",
     "GameName": "Generic_Debris_Module_Corridor001",
     "Mass": 24345.78,
     "RadarCrossSection": 215.0,
@@ -54045,8 +54015,6 @@
   },
   {
     "ItemID": 18,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/Generic/Generic_Debris_Module_Corridor002/Generic_Debris_Module_Corridor002.unity",
-    "SceneName": "Generic_Debris_Module_Corridor002",
     "GameName": "Generic_Debris_Module_Corridor002",
     "Mass": 49209.1,
     "RadarCrossSection": 325.0,
@@ -55050,8 +55018,6 @@
   },
   {
     "ItemID": 19,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_DockableContainer/AltCorp_DockableContainer.unity",
-    "SceneName": "AltCorp_DockableContainer",
     "GameName": "AltCorp_DockableContainer",
     "Mass": 84421.5859,
     "RadarCrossSection": 75.0,
@@ -55527,8 +55493,6 @@
   },
   {
     "ItemID": 21,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/Generic/Generic_Debris_Outpost001/Generic_Debris_Outpost001.unity",
-    "SceneName": "Generic_Debris_Outpost001",
     "GameName": "Generic_Debris_Outpost001",
     "Mass": 1314368.5,
     "RadarCrossSection": 4350.0,
@@ -60118,8 +60082,6 @@
   },
   {
     "ItemID": 22,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_CrewQuarters_Module/AltCorp_CrewQuarters_Module.unity",
-    "SceneName": "AltCorp_CrewQuarters_Module",
     "GameName": "AltCorp_CrewQuarters_Module",
     "Mass": 150124.0,
     "RadarCrossSection": 145.0,
@@ -64799,8 +64761,6 @@
   },
   {
     "ItemID": 23,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/Generic/Generic_Debris_Spawn1/Generic_Debris_Spawn1.unity",
-    "SceneName": "Generic_Debris_Spawn1",
     "GameName": "Generic_Debris_Spawn1",
     "Mass": 33813.28,
     "RadarCrossSection": 75.0,
@@ -64860,8 +64820,6 @@
   },
   {
     "ItemID": 24,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/Generic/Generic_Debris_Spawn2/Generic_Debris_Spawn2.unity",
-    "SceneName": "Generic_Debris_Spawn2",
     "GameName": "Generic_Debris_Spawn2",
     "Mass": 68857.45,
     "RadarCrossSection": 150.0,
@@ -64921,8 +64879,6 @@
   },
   {
     "ItemID": 25,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/Generic/Generic_Debris_Spawn3/Generic_Debris_Spawn3.unity",
-    "SceneName": "Generic_Debris_Spawn3",
     "GameName": "Generic_Debris_Spawn3",
     "Mass": 120510.945,
     "RadarCrossSection": 260.0,
@@ -64982,8 +64938,6 @@
   },
   {
     "ItemID": 26,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_SolarPowerModule/AltCorp_SolarPowerModule.unity",
-    "SceneName": "AltCorp_SolarPowerModule",
     "GameName": "AltCorp_SolarPowerModule",
     "Mass": 52435.0,
     "RadarCrossSection": 50.0,
@@ -66946,8 +66900,6 @@
   },
   {
     "ItemID": 27,
-    "ScenePath": "Assets/Scene/Environment/Ship/AltCorp_Shuttle_CECA/AltCorp_Shuttle_CECA.unity",
-    "SceneName": "AltCorp_Shuttle_CECA",
     "GameName": "AltCorp_Shuttle_CECA",
     "Mass": 468207.875,
     "RadarCrossSection": 340.0,
@@ -74037,8 +73989,6 @@
   },
   {
     "ItemID": 28,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_FabricatorModule/AltCorp_FabricatorModule.unity",
-    "SceneName": "AltCorp_FabricatorModule",
     "GameName": "AltCorp_FabricatorModule",
     "Mass": 209896.5,
     "RadarCrossSection": 170.0,
@@ -78530,8 +78480,6 @@
   },
   {
     "ItemID": 30,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp/AltCorp_PatchModule/AltCorp_PatchModule.unity",
-    "SceneName": "AltCorp_PatchModule",
     "GameName": "AltCorp_Bulkhead",
     "Mass": 84421.5859,
     "RadarCrossSection": 35.0,
@@ -78868,8 +78816,6 @@
   },
   {
     "ItemID": 31,
-    "ScenePath": "Assets/Scene/Environment/Other/SOE/SOE_Location002/SOE_Location002.unity",
-    "SceneName": "SOE_Location002",
     "GameName": "SOE_Location002",
     "Mass": 643460.563,
     "RadarCrossSection": 1045.0,
@@ -81835,8 +81781,6 @@
   },
   {
     "ItemID": 32,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp_V02/AltCorp_Secure_Module/AltCorp_Secure_Module.unity",
-    "SceneName": "AltCorp_Secure_Module",
     "GameName": "SkylineDefenseSystems_Fortified_Module",
     "Mass": 1061221.0,
     "RadarCrossSection": 410.0,
@@ -91093,8 +91037,6 @@
   },
   {
     "ItemID": 33,
-    "ScenePath": "Assets/Scene/Environment/Ship/AltCorp_Shuttle_CECA/AltCorp_Destroyed_Shuttle_CECA.unity",
-    "SceneName": "AltCorp_Destroyed_Shuttle_CECA",
     "GameName": "AltCorp_Shuttle_CECA",
     "Mass": 936415.75,
     "RadarCrossSection": 760.0,
@@ -93783,8 +93725,6 @@
   },
   {
     "ItemID": 34,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp_V02/AltCorp_CorridorIntersection_Module/AltCorp_CorridorIntersection_MKII.unity",
-    "SceneName": "AltCorp_CorridorIntersection_MKII",
     "GameName": "AltCorp_CorridorIntersectionModuleMKII",
     "Mass": 70250.0,
     "RadarCrossSection": 45.0,
@@ -97903,8 +97843,6 @@
   },
   {
     "ItemID": 35,
-    "ScenePath": "Assets/Scene/Environment/Station/Module/AltCorp_V02/AltCorp_Corridor_Module/AlrCorp_Corridor_MKII.unity",
-    "SceneName": "AlrCorp_Corridor_MKII",
     "GameName": "AltCorp_CorridorModuleMKII",
     "Mass": 87500.0,
     "RadarCrossSection": 45.0,
