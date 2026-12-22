@@ -68,7 +68,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_2537237887
+    attribute: m_LocalPosition.x
     path:
     classID: 224
     script: {fileID: 0}
@@ -170,7 +170,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_3762036201
+    attribute: m_LocalPosition.y
     path:
     classID: 224
     script: {fileID: 0}
