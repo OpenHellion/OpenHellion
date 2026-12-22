@@ -122,7 +122,7 @@ Material:
     - _Smoothness: 0.574
     - _SrcBlend: 1
     - _SystemDamage: 0
-    - _Texture1Emission: 10
+    - _Texture1Emission: 100
     - _Texture1Height: 0.7
     - _Texture2Height: 0.8
     - _TransAmbient: 0.2
