@@ -18095,7 +18095,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_1486391408
+    attribute: LeftFoot
     path:
     classID: 95
     script: {fileID: 0}
@@ -18159,7 +18159,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_2601793068
+    attribute: RightFoot
     path:
     classID: 95
     script: {fileID: 0}

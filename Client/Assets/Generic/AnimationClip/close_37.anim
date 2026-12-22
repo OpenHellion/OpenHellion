@@ -7609,7 +7609,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_3305885265
+    attribute: m_Enabled
     path: engine
     classID: 25
     script: {fileID: 0}
@@ -7637,7 +7637,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_3305885265
+    attribute: m_Enabled
     path: engine/doorMain
     classID: 25
     script: {fileID: 0}
@@ -7665,7 +7665,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_3305885265
+    attribute: m_Enabled
     path: engine/doorMain/Glass
     classID: 25
     script: {fileID: 0}
@@ -7693,7 +7693,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_3305885265
+    attribute: m_Enabled
     path: engine/doorMain/boltSlider03
     classID: 25
     script: {fileID: 0}
@@ -7721,7 +7721,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_3305885265
+    attribute: m_Enabled
     path: engine/doorMain/boltSlider02
     classID: 25
     script: {fileID: 0}
@@ -7749,7 +7749,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_3305885265
+    attribute: m_Enabled
     path: engine/doorMain/boltSlider01
     classID: 25
     script: {fileID: 0}
@@ -7777,7 +7777,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_3305885265
+    attribute: m_Enabled
     path: engine/mainHolderCenter_LP
     classID: 25
     script: {fileID: 0}
@@ -7917,49 +7917,49 @@ AnimationClip:
       isPPtrCurve: 0
     - serializedVersion: 2
       path: 3903330957
-      attribute: 1057022580
+      attribute: 3305885265
       script: {fileID: 0}
       typeID: 25
       customType: 0
       isPPtrCurve: 0
     - serializedVersion: 2
       path: 583186154
-      attribute: 1057022580
+      attribute: 3305885265
       script: {fileID: 0}
       typeID: 25
       customType: 0
       isPPtrCurve: 0
     - serializedVersion: 2
       path: 2546270293
-      attribute: 1057022580
+      attribute: 3305885265
       script: {fileID: 0}
       typeID: 25
       customType: 0
       isPPtrCurve: 0
     - serializedVersion: 2
       path: 2822679674
-      attribute: 1057022580
+      attribute: 3305885265
       script: {fileID: 0}
       typeID: 25
       customType: 0
       isPPtrCurve: 0
     - serializedVersion: 2
       path: 3745094892
-      attribute: 1057022580
+      attribute: 3305885265
       script: {fileID: 0}
       typeID: 25
       customType: 0
       isPPtrCurve: 0
     - serializedVersion: 2
       path: 1177603414
-      attribute: 1057022580
+      attribute: 3305885265
       script: {fileID: 0}
       typeID: 25
       customType: 0
       isPPtrCurve: 0
     - serializedVersion: 2
       path: 159298768
-      attribute: 1057022580
+      attribute: 3305885265
       script: {fileID: 0}
       typeID: 25
       customType: 0

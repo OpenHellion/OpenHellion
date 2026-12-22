@@ -40,7 +40,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_1574349066
+    attribute: m_Alpha
     path:
     classID: 225
     script: {fileID: 0}

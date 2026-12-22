@@ -237,7 +237,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_3305885265
+    attribute: m_Enabled
     path: fabricatorCase/printBox/Screen/Point light
     classID: 108
     script: {fileID: 0}
@@ -422,7 +422,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: typetree_3305885265
+    attribute: m_Enabled
     path: fabricatorCase/printBox/LidPivot/lid/Point light
     classID: 108
     script: {fileID: 0}
@@ -531,7 +531,7 @@ AnimationClip:
       isPPtrCurve: 0
     - serializedVersion: 2
       path: 2099755227
-      attribute: 1057022580
+      attribute: 3305885265
       script: {fileID: 0}
       typeID: 108
       customType: 0
@@ -566,7 +566,7 @@ AnimationClip:
       isPPtrCurve: 0
     - serializedVersion: 2
       path: 1746622091
-      attribute: 1057022580
+      attribute: 3305885265
       script: {fileID: 0}
       typeID: 108
       customType: 0
