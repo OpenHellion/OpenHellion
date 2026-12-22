@@ -1,7 +1,0 @@
-Wwise Unity Integration Version Info:
-
-Based on Wwise SDK: 2021.1.11 Build 7933
-
-Unity Integration Bundle: 2021.1.11.2488
-
-Unity Integration Version: 19
