@@ -385,6 +385,54 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 24001ef337aff40498219bb450f71331, type: 3}
   - {fileID: 21300000, guid: 2a546a4b9da0c6844a0c4fdacf36f1ab, type: 3}
   - {fileID: 21300000, guid: facd40e18fa03654d8655941cb8c63a7, type: 3}
+--- !u!1 &1493907560
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1493907562}
+  - component: {fileID: 1493907561}
+  m_Layer: 0
+  m_Name: AudioHub
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1493907561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1493907560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6664bcef216a3eafdb1ee9582857f8a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hellion.Audio.AudioHub
+  mixer: {fileID: 24100000, guid: 12b8a1fba12e105ac9c963597948d05f, type: 2}
+  poolSize: 96
+  minRepostInterval: 0.05
+  protectVoiceRecordings: 1
+--- !u!4 &1493907562
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1493907560}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1611738941
 GameObject:
   m_ObjectHideFlags: 0
@@ -422,18 +470,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1a1e30def9bd9b4a9bac72da692b785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  triggerList: f7e1664c
-  useOtherObject: 0
-  data:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: 993fbacee3e8f254690e7cc093552462, type: 2}
-  decodeBank: 0
-  loadAsynchronous: 0
-  saveDecodedBank: 0
-  unloadTriggerList: 958ca0ea
-  bankNameInternal: 
-  valueGuidInternal: 
 --- !u!114 &1611738954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -446,18 +482,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1a1e30def9bd9b4a9bac72da692b785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  triggerList: f7e1664c
-  useOtherObject: 0
-  data:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d45794c1c287aee4ab9ac029bc8ce55e, type: 2}
-  decodeBank: 0
-  loadAsynchronous: 1
-  saveDecodedBank: 0
-  unloadTriggerList: 958ca0ea
-  bankNameInternal: 
-  valueGuidInternal: 
 --- !u!114 &1611738955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -470,18 +494,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1a1e30def9bd9b4a9bac72da692b785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  triggerList: f7e1664c
-  useOtherObject: 0
-  data:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: ef445e63fede1644b8325fb4109dd504, type: 2}
-  decodeBank: 0
-  loadAsynchronous: 1
-  saveDecodedBank: 0
-  unloadTriggerList: 958ca0ea
-  bankNameInternal: 
-  valueGuidInternal: 
 --- !u!114 &1611738956
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -494,18 +506,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1a1e30def9bd9b4a9bac72da692b785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  triggerList: f7e1664c
-  useOtherObject: 0
-  data:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: 450807c9785b1b3488458b78a26a4a40, type: 2}
-  decodeBank: 0
-  loadAsynchronous: 1
-  saveDecodedBank: 0
-  unloadTriggerList: 958ca0ea
-  bankNameInternal: 
-  valueGuidInternal: 
 --- !u!114 &1611738957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -518,18 +518,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1a1e30def9bd9b4a9bac72da692b785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  triggerList: f7e1664c
-  useOtherObject: 0
-  data:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: 7de36ee68834c24459df5a15a1c0f1f7, type: 2}
-  decodeBank: 0
-  loadAsynchronous: 1
-  saveDecodedBank: 0
-  unloadTriggerList: 958ca0ea
-  bankNameInternal: 
-  valueGuidInternal: 
 --- !u!4 &1611738959
 Transform:
   m_ObjectHideFlags: 0
@@ -558,18 +546,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1a1e30def9bd9b4a9bac72da692b785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  triggerList: f7e1664c
-  useOtherObject: 0
-  data:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: 31858aad0424ebf46ba391839e25aa22, type: 2}
-  decodeBank: 0
-  loadAsynchronous: 1
-  saveDecodedBank: 0
-  unloadTriggerList: 958ca0ea
-  bankNameInternal: 
-  valueGuidInternal: 
 --- !u!114 &1611738962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -611,19 +587,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18e0d4ebb1f563947a8be7d2f81db0a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  InitializationSettings: {fileID: 11400000, guid: aa9aedd9ffb10e94a9dd10150ac9a2f7, type: 2}
-  basePath: 
-  language: 
-  defaultPoolSize: 0
-  lowerPoolSize: 0
-  streamingPoolSize: 0
-  memoryCutoffThreshold: 0
-  monitorPoolSize: 0
-  monitorQueuePoolSize: 0
-  callbackManagerBufferSize: 0
-  spatialAudioPoolSize: 0
-  maxSoundPropagationDepth: 0
-  engineLogging: 0
 --- !u!1 &1611738970
 GameObject:
   m_ObjectHideFlags: 0
@@ -707,18 +670,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1a1e30def9bd9b4a9bac72da692b785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  triggerList: f7e1664c
-  useOtherObject: 0
-  data:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: 61f0188a8f26cb547ba5174d54ca186c, type: 2}
-  decodeBank: 0
-  loadAsynchronous: 1
-  saveDecodedBank: 0
-  unloadTriggerList: 958ca0ea
-  bankNameInternal: 
-  valueGuidInternal: 
 --- !u!1 &1793815504
 GameObject:
   m_ObjectHideFlags: 0
@@ -1167,8 +1118,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c51a3f52eeb2f34cbff7e453f681544, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isDefaultListener: 1
-  listenerId: 0
 --- !u!114 &1814337572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1181,16 +1130,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7d4e2321a358f445a957e15b3dbe510, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_listeners:
-    initialListenerList: []
-    useDefaultListeners: 1
-  isEnvironmentAware: 0
-  isStaticObject: 1
-  m_positionOffsetData:
-    KeepMe: 0
-    positionOffset: {x: 0, y: 0, z: 0}
-  m_posOffsetData: {fileID: 0}
-  listenerMask: 1
 --- !u!20 &1814337573
 Camera:
   m_ObjectHideFlags: 0
@@ -1313,16 +1252,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7d4e2321a358f445a957e15b3dbe510, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_listeners:
-    initialListenerList: []
-    useDefaultListeners: 1
-  isEnvironmentAware: 1
-  isStaticObject: 1
-  m_positionOffsetData:
-    KeepMe: 0
-    positionOffset: {x: 0, y: 0, z: 0}
-  m_posOffsetData: {fileID: 0}
-  listenerMask: 1
 --- !u!114 &1216054236679563282
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1335,16 +1264,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7d4e2321a358f445a957e15b3dbe510, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_listeners:
-    initialListenerList: []
-    useDefaultListeners: 1
-  isEnvironmentAware: 1
-  isStaticObject: 1
-  m_positionOffsetData:
-    KeepMe: 0
-    positionOffset: {x: 0, y: 0, z: 0}
-  m_posOffsetData: {fileID: 0}
-  listenerMask: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1354,3 +1273,4 @@ SceneRoots:
   - {fileID: 1130133857}
   - {fileID: 1216738501}
   - {fileID: 240586342}
+  - {fileID: 1493907562}
