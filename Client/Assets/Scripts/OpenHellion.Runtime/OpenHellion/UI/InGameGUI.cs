@@ -250,43 +250,43 @@ namespace OpenHellion.UI
 				{
 					_world.SimulationGUI.SwitchMenu(SimulationGUI.Menu.None);
 				}
+			}
 
-				if (isThrowing && throwTimer <= World.DROP_MAX_TIME)
-				{
-					throwTimer += Time.deltaTime;
-					ThrowingFiller.fillAmount = throwTimer / World.DROP_MAX_TIME;
-				}
+			if (isThrowing && throwTimer <= World.DROP_MAX_TIME)
+			{
+				throwTimer += Time.deltaTime;
+				ThrowingFiller.fillAmount = throwTimer / World.DROP_MAX_TIME;
+			}
 
-				if (_isNotificationActive)
+			if (_isNotificationActive)
+			{
+				_notificationTimer += Time.deltaTime;
+				if (_notificationTimer > 4f && NotificationsHolder.childCount == 0)
 				{
-					_notificationTimer += Time.deltaTime;
-					if (_notificationTimer > 4f && NotificationsHolder.childCount == 0)
-					{
-						Notifications.SetActive(value: false);
-						_isNotificationActive = false;
-						_notificationTimer = 0f;
-					}
+					Notifications.SetActive(value: false);
+					_isNotificationActive = false;
+					_notificationTimer = 0f;
 				}
+			}
 
-				if (MyPlayer.Instance != null && MyPlayer.Instance.Inventory != null)
+			if (MyPlayer.Instance != null && MyPlayer.Instance.Inventory != null)
+			{
+				if (!TooltipEquip.activeInHierarchy && MyPlayer.Instance.Inventory.ItemInHands != null &&
+				    MyPlayer.Instance.Inventory.ItemInHands.IsInvetoryEquipable)
 				{
-					if (!TooltipEquip.activeInHierarchy && MyPlayer.Instance.Inventory.ItemInHands != null &&
-					    MyPlayer.Instance.Inventory.ItemInHands.IsInvetoryEquipable)
-					{
-						ToggleTooltipEquip(val: true);
-					}
-					else if (TooltipEquip.activeInHierarchy && (MyPlayer.Instance.Inventory.ItemInHands == null ||
-					                                            !MyPlayer.Instance.Inventory.ItemInHands
-						                                            .IsInvetoryEquipable))
-					{
-						ToggleTooltipEquip(val: false);
-					}
+					ToggleTooltipEquip(val: true);
 				}
+				else if (TooltipEquip.activeInHierarchy && (MyPlayer.Instance.Inventory.ItemInHands == null ||
+				                                            !MyPlayer.Instance.Inventory.ItemInHands
+					                                            .IsInvetoryEquipable))
+				{
+					ToggleTooltipEquip(val: false);
+				}
+			}
 
-				if (!IsCroshairActive && Croshair.gameObject.activeInHierarchy)
-				{
-					CroshairAnim.SetTrigger("hide");
-				}
+			if (!IsCroshairActive && Croshair.gameObject.activeInHierarchy)
+			{
+				CroshairAnim.SetTrigger("hide");
 			}
 
 			if (DeadScreen.activeInHierarchy &&
