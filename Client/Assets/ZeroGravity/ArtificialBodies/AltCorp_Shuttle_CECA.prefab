@@ -545039,7 +545039,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rotation: {x: 0, y: 0, z: 99}
-  local: 0
+  local: 1
   randomize: 0
 --- !u!1 &8957454540209766883
 GameObject:
