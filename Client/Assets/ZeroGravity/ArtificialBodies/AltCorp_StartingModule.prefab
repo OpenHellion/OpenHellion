@@ -487967,6 +487967,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 8840897556168751992}
     m_Modifications:
     - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
+      propertyPath: m_text
+      value: MAIN ROOM
+      objectReference: {fileID: 0}
+    - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
+      propertyPath: m_fontSize
+      value: 15.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
@@ -487985,7 +487993,7 @@ PrefabInstance:
     - target: {fileID: 2494877623696229846, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 6076141442056808892, guid: ea57034a79a8a1d41bc1d76cc6caa8f7, type: 2}
+      objectReference: {fileID: 2100000, guid: fefd020ac621db8449f45af37ce15b7e, type: 2}
     - target: {fileID: 3148925824284795575, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: m_RootOrder
       value: 6
@@ -488053,6 +488061,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 8840897556168751992}
     m_Modifications:
     - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
+      propertyPath: m_text
+      value: DOCKING PORT B
+      objectReference: {fileID: 0}
+    - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
+      propertyPath: m_fontSize
+      value: 10.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
@@ -488071,7 +488087,7 @@ PrefabInstance:
     - target: {fileID: 2494877623696229846, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 6076141442056808892, guid: ea57034a79a8a1d41bc1d76cc6caa8f7, type: 2}
+      objectReference: {fileID: 2100000, guid: fefd020ac621db8449f45af37ce15b7e, type: 2}
     - target: {fileID: 3148925824284795575, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: m_RootOrder
       value: 3
@@ -488139,6 +488155,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 8840897556168751992}
     m_Modifications:
     - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
+      propertyPath: m_text
+      value: CORRIDOR B
+      objectReference: {fileID: 0}
+    - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
+      propertyPath: m_fontSize
+      value: 14.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
@@ -488157,7 +488181,7 @@ PrefabInstance:
     - target: {fileID: 2494877623696229846, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 6076141442056808892, guid: ea57034a79a8a1d41bc1d76cc6caa8f7, type: 2}
+      objectReference: {fileID: 2100000, guid: fefd020ac621db8449f45af37ce15b7e, type: 2}
     - target: {fileID: 3148925824284795575, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -488230,12 +488254,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: m_fontSize
-      value: 11.15
+      value: 10.65
       objectReference: {fileID: 0}
-    - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 6076141442056808892, guid: ea57034a79a8a1d41bc1d76cc6caa8f7, type: 2}
     - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
@@ -488252,10 +488272,6 @@ PrefabInstance:
       propertyPath: NameTagText
       value: DOCKING PORT A
       objectReference: {fileID: 0}
-    - target: {fileID: 2494877623696229846, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 6076141442056808892, guid: ea57034a79a8a1d41bc1d76cc6caa8f7, type: 2}
     - target: {fileID: 3148925824284795575, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: m_RootOrder
       value: 2
@@ -488328,7 +488344,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: m_fontSize
-      value: 18.55
+      value: 14.5
       objectReference: {fileID: 0}
     - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
@@ -488349,7 +488365,7 @@ PrefabInstance:
     - target: {fileID: 2494877623696229846, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 6076141442056808892, guid: ea57034a79a8a1d41bc1d76cc6caa8f7, type: 2}
+      objectReference: {fileID: 2100000, guid: fefd020ac621db8449f45af37ce15b7e, type: 2}
     - target: {fileID: 3148925824284795575, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: m_RootOrder
       value: 1
@@ -488417,6 +488433,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 8840897556168751992}
     m_Modifications:
     - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
+      propertyPath: m_text
+      value: MAIN ROOM
+      objectReference: {fileID: 0}
+    - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
+      propertyPath: m_fontSize
+      value: 15.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2494877623078477572, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
@@ -488435,7 +488459,7 @@ PrefabInstance:
     - target: {fileID: 2494877623696229846, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 6076141442056808892, guid: ea57034a79a8a1d41bc1d76cc6caa8f7, type: 2}
+      objectReference: {fileID: 2100000, guid: fefd020ac621db8449f45af37ce15b7e, type: 2}
     - target: {fileID: 3148925824284795575, guid: 694faaa51705ff1438ffd74e27b353da, type: 3}
       propertyPath: m_RootOrder
       value: 4
