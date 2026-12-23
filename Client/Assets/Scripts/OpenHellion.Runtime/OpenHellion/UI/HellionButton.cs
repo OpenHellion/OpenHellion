@@ -95,6 +95,9 @@ namespace OpenHellion.UI
 			var textLabel = new Label { name = TextLabelName, pickingMode = PickingMode.Ignore };
 			textLabel.AddToClassList("hellion-button__text");
 			Add(textLabel);
+
+			RegisterCallback<PointerEnterEvent>(_ => Globals.UISoundEffect.Play(0));
+			RegisterCallback<ClickEvent>(_ => Globals.UISoundEffect.Play(1));
 		}
 	}
 }
