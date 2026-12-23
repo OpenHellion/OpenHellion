@@ -153452,73 +153452,6 @@ MonoBehaviour:
   GizmoScale: {x: 0.233, y: 0.465, z: 0.22}
   Offset: {x: 0.001, y: 0, z: 0}
   GizmoColor: {r: 1, g: 0.8896551, b: 0, a: 0.50980395}
---- !u!1 &5434966887274971187
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2403067123593934479}
-  - component: {fileID: 1004376862520689274}
-  - component: {fileID: 3881881526775162516}
-  m_Layer: 15
-  m_Name: DockingPanelAirlock
-  m_TagString: DontOptimize
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2403067123593934479
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5434966887274971187}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.05, y: 0, z: -5.14}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3572049670569257988}
-  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!135 &1004376862520689274
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5434966887274971187}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 12.220365
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3881881526775162516
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5434966887274971187}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec04e68192ec05f42a97e5e240f77844, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Tutorial: 7
 --- !u!1 &5445769077732508782
 GameObject:
   m_ObjectHideFlags: 0
@@ -205323,7 +205256,6 @@ Transform:
   - {fileID: 4575590377804562490}
   - {fileID: 5762737988157881254}
   - {fileID: 6792313979079321400}
-  - {fileID: 3572049670569257988}
   - {fileID: 4424644336912490154}
   m_Father: {fileID: 5041412071504983763}
   m_LocalEulerAnglesHint: {x: -0, y: 89.99999, z: 0}
@@ -232846,54 +232778,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 516537817784132739}
   m_LocalEulerAnglesHint: {x: -0.0000034150946, y: -0.0000024148374, z: 0.0000072445096}
---- !u!1 &8947590212671477699
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3572049670569257988}
-  - component: {fileID: 7758022327146458890}
-  m_Layer: 0
-  m_Name: TutorialTriggers
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3572049670569257988
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8947590212671477699}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2403067123593934479}
-  m_Father: {fileID: 2552705958758430199}
-  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &7758022327146458890
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8947590212671477699}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6df8a3729551f34aace6bd0b8d0177f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  TagAction: 1
-  Tags: []
-  OverrideChildTags: 1
 --- !u!1 &8958948370328087244
 GameObject:
   m_ObjectHideFlags: 0

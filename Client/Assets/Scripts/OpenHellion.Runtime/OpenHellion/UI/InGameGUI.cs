@@ -83,12 +83,6 @@ namespace OpenHellion.UI
 
 		public GameObject Help;
 
-		[Title("Tutorial")] public List<int> ShownTutorials = new List<int>();
-
-		public GameObject TutorialUIPref;
-
-		public GameObject TutorialAdditionalInfo;
-
 		[Title("Alert")] public GameObject AlertObject;
 
 		public Text AlertMessage;
@@ -564,39 +558,6 @@ namespace OpenHellion.UI
 			{
 				throwTimer = 0f;
 				ThrowingFiller.fillAmount = 0f;
-			}
-		}
-
-		public void ShowTutorialUI(int tut)
-		{
-			if (Settings.SettingsData.ShowTutorial && !ShownTutorials.Contains(tut))
-			{
-				string text = Localization.TutorialText[0];
-				if (Localization.TutorialText.TryGetValue(tut, out var value))
-				{
-					text = value;
-					ShownTutorials.Add(tut);
-				}
-
-				if (text.Length != 0 && tut != 0)
-				{
-					GameObject tutorialUIElement = Instantiate(TutorialUIPref, TutorialUIPref.transform.parent);
-					tutorialUIElement.SetActive(value: true);
-					tutorialUIElement.transform.SetAsFirstSibling();
-					TutorialUI component = tutorialUIElement.GetComponent<TutorialUI>();
-					component.MessageText.text = text;
-				}
-
-				if (tut == 1)
-				{
-					TutorialAdditionalInfo.SetActive(value: true);
-					TutorialAdditionalInfo.transform.SetAsFirstSibling();
-					TutorialAdditionalInfo.GetComponentInChildren<Text>().text = Localization.Tut_1AdditionalInfo;
-				}
-				else
-				{
-					TutorialAdditionalInfo.SetActive(value: false);
-				}
 			}
 		}
 

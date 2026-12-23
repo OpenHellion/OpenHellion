@@ -22,8 +22,6 @@ namespace OpenHellion.Data
 	{
 		public int SettingsVersion;
 
-		public bool ShowTutorial;
-
 		public bool DisableChat;
 
 		public bool ShowTips;
@@ -76,7 +74,6 @@ namespace OpenHellion.Data
 		{
 			SettingsVersion = Globals.SettingsVersion;
 
-			ShowTutorial = true;
 			DisableChat = false;
 			ShowTips = true;
 			ShipAutoStabilisation = true;
