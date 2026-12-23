@@ -92,6 +92,7 @@ Shader "OpenHellion/SpecularDecal"
 			half _MaskFadesNormals;
 			half _AngleLimit;
 			half _SrcBlend;
+			half _DstBlend;
 			half _ClipThreshold;
 			half _EmissionFlowTimeOffset;
 		CBUFFER_END
@@ -235,10 +236,11 @@ Shader "OpenHellion/SpecularDecal"
 			Cull Off
 			ZTest Greater
 			ZWrite Off
-			// Targets: 0 albedo, 1 specular (alpha is occlusion, left alone), 2 normal + smoothness, 3 lighting (GI and emission).
-			// Albedo and lighting use the material's blend. Specular and normal lerp by their own alpha. The alpha op Min only
-			// matters for target 2 when it writes smoothness only: it lets a decal make a surface rougher but never shinier.
-			BlendOp Add, Min
+			// Targets: 0 albedo, 1 reflectivity (alpha is occlusion, left alone), 2 normal + smoothness, 3 lighting (GI and
+			// emission). Albedo and lighting use the material's blend. Reflectivity and normal lerp by their own alpha. The alpha
+			// op Min on target 2 lets a decal make a surface rougher but never shinier. It needs the target index: without it,
+			// Unity ignores the Min and the whole decal box turns fully smooth.
+			BlendOp 2 Add, Min
 			Blend 0 [_SrcBlend] [_DstBlend]
 			Blend 1 SrcAlpha OneMinusSrcAlpha
 			Blend 2 SrcAlpha OneMinusSrcAlpha
@@ -275,7 +277,10 @@ Shader "OpenHellion/SpecularDecal"
 				// ambient term with the same weight as its albedo keeps the ambient light matching the new albedo.
 				half3 premultipliedAlbedo = surface.albedo * surface.albedoWeight;
 				albedoBuffer = half4(premultipliedAlbedo, surface.albedoWeight);
-				specularBuffer = half4(surface.specular, surface.specularWeight);
+				// URP darkens albedo by the reflectivity stored here, so paint on a metal wall would turn dark like the metal. Where
+				// the decal covers the wall, it is a plain non-metal. Additive and multiply decals only tint, so they leave it alone.
+				bool replacesAlbedo = _SrcBlend == 1.0 && _DstBlend == 10.0;
+				specularBuffer = half4(kDielectricSpec.rrr, replacesAlbedo ? surface.albedoWeight : 0.0);
 				// Smoothness only: 1 keeps the surface value (Min blend); the decal's smoothness pulls it down by coverage.
 				normalBuffer = _NormalBufferWrites > 1.0
 					? half4(surface.normalWS, surface.normalWeight)
