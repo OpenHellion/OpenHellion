@@ -7,7 +7,6 @@ using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
-using OpenHellion.Network.Transport;
 using OpenHellion.Objects;
 using OpenHellion.Social.RichPresence;
 using OpenHellion.UI;
@@ -793,7 +792,7 @@ namespace ZeroGravity.Objects
 					animationMessage.RagdollData = GetRagdollData();
 				}
 
-				NetworkController.Send(animationMessage, Delivery.Unreliable);
+				NetworkController.Send(animationMessage);
 			}
 
 			if (FpsController.StickToVessel != null && CurrentRoomTrigger == null)

@@ -23,7 +23,6 @@ using System;
 using System.Collections.Concurrent;
 using System.Net.Sockets;
 using System.Threading;
-using OpenHellion.Diagnostics;
 using OpenHellion.IO;
 using OpenHellion.Network.Messages;
 using Cysharp.Threading.Tasks;
@@ -43,8 +42,6 @@ namespace OpenHellion.Net
 		private static NetworkController _instance;
 
 		public static int MessagesReceived => _gameTransport?.ReceivedCount ?? 0;
-
-		public static int MessagesDropped => _gameTransport?.DroppedCount ?? 0;
 
 		public static NetworkController Instance
 		{
@@ -73,7 +70,7 @@ namespace OpenHellion.Net
 
 		private void Update()
 		{
-			_gameTransport?.Tick(EventSystem.Dispatch, OnExpiredMessage, OnMalformedMessage, OnUnserialisableMessage, OnInvalidSyncResponseMessage);
+			_gameTransport?.Tick(EventSystem.Dispatch, OnMalformedMessage, OnUnserialisableMessage, OnInvalidSyncResponseMessage);
 		}
 
 		public async static UniTask ConnectToGame(string ipAddress, int port, Action onDisconnected)
@@ -98,12 +95,6 @@ namespace OpenHellion.Net
 			await _gameTransport.Connect(ipAddress, port).AsUniTask();
 		}
 
-		private static void OnExpiredMessage(NetworkData data, TimeSpan lateness)
-		{
-			Debug.LogWarning($"Dropped {data.GetType().Name} because it expired {lateness.TotalMilliseconds:0} ms before it was received.");
-			FlightRecorder.Record(FlightRecorder.FlightEventKind.MessageDropped, 0, 0, $"{data.GetType().Name} expired {lateness.TotalMilliseconds:0} ms");
-		}
-
 		private static void OnMalformedMessage(Exception reason)
 		{
 			Debug.LogException(reason);
@@ -119,9 +110,9 @@ namespace OpenHellion.Net
 			Debug.LogError($"Dropped a {data.GetType().Name} that could not be serialised: {reason}");
 		}
 
-		public static void Send(NetworkData data, Delivery delivery = Delivery.Reliable)
+		public static void Send(NetworkData data)
 		{
-			_gameTransport?.Send(data, delivery);
+			_gameTransport?.Send(data);
 		}
 
 		/// <summary>

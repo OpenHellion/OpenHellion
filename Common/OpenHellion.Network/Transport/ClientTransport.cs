@@ -40,8 +40,6 @@ namespace OpenHellion.Network.Transport
 	{
 		private const int DefaultTimeoutMilliseconds = 4000;
 
-		private const int UnreliableExpiryMilliseconds = 1000;
-
 		private const int MaxMessageSize = 16000000;
 
 		private readonly Action<Exception> _onDisconnected;
@@ -53,9 +51,8 @@ namespace OpenHellion.Network.Transport
 		private Exception _disconnectReason;
 
 		public int ReceivedCount;
-		public int DroppedCount;
 
-		private readonly ConcurrentQueue<(NetworkData Data, DateTime ReceivedUtc)> _inboundQueue = new ConcurrentQueue<(NetworkData, DateTime)>();
+		private readonly ConcurrentQueue<NetworkData> _inboundQueue = new ConcurrentQueue<NetworkData>();
 
 		private readonly ConcurrentQueue<Exception> _malformedMessages = new ConcurrentQueue<Exception>();
 
@@ -113,7 +110,7 @@ namespace OpenHellion.Network.Transport
 				try
 				{
 					NetworkData networkData = await ProtoSerialiser.Unpack(_connectionStream, MaxMessageSize, token);
-					_inboundQueue.Enqueue((networkData, DateTime.UtcNow));
+					_inboundQueue.Enqueue(networkData);
 				}
 				catch (OperationCanceledException)
 				{
@@ -177,7 +174,7 @@ namespace OpenHellion.Network.Transport
 		/// <summary>
 		/// 	Dispatch everything received since the last tick on the main thread.
 		/// </summary>
-		public void Tick(Action<NetworkData> dispatchEvent, Action<NetworkData, TimeSpan> onExpiredMessage, Action<Exception> onMalformedMessage,
+		public void Tick(Action<NetworkData> dispatchEvent, Action<Exception> onMalformedMessage,
 			Action<NetworkData, Exception> onUnserialisableMessage, Action<Guid> onInvalidSyncResponseMessage)
 		{
 			while (_malformedMessages.TryDequeue(out Exception malformedMessage))
@@ -194,9 +191,8 @@ namespace OpenHellion.Network.Transport
 				}
 			}
 
-			while (_inboundQueue.TryDequeue(out (NetworkData Data, DateTime ReceivedUtc) received))
+			while (_inboundQueue.TryDequeue(out NetworkData data))
 			{
-				NetworkData data = received.Data;
 				if (data.SyncResponse)
 				{
 					if (_pendingRequests.TryRemove(data.ConversationGuid, out PendingRequest pending))
@@ -208,14 +204,9 @@ namespace OpenHellion.Network.Transport
 						onInvalidSyncResponseMessage(data.ConversationGuid);
 					}
 				}
-				else if (data.ExpirationUtc == default || received.ReceivedUtc <= data.ExpirationUtc)
-				{
-					dispatchEvent(data);
-				}
 				else
 				{
-					DroppedCount++;
-					onExpiredMessage(data, received.ReceivedUtc - data.ExpirationUtc);
+					dispatchEvent(data);
 				}
 
 				ReceivedCount++;
@@ -249,14 +240,13 @@ namespace OpenHellion.Network.Transport
 			}
 		}
 
-		public void Send(NetworkData data, Delivery delivery = Delivery.Reliable)
+		public void Send(NetworkData data)
 		{
 			if (!_isConnectionOpen || _outboundQueue.IsAddingCompleted)
 			{
 				return;
 			}
 
-			data.ExpirationUtc = delivery == Delivery.Unreliable ? DateTime.UtcNow.AddMilliseconds(UnreliableExpiryMilliseconds) : default;
 			_outboundQueue.Add(data);
 		}
 
@@ -268,7 +258,6 @@ namespace OpenHellion.Network.Transport
 			}
 
 			data.SyncRequest = true;
-			data.ExpirationUtc = default;
 
 			PendingRequest pending = new PendingRequest
 			{

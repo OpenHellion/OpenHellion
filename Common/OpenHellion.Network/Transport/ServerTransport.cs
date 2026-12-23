@@ -39,8 +39,6 @@ namespace OpenHellion.Network.Transport
 	/// </remarks>
 	public sealed class ServerTransport
 	{
-		private const int UnreliableExpiryMilliseconds = 1000;
-
 		private const int MaxMessageSize = 16000000;
 
 		private const int MaxLogInRequestSize = 4096;
@@ -215,15 +213,7 @@ namespace OpenHellion.Network.Transport
 				{
 					NetworkData networkData = await ProtoSerialiser.Unpack(data.Stream, MaxMessageSize, data.CancellationToken.Token);
 					networkData.Sender = guid;
-
-					if (networkData.ExpirationUtc == default || DateTime.UtcNow <= networkData.ExpirationUtc)
-					{
-						_received.Enqueue((guid, networkData));
-					}
-					else
-					{
-						_onMessageDiscarded(guid, new TimeoutException("Expired; the loop is behind, or the clocks disagree."));
-					}
+					_received.Enqueue((guid, networkData));
 				}
 				catch (Exception ex) when (ex is ArgumentException || ex is InvalidDataException)
 				{
@@ -340,18 +330,16 @@ namespace OpenHellion.Network.Transport
 			}
 		}
 
-		public void Send(long guid, NetworkData data, Delivery delivery = Delivery.Reliable)
+		public void Send(long guid, NetworkData data)
 		{
 			if (_connections.TryGetValue(guid, out var connectionData))
 			{
-				data.ExpirationUtc = delivery == Delivery.Unreliable ? DateTime.UtcNow.AddMilliseconds(UnreliableExpiryMilliseconds) : default;
 				connectionData.Outbound.Enqueue(data);
 			}
 		}
 
-		public void SendToAll(NetworkData data, long skipPlayerGuid = 0L, Delivery delivery = Delivery.Reliable)
+		public void SendToAll(NetworkData data, long skipPlayerGuid = 0L)
 		{
-			data.ExpirationUtc = delivery == Delivery.Unreliable ? DateTime.UtcNow.AddMilliseconds(UnreliableExpiryMilliseconds) : default;
 			foreach (var connection in _connections)
 			{
 				if (connection.Key != skipPlayerGuid)
@@ -372,8 +360,6 @@ namespace OpenHellion.Network.Transport
 			while (connectionData.Outbound.TryDequeue(out _))
 			{
 			}
-
-			data.ExpirationUtc = default;
 
 			byte[] packedData;
 			try

@@ -11,7 +11,6 @@ namespace OpenHellion.Diagnostics
 		public enum FlightEventKind : byte
 		{
 			MessageDispatched,
-			MessageDropped,
 			Spawned,
 			Despawned,
 			ParentChanged,
