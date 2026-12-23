@@ -984,7 +984,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 				Amount = suffocateDamage
 			}, new PlayerDamage
 			{
-				HurtType = HurtType.Pressure,
+				HurtType = HurtType.Suffocate,
 				Amount = pressureDamage
 			}, new PlayerDamage
 			{
@@ -1550,6 +1550,10 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		message.ShotDirection = shotDirection.HasValue ? shotDirection.Value.ToFloatArray() : null;
 		if (_acummulatedDamage > 1f)
 		{
+			foreach (PlayerDamage dmg in message.DamageList)
+			{
+				dmg.Amount *= _acummulatedDamage / amount;
+			}
 			message.GUID = FakeGuid;
 			message.Health = (int)Health;
 			await NetworkController.SendAsync(Guid, message);
