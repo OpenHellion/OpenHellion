@@ -575,6 +575,7 @@ namespace ZeroGravity.ShipComponents
 				}
 			}
 
+			IsInitializing = false;
 			InitialiseFocus();
 		}
 
