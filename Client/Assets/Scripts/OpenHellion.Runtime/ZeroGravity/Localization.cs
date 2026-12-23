@@ -255,8 +255,6 @@ namespace ZeroGravity
 
 		public static string HideTips;
 
-		public static string HideTutorial;
-
 		public static string Interact;
 
 		public static string Key;
@@ -858,24 +856,6 @@ namespace ZeroGravity
 
 		public static string Reserved;
 
-		public static string Tut_Undefined;
-
-		public static string Tut_1AdditionalInfo;
-
-		public static string Tut_1;
-
-		public static string Tut_2;
-
-		public static string Tut_3;
-
-		public static string Tut_4;
-
-		public static string Tut_5;
-
-		public static string Tut_6;
-
-		public static string Tut_7;
-
 		public static string CanisterIsEmpty;
 
 		public static string ResourcesAreAlreadyFull;
@@ -919,8 +899,6 @@ namespace ZeroGravity
 		public static string PressAnyKeyToContinue;
 
 		public static string WeaponModKey;
-
-		public static Dictionary<int, string> TutorialText;
 
 		public static string System;
 
@@ -1878,18 +1856,6 @@ namespace ZeroGravity
 
 		private static void GenerateDictionaries()
 		{
-			TutorialText = new Dictionary<int, string>
-			{
-				{ 0, Tut_Undefined },
-				{ 1, Tut_1 },
-				{ 2, Tut_2 },
-				{ 3, Tut_3 },
-				{ 4, Tut_4 },
-				{ 5, Tut_5 },
-				{ 6, Tut_6 },
-				{ 7, Tut_7 }
-			};
-
 			PreloadText = new[]
 			{
 				Preload01, Preload02, Preload03, Preload04, Preload05, Preload06, Preload07, Preload08, Preload09,
@@ -2330,7 +2296,6 @@ namespace ZeroGravity
 				{ "GeneralSettingsText", GeneralSettings?.ToUpper() },
 				{ "HeadBobStrengthText", HeadBobStrength?.ToUpper() },
 				{ "HideTipsText", HideTips?.ToUpper() },
-				{ "HideTutorialText", HideTutorial?.ToUpper() },
 				{ "InteractText", Interact },
 				{ "LoadingText", Loading?.ToUpper() },
 				{ "MasterVolumeText", MasterVolume?.ToUpper() },
