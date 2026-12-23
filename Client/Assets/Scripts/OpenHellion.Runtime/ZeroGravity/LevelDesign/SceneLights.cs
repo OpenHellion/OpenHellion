@@ -55,7 +55,8 @@ namespace ZeroGravity.LevelDesign
 				{
 					if (Lights[i] != null && Lights[i].Light != null)
 					{
-						Lights[i].Light.intensity = Lights[i].DefaultIntensity * multiplier;
+						Lights[i].Light.intensity =
+							Lights[i].DefaultIntensity * Mathf.GammaToLinearSpace(multiplier);
 					}
 				}
 

@@ -67,13 +67,13 @@ public class SceneLightController : MonoBehaviour
 	private void Reset()
 	{
 		light = GetComponent<Light>();
-		OnIntensity = light.intensity;
+		OnIntensity = Mathf.LinearToGammaSpace(light.intensity);
 		OnColor = light.color;
-		OffIntensity = light.intensity * 0.1f;
+		OffIntensity = OnIntensity * 0.1f;
 		OffColor = Color.blue;
-		ToxicIntensity = light.intensity;
+		ToxicIntensity = OnIntensity;
 		ToxicColor = new Color(1f, 0.5f, 0f);
-		PressureIntensity = light.intensity;
+		PressureIntensity = OnIntensity;
 		PressureColor = Color.red;
 	}
 
@@ -174,14 +174,14 @@ public class SceneLightController : MonoBehaviour
 			light = GetComponent<Light>();
 		}
 
-		light.intensity = endIntensity;
+		light.intensity = Mathf.GammaToLinearSpace(endIntensity);
 		light.color = endColor;
 		SetEmission(emissionState);
 	}
 
 	private IEnumerator LerpLightTo(float endIntensity, Color endColor, float emissionState)
 	{
-		float startIntensity = light.intensity;
+		float startIntensity = Mathf.LinearToGammaSpace(light.intensity);
 		Color startColor = light.color;
 
 		int curveIndex = 0;
@@ -195,15 +195,16 @@ public class SceneLightController : MonoBehaviour
 		{
 			if (CurveHelper != null)
 			{
-				light.intensity = Mathf.Lerp(startIntensity, endIntensity,
-					CurveHelper.Curves[curveIndex].Evaluate(1f - time / LightChangeDuration));
+				light.intensity = Mathf.GammaToLinearSpace(Mathf.Lerp(startIntensity, endIntensity,
+					CurveHelper.Curves[curveIndex].Evaluate(1f - time / LightChangeDuration)));
 				light.color = Color.Lerp(startColor, endColor,
 					CurveHelper.Curves[curveIndex].Evaluate(1f - time / LightChangeDuration));
 				previousOnOff = OnOff;
 			}
 			else
 			{
-				light.intensity = Mathf.Lerp(startIntensity, endIntensity, 1f - time / LightChangeDuration);
+				light.intensity =
+					Mathf.GammaToLinearSpace(Mathf.Lerp(startIntensity, endIntensity, 1f - time / LightChangeDuration));
 				light.color = Color.Lerp(startColor, endColor, 1f - time / LightChangeDuration);
 			}
 
@@ -211,7 +212,7 @@ public class SceneLightController : MonoBehaviour
 			yield return new WaitForEndOfFrame();
 		}
 
-		light.intensity = endIntensity;
+		light.intensity = Mathf.GammaToLinearSpace(endIntensity);
 		SetEmission(emissionState);
 	}
 
