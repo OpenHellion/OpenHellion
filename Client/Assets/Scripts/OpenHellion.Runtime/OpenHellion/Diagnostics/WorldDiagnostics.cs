@@ -45,7 +45,6 @@ namespace OpenHellion.Diagnostics
 			public Vector3 Velocity;
 			public int LatencyMs;
 			public int MessagesReceived;
-			public int MessagesDropped;
 			public int Vessels;
 			public int VesselsNotLoaded;
 			public int DynamicObjects;
@@ -120,7 +119,6 @@ namespace OpenHellion.Diagnostics
 				Velocity = player.FpsController.Velocity,
 				LatencyMs = world.LatencyMs,
 				MessagesReceived = NetworkController.MessagesReceived,
-				MessagesDropped = NetworkController.MessagesDropped,
 				DynamicObjects = world.AllDynamicObjects.Count(),
 				Players = world.AllPlayers.Count()
 			};
@@ -197,7 +195,7 @@ namespace OpenHellion.Diagnostics
 				: "status   no room",
 			RoomGravityRow => !state.HasRoom ? "gravity  no room" : state.RoomUseGravity ? $"gravity  on {state.RoomGravity:F2}" : "gravity  off",
 			LatencyRow => $"latency  {state.LatencyMs} ms",
-			MessagesRow => $"messages {state.MessagesReceived} received, {state.MessagesDropped} dropped",
+			MessagesRow => $"messages {state.MessagesReceived} received",
 			ObjectsRow => $"objects  {state.Vessels} vessels ({state.VesselsNotLoaded} not loaded), {state.DynamicObjects} items, {state.Players} players",
 			_ => string.Empty
 		};

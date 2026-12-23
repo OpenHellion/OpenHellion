@@ -108,8 +108,6 @@ namespace OpenHellion.Network.Messages
 
 		public bool SyncResponse;
 
-		public DateTime ExpirationUtc;
-
 		public override string ToString()
 		{
 			return JsonConvert.SerializeObject(this, Formatting.Indented);
