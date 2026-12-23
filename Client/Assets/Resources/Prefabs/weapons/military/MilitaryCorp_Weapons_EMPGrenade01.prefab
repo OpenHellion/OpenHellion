@@ -2862,7 +2862,7 @@ Light:
   m_Enabled: 1
   m_Type: 2
   m_Color: {r: 0.6691177, g: 0.72616637, b: 1, a: 1}
-  m_Intensity: 2
+  m_Intensity: 4.594793
   m_Range: 5
   m_SpotAngle: 30
   m_CookieSize: 10

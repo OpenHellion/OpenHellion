@@ -263,8 +263,26 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 1.1666666
-        value: 2.26
+        time: 1.088889
+        value: 0.302366
+        inSlope: 29.24401
+        outSlope: 29.24401
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1.127778
+        value: 3.106735
+        inSlope: 105.4515
+        outSlope: 105.4515
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1.166667
+        value: 6.012271
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -431,7 +449,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 1.96
+        value: 4.395045
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -439,10 +457,37 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
+        time: 0.1
+        value: 7.375538
+        inSlope: 51.03396
+        outSlope: 51.03396
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
         time: 0.2
-        value: 3
+        value: 11.21158
         inSlope: 0
         outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.3555556
+        value: 5.793386
+        inSlope: -49.16102
+        outSlope: -49.16102
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5111111
+        value: 0.5668446
+        inSlope: -14.0023
+        outSlope: -14.0023
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
@@ -457,7 +502,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 1.1666666
+        time: 1.166667
         value: 0
         inSlope: 0
         outSlope: 0

@@ -293,9 +293,9 @@ namespace ZeroGravity.LevelDesign
 				if (lightEffect.Curve.Evaluate(Damage) > 0f)
 				{
 					lightEffect.Light.intensity =
-						lightEffect.IntensityCurve.Evaluate(Time.time % lightEffect.JitterLength /
+						Mathf.GammaToLinearSpace(lightEffect.IntensityCurve.Evaluate(Time.time % lightEffect.JitterLength /
 						                                    lightEffect.JitterLength) * lightEffect.JitterIntensity *
-						lightEffect.Curve.Evaluate(Damage);
+						lightEffect.Curve.Evaluate(Damage));
 				}
 				else
 				{

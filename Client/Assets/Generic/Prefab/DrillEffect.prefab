@@ -4378,7 +4378,7 @@ Light:
   m_Enabled: 1
   m_Type: 2
   m_Color: {r: 0.9852941, g: 0.8060225, b: 0.48540223, a: 1}
-  m_Intensity: 1.68
+  m_Intensity: 3.130981
   m_Range: 1.17
   m_SpotAngle: 30
   m_CookieSize: 10

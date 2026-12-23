@@ -39,7 +39,7 @@ public class EngineThrusters : MonoBehaviour
 			LerpValue += Time.deltaTime * Speed;
 			foreach (Light light in Lights)
 			{
-				light.intensity = LerpValue * 8f;
+				light.intensity = Mathf.GammaToLinearSpace(LerpValue * 8f);
 			}
 
 			foreach (GameObject flare in Flares)
@@ -64,7 +64,7 @@ public class EngineThrusters : MonoBehaviour
 		LerpValue -= Time.deltaTime * Speed;
 		foreach (Light light2 in Lights)
 		{
-			light2.intensity = LerpValue * 8f;
+			light2.intensity = Mathf.GammaToLinearSpace(LerpValue * 8f);
 		}
 
 		foreach (GameObject flare2 in Flares)

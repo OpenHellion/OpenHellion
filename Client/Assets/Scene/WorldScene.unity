@@ -46552,7 +46552,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.7152898, g: 0.8128699, b: 0.9264706, a: 1}
-  m_Intensity: 1.56
+  m_Intensity: 2.659954
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -46646,7 +46646,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.9338235, g: 0.5409736, b: 0.5149762, a: 1}
-  m_Intensity: 1.51
+  m_Intensity: 2.475992
   m_Range: 3.1004224
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208

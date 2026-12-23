@@ -104,7 +104,8 @@ namespace ZeroGravity.LevelDesign
 						PlayableDirector.Evaluate();
 					}
 
-					MiningPointVisual.MiningPointLight.intensity = Quantity / MaxQuantity * 0.5f;
+					MiningPointVisual.MiningPointLight.intensity =
+						Mathf.GammaToLinearSpace(Quantity / MaxQuantity * 0.5f);
 				}
 
 				if (gasBurst.HasValue && gasBurst.Value && GasBurst != null)
