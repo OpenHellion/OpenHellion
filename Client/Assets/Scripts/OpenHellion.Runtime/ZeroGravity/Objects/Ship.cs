@@ -1715,7 +1715,12 @@ namespace ZeroGravity.Objects
 			}
 
 			transform.parent = dockToShip.ConnectedObjectsRoot.transform;
-			DockedToMainVessel.transform.position -= vector2;
+			if (DockedToMainVessel.Guid == World.AnchorGuid)
+			{
+				DockedToMainVessel.transform.position -= vector2;
+				World.ReturnAnchorToOrigin();
+			}
+
 			if (MyPlayer.Instance.Parent is Ship && (MyPlayer.Instance.Parent == DockedToMainVessel ||
 													 DockedToMainVessel.AllDockedVessels.Contains(
 														 MyPlayer.Instance.Parent as SpaceObjectVessel)))
@@ -1923,6 +1928,9 @@ Quaternion.Lerp(startingRotation, targetRot, Mathf.SmoothStep(0f, 1f, _lerpTimer
 				vessel2.transform.rotation * vessel2.CollidersCenterOffset.ToVector3());
 			vessel.SetTargetPositionAndRotation(vessel.transform.localPosition, null, instant: true);
 			vessel2.SetTargetPositionAndRotation(vessel2.transform.localPosition, null, instant: true);
+			World.ReturnAnchorToOrigin();
+			vessel.UpdateArtificialBodyPosition(updateChildren: true);
+			vessel2.UpdateArtificialBodyPosition(updateChildren: true);
 			if (MyPlayer.Instance.Parent is Ship ship3
 				&& (ship3 == vessel || vessel.AllDockedVessels.Contains(ship3)
 					|| ship3 == vessel2 || vessel2.AllDockedVessels.Contains(ship3)))

@@ -84,9 +84,17 @@ namespace OpenHellion.Diagnostics
 
 		private const float StuckGravityChangeSeconds = 5f;
 
+		private const float MaxAnchorDisplacement = 0.01f;
+
+		private const float MaxPlayerPivotGap = 1f;
+
 		private static (long Guid, Vector3 Offset, float RelativeSpeed)[] _rebaseSnapshot;
 
 		private static long _rebaseFromAnchor;
+
+		private static bool _anchorWasDisplaced;
+
+		private static bool _playerPivotWasMissing;
 
 		private static float _nextInvariantCheckUnscaledTime;
 
@@ -244,6 +252,51 @@ namespace OpenHellion.Diagnostics
 			}
 
 			_rebaseSnapshot = null;
+		}
+
+		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		public static void AssertAnchorAtOrigin(World world)
+		{
+			bool anchorIsTopLevel = world.TryGetSpaceObject(world.AnchorGuid, out ArtificialBody anchor) &&
+			                        anchor.transform.parent == world.SpaceObjectsRoot.transform;
+			bool anchorDisplaced = anchorIsTopLevel && anchor.transform.localPosition.magnitude > MaxAnchorDisplacement;
+			DiagnosticsLog.Assert(!anchorDisplaced || _anchorWasDisplaced,
+				$"anchor {Describe(anchor)} is {(anchorDisplaced ? anchor.transform.localPosition : Vector3.zero):F2} away from the origin");
+			_anchorWasDisplaced = anchorDisplaced;
+		}
+
+		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		public static void RecordPlayerPivotGap(World world, MyPlayer player, MovementMessage movementMessage, float snapshotAgeSeconds)
+		{
+			if (player.Parent is not Pivot pivot || pivot.Guid != movementMessage.ParentGuid || movementMessage.ArtificialBodiesMovement == null)
+			{
+				_playerPivotWasMissing = false;
+				return;
+			}
+
+			MovementMessage.TransformInfo pivotOnServer = movementMessage.ArtificialBodiesMovement.FirstOrDefault(body => body.Guid == pivot.Guid);
+			MovementMessage.TransformInfo previousAnchorOnServer = movementMessage.ArtificialBodiesMovement.FirstOrDefault(body => body.Guid == world.AnchorGuid);
+			bool pivotMissing = pivotOnServer.Position == null || pivotOnServer.Velocity == null;
+			if (pivotMissing != _playerPivotWasMissing)
+			{
+				DiagnosticsLog.Write($"player pivot {pivot.Guid} {(pivotMissing ? "missing from" : "back in")} the movement message");
+				_playerPivotWasMissing = pivotMissing;
+			}
+
+			if (pivotMissing || previousAnchorOnServer.Position == null || previousAnchorOnServer.Velocity == null)
+			{
+				return;
+			}
+
+			Vector3 serverOffsetFromPreviousAnchor = pivotOnServer.Position.ToVector3() - previousAnchorOnServer.Position.ToVector3() +
+			                                         (pivotOnServer.Velocity.ToVector3() - previousAnchorOnServer.Velocity.ToVector3()) * snapshotAgeSeconds;
+			Vector3 gap = pivot.transform.localPosition - serverOffsetFromPreviousAnchor;
+			if (gap.magnitude > MaxPlayerPivotGap)
+			{
+				DiagnosticsLog.Write($"player pivot {pivot.Guid} drawn {gap.magnitude:F2} m from the server position: drawn {pivot.transform.localPosition:F2}, " +
+				                     $"server {serverOffsetFromPreviousAnchor:F2}, player in pivot {player.transform.localPosition:F2}, " +
+				                     $"player corrected {movementMessage.PlayerPosition != null}, anchor {world.AnchorGuid} -> {movementMessage.AnchorGuid}");
+			}
 		}
 
 		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
