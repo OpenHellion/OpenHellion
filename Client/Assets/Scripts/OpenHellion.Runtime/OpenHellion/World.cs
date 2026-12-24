@@ -590,6 +590,7 @@ namespace OpenHellion
 
 			RichPresenceManager.Update();
 
+			WorldDiagnostics.AssertAnchorAtOrigin(this);
 			WorldDiagnostics.CheckInvariantsPeriodically(MyPlayer.Instance);
 		}
 
@@ -654,6 +655,8 @@ namespace OpenHellion
 					: messageHandlingTime - movementMessage.SolarSystemTime;
 				_serverTimeOffsetUpdateTime = messageHandlingTime;
 				float snapshotAgeSeconds = (float)(Time.fixedTimeAsDouble - (movementMessage.SolarSystemTime + _serverTimeOffset.Value));
+
+				WorldDiagnostics.RecordPlayerPivotGap(this, MyPlayer.Instance, movementMessage, snapshotAgeSeconds);
 
 				bool anchorChanged = AnchorGuid != movementMessage.AnchorGuid;
 				if (anchorChanged)
@@ -1500,6 +1503,26 @@ namespace OpenHellion
 
 			SolarSystem.CenterPlanets();
 			MyPlayer.Instance.UpdateCameraPositions();
+		}
+
+		public void ReturnAnchorToOrigin()
+		{
+			if (!TryGetSpaceObject(AnchorGuid, out ArtificialBody anchor) || anchor.transform.parent != SpaceObjectsRoot.transform)
+			{
+				return;
+			}
+
+			Vector3 anchorDisplacement = anchor.transform.localPosition;
+			OriginSolarSystemPosition += anchorDisplacement.ToVector3D();
+			foreach (ArtificialBody body in AllArtificialBodies)
+			{
+				if (body != anchor && body.transform.parent == SpaceObjectsRoot.transform)
+				{
+					body.ModifyPositionAndRotation(-anchorDisplacement);
+				}
+			}
+
+			ReOrigin();
 		}
 
 		/// <summary>
