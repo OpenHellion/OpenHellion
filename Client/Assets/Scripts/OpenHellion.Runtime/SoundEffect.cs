@@ -118,6 +118,7 @@ public class SoundEffect : MonoBehaviour
 
 	public void SetEnvironment(string env)
 	{
+		AkHellionBridge.NotifyEnvironment(gameObject, env);
 		AkAuxSendArray akAuxSendArray = new AkAuxSendArray();
 		if (env != "None")
 		{
@@ -276,13 +277,13 @@ public class SoundEffect : MonoBehaviour
 
 		if (soundEvent.Source != null)
 		{
-			AkSoundEngine.PostEvent(AkSoundEngine.GetIDFromString(soundEvent.EventString),
+			AkSoundEngine.PostEvent(soundEvent.EventString,
 				soundEvent.Source.gameObject);
 			return;
 		}
 
 		soundEvent.IsPlaying = true;
-		AkSoundEngine.PostEvent(AkSoundEngine.GetIDFromString(soundEvent.EventString), gameObject, 1u,
+		AkSoundEngine.PostEvent(soundEvent.EventString, gameObject, 1u,
 			OnSoundEventEnd, soundEvent);
 	}
 
@@ -297,12 +298,12 @@ public class SoundEffect : MonoBehaviour
 		{
 			if (soundEvent.Source != null)
 			{
-				AkSoundEngine.SetRTPCValue(AkSoundEngine.GetIDFromString(parameter), value,
+				AkSoundEngine.SetRTPCValue(parameter, value,
 					soundEvent.Source.gameObject);
 			}
 			else
 			{
-				AkSoundEngine.SetRTPCValue(AkSoundEngine.GetIDFromString(parameter), value, gameObject);
+				AkSoundEngine.SetRTPCValue(parameter, value, gameObject);
 			}
 		}
 
@@ -310,12 +311,12 @@ public class SoundEffect : MonoBehaviour
 		{
 			if (fpsSoundEvent.Source != null)
 			{
-				AkSoundEngine.SetRTPCValue(AkSoundEngine.GetIDFromString(parameter), value,
+				AkSoundEngine.SetRTPCValue(parameter, value,
 					fpsSoundEvent.Source.gameObject);
 			}
 			else
 			{
-				AkSoundEngine.SetRTPCValue(AkSoundEngine.GetIDFromString(parameter), value, gameObject);
+				AkSoundEngine.SetRTPCValue(parameter, value, gameObject);
 			}
 		}
 	}
@@ -353,12 +354,12 @@ public class SoundEffect : MonoBehaviour
 		{
 			if (soundEvent.Source != null)
 			{
-				AkSoundEngine.SetSwitch(AkSoundEngine.GetIDFromString(group), AkSoundEngine.GetIDFromString(swtch),
+				AkSoundEngine.SetSwitch(group, swtch,
 					soundEvent.Source.gameObject);
 			}
 			else
 			{
-				AkSoundEngine.SetSwitch(AkSoundEngine.GetIDFromString(group), AkSoundEngine.GetIDFromString(swtch), gameObject);
+				AkSoundEngine.SetSwitch(group, swtch, gameObject);
 			}
 		}
 
@@ -366,12 +367,12 @@ public class SoundEffect : MonoBehaviour
 		{
 			if (fpsSoundEvent.Source != null)
 			{
-				AkSoundEngine.SetSwitch(AkSoundEngine.GetIDFromString(group), AkSoundEngine.GetIDFromString(swtch),
+				AkSoundEngine.SetSwitch(group, swtch,
 					fpsSoundEvent.Source.gameObject);
 			}
 			else
 			{
-				AkSoundEngine.SetSwitch(AkSoundEngine.GetIDFromString(group), AkSoundEngine.GetIDFromString(swtch),
+				AkSoundEngine.SetSwitch(group, swtch,
 					gameObject);
 			}
 		}
