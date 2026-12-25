@@ -442,9 +442,17 @@ public class SolarSystem
 			{
 				personallyKnownVesselGuids.Add(home.Guid);
 			}
+			List<KnownVesselsMessage.QuestTriggerStation> activeQuestTriggerStations = [];
 			foreach (QuestTrigger trigger in player.Quests.SelectMany((Quest m) => m.QuestTriggers).Where((QuestTrigger m) => m.Status == QuestStatus.Active))
 			{
-				if (Server.Instance.TryGetSpaceObject(trigger.GetDetails().StationMainVesselGUID, out SpaceObject questObject) && questObject is SpaceObjectVessel questVessel)
+				long stationMainVesselGuid = trigger.GetDetails().StationMainVesselGUID;
+				activeQuestTriggerStations.Add(new KnownVesselsMessage.QuestTriggerStation
+				{
+					QuestID = trigger.Quest.ID,
+					TriggerID = trigger.ID,
+					StationMainVesselGUID = stationMainVesselGuid
+				});
+				if (Server.Instance.TryGetSpaceObject(stationMainVesselGuid, out SpaceObject questObject) && questObject is SpaceObjectVessel questVessel)
 				{
 					personallyKnownVesselGuids.Add(questVessel.MainVessel.Guid);
 				}
@@ -531,7 +539,8 @@ public class SolarSystem
 			await NetworkController.SendAsync(player.Guid, new KnownVesselsMessage
 			{
 				Vessels = [.. knownVessels.Values],
-				UnidentifiedContacts = [.. unidentifiedContacts]
+				UnidentifiedContacts = [.. unidentifiedContacts],
+				ActiveQuestTriggerStations = [.. activeQuestTriggerStations]
 			});
 		}
 	}
