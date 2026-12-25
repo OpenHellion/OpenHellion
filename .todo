@@ -1,12 +1,7 @@
-Movement:
-[ ] Look into warping sometimes moving another ship into current ship
-[ ] Find the reason for vessel teleports after stall
-
 Short-term:
-[ ] Fix destroying world when loading sometimes stranding vessel in DontDestoyOnLoad
 [ ] Fix second time connecting to invite failing
-[ ] Make player collisions, no oxygen and no pressure deal more damage
-[ ] Ensure that the server/client drops no messages that are reliable and rewrite reliable messages to be deltas (delta compression)
+[ ] Fix spawning with outfit in hands not enabling that animation
+[ ] Fix client not receiving radar element on warp
 
 Later:
 [ ] Fix player weight no longer affecting sound like in vanilla
@@ -40,3 +35,17 @@ Later:
 [ ] Split World.cs and Server.cs into correct classes
 [ ] Fix flickering decals by adding support for LimitTo (or find a better solution)
 [ ] Fix SOE start throwing exceptions on every stats message because of an unconfigured environment panel
+[ ] Shooting gun pushing player back
+[ ] Merge in game gui and in game panels
+[ ] Make star dust fade in and out
+[ ] Fix player own light casting shadows from player helmet
+[ ] Fix life support panel in ship temporaraly making the player stuck
+[ ] Disable warping through planet
+[ ] Fix character don't blink
+[ ] Fix stars don't twinkle
+[ ] Fix other player not sitting in steat
+[ ] Fix delayed warp effect end
+[ ] Fix black hole gets smaller when zooming in
+[ ] Warping should extrapolate, and disable any current orbit
+[ ] Reduce light count (cull and reduce atlas size)
+
