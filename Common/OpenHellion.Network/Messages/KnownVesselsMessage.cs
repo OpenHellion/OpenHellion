@@ -58,8 +58,20 @@ namespace OpenHellion.Network.Messages
 			public float RemainingLifetimeSeconds;
 		}
 
+		[ProtoContract(ImplicitFields = ImplicitFields.AllPublic)]
+		public struct QuestTriggerStation
+		{
+			public uint QuestID;
+
+			public uint TriggerID;
+
+			public long StationMainVesselGUID;
+		}
+
 		public KnownVessel[] Vessels;
 
 		public UnidentifiedContact[] UnidentifiedContacts;
+
+		public QuestTriggerStation[] ActiveQuestTriggerStations;
 	}
 }

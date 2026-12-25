@@ -4,8 +4,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using OpenHellion.Data;
 using OpenHellion.Math;
-using OpenHellion.Net;
-using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
 
@@ -411,16 +409,6 @@ public class SpawnRule
 			}
 			await DistributeLoot(SpawnedVessels);
 			vesselsRemoved = false;
-			foreach (Player player in Server.Instance.AllPlayers.Where((Player player) => player.EnvironmentReady && player.IsAlive))
-			{
-				foreach (Quest questTargetingAssembledStation in player.Quests.Where((Quest quest) => quest.Status == QuestStatus.Active && quest.QuestTriggers?.Any((QuestTrigger trigger) => !trigger.Station.IsNullOrEmpty() && mainVessels.Contains(SpawnManager.GetQuestStationMainVessel(trigger.Station))) == true))
-				{
-					await NetworkController.SendAsync(player.Guid, new QuestStatsMessage
-					{
-						QuestDetails = questTargetingAssembledStation.GetDetails()
-					});
-				}
-			}
 			return mainVessels[0];
 		}
 		catch (Exception ex)

@@ -88,6 +88,12 @@ namespace ZeroGravity.Objects
 				item.UpdateFrom(_world, vessel);
 			}
 
+			foreach (KnownVesselsMessage.QuestTriggerStation station in message.ActiveQuestTriggerStations ?? Array.Empty<KnownVesselsMessage.QuestTriggerStation>())
+			{
+				QuestTrigger trigger = _world.Quests.First((Quest m) => m.ID == station.QuestID).QuestTriggers.First((QuestTrigger m) => m.ID == station.TriggerID);
+				trigger.StationMainVesselGUID = station.StationMainVesselGUID;
+			}
+
 			_map.ApplyKnownVessels(KnownVessels);
 			_map.ApplyUnidentifiedContacts(message.UnidentifiedContacts ?? Array.Empty<KnownVesselsMessage.UnidentifiedContact>());
 		}
