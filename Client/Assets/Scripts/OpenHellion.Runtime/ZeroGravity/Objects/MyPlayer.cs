@@ -2756,8 +2756,6 @@ namespace ZeroGravity.Objects
 
 			World.SolarSystem.CenterPlanets();
 			UpdateCameraPositions();
-			World.CubemapRenderer.RenderCubemapForReflectionProbe();
-			World.CubemapRenderer.RenderCubemapForDockingPort();
 			if (spaceObjectVessel != null)
 			{
 				ZeroOcclusion.CheckOcclusionFor(spaceObjectVessel, onlyCheckDistance: false);
@@ -2811,8 +2809,6 @@ namespace ZeroGravity.Objects
 
 			World.SolarSystem.CenterPlanets();
 			UpdateCameraPositions();
-			World.CubemapRenderer.RenderCubemapForReflectionProbe();
-			World.CubemapRenderer.RenderCubemapForDockingPort();
 
 			foreach (SpaceObjectVessel vessel in World.AllArtificialBodies.OfType<SpaceObjectVessel>())
 			{

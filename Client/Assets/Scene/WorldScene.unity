@@ -171709,11 +171709,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CubemapCamera: {fileID: 3937}
   CubemapProbes: []
-  DockingPorts: []
-  DockingPortSettings:
-    Size: 512
-    Depth: 16
-    UpdateTimeSeconds: 0
   ReflectionProbeSettings:
     Size: 32
     Depth: 16

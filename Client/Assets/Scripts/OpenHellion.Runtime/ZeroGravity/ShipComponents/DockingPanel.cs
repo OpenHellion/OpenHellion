@@ -566,13 +566,6 @@ namespace ZeroGravity.ShipComponents
 			}
 
 			RadarTarget.gameObject.SetActive(value: false);
-			SceneDockingPort[] componentsInChildren =
-				_parentShip.GeometryRoot.GetComponentsInChildren<SceneDockingPort>(includeInactive: true);
-			foreach (SceneDockingPort dockingPort in componentsInChildren)
-			{
-				_parentShip.World.CubemapRenderer.RemoveDockingPort(dockingPort);
-			}
-
 			gameObject.SetActive(value: false);
 		}
 

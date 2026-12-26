@@ -4225,11 +4225,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 416d067e5b5757c46bf13912b28cf733
-    m_Address: Assets/Generic/Material/DockingPortCameraBackground.mat
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 417652694044f304f87ed9f5564c39ce
     m_Address: Assets/Generic/Mesh/AltCorp_InteractionPanel01_MDL.asset
     m_ReadOnly: 0
@@ -13292,11 +13287,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c6904ecade4be2240a54b3f02aaec14f
     m_Address: Assets/Generic/Texture2D/AltCorp_Maneuvering_RCSThruster01_Normal.png
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c69803e2d2e056647bdd8b1f66d0f245
-    m_Address: Assets/RenderTextures/DockingTexture.renderTexture
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

@@ -1343,6 +1343,7 @@ namespace OpenHellion
 				DiagnosticsLog.Write("login: mass spawn done");
 
 				ReOrigin();
+				CubemapRenderer.RenderCubemapForReflectionProbe();
 
 				if (TryGetSpaceObject(spawnResponse.ParentGuid, out SpaceObject parent))
 				{
