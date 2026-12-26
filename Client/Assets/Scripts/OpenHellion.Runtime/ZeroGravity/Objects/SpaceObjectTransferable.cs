@@ -8,8 +8,6 @@ namespace ZeroGravity.Objects
 {
 	public abstract class SpaceObjectTransferable : SpaceObject
 	{
-		[HideInInspector] public SceneMoveablePlatform OnPlatform;
-
 		[SerializeField] protected TransitionTriggerHelper TransitionTrigger;
 
 		private Vector3 _gravity;
@@ -122,11 +120,6 @@ namespace ZeroGravity.Objects
 
 		protected virtual void OnDestroy()
 		{
-			if (OnPlatform != null)
-			{
-				OnPlatform.RemoveFromPlatform(this);
-			}
-
 			IsDestroying = true;
 		}
 

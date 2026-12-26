@@ -336,11 +336,6 @@ namespace ZeroGravity.Objects
 			TransitionTrigger.enabled = isEnabled;
 			if (toggleColliders || isEnabled)
 			{
-				if ((bool)OnPlatform && !isEnabled)
-				{
-					OnPlatform.RemoveFromPlatform(this);
-				}
-
 				if (Item != null && Item.CustomCollidereToggle(isEnabled))
 				{
 					return;

@@ -349,11 +349,6 @@ namespace ZeroGravity.Objects
 
 		public override bool CustomCollidereToggle(bool isEnabled)
 		{
-			if ((bool)DynamicObj.OnPlatform)
-			{
-				DynamicObj.OnPlatform.RemoveFromPlatform(DynamicObj);
-			}
-
 			GetComponent<Collider>().enabled = isEnabled;
 			if (Battery != null)
 			{
