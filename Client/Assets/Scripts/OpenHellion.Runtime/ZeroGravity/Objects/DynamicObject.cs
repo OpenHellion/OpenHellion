@@ -3,8 +3,10 @@ using OpenHellion.Utility;
 using System;
 using System.Collections.Generic;
 using OpenHellion;
+using OpenHellion.Math;
 using OpenHellion.Net;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using ZeroGravity.CharacterMovement;
 using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
@@ -37,6 +39,10 @@ namespace ZeroGravity.Objects
 		[HideInInspector] public Item Item;
 
 		private readonly List<Collider> _collidersWithTriggerChanged = new List<Collider>();
+
+		private Canvas[] _canvases;
+
+		private DecalProjector[] _decals;
 
 		public override SpaceObjectType Type => SpaceObjectType.DynamicObject;
 
@@ -96,6 +102,29 @@ namespace ZeroGravity.Objects
 			RigidBody.useGravity = false;
 			RigidBody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
 			Item = GetComponent<Item>();
+			_canvases = GetComponentsInChildren<Canvas>(includeInactive: true);
+			_decals = GetComponentsInChildren<DecalProjector>(includeInactive: true);
+		}
+
+		private void Start()
+		{
+			if (_canvases.Length > 0 || _decals.Length > 0)
+			{
+				this.InvokeRepeating(ProximityCanvasCheck, 1f, MathHelper.RandomRange(1f, 1.5f));
+			}
+		}
+
+		private void ProximityCanvasCheck()
+		{
+			foreach (Canvas canvas in _canvases)
+			{
+				canvas.enabled = (MyPlayer.Instance.transform.position - canvas.transform.position).magnitude < MyPlayer.Instance.HideCanvasDistance;
+			}
+
+			foreach (DecalProjector decal in _decals)
+			{
+				decal.enabled = (MyPlayer.Instance.transform.position - decal.transform.position).magnitude < MyPlayer.Instance.HideCanvasDistance;
+			}
 		}
 
 		private void Update()

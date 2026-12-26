@@ -93,6 +93,10 @@ namespace ZeroGravity.Objects
 
 		private float _lerpTimer;
 
+		private Canvas[] _moduleCanvases;
+
+		private DecalProjector[] _moduleDecals;
+
 		public override SpaceObjectType Type => SpaceObjectType.Ship;
 
 		public long CourseWaitingActivation { get; private set; }
@@ -1241,6 +1245,8 @@ namespace ZeroGravity.Objects
 			GameObject sceneRoot = Instantiate(template, rootTransform);
 			sceneRoot.transform.localRotation = Quaternion.identity;
 			RootObject = sceneRoot;
+			_moduleCanvases = sceneRoot.GetComponentsInChildren<Canvas>(includeInactive: true);
+			_moduleDecals = sceneRoot.GetComponentsInChildren<DecalProjector>(includeInactive: true);
 			if (GeometryRoot != null)
 			{
 				DestructionEffects =
@@ -2109,14 +2115,18 @@ Quaternion.Lerp(startingRotation, targetRot, Mathf.SmoothStep(0f, 1f, _lerpTimer
 
 		public void ProximityCanvasCheck()
 		{
-			Canvas[] componentsInChildren = GetComponentsInChildren<Canvas>(includeInactive: true);
-			foreach (Canvas canvas in componentsInChildren)
+			if (!SceneObjectsLoaded)
+			{
+				return;
+			}
+
+			foreach (Canvas canvas in _moduleCanvases)
 			{
 				float magnitude = (MyPlayer.Instance.transform.position - canvas.transform.position).magnitude;
 				canvas.gameObject.Activate(magnitude < MyPlayer.Instance.HideCanvasDistance);
 			}
 
-			foreach (DecalProjector decal in GetComponentsInChildren<DecalProjector>(includeInactive: true))
+			foreach (DecalProjector decal in _moduleDecals)
 			{
 				float magnitude2 = (MyPlayer.Instance.transform.position - decal.transform.position).magnitude;
 				decal.enabled = magnitude2 < MyPlayer.Instance.HideCanvasDistance;
