@@ -264,10 +264,6 @@ namespace ZeroGravity.Objects
 
 		private bool _isRagdollFinished = true;
 
-		public bool IsRagdollFinished => _isRagdollFinished;
-
-		public RagdollHelper RagdollComponent => ragdollComponent;
-
 		private bool _wasInStance;
 
 		private OcSector _currOcSector;
@@ -690,6 +686,14 @@ namespace ZeroGravity.Objects
 				return;
 			}
 
+			if (_isRagdolled)
+			{
+				Transform hips = animHelper.GetBone(AnimatorHelper.HumanBones.Hips);
+				Vector3 hipsPosition = hips.position;
+				transform.position = hipsPosition;
+				hips.position = hipsPosition;
+			}
+
 			int AnimationStatsMask;
 			CharacterAnimationData animationData = animHelper.GetAnimationData(FpsController.IsJump, isDraw: false,
 				isHolster: false, cancelInteract: false, FpsController.AirTime,
@@ -736,7 +740,8 @@ namespace ZeroGravity.Objects
 				Transform frame = Parent.TransferableObjectsRoot.transform;
 				Vector3 reportedPosition = frame.InverseTransformPoint(transform.position);
 				Quaternion reportedRotation = Quaternion.Inverse(frame.rotation) * transform.rotation;
-				Vector3 reportedVelocity = frame.InverseTransformDirection(rigidBody.linearVelocity);
+				Rigidbody movingBody = _isRagdolled ? FpsController.RagdollChestRigidbody : rigidBody;
+				Vector3 reportedVelocity = frame.InverseTransformDirection(movingBody.linearVelocity);
 
 				bool moved = reportedPosition != _lastSentPosition
 					|| reportedRotation != _lastSentRotation
@@ -2965,7 +2970,6 @@ namespace ZeroGravity.Objects
 				FpsController.ToggleColliders(isEnabled: false);
 				rigidBody.isKinematic = true;
 				ragdollComponent.ToggleRagdoll(enabled: true, this, velocity);
-				WorldDiagnostics.RecordRagdollStartOverlaps(this);
 				FpsController.ResetVelocity();
 				FpsController.ToggleCameraAttachToHeadBone(true);
 				return;
@@ -3023,7 +3027,6 @@ namespace ZeroGravity.Objects
 			bool? inStance = _wasInStance;
 			animatorHelper.SetParameter(null, null, null, null, null, null, null, null, inStance);
 			_wasInStance = false;
-			WorldDiagnostics.RecordGravityChange(this, "ragdoll finished, movement and camera restored, done");
 		}
 
 		public void ChangeCamerasFov(float fovVal)

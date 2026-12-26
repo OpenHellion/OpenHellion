@@ -17,8 +17,7 @@ namespace OpenHellion.Diagnostics
 			AnchorChanged,
 			PlayerStateChanged,
 			SlowFrame,
-			AssertionFailed,
-			GravityChange
+			AssertionFailed
 		}
 
 		public struct FlightEvent

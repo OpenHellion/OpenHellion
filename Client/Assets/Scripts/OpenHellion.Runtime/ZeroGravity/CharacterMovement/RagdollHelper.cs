@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using OpenHellion.Diagnostics;
 using UnityEngine;
 using ZeroGravity.Objects;
 
@@ -50,16 +49,6 @@ namespace ZeroGravity.CharacterMovement
 		private List<BodyPart> bodyParts = new List<BodyPart>();
 
 		private bool _wasRagdolled;
-
-		public bool WasRagdolled => _wasRagdolled;
-
-		public bool IsCameraFollowingRagdoll => _cameraFollowRagdoll;
-
-		public string RagdollStateName => ragdollState.ToString();
-
-		public IReadOnlyList<Collider> RagdollColliders => ragdollColliders;
-
-		public IReadOnlyList<Rigidbody> RagdollRigidBodies => ragdollRigidBodies;
 
 		private bool Ragdolled
 		{
@@ -230,10 +219,6 @@ namespace ZeroGravity.CharacterMovement
 		public void OnRagdollStateExit()
 		{
 			_cameraFollowRagdoll = false;
-			if (objMyPlayer != null)
-			{
-				WorldDiagnostics.RecordGravityChange(objMyPlayer, "get-up animation state exited");
-			}
 		}
 
 		public void ToggleRagdoll(bool enabled, SpaceObject spaceObj, Vector3 force = default(Vector3))

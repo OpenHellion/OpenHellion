@@ -134,10 +134,6 @@ namespace ZeroGravity.CharacterMovement
 
 		public bool IsFreeLook => _isFreeLook;
 
-		public bool IsMovementEnabled => _isMovementEnabled;
-
-		public bool IsCameraAttachedToHeadBone => _isCameraAttachedToHeadBone;
-
 		public bool AutoFreeLook => _autoFreeLook;
 
 		public bool IsAttached { get; set; }

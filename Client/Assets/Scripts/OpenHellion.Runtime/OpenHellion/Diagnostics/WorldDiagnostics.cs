@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using OpenHellion.Net;
 using UnityEngine;
-using ZeroGravity.CharacterMovement;
 using ZeroGravity.LevelDesign;
 using OpenHellion.Math;
 using ZeroGravity.Objects;
@@ -81,8 +80,6 @@ namespace OpenHellion.Diagnostics
 		private const float MaxUprightDeviationDegrees = 10f;
 
 		private const float ParentFlippingWindowSeconds = 2f;
-
-		private const float StuckGravityChangeSeconds = 5f;
 
 		private const float MaxAnchorDisplacement = 0.01f;
 
@@ -316,14 +313,9 @@ namespace OpenHellion.Diagnostics
 			float previousInvariantCheckUnscaledTime = _nextInvariantCheckUnscaledTime - InvariantCheckIntervalSeconds;
 			_nextInvariantCheckUnscaledTime = now + InvariantCheckIntervalSeconds;
 
-			bool recoveringFromGravityChange = player.FpsController.IsGravityChangeInProgress || !player.IsRagdollFinished;
-			float secondsSinceGravityChangeStart = Time.time - player.FpsController.GravityChangeStartTime;
-			DiagnosticsLog.Assert(!recoveringFromGravityChange || secondsSinceGravityChangeStart <= StuckGravityChangeSeconds,
-				$"gravity change not recovered after {secondsSinceGravityChangeStart:F1} s: {DescribeGravityChange(player)}");
-
 			bool playerStateSettled = FlightRecorder.CountSince(FlightRecorder.FlightEventKind.PlayerStateChanged, player.Guid, now - InvariantCheckIntervalSeconds) == 0;
-			if (playerStateSettled && !player.FpsController.IsZeroG && player.FpsController.IsGrounded && !recoveringFromGravityChange &&
-			    player.Gravity.sqrMagnitude > 0.0001f)
+			if (playerStateSettled && !player.FpsController.IsZeroG && player.FpsController.IsGrounded && !player.IsRagdolled &&
+			    !player.FpsController.IsGravityChangeRagdolled && player.Gravity.sqrMagnitude > 0.0001f)
 			{
 				float deviation = Vector3.Angle(player.transform.up, -player.Gravity);
 				DiagnosticsLog.Assert(deviation <= MaxUprightDeviationDegrees,
@@ -341,118 +333,6 @@ namespace OpenHellion.Diagnostics
 				DiagnosticsLog.Assert(!returnedToParentJustLeft || !returnedSincePreviousCheck || secondsAwayFromParent > ParentFlippingWindowSeconds,
 					$"player parent flipped from {Describe(player.Parent)} to {returningParentChange.OtherGuid} and back within {secondsAwayFromParent:F1} s");
 			}
-		}
-
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
-		public static void RecordGravityChange(MyPlayer player, string step)
-		{
-			string detail = $"{step} | {DescribeGravityChange(player)}";
-			DiagnosticsLog.Write("gravity change: " + detail);
-			FlightRecorder.Record(FlightRecorder.FlightEventKind.GravityChange, player.Guid, 0, detail);
-		}
-
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
-		public static void RecordGravityChangePhysicsStep(MyPlayer player)
-		{
-			float secondsSinceGravityChangeStart = Time.time - player.FpsController.GravityChangeStartTime;
-			bool loggingEveryPhysicsStep = secondsSinceGravityChangeStart <= StuckGravityChangeSeconds;
-			bool crossedWholeSecond = Mathf.FloorToInt(secondsSinceGravityChangeStart) != Mathf.FloorToInt(secondsSinceGravityChangeStart - Time.fixedDeltaTime);
-			if (loggingEveryPhysicsStep || crossedWholeSecond)
-			{
-				DiagnosticsLog.Write("gravity change: physics step | " + DescribeGravityChange(player));
-			}
-		}
-
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
-		public static void RecordRagdollStartOverlaps(MyPlayer player)
-		{
-			IReadOnlyList<Collider> ragdollColliders = player.RagdollComponent.RagdollColliders;
-			Quaternion toParentFrame = player.Parent != null ? Quaternion.Inverse(player.Parent.transform.rotation) : Quaternion.identity;
-			List<string> overlapDescriptions = new List<string>();
-			float deepestPenetration = 0f;
-
-			for (int boneIndex = 0; boneIndex < ragdollColliders.Count; boneIndex++)
-			{
-				Collider boneCollider = ragdollColliders[boneIndex];
-				Transform boneTransform = boneCollider.transform;
-				Bounds searchBounds = boneCollider.bounds;
-				searchBounds.Expand(0.2f);
-
-				foreach (Collider otherCollider in Physics.OverlapBox(searchBounds.center, searchBounds.extents, Quaternion.identity, Physics.AllLayers, QueryTriggerInteraction.Ignore))
-				{
-					bool otherIsRagdollBone = ragdollColliders.Contains(otherCollider);
-					if (otherCollider == boneCollider || otherIsRagdollBone
-					    || Physics.GetIgnoreCollision(boneCollider, otherCollider)
-					    || Physics.GetIgnoreLayerCollision(boneCollider.gameObject.layer, otherCollider.gameObject.layer))
-					{
-						continue;
-					}
-
-					if (Physics.ComputePenetration(boneCollider, boneTransform.position, boneTransform.rotation,
-						    otherCollider, otherCollider.transform.position, otherCollider.transform.rotation,
-						    out Vector3 separationDirection, out float penetrationDistance))
-					{
-						deepestPenetration = Mathf.Max(deepestPenetration, penetrationDistance);
-						string otherOwner = otherCollider.transform.IsChildOf(player.transform) ? "own" : otherCollider.transform.root.name;
-						overlapDescriptions.Add($"{boneCollider.name} vs {otherCollider.name} ({LayerMask.LayerToName(otherCollider.gameObject.layer)}, {otherOwner}) " +
-						                        $"{penetrationDistance:F3} m along {toParentFrame * separationDirection:F2}");
-					}
-				}
-
-				for (int otherBoneIndex = boneIndex + 1; otherBoneIndex < ragdollColliders.Count; otherBoneIndex++)
-				{
-					Collider otherBoneCollider = ragdollColliders[otherBoneIndex];
-					bool jointedWithoutCollision =
-						(boneCollider.TryGetComponent(out Joint boneJoint) && boneJoint.connectedBody == otherBoneCollider.attachedRigidbody && !boneJoint.enableCollision)
-						|| (otherBoneCollider.TryGetComponent(out Joint otherBoneJoint) && otherBoneJoint.connectedBody == boneCollider.attachedRigidbody && !otherBoneJoint.enableCollision);
-					if (jointedWithoutCollision || Physics.GetIgnoreCollision(boneCollider, otherBoneCollider))
-					{
-						continue;
-					}
-
-					if (Physics.ComputePenetration(boneCollider, boneTransform.position, boneTransform.rotation,
-						    otherBoneCollider, otherBoneCollider.transform.position, otherBoneCollider.transform.rotation,
-						    out Vector3 separationDirection, out float penetrationDistance))
-					{
-						deepestPenetration = Mathf.Max(deepestPenetration, penetrationDistance);
-						overlapDescriptions.Add($"{boneCollider.name} vs own bone {otherBoneCollider.name} {penetrationDistance:F3} m along {toParentFrame * separationDirection:F2}");
-					}
-				}
-			}
-
-			DiagnosticsLog.Write($"ragdoll start overlaps: {overlapDescriptions.Count}, deepest {deepestPenetration:F3} m | {string.Join("; ", overlapDescriptions)}");
-		}
-
-		private static string DescribeGravityChange(MyPlayer player)
-		{
-			MyCharacterController controller = player.FpsController;
-			CameraController cameraController = controller.CameraController;
-			RagdollHelper ragdollHelper = player.RagdollComponent;
-			Animator animator = player.animHelper.MainAnimator;
-			Quaternion toParentFrame = player.Parent != null ? Quaternion.Inverse(player.Parent.transform.rotation) : Quaternion.identity;
-			Transform movementReportFrame = player.Parent != null ? player.Parent.TransferableObjectsRoot.transform : null;
-			Transform hips = player.animHelper.GetBone(AnimatorHelper.HumanBones.Hips);
-			Rigidbody fastestBone = ragdollHelper.RagdollRigidBodies.OrderByDescending(bone => bone.linearVelocity.sqrMagnitude).First();
-			AnimatorStateInfo baseLayerState = animator.GetCurrentAnimatorStateInfo(0);
-			string baseLayerClips = string.Join("+", animator.GetCurrentAnimatorClipInfo(0).Select(clipInfo => clipInfo.clip.name));
-			string nextBaseLayerClips = string.Join("+", animator.GetNextAnimatorClipInfo(0).Select(clipInfo => clipInfo.clip.name));
-
-			return $"since start {Time.time - controller.GravityChangeStartTime:F2} s, " +
-			       $"in progress {controller.IsGravityChangeInProgress}, ragdoll path {controller.IsGravityChangeRagdolled}, " +
-			       $"lerp {controller.GravityChangeLerpProgress:F2}, ragdoll timer {controller.GravityChangeRagdollSeconds:F2}, tumbled {controller.HasTumbled}, " +
-			       $"zero-g {controller.IsZeroG}, grounded {controller.IsGrounded}, on ladder {controller.IsOnLadder}, interact layer {player.InIteractLayer}, " +
-			       $"player ragdolled {player.IsRagdolled}, ragdoll finished {player.IsRagdollFinished}, " +
-			       $"ragdoll helper {ragdollHelper.RagdollStateName} enabled {ragdollHelper.enabled} camera follows ragdoll {ragdollHelper.IsCameraFollowingRagdoll} was ragdolled {ragdollHelper.WasRagdolled}, " +
-			       $"movement {controller.IsMovementEnabled}, camera movement {cameraController.IsMovementEnabled}, camera on head bone {cameraController.IsCameraAttachedToHeadBone}, " +
-			       $"up vs gravity {Vector3.Angle(controller.transform.up, -player.Gravity):F0} deg, " +
-			       $"gravity {toParentFrame * player.Gravity:F2} old {toParentFrame * player.OldGravity:F2} in parent frame, " +
-			       $"chest velocity {controller.RagdollChestRigidbody.linearVelocity.magnitude:F2}, " +
-			       $"fastest bone {fastestBone.name} velocity {toParentFrame * fastestBone.linearVelocity:F2} in parent frame, " +
-			       (movementReportFrame != null
-				       ? $"controller {movementReportFrame.InverseTransformPoint(controller.transform.position):F2} hips {movementReportFrame.InverseTransformPoint(hips.position):F2} in reported frame, "
-				       : "") +
-			       $"base layer {baseLayerClips} t {baseLayerState.normalizedTime:F2} in transition {animator.IsInTransition(0)} to {nextBaseLayerClips}, " +
-			       $"parent {Describe(player.Parent)}";
 		}
 	}
 }
