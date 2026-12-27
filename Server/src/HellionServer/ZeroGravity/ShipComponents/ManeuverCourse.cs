@@ -230,9 +230,10 @@ public class ManeuverCourse
 	{
 		targetOrbit.UpdateOrbit(Server.SolarSystemTime);
 		double stopDist = 0.0;
-		ArtificialBody[] artificialBodies = [.. from m in Server.Instance.SolarSystem.GetNearbySpaceObjects(targetOrbit.RelativePosition, 5000.0)
-			where m is not SpaceObjectVessel vessel || vessel.MainVessel != parentShip.MainVessel && vessel.Orbit.Parent == targetOrbit.Parent
-			select m as ArtificialBody];
+		ArtificialBody[] artificialBodies = [.. from m in Server.Instance.ArtificialBodies
+			where m.Orbit.Parent == targetOrbit.Parent && (m.Orbit.RelativePosition - targetOrbit.RelativePosition).SqrMagnitude <= 5000.0 * 5000.0
+				&& (m is not SpaceObjectVessel vessel || vessel.MainVessel != parentShip.MainVessel)
+			select m];
 		Vector3D endPos;
 		while (true)
 		{
