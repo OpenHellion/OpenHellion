@@ -2458,7 +2458,7 @@ public sealed class Server
 		}
 		DoomedShipController.SubscribeToTimer();
 		SubscribeToTimer(UpdateTimer.TimerStep.Step_1_0_min, DynamicObject.DestroyAbandonedFloatingItems);
-		DateTime lastOverrunLogTime = DateTime.MinValue;
+		DateTime lastFallingBehindWarningTime = DateTime.MinValue;
 		if (_printDebugObjects)
 		{
 			SubscribeToTimer(UpdateTimer.TimerStep.Step_1_0_hr, PrintObjectsDebug);
@@ -2469,6 +2469,7 @@ public sealed class Server
 		long secondStart = Stopwatch.GetTimestamp();
 		int secondTicks = 0;
 		int secondOverruns = 0;
+		long secondSlowestTickDuration = 0;
 		int secondReceivedBefore = 0;
 		int secondSentBefore = 0;
 		static double Ms(long timestamp) => timestamp * 1000.0 / Stopwatch.Frequency;
@@ -2520,18 +2521,20 @@ public sealed class Server
 				Debug.State($"last second: {secondTicks} ticks, {secondOverruns} over budget, " +
 					$"{unchecked(NetworkController.ReceivedCount - secondReceivedBefore)} messages received, " +
 					$"{unchecked(NetworkController.SentCount - secondSentBefore)} sent, {NetworkController.Connections} connections");
+				double expectedTicks = (double)(now - secondStart) / tickPeriod;
+				if (secondTicks < expectedTicks * 0.9 && (DateTime.UtcNow - lastFallingBehindWarningTime).TotalSeconds > 60.0)
+				{
+					Debug.LogWarningFormat("Server is falling behind. Completed {0} of {1:F0} ticks in {2:F1} sec. Slowest tick ms {3:F1}. Budget ms {4:F2}. Objects {5}. Players {6}. Vessels {7}. Artificial bodies {8}.", secondTicks, expectedTicks, (double)(now - secondStart) / Stopwatch.Frequency, Ms(secondSlowestTickDuration), Ms(tickPeriod), SpaceObjects.Count, _players.Count, _vessels.Count, SolarSystem.ArtificialBodiesCount);
+					lastFallingBehindWarningTime = DateTime.UtcNow;
+				}
 				secondStart = now;
 				secondTicks = 0;
 				secondOverruns = 0;
+				secondSlowestTickDuration = 0;
 				secondReceivedBefore = NetworkController.ReceivedCount;
 				secondSentBefore = NetworkController.SentCount;
 			}
-
-			if (tickDuration > tickPeriod && (DateTime.UtcNow - lastOverrunLogTime).TotalSeconds > 60.0)
-			{
-				Debug.LogWarningFormat("Tick overran its budget. Tick ms {0:F1}. Budget ms {1:F2}. Objects {2}. Players {3}. Vessels {4}. Artificial bodies {5}.", tickDuration * 1000.0 / Stopwatch.Frequency, tickPeriod * 1000.0 / Stopwatch.Frequency, SpaceObjects.Count, _players.Count, _vessels.Count, SolarSystem.ArtificialBodiesCount);
-				lastOverrunLogTime = DateTime.UtcNow;
-			}
+			secondSlowestTickDuration = System.Math.Max(secondSlowestTickDuration, tickDuration);
 
 			if ((!_persistenceSavingDisabled && PersistenceSaveInterval > 0.0) || _manualSave)
 			{
