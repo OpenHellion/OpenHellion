@@ -109,6 +109,19 @@ namespace ZeroGravity
 			PlayerName.text = MyPlayer.Instance.PlayerName;
 		}
 
+		private void OnEnable()
+		{
+			InventoryCharacterPreview.Instance.Camera.gameObject.SetActive(true);
+		}
+
+		private void OnDisable()
+		{
+			if (InventoryCharacterPreview.Instance != null)
+			{
+				InventoryCharacterPreview.Instance.Camera.gameObject.SetActive(false);
+			}
+		}
+
 		private void Update()
 		{
 			if (HoveredSlot == null && ToolTip.gameObject.activeInHierarchy)

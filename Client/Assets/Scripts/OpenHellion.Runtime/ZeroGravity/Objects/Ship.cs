@@ -2057,57 +2057,62 @@ Quaternion.Lerp(startingRotation, targetRot, Mathf.SmoothStep(0f, 1f, _lerpTimer
 
 		public override bool IsPlayerAuthorized(Player pl)
 		{
-			return IsPlayerAuthorized(pl, new HashSet<SpaceObjectVessel>(), new HashSet<SecuritySystem>());
+			return IsPlayerAuthorized(pl, null, out _, out _);
 		}
 
 		public override bool IsPlayerAuthorizedOrNoSecurity(Player pl)
 		{
-			HashSet<SecuritySystem> hashSet = new HashSet<SecuritySystem>();
-			return IsPlayerAuthorized(pl, new HashSet<SpaceObjectVessel>(), hashSet) || hashSet.Count == 0;
+			return IsPlayerAuthorized(pl, null, out bool hasSecuritySystem, out _) || !hasSecuritySystem;
 		}
 
 		public override bool IsPlayerAuthorizedOrFreeSecurity(Player pl)
 		{
-			HashSet<SecuritySystem> hashSet = new HashSet<SecuritySystem>();
-			return IsPlayerAuthorized(pl, new HashSet<SpaceObjectVessel>(), hashSet) || hashSet.Count == 0 ||
-				   hashSet.Count((SecuritySystem m) => m.AuthorizedPlayers.Count == 0) == hashSet.Count;
+			return IsPlayerAuthorized(pl, null, out _, out bool hasClaimedSecuritySystem) || !hasClaimedSecuritySystem;
 		}
 
-		private bool IsPlayerAuthorized(Player pl, HashSet<SpaceObjectVessel> traversedVessels,
-			HashSet<SecuritySystem> securitySystems)
+		private bool IsPlayerAuthorized(Player player, SpaceObjectVessel previousVessel, out bool hasSecuritySystem,
+			out bool hasClaimedSecuritySystem)
 		{
-			if (!traversedVessels.Add(this))
+			hasSecuritySystem = SecuritySystem != null;
+			hasClaimedSecuritySystem = hasSecuritySystem && SecuritySystem.AuthorizedPlayers.Count > 0;
+			if (hasClaimedSecuritySystem)
+			{
+				foreach (AuthorizedPerson authorizedPerson in SecuritySystem.AuthorizedPlayers)
+				{
+					if (authorizedPerson.PlayerId == player.PlayerId)
+					{
+						return true;
+					}
+				}
+			}
+
+			if (GameScenes.Ranges.IsShip(SceneId))
 			{
 				return false;
 			}
 
-			if (SecuritySystem != null)
+			if (DockedToVessel != previousVessel && DockedToVessel is Ship parentShip && !GameScenes.Ranges.IsShip(parentShip.SceneId))
 			{
-				securitySystems.Add(SecuritySystem);
-			}
+				if (parentShip.IsPlayerAuthorized(player, this, out bool parentHasSecuritySystem, out bool parentHasClaimedSecuritySystem))
+				{
+					return true;
+				}
 
-			// Player is authorised on this ship.
-			bool flag = SecuritySystem != null &&
-						SecuritySystem.AuthorizedPlayers.Find((AuthorizedPerson m) => m.PlayerId == pl.PlayerId) !=
-						null;
-			if (GameScenes.Ranges.IsShip(SceneId) || flag)
-			{
-				return flag;
-			}
-
-			// Player is authorised in docked vessel.
-			if (DockedToVessel != null && DockedToVessel is Ship && !GameScenes.Ranges.IsShip(DockedToVessel.SceneId) &&
-				(DockedToVessel as Ship).IsPlayerAuthorized(pl, traversedVessels, securitySystems))
-			{
-				return true;
+				hasSecuritySystem |= parentHasSecuritySystem;
+				hasClaimedSecuritySystem |= parentHasClaimedSecuritySystem;
 			}
 
 			foreach (SpaceObjectVessel dockedVessel in DockedVessels)
 			{
-				if (dockedVessel is Ship && !GameScenes.Ranges.IsShip(dockedVessel.SceneId) &&
-					(dockedVessel as Ship).IsPlayerAuthorized(pl, traversedVessels, securitySystems))
+				if (dockedVessel != previousVessel && dockedVessel is Ship dockedShip && !GameScenes.Ranges.IsShip(dockedShip.SceneId))
 				{
-					return true;
+					if (dockedShip.IsPlayerAuthorized(player, this, out bool dockedHasSecuritySystem, out bool dockedHasClaimedSecuritySystem))
+					{
+						return true;
+					}
+
+					hasSecuritySystem |= dockedHasSecuritySystem;
+					hasClaimedSecuritySystem |= dockedHasClaimedSecuritySystem;
 				}
 			}
 

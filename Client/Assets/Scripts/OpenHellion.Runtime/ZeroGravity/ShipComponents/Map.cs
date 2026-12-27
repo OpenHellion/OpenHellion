@@ -567,7 +567,10 @@ namespace ZeroGravity.ShipComponents
 			{
 				if (AllMapObjects.TryGetValue(item, out MapObject mapObject))
 				{
-					mapObject.SetOrbit();
+					if (mapObject.isActiveAndEnabled)
+					{
+						mapObject.SetOrbit();
+					}
 				}
 				else
 				{

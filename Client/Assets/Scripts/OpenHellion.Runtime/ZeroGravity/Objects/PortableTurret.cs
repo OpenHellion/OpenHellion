@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
+using UnityEngine.Pool;
 using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
 using OpenHellion.Math;
@@ -38,8 +38,6 @@ namespace ZeroGravity.Objects
 		[SerializeField] private Transform turretBaseStatic;
 
 		private HashSet<TargetingPoint> Targets = new HashSet<TargetingPoint>();
-
-		private HashSet<TargetingPoint> TargetIgnoreList = new HashSet<TargetingPoint>();
 
 		public GameObject UnfoldedItem;
 
@@ -419,65 +417,68 @@ namespace ZeroGravity.Objects
 
 		private void DoTargetting()
 		{
-			bool flag = true;
-			List<TargetingPoint> list = Targets.OrderByDescending((TargetingPoint y) => y.Priority)
-				.ThenBy((TargetingPoint x) =>
-					!(x == null)
-						? (x.transform.position - detectionRaycastSource.position).sqrMagnitude
-						: float.MaxValue).ToList();
-			List<TargetingPoint> list2 = new List<TargetingPoint>();
-			foreach (TargetingPoint item in list)
+			Targets.RemoveWhere(target => target == null || target.MainObject is DynamicObject { IsAttached: true } ||
+			                              !target.Targetable || !target.gameObject.activeInHierarchy);
+
+			Vector3 raycastOrigin = detectionRaycastSource.position;
+			bool hasVisibleTarget = false;
+			bool? shouldShootAtPlayers = null;
+			using (ListPool<TargetingPoint>.Get(out List<TargetingPoint> orderedTargets))
 			{
-				if (item == null ||
-				    (item.MainObject is DynamicObject && (item.MainObject as DynamicObject).IsAttached) ||
-				    !item.Targetable || !item.gameObject.activeInHierarchy)
+				foreach (TargetingPoint target in Targets)
 				{
-					list2.Add(item);
-					continue;
-				}
-
-				if ((item.MainObject is Player && !ShouldShootAtPlayer(item.MainObject as Player)) || !item.Targetable)
-				{
-					flag = true;
-					continue;
-				}
-
-				RaycastHit[] source = Physics.RaycastAll(detectionRaycastSource.position,
-					item.transform.position - detectionRaycastSource.position, radius, shootingRaycastMask,
-					QueryTriggerInteraction.Ignore);
-				foreach (RaycastHit item2 in source.OrderBy((RaycastHit x) => x.distance))
-				{
-					Player componentInParent = item2.collider.GetComponentInParent<Player>();
-					if (componentInParent != null && item.MainObject is MyPlayer)
+					float squaredDistance = (target.transform.position - raycastOrigin).sqrMagnitude;
+					int insertionIndex = orderedTargets.Count;
+					while (insertionIndex > 0 && (orderedTargets[insertionIndex - 1].Priority < target.Priority ||
+					                              (orderedTargets[insertionIndex - 1].Priority == target.Priority &&
+					                               (orderedTargets[insertionIndex - 1].transform.position - raycastOrigin).sqrMagnitude > squaredDistance)))
 					{
-						CurrentTarget = item;
-						flag = false;
-						break;
+						insertionIndex--;
 					}
 
-					Item componentInParent2 = item2.collider.GetComponentInParent<Item>();
-					if (componentInParent2 == this)
+					orderedTargets.Insert(insertionIndex, target);
+				}
+
+				foreach (TargetingPoint target in orderedTargets)
+				{
+					if (target.MainObject is Player)
+					{
+						shouldShootAtPlayers ??= ShouldShootAtPlayer();
+						if (!shouldShootAtPlayers.Value)
+						{
+							hasVisibleTarget = false;
+							continue;
+						}
+					}
+
+					Collider nearestCollider = null;
+					float nearestDistance = float.MaxValue;
+					foreach (RaycastHit hit in Physics.RaycastAll(raycastOrigin, target.transform.position - raycastOrigin,
+						         radius, shootingRaycastMask, QueryTriggerInteraction.Ignore))
+					{
+						if (hit.distance < nearestDistance && hit.collider.GetComponentInParent<Item>() != this)
+						{
+							nearestCollider = hit.collider;
+							nearestDistance = hit.distance;
+						}
+					}
+
+					if (nearestCollider == null)
 					{
 						continue;
 					}
 
-					if (componentInParent2 != null && item.MainObject == componentInParent2.DynamicObj)
+					Item nearestItem = nearestCollider.GetComponentInParent<Item>();
+					if ((target.MainObject is MyPlayer && nearestCollider.GetComponentInParent<Player>() != null) ||
+					    (nearestItem != null && target.MainObject == nearestItem.DynamicObj))
 					{
-						CurrentTarget = item;
-						flag = false;
+						CurrentTarget = target;
+						hasVisibleTarget = true;
 					}
-
-					break;
 				}
 			}
 
-			foreach (TargetingPoint item3 in list2)
-			{
-				Targets.Remove(item3);
-				TargetIgnoreList.Remove(item3);
-			}
-
-			if (flag || CurrentTarget == null)
+			if (!hasVisibleTarget || CurrentTarget == null)
 			{
 				ResetTargetting();
 			}
@@ -519,7 +520,6 @@ namespace ZeroGravity.Objects
 			}
 
 			Targets.Remove(component);
-			TargetIgnoreList.Remove(component);
 			component.Targetable = true;
 			if (Targets.Count == 0)
 			{
@@ -533,20 +533,15 @@ namespace ZeroGravity.Objects
 			}
 		}
 
-		private bool ShouldShootAtPlayer(Player pl)
+		private bool ShouldShootAtPlayer()
 		{
-			if (DynamicObj.Parent is SpaceObjectVessel && AttachPoint != null &&
-			    !(DynamicObj.Parent as SpaceObjectVessel).IsPlayerAuthorized(MyPlayer.Instance))
-			{
-				return true;
-			}
-
-			return false;
+			return AttachPoint != null && DynamicObj.Parent is SpaceObjectVessel vessel &&
+			       !vessel.IsPlayerAuthorized(MyPlayer.Instance);
 		}
 
 		public override bool CanPlayerPickUp(Player pl)
 		{
-			return !CanTarget || !ShouldShootAtPlayer(MyPlayer.Instance);
+			return !CanTarget || !ShouldShootAtPlayer();
 		}
 
 		private void PortableTurretShootingMessageListener(NetworkData data)

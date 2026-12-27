@@ -838,7 +838,7 @@ namespace OpenHellion.Math
 		public List<Vector3D> GetFlightPathPositions(IReadOnlyList<OrbitParameters> celestialOrbits, double solarSystemTime, int numberOfPositions, double timeStep, out bool parentChanged)
 		{
 			parentChanged = false;
-			List<Vector3D> positions = new List<Vector3D>();
+			List<Vector3D> positions = new List<Vector3D>(numberOfPositions);
 			OrbitParameters orbit = this;
 			double elapsedTime = 0.0;
 			while (positions.Count < numberOfPositions)
@@ -878,8 +878,7 @@ namespace OpenHellion.Math
 						}
 					}
 
-					Vector3D position = orbit._parent.PositionAfterTime(elapsedTime, false) + localPosition;
-					positions.Add(position - _parent.PositionAfterTime(elapsedTime, false));
+					positions.Add(orbit._parent == _parent ? localPosition : orbit._parent.PositionAfterTime(elapsedTime, false) - _parent.PositionAfterTime(elapsedTime, false) + localPosition);
 					OrbitParameters newParent = null;
 					if (localPosition.SqrMagnitude > orbit._parent._gravityInfluenceRadiusSquared)
 					{
@@ -887,9 +886,14 @@ namespace OpenHellion.Math
 					}
 					else
 					{
-						foreach (OrbitParameters celestialOrbit in celestialOrbits)
+						double distanceFromParent = localPosition.Magnitude;
+						for (int index = 0; index < celestialOrbits.Count; index++)
 						{
-							if (celestialOrbit._parent == orbit._parent && position.DistanceSquared(celestialOrbit.PositionAfterTime(elapsedTime, false)) < celestialOrbit._gravityInfluenceRadiusSquared)
+							OrbitParameters celestialOrbit = celestialOrbits[index];
+							if (celestialOrbit._parent == orbit._parent
+								&& distanceFromParent > celestialOrbit.PeriapsisDistance - celestialOrbit._gravityInfluenceRadius
+								&& distanceFromParent < celestialOrbit.ApoapsisDistance + celestialOrbit._gravityInfluenceRadius
+								&& localPosition.DistanceSquared(celestialOrbit.PositionAfterTime(elapsedTime, true)) < celestialOrbit._gravityInfluenceRadiusSquared)
 							{
 								newParent = celestialOrbit;
 								break;
@@ -899,6 +903,7 @@ namespace OpenHellion.Math
 
 					if (newParent != null)
 					{
+						Vector3D position = orbit._parent.PositionAfterTime(elapsedTime, false) + localPosition;
 						Vector3D velocity = orbit._parent.VelocityAfterTime(elapsedTime, false) + orbit.VelocityAtTrueAnomaly(trueAnomaly, true);
 						orbit = new OrbitParameters();
 						orbit.InitFromStateVectors(newParent, position - newParent.PositionAfterTime(elapsedTime, false), velocity - newParent.VelocityAfterTime(elapsedTime, false), solarSystemTime, true);
