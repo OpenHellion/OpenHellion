@@ -578,6 +578,11 @@ namespace ZeroGravity.ShipComponents
 				}
 			}
 
+			if (gameObject.activeInHierarchy)
+			{
+				_world.InGameGUI.QuestIndicators.AddMarkersOnMap();
+			}
+
 			IsInitializing = false;
 			InitialiseFocus();
 		}
@@ -729,6 +734,7 @@ namespace ZeroGravity.ShipComponents
 		{
 			if (AllMapObjects.TryGetValue(obj, out var value) && value != null)
 			{
+				_world.InGameGUI.QuestIndicators.RemoveMarkersOnMap();
 				Destroy(value.gameObject);
 			}
 
