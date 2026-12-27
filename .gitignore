@@ -17,6 +17,7 @@ Client/*.slnx
 Client/[Mm]emoryCaptures/
 Client/[Rr]ecordings/
 Client/Assets/Packages/
+Client/Assets/AddressableAssetsData/Windows**
 # Unity3D generated file on crash reports
 sysinfo.txt
 # Builds
