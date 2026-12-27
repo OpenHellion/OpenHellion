@@ -37,10 +37,6 @@ namespace OpenHellion
 	{
 		private const string SettingsFileName = "Settings.json";
 
-		private const int MainRendererIndex = 0;
-
-		private const int MainRendererWithAmbientOcclusionIndex = 2;
-
 		public static SettingsData SettingsData = new SettingsData();
 
 		public static void LoadSettings()
@@ -104,14 +100,13 @@ namespace OpenHellion
 
 		public static void ApplyToMainCamera(Camera mainCamera, SettingsData settings)
 		{
-			UniversalAdditionalCameraData cameraData = mainCamera.GetUniversalAdditionalCameraData();
-			cameraData.antialiasing = (AntialiasingMode)settings.AntialiasingIndex;
-			cameraData.SetRenderer(settings.AmbientOcclusion ? MainRendererWithAmbientOcclusionIndex : MainRendererIndex);
+			mainCamera.GetUniversalAdditionalCameraData().antialiasing = (AntialiasingMode)settings.AntialiasingIndex;
 
 			VolumeProfile mainCameraOwnProfileCopy = mainCamera.GetComponent<Volume>().profile;
 			if (!mainCameraOwnProfileCopy.TryGet(out Bloom bloom) ||
 				!mainCameraOwnProfileCopy.TryGet(out MotionBlur motionBlur) ||
-				!mainCameraOwnProfileCopy.TryGet(out ChromaticAberration chromaticAberration))
+				!mainCameraOwnProfileCopy.TryGet(out ChromaticAberration chromaticAberration) ||
+				!mainCameraOwnProfileCopy.TryGet(out ScreenSpaceAmbientOcclusionVolumeOverride ambientOcclusion))
 			{
 				throw new InvalidOperationException(
 					$"The volume on {mainCamera.name} lacks an effect that the video settings toggle.");
@@ -120,6 +115,7 @@ namespace OpenHellion
 			bloom.active = settings.Bloom;
 			motionBlur.active = settings.MotionBlur;
 			chromaticAberration.active = settings.ChromaticAberration;
+			ambientOcclusion.active = settings.AmbientOcclusion;
 		}
 
 		public static void SaveSettings()

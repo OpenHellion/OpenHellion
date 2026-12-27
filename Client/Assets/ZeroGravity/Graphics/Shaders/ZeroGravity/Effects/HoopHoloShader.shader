@@ -3,8 +3,8 @@
 //  * rings: _MainTex times _animTex, which is read along the distance from the centre of the second
 //    UV set (TEXCOORD2) and scrolled outwards at _animSpeed (in _Time.x units);
 //  * intersection glow: where the hologram is close in front of the scene behind it, _glowTex (read
-//    along its U) is added, times _multiplier. The gap to the scene, as a fraction of half the far
-//    plane, goes through 1 - smoothstep(0, 1, gap), is remapped from _min.._max to 0..1 and raised to
+//    along its U) is added, times _multiplier. The gap to the scene, as a fraction of half a metre,
+//    goes through 1 - smoothstep(0, 1, gap), is remapped from _min.._max to 0..1 and raised to
 //    _power. Pixels behind the scene read the glow texture at U = 0.
 //
 // Rebuilt for URP from the original's single unlit pass. It is forward-only, additive, and in the
@@ -12,14 +12,9 @@
 //
 // Cameras: the prop is on world layers, so MainCamera (Deferred+) draws it in its transparent step.
 // It reads the camera depth texture (SampleSceneDepth). Vanilla's deferred MainCamera had that
-// texture, made from the G-buffer, before its transparent objects drew. In URP:
-//  * MainRendererWithAmbientOcclusion (ambient occlusion on): SSAO requests depth right after the
-//    G-buffer, so the copy is made before this draws. Correct.
-//  * MainRenderer (ambient occlusion off): Copy Depth Mode is After Transparents, so the copy is
-//    made after this draws, and the pass reads whatever an earlier camera or frame left bound: the
-//    glow comes and goes wrongly. Fix in the project: set MainRenderer.asset's Depth Texture Mode
-//    (Copy Depth Mode) to After Opaques, or add a renderer feature whose pass calls
-//    ConfigureInput(ScriptableRenderPassInput.Depth) before transparents.
+// texture, made from the G-buffer, before its transparent objects drew. In URP this needs Copy Depth
+// Mode "After Opaques" on MainRenderer. With "After Transparents" the pass reads whatever an earlier
+// camera or frame left bound, and the glow comes and goes wrongly.
 Shader "ZeroGravity/Effects/HoopHoloShader"
 {
     Properties

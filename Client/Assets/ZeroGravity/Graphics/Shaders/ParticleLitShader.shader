@@ -19,19 +19,13 @@
 // No fog (the original had no fog variants). ZWrite Off, ColorMask RGB, Transparent queue, batching
 // disabled and no shadow casting, as the original.
 //
-// Depth texture: the fade reads _CameraDepthTexture, as the original did. MainRenderer and
-// OverlayRenderer copy it after the transparent pass (Copy Depth Mode "After Transparents"), so this
-// transparent pass reads whatever an earlier camera or frame left bound, not its own camera's
-// depth. Only MainRendererWithAmbientOcclusion (SSAO requests depth after the G-buffer) has the
-// right depth here. To fix it everywhere, set Copy Depth Mode to "After Opaques" on MainRenderer
-// and OverlayRenderer, or add a renderer feature that calls
-// ConfigureInput(ScriptableRenderPassInput.Depth). Built-in deferred had the depth before
-// transparent objects drew.
+// Depth texture: the fade reads _CameraDepthTexture, as the original did. MainRenderer copies it
+// before transparent objects draw (Copy Depth Mode "After Opaques"), as in built-in deferred.
 //
 // Cameras: the smoke, sparks and asteroid gas are on world layers, so MainCamera (Deferred+) draws
 // them in its transparent step (queue 3000, the materials don't override it), as vanilla's deferred
-// MainCamera did in its forward transparent pass. A tool held in first person is on the FirstPerson
-// layer, so NearCamera (Forward+) draws its particles, as vanilla's forward NearCamera did.
+// MainCamera did in its forward transparent pass. That includes a held tool's particles, which are
+// on the DynamicObject layer.
 Shader "ParticleLitShader"
 {
     Properties

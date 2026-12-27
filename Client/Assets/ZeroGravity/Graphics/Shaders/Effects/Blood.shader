@@ -12,13 +12,9 @@
 // (Shader.SetKeyword(GlobalKeyword.Create("SOFTPARTICLES_ON"), QualitySettings.softParticles)), as
 // for KriptoFX/RFX4/DistortionParticles.
 //
-// Depth texture: MainRenderer and OverlayRenderer copy _CameraDepthTexture after the transparent
-// pass (Copy Depth Mode "After Transparents"), so this transparent pass reads whatever an earlier
-// camera or frame left bound, not its own camera's depth. Only MainRendererWithAmbientOcclusion
-// (SSAO requests depth after the G-buffer) has the right depth here. To fix it everywhere, set
-// Copy Depth Mode to "After Opaques" on MainRenderer, or add a renderer feature that calls
-// ConfigureInput(ScriptableRenderPassInput.Depth). Built-in deferred had the depth before
-// transparent objects drew.
+// Depth texture: needs Copy Depth Mode "After Opaques" on MainRenderer, so that _CameraDepthTexture
+// holds this camera's depth before transparent objects draw, as in built-in deferred. With "After
+// Transparents" this pass reads whatever an earlier camera or frame left bound.
 //
 // Cameras: the blood effects are spawned in the world, so MainCamera (Deferred+) draws them in its
 // transparent step (queue 3000, the materials don't override it), as vanilla's deferred MainCamera

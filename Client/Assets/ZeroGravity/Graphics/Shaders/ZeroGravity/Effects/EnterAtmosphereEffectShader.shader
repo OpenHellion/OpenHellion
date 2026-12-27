@@ -12,9 +12,9 @@
 // Rebuilt for URP from the original Amplify image-effect pass: one untagged pass, Cull Off, ZTest
 // Always, ZWrite Off, drawn as a blit, so its LightMode doesn't matter.
 //
-// Drawn by CameraImageEffectFeature (OpenHellion.Graphics), which has to be on MainRenderer and
-// MainRendererWithAmbientOcclusion. Vanilla drew it from EnterAtmosphereEffect.OnRenderImage,
-// which URP never calls. The feature draws it at AfterRenderingPostProcessing of MainCamera with
+// Drawn by CameraImageEffectFeature (OpenHellion.Graphics), which has to be on MainRenderer.
+// Vanilla drew it from EnterAtmosphereEffect.OnRenderImage, which URP never calls.
+// The feature draws it at AfterRenderingPostProcessing of MainCamera with
 // CommandBuffer.Blit (same quad, matrices and _MainTex as Graphics.Blit), into MainCamera's
 // colour. That matches vanilla's order: after MainCamera's post-processing and the helmet visor
 // (GlassEffect, component order), and before NearCamera (FirstPerson layer) draws the player's
