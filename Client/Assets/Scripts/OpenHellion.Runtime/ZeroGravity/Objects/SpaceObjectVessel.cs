@@ -473,31 +473,41 @@ namespace ZeroGravity.Objects
 
 		public override void UpdateArtificialBodyPosition(bool updateChildren)
 		{
-			if (ArtificialRigidbody != null && GeometryPlaceholder != null)
+			base.UpdateArtificialBodyPosition(updateChildren);
+			if (updateChildren)
 			{
-				GeometryRoot.transform.position = GeometryPlaceholder.transform.position;
-				GeometryRoot.transform.rotation = GeometryPlaceholder.transform.rotation;
-				ArtificialRigidbody.position = GeometryPlaceholder.transform.position;
-				ArtificialRigidbody.rotation = GeometryPlaceholder.transform.rotation;
-			}
-
-			if (!updateChildren || AllDockedVessels == null || AllDockedVessels.Count <= 0)
-			{
-				return;
-			}
-
-			foreach (SpaceObjectVessel allDockedVessel in AllDockedVessels)
-			{
-				if (allDockedVessel.ArtificialRigidbody != null && allDockedVessel.GeometryPlaceholder != null)
+				foreach (SpaceObjectVessel allDockedVessel in AllDockedVessels)
 				{
-					allDockedVessel.GeometryRoot.transform.position =
-						allDockedVessel.GeometryPlaceholder.transform.position;
-					allDockedVessel.GeometryRoot.transform.rotation =
-						allDockedVessel.GeometryPlaceholder.transform.rotation;
-					allDockedVessel.ArtificialRigidbody.position =
-						allDockedVessel.GeometryPlaceholder.transform.position;
-					allDockedVessel.ArtificialRigidbody.rotation =
-						allDockedVessel.GeometryPlaceholder.transform.rotation;
+					allDockedVessel.UpdateArtificialBodyPosition(updateChildren: false);
+				}
+			}
+		}
+
+		protected override void MoveGeometryRigidbodies(bool updateChildren)
+		{
+			base.MoveGeometryRigidbodies(updateChildren);
+			if (ArtificialRigidbody != null)
+			{
+				// Attached items have their own rigidbody, which would otherwise follow the hull a physics step late.
+				GeometryRoot.transform.GetPositionAndRotation(out Vector3 hullPosition, out Quaternion hullRotation);
+				GeometryPlaceholder.transform.GetPositionAndRotation(out Vector3 newHullPosition, out Quaternion newHullRotation);
+				Quaternion hullTurn = newHullRotation * Quaternion.Inverse(hullRotation);
+				foreach (BaseSceneAttachPoint attachPoint in AttachPoints.Values)
+				{
+					if (attachPoint.Item != null)
+					{
+						attachPoint.Item.transform.parent.GetPositionAndRotation(out Vector3 slotPosition, out Quaternion slotRotation);
+						attachPoint.Item.DynamicObj.RigidBody.position = newHullPosition + hullTurn * (slotPosition - hullPosition);
+						attachPoint.Item.DynamicObj.RigidBody.rotation = hullTurn * slotRotation;
+					}
+				}
+			}
+
+			if (updateChildren)
+			{
+				foreach (SpaceObjectVessel allDockedVessel in AllDockedVessels)
+				{
+					allDockedVessel.MoveGeometryRigidbodies(updateChildren: false);
 				}
 			}
 		}

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using ZeroGravity.LevelDesign;
 using ZeroGravity.Objects;
 
 [RequireComponent(typeof(AkGameObj))]
@@ -251,7 +252,10 @@ public class SoundEffect : MonoBehaviour
 			return;
 		}
 
-		ArtificialBody componentInParent = GetComponentInParent<ArtificialBody>();
+		GeometryRoot geometryRoot = GetComponentInParent<GeometryRoot>();
+		ArtificialBody componentInParent = geometryRoot != null
+			? geometryRoot.MainObject as ArtificialBody
+			: GetComponentInParent<ArtificialBody>();
 		if (componentInParent != null)
 		{
 			if (componentInParent is Pivot)

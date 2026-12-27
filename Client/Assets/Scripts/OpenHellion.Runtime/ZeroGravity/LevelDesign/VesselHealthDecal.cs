@@ -22,11 +22,7 @@ namespace ZeroGravity.LevelDesign
 		{
 			if (ParentVessel == null)
 			{
-				ParentVessel = GetComponentInParent<SpaceObjectVessel>();
-				if (ParentVessel == null)
-				{
-					return;
-				}
+				ParentVessel = GetComponentInParent<GeometryRoot>().MainObject as SpaceObjectVessel;
 			}
 
 			float num = 1f - ParentVessel.Health / ParentVessel.MaxHealth;

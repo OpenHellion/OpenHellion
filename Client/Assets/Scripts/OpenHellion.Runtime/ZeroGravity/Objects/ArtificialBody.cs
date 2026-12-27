@@ -82,10 +82,9 @@ namespace ZeroGravity.Objects
 				artificialBody.GeometryPlaceholder = new GameObject("GeometryPlaceholder");
 				artificialBody.GeometryPlaceholder.transform.parent = artificialBody.transform;
 				artificialBody.GeometryPlaceholder.transform.Reset();
-				artificialBody.GeometryRoot = new GameObject("GeometryRoot");
+				artificialBody.GeometryRoot = new GameObject($"GeometryRoot_{type}_{guid}");
 				GeometryRoot geometryRoot = artificialBody.GeometryRoot.AddComponent<GeometryRoot>();
-				artificialBody.GeometryRoot.transform.parent = artificialBody.GeometryPlaceholder.transform;
-				artificialBody.GeometryRoot.transform.Reset();
+				artificialBody.GeometryRoot.transform.parent = world.SpaceObjectsRoot.transform;
 				geometryRoot.MainObject = artificialBody;
 				artificialBody.ArtificialRigidbody = artificialBody.GeometryRoot.AddComponent<Rigidbody>();
 				artificialBody.ArtificialRigidbody.isKinematic = true;
@@ -112,21 +111,8 @@ namespace ZeroGravity.Objects
 					ZeroOcclusion.DestroyOcclusionObjectsFor(this as SpaceObjectVessel);
 				}
 
-				foreach (Transform child in GeometryRoot.transform.GetChildren())
-				{
-					if (child != null)
-					{
-						Destroy(child.gameObject);
-					}
-				}
-
-				GeometryRoot.transform.parent = GeometryPlaceholder.transform;
-				GeometryRoot.transform.Reset();
-			}
-
-			if (ArtificialRigidbody != null)
-			{
-				Destroy(ArtificialRigidbody);
+				SceneHelper.RemoveCubemapProbes(GeometryRoot, World);
+				Destroy(GeometryRoot);
 			}
 
 			ArtificialRigidbody = null;
@@ -136,21 +122,37 @@ namespace ZeroGravity.Objects
 		{
 			if (ArtificialRigidbody != null && GeometryPlaceholder != null)
 			{
-				var position = GeometryPlaceholder.transform.position;
-				var rotation = GeometryPlaceholder.transform.rotation;
-				GeometryRoot.transform.position = position;
-				GeometryRoot.transform.rotation = rotation;
+				GeometryPlaceholder.transform.GetPositionAndRotation(out Vector3 position, out Quaternion rotation);
+				GeometryRoot.transform.SetPositionAndRotation(position, rotation);
 				ArtificialRigidbody.position = position;
 				ArtificialRigidbody.rotation = rotation;
 			}
 		}
 
-		protected virtual void UpdatePositionAndRotation(bool setLocalPositionAndRotation)
+		protected virtual void MoveGeometryRigidbodies(bool updateChildren)
 		{
-			if (ArtificialRigidbody != null && GeometryPlaceholder != null && transform.hasChanged)
+			if (ArtificialRigidbody != null && GeometryPlaceholder != null)
 			{
 				ArtificialRigidbody.position = GeometryPlaceholder.transform.position;
 				ArtificialRigidbody.rotation = GeometryPlaceholder.transform.rotation;
+			}
+		}
+
+		public override void SetTargetPositionAndRotation(Vector3? localPosition, Quaternion? localRotation,
+			bool instant = false)
+		{
+			base.SetTargetPositionAndRotation(localPosition, localRotation, instant);
+			if (instant)
+			{
+				UpdateArtificialBodyPosition(updateChildren: true);
+			}
+		}
+
+		protected virtual void UpdatePositionAndRotation(bool setLocalPositionAndRotation)
+		{
+			if (transform.hasChanged)
+			{
+				MoveGeometryRigidbodies(updateChildren: false);
 				transform.hasChanged = false;
 			}
 		}
@@ -176,11 +178,11 @@ namespace ZeroGravity.Objects
 			bool moved = SmoothPosition();
 			bool rotated = SmoothRotation();
 
-			// Smoothing moves the transform every step, so the geometry and colliders have to come along
-			// every step.
+			// Smoothing moves the transform every step, so the geometry has to come along every step. Only
+			// the rigidbody is moved, since writing the geometry's transform re-syncs every collider in it.
 			if (moved || rotated)
 			{
-				UpdateArtificialBodyPosition(updateChildren: true);
+				MoveGeometryRigidbodies(updateChildren: true);
 			}
 		}
 

@@ -1754,7 +1754,7 @@ namespace ZeroGravity.Objects
 					SetTargetPositionAndRotation(transform.localPosition, transform.localRotation, instant: true);
 				}
 
-				UpdateArtificialBodyPosition(updateChildren: false);
+				DockedToMainVessel.UpdateArtificialBodyPosition(updateChildren: true);
 				DockUndockCompleted(isDock: true, isInitialize: true);
 				ZeroOcclusion.CheckOcclusionFor(MainVessel, onlyCheckDistance: false);
 				foreach (SpaceObjectVessel allDockedVessel3 in MainVessel.AllDockedVessels)
@@ -1799,7 +1799,7 @@ Quaternion.Lerp(startingRotation, targetRot, Mathf.SmoothStep(0f, 1f, _lerpTimer
 					SetTargetPositionAndRotation(transform.localPosition, transform.localRotation, instant: true);
 				}
 
-				UpdateArtificialBodyPosition(updateChildren: false);
+				DockedToMainVessel.UpdateArtificialBodyPosition(updateChildren: true);
 
 				_lerpTimer += Time.deltaTime * 0.5f;
 				yield return new WaitForEndOfFrame();
@@ -1816,6 +1816,7 @@ Quaternion.Lerp(startingRotation, targetRot, Mathf.SmoothStep(0f, 1f, _lerpTimer
 				transform.SetLocalPositionAndRotation(RelativePosition, RelativeRotation);
 			}
 
+			DockedToMainVessel.UpdateArtificialBodyPosition(updateChildren: true);
 			DockUndockCompleted(isDock: true, isInitialize: false);
 		}
 
@@ -2288,7 +2289,11 @@ Quaternion.Lerp(startingRotation, targetRot, Mathf.SmoothStep(0f, 1f, _lerpTimer
 			EventSystem.RemoveListener(typeof(DestroyVesselMessage), DestroyVesselMessageListener);
 
 			World.RemoveArtificialBody(this);
-			SceneHelper.RemoveCubemapProbes(gameObject, World);
+			if (GeometryRoot != null)
+			{
+				DestroyGeometry();
+			}
+
 			World.ActiveVessels.TryRemove(Guid, out _);
 		}
 	}

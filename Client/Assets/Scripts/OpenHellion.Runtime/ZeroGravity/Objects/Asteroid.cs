@@ -63,7 +63,11 @@ namespace ZeroGravity.Objects
 		private void OnDestroy()
 		{
 			World.RemoveArtificialBody(this);
-			SceneHelper.RemoveCubemapProbes(gameObject, World);
+			if (GeometryRoot != null)
+			{
+				DestroyGeometry();
+			}
+
 			World.ActiveVessels.TryRemove(Guid, out _);
 		}
 
@@ -88,7 +92,7 @@ namespace ZeroGravity.Objects
 			World.ActiveVessels.TryAdd(Guid, this);
 			SceneHelper.FillCubemapProbes(sceneRoot, World);
 			SceneHelper.CheckTags(sceneRoot, Tag);
-			SceneHelper.FillMiningPoints(this, gameObject, MiningPoints, miningPoints);
+			SceneHelper.FillMiningPoints(this, sceneRoot, MiningPoints, miningPoints);
 			SceneObjectsLoaded = true;
 		}
 	}

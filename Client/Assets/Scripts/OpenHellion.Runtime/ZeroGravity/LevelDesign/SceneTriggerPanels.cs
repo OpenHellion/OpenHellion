@@ -24,7 +24,7 @@ namespace ZeroGravity.LevelDesign
 			base.Start();
 			if (_baseVesselSystem == null)
 			{
-				_baseVesselSystem = GetComponentInParent<SpaceObjectVessel>().VesselBaseSystem;
+				_baseVesselSystem = (GetComponentInParent<GeometryRoot>().MainObject as SpaceObjectVessel).VesselBaseSystem;
 			}
 
 			_baseVesselSystem.Accessories.Add(this);

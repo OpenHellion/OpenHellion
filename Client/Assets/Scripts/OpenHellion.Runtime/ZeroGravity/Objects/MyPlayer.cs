@@ -2727,8 +2727,11 @@ namespace ZeroGravity.Objects
 			{
 				World.RemoveArtificialBody(Parent as ArtificialBody);
 				Destroy(Parent.gameObject);
-				SceneQuestTrigger.OnTriggerInChildren(vessel.MainVessel.gameObject,
-					SceneQuestTriggerEvent.EnterStation);
+				foreach (SpaceObjectVessel stationVessel in vessel.AllVessels)
+				{
+					SceneQuestTrigger.OnTriggerInChildren(stationVessel.GeometryRoot,
+						SceneQuestTriggerEvent.EnterStation);
+				}
 			}
 
 			SceneQuestTrigger.OnTriggerInChildren(vessel.GeometryRoot, SceneQuestTriggerEvent.EnterVessel);
@@ -2788,8 +2791,11 @@ namespace ZeroGravity.Objects
 
 			SceneQuestTrigger.OnTriggerInChildren(vesselWeAreExiting.GeometryRoot,
 				SceneQuestTriggerEvent.ExitVessel);
-			SceneQuestTrigger.OnTriggerInChildren(vesselWeAreExiting.MainVessel.gameObject,
-				SceneQuestTriggerEvent.ExitStation);
+			foreach (SpaceObjectVessel stationVessel in vesselWeAreExiting.AllVessels)
+			{
+				SceneQuestTrigger.OnTriggerInChildren(stationVessel.GeometryRoot,
+					SceneQuestTriggerEvent.ExitStation);
+			}
 
 			if (vesselWeAreExiting is Ship)
 			{

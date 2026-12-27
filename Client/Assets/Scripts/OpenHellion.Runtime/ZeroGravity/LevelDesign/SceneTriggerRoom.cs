@@ -352,7 +352,10 @@ namespace ZeroGravity.LevelDesign
 			base.Start();
 			if (ParentVessel == null)
 			{
-				ParentVessel = GetComponentInParent<SpaceObjectVessel>();
+				GeometryRoot geometryRoot = GetComponentInParent<GeometryRoot>();
+				ParentVessel = geometryRoot != null
+					? geometryRoot.MainObject as SpaceObjectVessel
+					: GetComponentInParent<SpaceObjectVessel>();
 			}
 
 			ConnectedRooms = GetConnectedRooms();

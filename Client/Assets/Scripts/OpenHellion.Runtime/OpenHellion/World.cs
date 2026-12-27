@@ -615,6 +615,7 @@ namespace OpenHellion
 			// rebases it instead.
 			vessel.transform.localRotation = Quaternion.Slerp(vessel.transform.localRotation,
 				message.Rotation.ToQuaternion(), ArtificialBody.Blend(Time.fixedDeltaTime));
+			vessel.UpdateArtificialBodyPosition(updateChildren: true);
 			vessel.SetVelocity(vessel.Velocity, message.AngularVelocity.ToVector3());
 		}
 

@@ -68,7 +68,7 @@ namespace ZeroGravity.LevelDesign
 
 		private void Awake()
 		{
-			_parentVessel = gameObject.GetComponentInParent<SpaceObjectVessel>();
+			_parentVessel = GetComponentInParent<GeometryRoot>().MainObject as SpaceObjectVessel;
 		}
 
 		private void Start()

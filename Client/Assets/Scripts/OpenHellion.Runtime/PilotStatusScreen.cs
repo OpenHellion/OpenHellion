@@ -165,9 +165,8 @@ public class PilotStatusScreen : MonoBehaviour
 		CheckSystems(parentShip);
 		if (parentShip != null)
 		{
-			SceneTriggerRoom[] componentsInChildren =
-				parentShip.MainVessel.GetComponentsInChildren<SceneTriggerRoom>();
-			foreach (SceneTriggerRoom sceneTriggerRoom in componentsInChildren)
+			foreach (SceneTriggerRoom sceneTriggerRoom in parentShip.AllVessels.SelectMany(vessel =>
+				         vessel.GeometryRoot.GetComponentsInChildren<SceneTriggerRoom>()))
 			{
 				if (sceneTriggerRoom.Breach)
 				{

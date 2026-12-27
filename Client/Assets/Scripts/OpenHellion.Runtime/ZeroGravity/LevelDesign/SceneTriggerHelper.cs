@@ -25,8 +25,8 @@ namespace ZeroGravity.LevelDesign
 		{
 			string text = trigger.GetType().Name + "|";
 			Transform transform = trigger.transform;
-			SpaceObjectVessel componentInParent = transform.GetComponentInParent<SpaceObjectVessel>();
-			if (componentInParent == null)
+			GeometryRoot geometryRoot = transform.GetComponentInParent<GeometryRoot>();
+			if (geometryRoot == null)
 			{
 				return null;
 			}
@@ -58,7 +58,7 @@ namespace ZeroGravity.LevelDesign
 				break;
 			}
 
-			return new VesselObjectID(componentInParent.Guid, Mathf.Abs(text.GetHashCode()));
+			return new VesselObjectID(geometryRoot.MainObject.Guid, Mathf.Abs(text.GetHashCode()));
 		}
 
 		public static bool OtherPlayerLockedToTrigger(this BaseSceneTrigger trigger, World state)
