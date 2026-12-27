@@ -297,6 +297,7 @@ namespace OpenHellion
 			{
 				Debug.Log("Returning to main menu...");
 				_openMainSceneStarted = true;
+				InGameGUI.QuestCutScene.OnCutSceneFinished();
 				Globals.ToggleCursor(true);
 				if (MyPlayer.Instance != null)
 				{
