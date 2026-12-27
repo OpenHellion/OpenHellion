@@ -87,6 +87,8 @@ namespace OpenHellion.Diagnostics
 
 		private const float MaxPlayerPivotGap = 1f;
 
+		private const double ClockErrorLogIntervalSeconds = 30.0;
+
 		private static (long Guid, Vector3 Offset, float RelativeSpeed)[] _rebaseSnapshot;
 
 		private static long _rebaseFromAnchor;
@@ -96,6 +98,14 @@ namespace OpenHellion.Diagnostics
 		private static bool _playerPivotWasMissing;
 
 		private static float _nextInvariantCheckUnscaledTime;
+
+		private static double _clockErrorIntervalStartTime;
+
+		private static int _clockErrorMessageCount;
+
+		private static double _lowestClockMinusMessageTime;
+
+		private static double _highestClockMinusMessageTime;
 
 		public static bool TryGather(out DiagnosticsState state)
 		{
@@ -296,6 +306,31 @@ namespace OpenHellion.Diagnostics
 				                     $"server {serverOffsetFromPreviousAnchor:F2}, player in pivot {player.transform.localPosition:F2}, " +
 				                     $"player corrected {movementMessage.PlayerPosition != null}, anchor {world.AnchorGuid} -> {movementMessage.AnchorGuid}");
 			}
+		}
+
+		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		public static void RecordSolarSystemClockError(World world, double messageSolarSystemTime)
+		{
+			double now = Time.realtimeSinceStartupAsDouble;
+			if (_clockErrorMessageCount > 0 && now - _clockErrorIntervalStartTime >= ClockErrorLogIntervalSeconds)
+			{
+				DiagnosticsLog.Write($"solar system clock minus message time: lowest {_lowestClockMinusMessageTime * 1000.0:F0} ms, " +
+				                     $"highest {_highestClockMinusMessageTime * 1000.0:F0} ms, {_clockErrorMessageCount} messages in " +
+				                     $"{now - _clockErrorIntervalStartTime:F0} s, latency {world.LatencyMs} ms");
+				_clockErrorMessageCount = 0;
+			}
+
+			double clockMinusMessageTime = world.SolarSystem.UnbufferedCurrentTime - messageSolarSystemTime;
+			if (_clockErrorMessageCount == 0)
+			{
+				_clockErrorIntervalStartTime = now;
+				_lowestClockMinusMessageTime = clockMinusMessageTime;
+				_highestClockMinusMessageTime = clockMinusMessageTime;
+			}
+
+			_clockErrorMessageCount++;
+			_lowestClockMinusMessageTime = System.Math.Min(_lowestClockMinusMessageTime, clockMinusMessageTime);
+			_highestClockMinusMessageTime = System.Math.Max(_highestClockMinusMessageTime, clockMinusMessageTime);
 		}
 
 		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]

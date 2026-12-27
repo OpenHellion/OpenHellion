@@ -49,6 +49,8 @@ namespace ZeroGravity.Objects
 
 		public double CurrentTime => _currentTime;
 
+		public double UnbufferedCurrentTime => HiResTime.Milliseconds / 1000.0 - _timeCorrection;
+
 		private void Awake()
 		{
 			EventSystem.AddListener<StateUpdateMessage>(StateUpdateMessageListener);

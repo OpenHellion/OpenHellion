@@ -659,6 +659,7 @@ namespace OpenHellion
 				float snapshotAgeSeconds = (float)(Time.fixedTimeAsDouble - (movementMessage.SolarSystemTime + _serverTimeOffset.Value));
 
 				WorldDiagnostics.RecordPlayerPivotGap(this, MyPlayer.Instance, movementMessage, snapshotAgeSeconds);
+				WorldDiagnostics.RecordSolarSystemClockError(this, movementMessage.SolarSystemTime);
 
 				bool anchorChanged = AnchorGuid != movementMessage.AnchorGuid;
 				if (anchorChanged)
