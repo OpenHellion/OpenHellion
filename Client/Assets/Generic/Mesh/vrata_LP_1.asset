@@ -4,9 +4,10 @@
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_Name: vrata_LP_1
-  serializedVersion: 9
+  serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
@@ -26,14 +27,17 @@ Mesh:
   m_BindPose: []
   m_BoneNameHashes: 
   m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
   m_MeshCompression: 0
   m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200010003000200020003000400030005000400040005000600050007000600060007000800070009000800080009000a000b0008000a000b000a000c000d000b000c000e000f0010000f001100100012000f000e00130012000e0014001200130015001400130015001600140016001700140016001800170018001900170018001a0019001a001b0019001c001d001e001d001f001e0020001f001d00210020001d00220023002400230025002400220024002600270022002600270026002800260029002800280029002a0029002b002a002c002d002e002d002f002e0030002d002c00310030002c00320033003400330035003400340035003600350037003600360037003800370039003800380039003a0039003b003a003a003b003c003d003a003c003d003c003e003f003d003e00
+  m_IndexBuffer: 000001000200010003000200020003000400030005000400040005000600050007000600060007000800070009000800080009000a000b0008000a000b000a000c000d000b000c000e000f0010000f001100100012000f000e00130012000e0014001200130015001400130015001600140016001700140016001800170018001900170018001a0019001a001b0019001c001d001e001d001f001e0020001f001d00210020001d00220023002400230025002400220024002600270022002600270026002800260029002800280029002a0029002b002a002c002d002e002d002f002e0030002d002c00310030002c00320033003400330035003400340035003600350037003600360037003800370039003800380039003a0039003b003a003a003b003c003d003a003c003d003c003e003f003d003e00y
   m_VertexData:
-    serializedVersion: 2
+    serializedVersion: 3
     m_VertexCount: 64
     m_Channels:
     - stream: 0
@@ -149,9 +153,29 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: -0.01702875, y: -0.074447215, z: 0.09083505}
     m_Extent: {x: 0.01702875, y: 0.08068299, z: 0.090845466}
-  m_MeshUsageFlags: 16
+  m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 1
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
-  m_MeshMetrics[0]: 3.4501402
-  m_MeshMetrics[1]: 1
-  m_MeshOptimized: 1
+  'm_MeshMetrics[0]': 3.4501402
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: -1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0

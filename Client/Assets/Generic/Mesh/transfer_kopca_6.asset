@@ -4,9 +4,10 @@
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_Name: transfer_kopca_6
-  serializedVersion: 9
+  serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
@@ -26,14 +27,17 @@ Mesh:
   m_BindPose: []
   m_BoneNameHashes: 
   m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
   m_MeshCompression: 0
-  m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
+  m_IsReadable: 0
+  m_KeepVertices: 0
+  m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 0000010002000100030002000200030004000300050004000600070008000700090008000a000b000c000b000d000c000e000f0010000f0011001000120013001400130015001400120014001600170012001600180019001a0019001b001a001c001d001e001d001f001e002000210022002100230022002400250026002500270026002400260028002900240028002a002b002c002a002c002d002e002a002d002f0030003100320030002f00300032003100330032002f003200330034003200340031003300350034003400350036003100340037003400360037003600380037003800390037003a003b003c003d003e003f003e0040003f003e003d0041003d00420041003f004000430040004400430045004600470046004800470049004a004b004a004c004b004d004e004f004e0050004f00
+  m_IndexBuffer: 0000010002000100030002000200030004000300050004000600070008000700090008000a000b000c000b000d000c000e000f0010000f0011001000120013001400130015001400120014001600170012001600180019001a0019001b001a001c001d001e001d001f001e002000210022002100230022002400250026002500270026002400260028002900240028002a002b002c002a002c002d002e002a002d002f0030003100320030002f00300032003100330032002f003200330034003200340031003300350034003400350036003100340037003400360037003600380037003800390037003a003b003c003d003e003f003e0040003f003e003d0041003d00420041003f004000430040004400430045004600470046004800470049004a004b004a004c004b004d004e004f004e0050004f00y
   m_VertexData:
-    serializedVersion: 2
+    serializedVersion: 3
     m_VertexCount: 81
     m_Channels:
     - stream: 0
@@ -149,9 +153,29 @@ Mesh:
   m_LocalAABB:
     m_Center: {x: -0.0027085203, y: -0.006402731, z: -0.008765038}
     m_Extent: {x: 0.014794992, y: 0.110854335, z: 0.11745857}
-  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
-  m_MeshMetrics[0]: 16.400303
-  m_MeshMetrics[1]: 0.1135795
-  m_MeshOptimized: 1
+  'm_MeshMetrics[0]': 16.400303
+  'm_MeshMetrics[1]': 0.1135795
+  m_MeshOptimizationFlags: -1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
