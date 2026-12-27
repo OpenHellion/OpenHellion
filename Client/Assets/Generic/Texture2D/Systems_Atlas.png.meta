@@ -8,6 +8,12 @@ TextureImporter:
   - first:
       213: 21300002
     second: naniteDiffuserIcon
+  - first:
+      213: 21300004
+    second: powerSupplySystemIcon
+  - first:
+      213: 21300006
+    second: propulsionSystemIcon
   externalObjects: {}
   serializedVersion: 11
   mipmaps:
@@ -356,6 +362,48 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: powerSupplySystemIcon
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 824
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ef9356d27be4b30bcde372d5b8c3d5d
+      internalID: 21300004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: propulsionSystemIcon
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 824
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2812d3ade2a4a85aeab804398e9f635
+      internalID: 21300006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -367,6 +415,8 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
+      powerSupplySystemIcon: 21300004
+      propulsionSystemIcon: 21300006
       naniteDiffuserIcon: 21300002
       lifeSupportSystemIcon: 21300000
   spritePackingTag: 

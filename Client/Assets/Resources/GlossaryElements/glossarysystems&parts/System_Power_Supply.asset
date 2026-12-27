@@ -74,4 +74,4 @@ MonoBehaviour:
 
 	Catalyst'
   Image: {fileID: 21300000, guid: ca67e5fc1c85c9244b54e082264eb82c, type: 3}
-  _Icon: {fileID: 0}
+  _Icon: {fileID: 21300004, guid: 61598cddcbbfd9345b0eb38dd9beab6a, type: 3}

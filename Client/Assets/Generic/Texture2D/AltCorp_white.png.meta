@@ -134,10 +134,7 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    outline:
-    - - {x: -70, y: -14}
-      - {x: -81, y: -25}
-      - {x: -72, y: -28}
+    outline: []
     customData: 
     physicsShape:
     - - {x: 105.99999, y: -38}

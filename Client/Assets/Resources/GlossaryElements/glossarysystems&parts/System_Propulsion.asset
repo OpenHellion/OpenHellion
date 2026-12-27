@@ -78,4 +78,4 @@ MonoBehaviour:
 
 	Warp Cell'
   Image: {fileID: 21300000, guid: 653c8ce513268c541b9b529d67582a68, type: 3}
-  _Icon: {fileID: 0}
+  _Icon: {fileID: 21300006, guid: 61598cddcbbfd9345b0eb38dd9beab6a, type: 3}
