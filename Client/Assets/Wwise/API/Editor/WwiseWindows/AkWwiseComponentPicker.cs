@@ -189,7 +189,7 @@ public class AkWwiseComponentPicker : UnityEditor.EditorWindow
 			s_componentPicker.m_PickedSourceEditorWindow = pickedSourceEditorWindow;
 			s_componentPicker.m_ObjectSelectorId = pickedSourceControlId;
 
-			UnityEditor.IMGUI.Controls.TreeViewState treeViewState = new UnityEditor.IMGUI.Controls.TreeViewState();
+			UnityEditor.IMGUI.Controls.TreeViewState<int> treeViewState = new UnityEditor.IMGUI.Controls.TreeViewState<int>();
 			s_componentPicker.m_treeView = new AkWwiseTreeView(treeViewState, AkWwiseProjectInfo.GetTreeData(), objectType);
 			s_componentPicker.m_treeView.DragDropEnabled = false;
 			s_componentPicker.m_treeView.SetDoubleClickFunction(s_componentPicker.SetGuid);

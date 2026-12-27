@@ -62,8 +62,8 @@ public abstract class AkWwiseTreeDataSource
 
 	public event System.Action modelChanged;
 
-	static readonly List<TreeViewItem> collapsedChildren = new List<TreeViewItem>();
-	public static List<TreeViewItem> CreateCollapsedChild()
+	static readonly List<TreeViewItem<int>> collapsedChildren = new List<TreeViewItem<int>>();
+	public static List<TreeViewItem<int>> CreateCollapsedChild()
 	{
 		// To mark a collapsed parent we use a list with one element that is null.
 		// The null element in the children list ensures we show the collapse arrow.
@@ -129,7 +129,7 @@ public abstract class AkWwiseTreeDataSource
 	public IList<int> GetAncestors(int id)
 	{
 		var parents = new List<int>();
-		TreeViewItem el = FindById(id);
+		TreeViewItem<int> el = FindById(id);
 		if (el != null)
 		{
 			while (el.parent != null)
@@ -180,7 +180,7 @@ public abstract class AkWwiseTreeDataSource
 			modelChanged();
 	}
 
-	public bool IsExpanded(TreeViewState state, int id)
+	public bool IsExpanded(TreeViewState<int> state, int id)
 	{
 		if (ProjectRoot != null && id == ProjectRoot.id)
 		{

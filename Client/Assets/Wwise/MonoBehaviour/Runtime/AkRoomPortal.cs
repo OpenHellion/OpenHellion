@@ -118,7 +118,7 @@ public class AkRoomPortal : AkTriggerHandler
 	public bool IsValid { get { return frontRoomID != backRoomID; } }
 
 	/// Access the portal's ID
-	public ulong GetID() { return (ulong)GetInstanceID(); }
+	public ulong GetID() { return UnityEngine.EntityId.ToULong(GetEntityId()); }
 
 	protected override void Awake()
 	{

@@ -168,7 +168,7 @@ public class Reflection : MonoBehaviour
 			}
 
 			m_ReflectionTexture = new RenderTexture(m_TextureSize, m_TextureSize, 16);
-			m_ReflectionTexture.name = "__MirrorReflection" + GetInstanceID();
+			m_ReflectionTexture.name = "__MirrorReflection" + GetEntityId();
 			m_ReflectionTexture.isPowerOfTwo = true;
 			m_ReflectionTexture.hideFlags = HideFlags.DontSave;
 			m_OldReflectionTextureSize = m_TextureSize;
@@ -178,7 +178,7 @@ public class Reflection : MonoBehaviour
 		if (!reflectionCamera)
 		{
 			GameObject gameObject =
-				new GameObject("Mirror Refl Camera id" + GetInstanceID() + " for " + currentCamera.GetInstanceID(),
+				new GameObject("Mirror Refl Camera id" + GetEntityId() + " for " + currentCamera.GetEntityId(),
 					typeof(Camera), typeof(Skybox));
 			reflectionCamera = gameObject.GetComponent<Camera>();
 			reflectionCamera.enabled = false;

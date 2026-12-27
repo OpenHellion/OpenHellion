@@ -314,7 +314,7 @@ public static class AkCallbackManager
 							if (AkMonitoringCallbackInfo.gameObjID != AkSoundEngine.AK_INVALID_GAME_OBJECT)
 							{
 								var obj =
-									UnityEditor.EditorUtility.InstanceIDToObject((int) AkMonitoringCallbackInfo.gameObjID) as
+									UnityEditor.EditorUtility.EntityIdToObject(UnityEngine.EntityId.FromULong(AkMonitoringCallbackInfo.gameObjID)) as
 										UnityEngine.GameObject;
 								if (obj != null)
 									msg += " (GameObject: " + obj + ")";

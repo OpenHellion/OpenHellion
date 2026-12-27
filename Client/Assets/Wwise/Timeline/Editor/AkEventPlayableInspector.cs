@@ -131,13 +131,13 @@ public class AkEventPlayableInspector : UnityEditor.Editor
 
 			var path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
 			var objects = UnityEditor.AssetDatabase.LoadAllAssetsAtPath(path);
-			var instanceIds = new System.Collections.Generic.List<int>();
+			var instanceIds = new System.Collections.Generic.List<UnityEngine.EntityId>();
 			foreach (var obj in objects)
 			{
 				if (obj == null)
 					continue;
 
-				var id = obj.GetInstanceID();
+				var id = obj.GetEntityId();
 				if (!instanceIds.Contains(id))
 					instanceIds.Add(id);
 			}
@@ -148,7 +148,7 @@ public class AkEventPlayableInspector : UnityEditor.Editor
 				objects = UnityEditor.AssetDatabase.LoadAllAssetsAtPath(path);
 				foreach (var obj in objects)
 				{
-					if (obj && obj.GetInstanceID() == id)
+					if (obj && obj.GetEntityId() == id)
 					{
 						var playable = obj as AkEventPlayable;
 						if (playable)

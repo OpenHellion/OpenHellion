@@ -21,7 +21,7 @@ using System.Collections.Generic;
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
 
-public class AkWwiseTreeViewItem : TreeViewItem, System.IEquatable<AkWwiseTreeViewItem>
+public class AkWwiseTreeViewItem : TreeViewItem<int>, System.IEquatable<AkWwiseTreeViewItem>
 {
 	public System.Guid objectGuid;
 	public WwiseObjectType objectType;
@@ -68,7 +68,7 @@ public class AkWwiseTreeViewItem : TreeViewItem, System.IEquatable<AkWwiseTreeVi
 			numChildren = 0;
 		}
 
-		children = new List<TreeViewItem>();
+		children = new List<TreeViewItem<int>>();
 		this.depth = depth;
 
 	}
@@ -78,7 +78,7 @@ public class AkWwiseTreeViewItem : TreeViewItem, System.IEquatable<AkWwiseTreeVi
 		objectGuid = objGuid;
 		objectType = objType;
 
-		children = new List<TreeViewItem>();
+		children = new List<TreeViewItem<int>>();
 		this.depth = depth;
 	}
 
@@ -86,14 +86,14 @@ public class AkWwiseTreeViewItem : TreeViewItem, System.IEquatable<AkWwiseTreeVi
 	{
 		objectGuid = System.Guid.Empty;
 		objectType = WwiseObjectType.None;
-		children = new List<TreeViewItem>();
+		children = new List<TreeViewItem<int>>();
 	}
 
 	public AkWwiseTreeViewItem(AkWwiseTreeViewItem other) : base(other.id, other.depth, other.displayName)
 	{
 		objectGuid = other.objectGuid;
 		objectType = other.objectType;
-		children = new List<TreeViewItem>();
+		children = new List<TreeViewItem<int>>();
 		this.depth = other.depth;
 	}
 
@@ -115,7 +115,7 @@ public class AkWwiseTreeViewItem : TreeViewItem, System.IEquatable<AkWwiseTreeVi
 		isSorted = true;
 	}
 
-	public override int CompareTo(TreeViewItem B)
+	public override int CompareTo(TreeViewItem<int> B)
 	{
 		return CompareTo(this, B as AkWwiseTreeViewItem);
 	}

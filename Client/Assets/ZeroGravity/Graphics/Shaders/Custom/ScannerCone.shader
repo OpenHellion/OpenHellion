@@ -73,6 +73,7 @@ Shader "Custom/ScannerCone"
             #pragma shader_feature_local _SCANNERPANNINGONOFF_ON
 
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
+            #pragma multi_compile _ _LIGHT_FALLOFF_QUADRATIC
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION

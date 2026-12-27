@@ -315,16 +315,17 @@ namespace ZeroGravity.Objects
 					return;
 				}
 
-				World.RemoveArtificialBody(Parent as ArtificialBody);
-				Destroy(Parent.gameObject);
+				Pivot pivotWeAreLeaving = (Pivot)Parent;
 				Parent = World.GetVessel(attachData.ParentGUID);
+				SetParentTransferableObjectsRoot();
+				World.RemoveArtificialBody(pivotWeAreLeaving);
+				Destroy(pivotWeAreLeaving.gameObject);
 				if (Item != null)
 				{
 					Item.AttachToObject(Parent, sendAttachMessage: false);
 					return;
 				}
 
-				transform.parent = Parent.TransferableObjectsRoot.transform;
 				ResetRoomTriggers();
 				ToggleActive(isActive: true);
 				ToggleEnabled(isEnabled: true, toggleColliders: true);
@@ -558,14 +559,14 @@ namespace ZeroGravity.Objects
 			if (!IsAttached)
 			{
 				bool parentChanged = Parent != vessel;
-				if (Parent is Pivot && parentChanged)
-				{
-					World.RemoveArtificialBody(Parent as ArtificialBody);
-					Destroy(Parent.gameObject);
-				}
-
+				Pivot pivotWeAreLeaving = Parent as Pivot;
 				Parent = vessel;
 				transform.parent = vessel.TransferableObjectsRoot.transform;
+				if (pivotWeAreLeaving != null)
+				{
+					World.RemoveArtificialBody(pivotWeAreLeaving);
+					Destroy(pivotWeAreLeaving.gameObject);
+				}
 
 				// The server only learns about vessel membership from us, the same way ExitVessel and
 				// DockedVesselParentChanged report it.

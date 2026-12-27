@@ -8,10 +8,10 @@
             <OpenHellion.UI.HellionButton text="Video settings" name="Video"/>
             <OpenHellion.UI.HellionButton text="Audio settings" name="Audio"/>
         </ui:VisualElement>
-        <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="GameSettings" style="width: 770px; height: 700px;"/>
-        <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="ControlsSettings" style="width: 770px; height: 700px;"/>
-        <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="VideoSettings" style="width: 770px; height: 700px;"/>
-        <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="AudioSettings" style="width: 770px; height: 700px;"/>
+        <ui:ScrollView scroll-deceleration-rate="0.135" elasticity="0.1" name="GameSettings" style="width: 770px; height: 700px;"/>
+        <ui:ScrollView scroll-deceleration-rate="0.135" elasticity="0.1" name="ControlsSettings" style="width: 770px; height: 700px;"/>
+        <ui:ScrollView scroll-deceleration-rate="0.135" elasticity="0.1" name="VideoSettings" style="width: 770px; height: 700px;"/>
+        <ui:ScrollView scroll-deceleration-rate="0.135" elasticity="0.1" name="AudioSettings" style="width: 770px; height: 700px;"/>
         <ui:VisualElement name="SettingsActions" style="flex-direction: row; justify-content: space-between; width: 770px; margin-top: 10px;">
             <OpenHellion.UI.HellionButton text="Exit" name="ExitSettingsButton" colour="Decline"/>
             <OpenHellion.UI.HellionButton text="Apply" name="ApplySettingsButton" colour="Confirm"/>

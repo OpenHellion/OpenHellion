@@ -2666,10 +2666,10 @@ namespace ZeroGravity.Objects
 					? Parent as SpaceObjectVessel
 					: (Parent as SpaceObjectVessel).DockedToMainVessel;
 			SpaceObjectVessel spaceObjectVessel2 = !vessel.IsDocked ? vessel : vessel.DockedToMainVessel;
-			if (Parent is Pivot)
+			Pivot pivotWeAreLeaving = Parent as Pivot;
+			if (pivotWeAreLeaving != null)
 			{
-				World.RemoveArtificialBody(Parent as ArtificialBody);
-				Destroy(Parent.gameObject);
+				World.RemoveArtificialBody(pivotWeAreLeaving);
 				foreach (SpaceObjectVessel stationVessel in vessel.AllVessels)
 				{
 					SceneQuestTrigger.OnTriggerInChildren(stationVessel.GeometryRoot,
@@ -2679,6 +2679,11 @@ namespace ZeroGravity.Objects
 
 			SceneQuestTrigger.OnTriggerInChildren(vessel.GeometryRoot, SceneQuestTriggerEvent.EnterVessel);
 			Parent = vessel;
+			if (pivotWeAreLeaving != null)
+			{
+				Destroy(pivotWeAreLeaving.gameObject);
+			}
+
 			if (CurrentHelmet != null && Parent is Ship)
 			{
 				CurrentHelmet.HudUI.Radar.CanRadarWork = false;

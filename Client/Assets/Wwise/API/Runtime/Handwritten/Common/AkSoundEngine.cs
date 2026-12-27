@@ -65,7 +65,7 @@ public partial class AkSoundEngine
 
 	private static ulong InternalGameObjectHash(UnityEngine.GameObject gameObject)
 	{
-		return gameObject == null ? AK_INVALID_GAME_OBJECT : (ulong) gameObject.GetInstanceID();
+		return gameObject == null ? AK_INVALID_GAME_OBJECT : UnityEngine.EntityId.ToULong(gameObject.GetEntityId());
 	}
 
 	/// <summary>

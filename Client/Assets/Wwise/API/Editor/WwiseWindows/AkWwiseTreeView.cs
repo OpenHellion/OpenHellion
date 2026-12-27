@@ -19,7 +19,7 @@ Copyright (c) 2022 Audiokinetic Inc.
 using System.Linq;
 using System.Collections.Generic;
 using UnityEditor.IMGUI.Controls;
-public class AkWwiseTreeView : TreeView
+public class AkWwiseTreeView : TreeView<int>
 {
 
 	public enum PickerMode
@@ -50,7 +50,7 @@ public class AkWwiseTreeView : TreeView
 		};
 
 
-	public AkWwiseTreeView(TreeViewState treeViewState,
+	public AkWwiseTreeView(TreeViewState<int> treeViewState,
 		MultiColumnHeader multiColumnHeader, AkWwiseTreeDataSource data)
 		: base(treeViewState, multiColumnHeader)
 	{
@@ -59,7 +59,7 @@ public class AkWwiseTreeView : TreeView
 		Reload();
 	}
 
-	public AkWwiseTreeView(TreeViewState treeViewState,
+	public AkWwiseTreeView(TreeViewState<int> treeViewState,
 		AkWwiseTreeDataSource data, WwiseObjectType componentType)
 	: base(treeViewState)
 
@@ -181,7 +181,7 @@ public class AkWwiseTreeView : TreeView
 		base.OnGUI(rect);
 	}
 
-	protected override TreeViewItem BuildRoot()
+	protected override TreeViewItem<int> BuildRoot()
 	{ 
 		return m_dataSource.CreateProjectRootItem();
 	}
@@ -191,8 +191,8 @@ public class AkWwiseTreeView : TreeView
 		BuildRows(new AkWwiseTreeViewItem());
 	}
 
-	protected override IList<TreeViewItem> BuildRows(
-		TreeViewItem root)
+	protected override IList<TreeViewItem<int>> BuildRows(
+		TreeViewItem<int> root)
 	{
 		m_Rows.Clear();
 
@@ -210,7 +210,7 @@ public class AkWwiseTreeView : TreeView
 		TreeUtility.SortTreeIfNecessary(dataRoot);
 		AddChildrenRecursive(dataRoot, m_Rows);
 		searchString = "";
-		return m_Rows.Cast<TreeViewItem>().ToList();
+		return m_Rows.Cast<TreeViewItem<int>>().ToList();
 	}
 
 
@@ -465,7 +465,7 @@ public class AkWwiseTreeView : TreeView
 		}
 	}
 
-	public void SetExpandedUpwardsRecursive(TreeViewItem item)
+	public void SetExpandedUpwardsRecursive(TreeViewItem<int> item)
 	{
 		if (item == null)
 		{
@@ -484,7 +484,7 @@ public class AkWwiseTreeView : TreeView
 	#endregion
 
 	#region click and drag/drop
-	protected override bool CanMultiSelect(TreeViewItem item)
+	protected override bool CanMultiSelect(TreeViewItem<int> item)
 	{
 		return false;
 	}
@@ -692,12 +692,12 @@ public class AkWwiseTreeView : TreeView
 			item.displayName = args.newName;
 		}
 	}
-	protected override bool CanRename(TreeViewItem item)
+	protected override bool CanRename(TreeViewItem<int> item)
 	{
 		return CanRenameWithLog(item, true);
 	}
 
-	protected bool CanRenameWithLog(TreeViewItem item, bool log)
+	protected bool CanRenameWithLog(TreeViewItem<int> item, bool log)
 	{
 		if (!CheckWaapi()) return false;
 
@@ -723,7 +723,7 @@ public class AkWwiseTreeView : TreeView
 		return true;
 	}
 
-	protected bool CanPlay(TreeViewItem item)
+	protected bool CanPlay(TreeViewItem<int> item)
 	{
 		if (!CheckWaapi()) return false;
 
@@ -732,7 +732,7 @@ public class AkWwiseTreeView : TreeView
 
 		return false;
 	}
-	protected bool CanDelete(TreeViewItem item, bool log = true)
+	protected bool CanDelete(TreeViewItem<int> item, bool log = true)
 	{
 		if (!CheckWaapi()) return false;
 
@@ -748,13 +748,13 @@ public class AkWwiseTreeView : TreeView
 		return true;
 	}
 
-	protected bool CanSelect(TreeViewItem item)
+	protected bool CanSelect(TreeViewItem<int> item)
 	{
 		if (!CheckWaapi()) return false;
 		return true;
 	}
 
-	protected bool CanOpen(TreeViewItem item)
+	protected bool CanOpen(TreeViewItem<int> item)
 	{
 		if (!CheckWaapi()) return false;
 		return true;

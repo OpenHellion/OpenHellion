@@ -24,13 +24,13 @@ public class AkPortalManager
 	public System.Collections.Generic.List<AkEnvironment> EnvironmentList =
 		new System.Collections.Generic.List<AkEnvironment>();
 
-	public System.Collections.Generic.Dictionary<int, System.Collections.Generic.List<AkEnvironment>>[]
+	public System.Collections.Generic.Dictionary<UnityEngine.EntityId, System.Collections.Generic.List<AkEnvironment>>[]
 		IntersectingEnvironments =
 		{
 			//All environments on the negative side of each portal(opposite to the direction of the chosen axis)
-			new System.Collections.Generic.Dictionary<int, System.Collections.Generic.List<AkEnvironment>>(),
+			new System.Collections.Generic.Dictionary<UnityEngine.EntityId, System.Collections.Generic.List<AkEnvironment>>(),
 			//All environments on the positive side of each portal(same direction as the chosen axis)
-			new System.Collections.Generic.Dictionary<int, System.Collections.Generic.List<AkEnvironment>>()
+			new System.Collections.Generic.Dictionary<UnityEngine.EntityId, System.Collections.Generic.List<AkEnvironment>>()
 		};
 
 	private float m_timeStamp = UnityEngine.Time.realtimeSinceStartup;
@@ -89,10 +89,10 @@ public class AkPortalManager
 
 		for (var i = 0; i < 2; i++)
 		{
-			if (!IntersectingEnvironments[i].TryGetValue(in_portal.GetInstanceID(), out envList[i]))
+			if (!IntersectingEnvironments[i].TryGetValue(in_portal.GetEntityId(), out envList[i]))
 			{
 				envList[i] = new System.Collections.Generic.List<AkEnvironment>();
-				IntersectingEnvironments[i][in_portal.GetInstanceID()] = envList[i];
+				IntersectingEnvironments[i][in_portal.GetEntityId()] = envList[i];
 			}
 			else
 				envList[i].Clear();
@@ -139,11 +139,11 @@ public class AkPortalManager
 						? 1
 						: 0;
 
-					if (!IntersectingEnvironments[index].TryGetValue(PortalList[i].GetInstanceID(), out envList))
+					if (!IntersectingEnvironments[index].TryGetValue(PortalList[i].GetEntityId(), out envList))
 					{
 						envList = new System.Collections.Generic.List<AkEnvironment>();
 						envList.Add(in_env);
-						IntersectingEnvironments[index][PortalList[i].GetInstanceID()] = envList;
+						IntersectingEnvironments[index][PortalList[i].GetEntityId()] = envList;
 					}
 					else if (!envList.Contains(in_env))
 						envList.Add(in_env);

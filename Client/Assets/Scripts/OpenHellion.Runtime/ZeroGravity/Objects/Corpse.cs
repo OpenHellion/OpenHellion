@@ -382,13 +382,13 @@ namespace ZeroGravity.Objects
 		{
 			if (!IsKinematic && !(vessel == null))
 			{
-				if (Parent is Pivot && Parent != vessel)
-				{
-					World.RemoveArtificialBody(Parent as ArtificialBody);
-					Destroy(Parent.gameObject);
-				}
-
+				Pivot pivotWeAreLeaving = Parent as Pivot;
 				Parent = vessel;
+				if (pivotWeAreLeaving != null)
+				{
+					World.RemoveArtificialBody(pivotWeAreLeaving);
+					Destroy(pivotWeAreLeaving.gameObject);
+				}
 			}
 		}
 

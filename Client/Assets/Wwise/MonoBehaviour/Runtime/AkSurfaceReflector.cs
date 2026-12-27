@@ -66,7 +66,7 @@ public class AkSurfaceReflector : UnityEngine.MonoBehaviour
 
 	public ulong GetID()
 	{
-		return (ulong)GetInstanceID();
+		return UnityEngine.EntityId.ToULong(GetEntityId());
 	}
 
 	public static void SetGeometryFromMesh(
@@ -411,7 +411,7 @@ public class AkSurfaceReflector : UnityEngine.MonoBehaviour
 	[System.Obsolete(AkSoundEngine.Deprecation_2019_2_0)]
 	public static ulong GetAkGeometrySetID(UnityEngine.MeshFilter meshFilter)
 	{
-		return (ulong)meshFilter.GetInstanceID();
+		return UnityEngine.EntityId.ToULong(meshFilter.GetEntityId());
 	}
 
 	[System.Obsolete(AkSoundEngine.Deprecation_2019_2_0)]

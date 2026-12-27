@@ -660,7 +660,7 @@ public class AkWwiseTreeWAAPIDataSource : AkWwiseTreeDataSource
 		}
 	}
 
-	void Preload(AkWwiseTreeViewItem parent, TreeViewState treeState)
+	void Preload(AkWwiseTreeViewItem parent, TreeViewState<int> treeState)
 	{
 		if (parent == null)
 		{
@@ -717,7 +717,7 @@ public class AkWwiseTreeWAAPIDataSource : AkWwiseTreeDataSource
 	{
 		this.treeviewCommandQueue = new ConcurrentQueue<TreeViewCommand>();
 		if (ProjectRoot != null)
-			ProjectRoot.children = new List<TreeViewItem>();
+			ProjectRoot.children = new List<TreeViewItem<int>>();
 		if (still_connected)
 		{
 			UnsubscribeTopics();

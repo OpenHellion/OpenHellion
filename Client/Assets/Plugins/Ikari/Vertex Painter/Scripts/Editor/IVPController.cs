@@ -407,7 +407,7 @@ namespace Ikari.VertexPainter
                                             Mesh meshClone = Mesh.Instantiate(meshFilter.sharedMesh) as Mesh;
                                             meshClone.name = meshFilter.sharedMesh.name;
                                             IVPVariables.Data.ActualMesh = meshFilter.mesh = meshClone;
-                                            objectData.instanceID = objectData.GetInstanceID();
+                                            objectData.instanceID = objectData.GetEntityId().GetHashCode();
                                             objectData.instance = true;
 
 

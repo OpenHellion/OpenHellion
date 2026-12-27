@@ -252,13 +252,13 @@ public class WwiseSetupWizard
 			var objects = prefabObject.GetComponents<UnityEngine.MonoBehaviour>();
 
 #if UNITY_2018_3_OR_NEWER
-			var instanceIds = new System.Collections.Generic.List<int>();
+			var instanceIds = new System.Collections.Generic.List<UnityEngine.EntityId>();
 			foreach (var obj in objects)
 			{
 				if (obj == null)
 					continue;
 
-				var id = obj.GetInstanceID();
+				var id = obj.GetEntityId();
 				if (!instanceIds.Contains(id))
 					instanceIds.Add(id);
 			}
@@ -269,7 +269,7 @@ public class WwiseSetupWizard
 				objects = prefabObject.GetComponents<UnityEngine.MonoBehaviour>();
 				foreach (var obj in objects)
 				{
-					if (obj && obj.GetInstanceID() == id)
+					if (obj && obj.GetEntityId() == id)
 					{
 						MigrateObject(obj);
 						break;
@@ -363,13 +363,13 @@ public class WwiseSetupWizard
 			var objects = UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.MonoBehaviour>();
 
 #if UNITY_2018_3_OR_NEWER
-			var instanceIds = new System.Collections.Generic.List<int>();
+			var instanceIds = new System.Collections.Generic.List<UnityEngine.EntityId>();
 			foreach (var obj in objects)
 			{
 				if (obj == null)
 					continue;
 
-				var id = obj.GetInstanceID();
+				var id = obj.GetEntityId();
 				if (!instanceIds.Contains(id))
 					instanceIds.Add(id);
 			}
@@ -380,7 +380,7 @@ public class WwiseSetupWizard
 				objects = UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.MonoBehaviour>();
 				foreach (var obj in objects)
 				{
-					if (obj && obj.GetInstanceID() == id)
+					if (obj && obj.GetEntityId() == id)
 					{
 						MigrateObject(obj);
 						break;

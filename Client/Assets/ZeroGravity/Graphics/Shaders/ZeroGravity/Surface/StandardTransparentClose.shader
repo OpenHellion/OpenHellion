@@ -142,6 +142,7 @@ Shader "ZeroGravity/Surface/StandardTransparentClose"
             // realtime shadows (it received none), and without what URP skips for transparent surfaces:
             // SSAO, decals, and screen-space irradiance, which holds the opaque surface behind.
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            #pragma multi_compile _ _LIGHT_FALLOFF_QUADRATIC
             #pragma multi_compile _ EVALUATE_SH_MIXED EVALUATE_SH_VERTEX
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION

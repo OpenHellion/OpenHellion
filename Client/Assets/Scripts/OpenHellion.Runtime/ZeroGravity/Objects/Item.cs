@@ -512,10 +512,10 @@ namespace ZeroGravity.Objects
 			{
 				IItemSlot slot2 = Slot;
 				bool flag2 = attachToTrans != null;
-				if (DynamicObj.Parent is Pivot && DynamicObj.Parent != obj)
+				Pivot pivotItemIsLeaving = DynamicObj.Parent != obj ? DynamicObj.Parent as Pivot : null;
+				if (pivotItemIsLeaving != null)
 				{
-					World.RemoveArtificialBody(DynamicObj.Parent as ArtificialBody);
-					Destroy(DynamicObj.Parent.gameObject);
+					World.RemoveArtificialBody(pivotItemIsLeaving);
 				}
 
 				if (AttachPoint != null && AttachPoint != attachPoint)
@@ -632,6 +632,11 @@ namespace ZeroGravity.Objects
 					{
 						Debug.LogError("Dynamic object cannot be attached to DynamicObjectRoot");
 					}
+				}
+
+				if (pivotItemIsLeaving != null)
+				{
+					Destroy(pivotItemIsLeaving.gameObject);
 				}
 
 				World.InGameGUI.HelmetHud.HandsSlotUpdate();

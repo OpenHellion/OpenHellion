@@ -596,13 +596,13 @@ public class AkTimelineEventPlayable : UnityEngine.Playables.PlayableAsset, Unit
 
 				var path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
 				var objects = UnityEditor.AssetDatabase.LoadAllAssetsAtPath(path);
-				var instanceIds = new System.Collections.Generic.List<int>();
+				var instanceIds = new System.Collections.Generic.List<UnityEngine.EntityId>();
 				foreach (var obj in objects)
 				{
 					if (obj == null)
 						continue;
 
-					var id = obj.GetInstanceID();
+					var id = obj.GetEntityId();
 					if (!instanceIds.Contains(id))
 						instanceIds.Add(id);
 				}
@@ -613,7 +613,7 @@ public class AkTimelineEventPlayable : UnityEngine.Playables.PlayableAsset, Unit
 					objects = UnityEditor.AssetDatabase.LoadAllAssetsAtPath(path);
 					foreach (var obj in objects)
 					{
-						if (obj && obj.GetInstanceID() == id)
+						if (obj && obj.GetEntityId() == id)
 						{
 							var playable = obj as AkTimelineEventPlayable;
 							if (playable)

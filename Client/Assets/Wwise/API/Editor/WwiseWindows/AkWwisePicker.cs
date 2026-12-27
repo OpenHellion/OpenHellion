@@ -18,7 +18,7 @@ Copyright (c) 2022 Audiokinetic Inc.
 
 public class AkWwisePicker : UnityEditor.EditorWindow
 {
-	[UnityEngine.SerializeField] UnityEditor.IMGUI.Controls.TreeViewState m_treeViewState;
+	[UnityEngine.SerializeField] UnityEditor.IMGUI.Controls.TreeViewState<int> m_treeViewState;
 
 	public static AkWwiseTreeView m_treeView;
 	UnityEditor.IMGUI.Controls.SearchField m_SearchField;
@@ -33,7 +33,7 @@ public class AkWwisePicker : UnityEditor.EditorWindow
 	public void OnEnable()
 	{
 		if (m_treeViewState == null)
-			m_treeViewState = new UnityEditor.IMGUI.Controls.TreeViewState();
+			m_treeViewState = new UnityEditor.IMGUI.Controls.TreeViewState<int>();
 
 		var multiColumnHeaderState = AkWwiseTreeView.CreateDefaultMultiColumnHeaderState();
 		var multiColumnHeader = new UnityEditor.IMGUI.Controls.MultiColumnHeader(multiColumnHeaderState);

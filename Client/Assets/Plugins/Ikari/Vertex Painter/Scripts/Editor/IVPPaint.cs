@@ -38,7 +38,7 @@ public class IVPPaint : MonoBehaviour {
     //Add Object Properties if it's missing
     if (objectProperties == null) {
       objectProperties = hitData.collider.gameObject.AddComponent<IVPObjectData>();
-      objectProperties.instanceID = objectProperties.GetInstanceID();
+      objectProperties.instanceID = objectProperties.GetEntityId().GetHashCode();
     }
 
     //Instance
@@ -46,7 +46,7 @@ public class IVPPaint : MonoBehaviour {
       Mesh meshInstance = null;
 
       if (meshFilter != null) {
-        if (!objectProperties.instance || objectProperties.instance && objectProperties.instanceID != objectProperties.GetInstanceID()) {
+        if (!objectProperties.instance || objectProperties.instance && objectProperties.instanceID != objectProperties.GetEntityId().GetHashCode()) {
           meshFilter.sharedMesh = Instantiate(meshFilter.sharedMesh) as Mesh;
           meshInstance = meshFilter.sharedMesh;
           meshInstance.name = meshFilter.sharedMesh.name;
@@ -57,7 +57,7 @@ public class IVPPaint : MonoBehaviour {
 
         IVPVariables.Data.ActualMesh = meshInstance;
       } else if (skinMeshRenderer != null) {
-        if (!objectProperties.instance || objectProperties.instance && objectProperties.instanceID != objectProperties.GetInstanceID()) {
+        if (!objectProperties.instance || objectProperties.instance && objectProperties.instanceID != objectProperties.GetEntityId().GetHashCode()) {
           meshInstance = Instantiate(skinMeshRenderer.sharedMesh) as Mesh;
           meshInstance.name = skinMeshRenderer.sharedMesh.name;
           objectProperties.instance = true;
@@ -66,7 +66,7 @@ public class IVPPaint : MonoBehaviour {
         }
       }
 
-      objectProperties.instanceID = objectProperties.GetInstanceID();
+      objectProperties.instanceID = objectProperties.GetEntityId().GetHashCode();
       objectProperties.instance = true;
     }
 
@@ -81,7 +81,7 @@ public class IVPPaint : MonoBehaviour {
       }
 
       meshClone.name = meshFilter.sharedMesh.name;
-      objectProperties.instanceID = objectProperties.GetInstanceID();
+      objectProperties.instanceID = objectProperties.GetEntityId().GetHashCode();
       objectProperties.instance = true;
     }
   }
