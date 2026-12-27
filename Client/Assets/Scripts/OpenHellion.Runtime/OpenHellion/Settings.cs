@@ -82,7 +82,6 @@ namespace OpenHellion
 
 		public static void ApplySettings(SettingsData settings)
 		{
-			ControlsSubsystem.RealSensitivity = settings.MouseSensitivity;
 			ControlsSubsystem.InputActions.RemoveAllBindingOverrides();
 			if (!string.IsNullOrEmpty(settings.BindingOverridesJson))
 			{

@@ -103,14 +103,12 @@ namespace ZeroGravity.Objects
 				MyPlayer instance = MyPlayer.Instance;
 				if (instance.CurrentStance == MyPlayer.PlayerStance.Special)
 				{
-					instance.ChangeCamerasFov(Globals.Instance.DefaultCameraFov);
 					instance.ChangeStance(MyPlayer.PlayerStance.Active, ActiveSpeedMultiplier);
 					IsSpecialStance = false;
 					UpdateUI();
 				}
 				else
 				{
-					instance.ChangeCamerasFov(Globals.Instance.SpecialCameraFov);
 					instance.ChangeStance(MyPlayer.PlayerStance.Special, SpecialSpeedMultiplier);
 					IsSpecialStance = true;
 					UpdateUI();
@@ -153,7 +151,6 @@ namespace ZeroGravity.Objects
 				Magazine newReloadingItem = (Magazine)newItem;
 				if (magazinePos != null)
 				{
-					MyPlayer.Instance.ChangeCamerasFov(Globals.Instance.DefaultCameraFov);
 					MyPlayer.Instance.ReloadItem(newReloadingItem, Magazine,
 						!(Magazine != null)
 							? AnimatorHelper.ReloadType.JustLoad

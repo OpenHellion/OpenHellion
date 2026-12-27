@@ -49,8 +49,6 @@ namespace ZeroGravity.LevelDesign
 
 		public Transform CameraPosition => _CameraPosition;
 
-		public float CameraFov => -1f;
-
 		public override bool CameraMovementAllowed => true;
 
 		public override bool CheckAuthorization()

@@ -1299,11 +1299,6 @@ public class AnimatorHelper : MonoBehaviour
 		if (reload.HasValue)
 		{
 			animMain.SetBool(ReloadingHash, reload.Value);
-			if (_player is MyPlayer && !reload.Value && _currentPlayerStance == MyPlayer.PlayerStance.Special)
-			{
-				(_player as MyPlayer).ChangeCamerasFov(Globals.Instance.SpecialCameraFov);
-			}
-
 			if (_oldReload == reload.Value)
 			{
 				return;

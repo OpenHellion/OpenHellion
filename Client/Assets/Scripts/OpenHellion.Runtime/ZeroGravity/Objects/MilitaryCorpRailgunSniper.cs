@@ -71,15 +71,7 @@ namespace ZeroGravity.Objects
 
 		private IEnumerator ZoomDelay(float vreme)
 		{
-			if (zoomCamera == null)
-			{
-				MyPlayer.Instance.ChangeCamerasFov(ZoomSteps[currentZoomStep]);
-			}
-			else
-			{
-				StartCoroutine(ChangeZoomCameraFov(ZoomSteps[currentZoomStep]));
-			}
-
+			StartCoroutine(ChangeZoomCameraFov(ZoomSteps[currentZoomStep]));
 			yield return new WaitForSeconds(vreme);
 			CanZoom = true;
 		}

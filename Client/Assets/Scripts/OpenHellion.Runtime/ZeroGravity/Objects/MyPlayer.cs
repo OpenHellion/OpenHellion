@@ -150,15 +150,7 @@ namespace ZeroGravity.Objects
 
 		private const float CameraFovZoomMinValue = 30f;
 
-		private float _cameraFovLerpFrom;
-
-		private float _cameraFovLerpTo;
-
-		private float _cameraFovLerpValue;
-
 		private const float CameraFovLerpStrength = 7.5f;
-
-		public float CurrentPanelFov;
 
 		public bool InLadderTrigger;
 
@@ -456,8 +448,6 @@ namespace ZeroGravity.Objects
 
 			_instance = this;
 
-			CurrentPanelFov = Globals.Instance.DefaultCameraFov;
-
 			_planetsRaycastLayer = 1 << LayerMask.NameToLayer("Planets");
 			_playerLookRaycastMask = (1 << LayerMask.NameToLayer("Default")) |
 									 (1 << LayerMask.NameToLayer("DynamicObject")) |
@@ -510,7 +500,6 @@ namespace ZeroGravity.Objects
 		{
 			animHelper.SetParameter(null, null, null, null, null, null, null, null, true);
 			ChangeStance(PlayerStance.Passive, item.PassiveSpeedMultiplier);
-			ResetCameraFov();
 		}
 
 		public void SetHandsBoxCollider(BoxCollider collider)
@@ -1054,10 +1043,7 @@ namespace ZeroGravity.Objects
 			TriggerRaycast();
 			UpdateInput();
 			UpdateShipInput();
-			if (_cameraFovLerpValue.IsNotEpsilonZero())
-			{
-				LerpCameraFov();
-			}
+			UpdateCameraFov();
 
 			if (Parent == null)
 			{
@@ -1778,11 +1764,6 @@ namespace ZeroGravity.Objects
 					PlayerStance? playerStance = _currentStance;
 					animatorHelper2.SetParameter(null, null, null, null, null, null, null, null, null, null, null, null,
 						null, null, null, null, null, playerStance);
-					if (!FpsController.MainCamera.fieldOfView.IsEpsilonEqual(Globals.Instance.DefaultCameraFov))
-					{
-						ChangeCamerasFov(Globals.Instance.DefaultCameraFov);
-					}
-
 					if (Inventory.ItemInHands is Weapon)
 					{
 						(Inventory.ItemInHands as Weapon).IsSpecialStance = false;
@@ -1803,52 +1784,14 @@ namespace ZeroGravity.Objects
 				characterController.ResetPlayerLock();
 			}
 
-			// Handle right-click zoom.
-			if (IsLockedToTrigger)
-			{
-				if (ControlsSubsystem.GetButtonDown(ControlsSubsystem.ConfigAction.FreeLook) &&
-					FpsController.MainCamera.fieldOfView != Globals.Instance.DefaultCameraFov)
-				{
-					ChangeCamerasFov(Globals.Instance.DefaultCameraFov);
-				}
-				else if (ControlsSubsystem.GetButtonUp(ControlsSubsystem.ConfigAction.FreeLook) &&
-						 FpsController.MainCamera.fieldOfView != CurrentPanelFov && CurrentPanelFov > 10f)
-				{
-					ChangeCamerasFov(CurrentPanelFov);
-				}
-				else if (Mouse.current.rightButton.wasPressedThisFrame &&
-						 ControlsSubsystem.GetButton(ControlsSubsystem.ConfigAction.FreeLook))
-				{
-					ChangeCamerasFov(CameraFovZoomMinValue);
-				}
-				else if (Mouse.current.rightButton.wasReleasedThisFrame &&
-						 ControlsSubsystem.GetButton(ControlsSubsystem.ConfigAction.FreeLook))
-				{
-					ChangeCamerasFov(Globals.Instance.DefaultCameraFov);
-				}
-			}
-			else if (Mouse.current.rightButton.wasPressedThisFrame && CurrentStance != PlayerStance.Special)
+			if (Mouse.current.rightButton.wasPressedThisFrame)
 			{
 				_cameraFovZoomCounter = Time.time;
 			}
-			else if (Mouse.current.rightButton.isPressed && CurrentStance != PlayerStance.Special)
+			else if (Mouse.current.rightButton.wasReleasedThisFrame && !IsLockedToTrigger && Inventory.ItemInHands != null &&
+					 (CurrentStance == PlayerStance.Special || Time.time - _cameraFovZoomCounter <= CameraFovZoomThreshold))
 			{
-				if (Time.time - _cameraFovZoomCounter > CameraFovZoomThreshold)
-				{
-					ChangeCamerasFov(CameraFovZoomMinValue);
-				}
-			}
-			else if (Mouse.current.rightButton.wasReleasedThisFrame && !_cameraFovLerpValue.IsNotEpsilonZero())
-			{
-				if (Inventory.ItemInHands != null)
-				{
-					Inventory.ItemInHands.SecondaryFunction();
-				}
-			}
-			else if (Mouse.current.rightButton.wasReleasedThisFrame && _cameraFovLerpValue.IsNotEpsilonZero() &&
-					 _currentStance != PlayerStance.Special)
-			{
-				ChangeCamerasFov(Globals.Instance.DefaultCameraFov);
+				Inventory.ItemInHands.SecondaryFunction();
 			}
 
 			if (_inventoryUI != null && Inventory?.Outfit is not null && animHelper.CanDrop)
@@ -2895,7 +2838,6 @@ namespace ZeroGravity.Objects
 			FpsController.ResetVelocity();
 			FpsController.ToggleAttached(false);
 			FpsController.ToggleCameraMovement(true);
-			ChangeCamerasFov(Globals.Instance.DefaultCameraFov);
 			FpsController.ToggleMovement(!SittingOnPilotSeat);
 			if (SittingOnPilotSeat)
 			{
@@ -3031,45 +2973,36 @@ namespace ZeroGravity.Objects
 			_wasInStance = false;
 		}
 
-		public void ChangeCamerasFov(float fovVal)
+		private void UpdateCameraFov()
 		{
-			if (fovVal > 0f)
-			{
-				_cameraFovLerpFrom = fovVal;
-				_cameraFovLerpTo = FpsController.MainCamera.fieldOfView;
-				_cameraFovLerpValue = 1f;
-				World.InGameGUI.HelmetHud.transform.localScale = new Vector3(2.5f, 2.5f, 2.5f);
-				if (fovVal == Globals.Instance.DefaultCameraFov)
-				{
-					World.InGameGUI.HelmetHud.transform.localScale = new Vector3(1f, 1f, 1f);
-					ControlsSubsystem.RealSensitivity = Settings.SettingsData.MouseSensitivity;
-				}
-				else
-				{
-					// Reduce the sensitivity if the fov is reduced.
-					ControlsSubsystem.RealSensitivity = Settings.SettingsData.MouseSensitivity *
-												   (fovVal / 100f);
-				}
-			}
-		}
+			bool isAiming = CurrentStance == PlayerStance.Special &&
+				!animHelper.GetParameterBool(AnimatorHelper.Parameter.Reloading);
+			bool isRightClickZooming = CurrentStance != PlayerStance.Special && Mouse.current.rightButton.isPressed &&
+				(IsLockedToTrigger
+					? ControlsSubsystem.GetButton(ControlsSubsystem.ConfigAction.FreeLook)
+					: Time.time - _cameraFovZoomCounter > CameraFovZoomThreshold) &&
+				PlayerReady && !World.IsChatOpened && !World.InGameGUI.IsInputFieldIsActive &&
+				!World.InGameGUI.ConsoleIsUp && World.SimulationGUI.CurrentMenu == SimulationGUI.Menu.None;
 
-		public void ResetCameraFov()
-		{
-			if (!FpsController.MainCamera.fieldOfView.IsEpsilonEqual(Globals.Instance.DefaultCameraFov))
-			{
-				ChangeCamerasFov(Globals.Instance.DefaultCameraFov);
-			}
-		}
+			float defaultFov = Globals.Instance.DefaultCameraFov;
+			float targetFov = isAiming ? Globals.Instance.SpecialCameraFov
+				: isRightClickZooming ? CameraFovZoomMinValue
+				: defaultFov;
 
-		private void LerpCameraFov()
-		{
-			_cameraFovLerpValue -= Time.deltaTime * CameraFovLerpStrength;
-			if (_cameraFovLerpValue <= 0.001f)
+			bool isMagnified = isAiming || isRightClickZooming;
+			World.InGameGUI.HelmetHud.transform.localScale = Vector3.one * (isMagnified ? 2.5f : 1f);
+			ControlsSubsystem.RealSensitivity = Settings.SettingsData.MouseSensitivity * (isMagnified ? targetFov / 100f : 1f);
+
+			float currentFov = FpsController.MainCamera.fieldOfView;
+			if (currentFov == targetFov)
 			{
-				_cameraFovLerpValue = 0f;
+				return;
 			}
 
-			float fieldOfView = Mathf.Lerp(_cameraFovLerpFrom, _cameraFovLerpTo, _cameraFovLerpValue);
+			float fieldOfView = isRightClickZooming
+				? Mathf.Lerp(currentFov, targetFov, CameraFovLerpStrength * Time.deltaTime)
+				: Mathf.MoveTowards(currentFov, targetFov,
+					(defaultFov - CameraFovZoomMinValue) * CameraFovLerpStrength * Time.deltaTime);
 			World.SunCameraTransform.GetComponent<Camera>().fieldOfView = fieldOfView;
 			World.PlanetsCameraTransform.GetComponent<Camera>().fieldOfView = fieldOfView;
 			FpsController.MainCamera.fieldOfView = fieldOfView;

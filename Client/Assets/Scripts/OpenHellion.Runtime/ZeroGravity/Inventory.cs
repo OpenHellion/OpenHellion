@@ -357,7 +357,6 @@ namespace ZeroGravity
 			if (m_myPlayer != null)
 			{
 				m_myPlayer.ChangeStance(MyPlayer.PlayerStance.Passive, 1f);
-				m_myPlayer.ResetCameraFov();
 				m_animHelper.SetParameter(null, null, null, null, null, null, null, null, false);
 			}
 		}
