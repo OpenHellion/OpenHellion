@@ -46,23 +46,13 @@ public class ManeuverCourse
 
 	private List<CourseItemData> courseItems = new List<CourseItemData>();
 
-	private Vector3D startPos;
-
 	private Vector3D startVel;
 
 	private Vector3D startDir = Vector3D.Forward;
 
-	private Vector3D targetPos;
-
 	private Vector3D targetVel;
 
 	private double warpAcceleration;
-
-	private bool isSameParentWarp;
-
-	private double warpDistance;
-
-	private double tparam;
 
 	private SpaceObjectVessel targetVessel;
 
@@ -91,6 +81,8 @@ public class ManeuverCourse
 	public ManeuverType Type => type;
 
 	public SpaceObjectVessel TargetVessel => targetVessel;
+
+	public WarpPath WarpPath { get; private set; }
 
 	public CourseItemData CurrentCourseItem
 	{
@@ -163,6 +155,7 @@ public class ManeuverCourse
 				CourseGUID = GUID,
 				VesselGUID = parentShip.Guid
 			}, 0L);
+			await SendNavigationMapsToPlayersAboard();
 		}
 		return isValid;
 	}
@@ -194,33 +187,16 @@ public class ManeuverCourse
 	{
 		if (type is ManeuverType.Engine or ManeuverType.Transfer)
 		{
-			tparam = MathHelper.Clamp((solarSystemTime - startSolarSystemTime) / (endSolarSystemTime - startSolarSystemTime), 0.0, 1.0);
+			double tparam = MathHelper.Clamp((solarSystemTime - startSolarSystemTime) / (endSolarSystemTime - startSolarSystemTime), 0.0, 1.0);
 			bezCurve.FillDataAtPart(tparam, ref relativePosition, ref relativeVelocity);
 			relativeVelocity /= bezCurveScale;
 			return true;
 		}
 		if (type is ManeuverType.Warp)
 		{
-			double timePassed = MathHelper.Clamp(solarSystemTime - startSolarSystemTime, 0.0, endSolarSystemTime - startSolarSystemTime);
-			if (timePassed < travelTime / 2.0)
-			{
-				tparam = 0.5 * warpAcceleration * timePassed * timePassed / warpDistance;
-			}
-			else
-			{
-				timePassed = travelTime - timePassed;
-				tparam = 1.0 - 0.5 * warpAcceleration * timePassed * timePassed / warpDistance;
-			}
-			if (isSameParentWarp)
-			{
-				relativePosition = Vector3D.Lerp(startPos, targetPos, tparam);
-				relativeVelocity = Vector3D.Lerp(startVel, targetVel, tparam);
-			}
-			else
-			{
-				relativePosition = Vector3D.Lerp(startPos, targetPos, tparam) - parentShip.Orbit.Parent.Position;
-				relativeVelocity = Vector3D.Lerp(startVel, targetVel, tparam) - parentShip.Orbit.Parent.Velocity;
-			}
+			OrbitParameters currentParent = parentShip.Orbit.Parent;
+			relativePosition = WarpPath.GetPositionRelativeToReferenceBody(solarSystemTime) + (WarpPath.ReferenceBody.Position - currentParent.Position);
+			relativeVelocity = Vector3D.Lerp(startVel, targetVel, WarpPath.GetTravelledFraction(solarSystemTime)) + (WarpPath.ReferenceBody.Velocity - currentParent.Velocity);
 			return true;
 		}
 		return false;
@@ -282,6 +258,7 @@ public class ManeuverCourse
 				parentShip.Orbit.CopyDataFrom(tempOrbit, Server.Instance.SolarSystem.CurrentTime, exactCopy: true);
 				parentShip.Orbit.UpdateOrbit(Server.SolarSystemTime);
 			}
+			bool wasStarted = isStarted;
 			isStarted = false;
 			isValid = false;
 			SetCollisionEnable(value: true);
@@ -295,6 +272,10 @@ public class ManeuverCourse
 				CourseGUID = GUID,
 				VesselGUID = parentShip.Guid
 			}, 0L, parentShip);
+			if (wasStarted)
+			{
+				await SendNavigationMapsToPlayersAboard();
+			}
 		}
 	}
 
@@ -321,18 +302,19 @@ public class ManeuverCourse
 		startOrbit = parentShip.Orbit;
 		targetOrbit = new OrbitParameters();
 		data.EndOrbit.InitialiseOrbit(targetOrbit, Server.Instance.SolarSystem.GetCelestialBody(data.EndOrbit.ParentGUID).Orbit, Server.Instance.SolarSystem.CurrentTime);
-		startOrbit.FillPositionAndVelocityAfterTime(data.StartSolarSystemTime - Server.SolarSystemTime, fillRelativeData: true, ref startPos, ref startVel);
-		targetOrbit.FillPositionAndVelocityAfterTime(data.EndSolarSystemTime - Server.SolarSystemTime, fillRelativeData: true, ref targetPos, ref targetVel);
 		travelTime = data.EndSolarSystemTime - data.StartSolarSystemTime;
 		if (travelTime <= 0.0)
 		{
 			return false;
 		}
-		isSameParentWarp = startOrbit.Parent == targetOrbit.Parent;
-		startOrbit.FillPositionAndVelocityAfterTime(data.StartSolarSystemTime - Server.SolarSystemTime, isSameParentWarp, ref startPos, ref startVel);
-		targetOrbit.FillPositionAndVelocityAfterTime(data.EndSolarSystemTime - Server.SolarSystemTime, isSameParentWarp, ref targetPos, ref targetVel);
-		warpDistance = (startPos - targetPos).Magnitude;
-		warpAcceleration = 4.0 * warpDistance / (travelTime * travelTime);
+		bool isSameParentWarp = startOrbit.Parent == targetOrbit.Parent;
+		OrbitParameters referenceBody = isSameParentWarp
+			? startOrbit.Parent
+			: Server.Instance.SolarSystem.GetCelestialBody((long)CelestialBodyGUID.Hellion).Orbit;
+		startOrbit.FillPositionAndVelocityAfterTime(data.StartSolarSystemTime - Server.SolarSystemTime, isSameParentWarp, out Vector3D startPos, out startVel);
+		targetOrbit.FillPositionAndVelocityAfterTime(data.EndSolarSystemTime - Server.SolarSystemTime, isSameParentWarp, out Vector3D targetPos, out targetVel);
+		WarpPath = new WarpPath(referenceBody, startPos, targetPos, data.StartSolarSystemTime, data.EndSolarSystemTime);
+		warpAcceleration = 4.0 * (startPos - targetPos).Magnitude / (travelTime * travelTime);
 		if (!await CheckManeuverStartData(data, checkSystems: false, consumeResources: false))
 		{
 			return false;
@@ -358,7 +340,15 @@ public class ManeuverCourse
 		SetCollisionEnable(value: false);
 		parentShip.RemoveFromSpawnSystem();
 		await parentShip.DisableStabilization(disableForChildren: true, updateBeforeDisable: false);
+		await SendNavigationMapsToPlayersAboard();
 		return true;
+	}
+
+	private async Task SendNavigationMapsToPlayersAboard()
+	{
+		await Server.Instance.SolarSystem.UpdateAndSendNavigationMaps(parentShip.MainVessel.AllVessels
+			.SelectMany((SpaceObjectVessel vessel) => vessel.VesselCrew)
+			.Where((Player player) => player.EnvironmentReady && player.IsAlive));
 	}
 
 	private void SetCollisionEnable(bool value)

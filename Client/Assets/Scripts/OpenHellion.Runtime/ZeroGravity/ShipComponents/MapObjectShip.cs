@@ -71,6 +71,15 @@ namespace ZeroGravity.ShipComponents
 
 		public override void UpdateObject()
 		{
+			bool isWarping = Orbit == null;
+			MyOrbitRenderer.enabled = !isWarping;
+			if (isWarping)
+			{
+				transform.position = ObjectPosition;
+				Visual.gameObject.Activate(true);
+				Position.GetComponent<SphereCollider>().enabled = true;
+			}
+
 			Position.position = ObjectPosition;
 			Orbits.localScale = Vector3.one * (float)ObjectScale;
 			DistressVisual.SetActive(RadarVisibilityType == RadarVisibilityType.Distress);
@@ -108,6 +117,11 @@ namespace ZeroGravity.ShipComponents
 		{
 			if (Orbit == null)
 			{
+				if (Map.MyShip == this)
+				{
+					Map.NavPanel.HideWarning();
+				}
+
 				return;
 			}
 

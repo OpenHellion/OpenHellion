@@ -133,7 +133,7 @@ namespace ZeroGravity.ShipComponents
 			{
 				if (MainObject != null)
 				{
-					return World.GetVesselExposureDamage(MainObject.Orbit.Position.Magnitude);
+					return World.GetVesselExposureDamage(MainObject.Position.Magnitude);
 				}
 
 				return 0f;

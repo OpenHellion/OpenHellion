@@ -710,7 +710,7 @@ namespace ZeroGravity.ShipComponents
 					Home = mapObject;
 				}
 
-				if (item.Orbit.Parent == null)
+				if (item.Orbit is { Parent: null })
 				{
 					Debug.LogWarning("Map object orbit has no parent.");
 				}
@@ -875,7 +875,7 @@ namespace ZeroGravity.ShipComponents
 
 		public void CreateManeuverCourse()
 		{
-			if (SelectedObject != null && SelectedObject != MyShip && !(SelectedObject is MapObjectCelestial))
+			if (MyShip != null && MyShip.Orbit != null && SelectedObject != null && SelectedObject != MyShip && !(SelectedObject is MapObjectCelestial))
 			{
 				RemoveManeuverCourse();
 				GameObject gameObject = Instantiate(MapManeuverCourse, MapObjectsRoot);

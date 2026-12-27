@@ -205,7 +205,7 @@ namespace ZeroGravity.Objects
 
 			foreach (MapItemData vessel in KnownVessels.Values)
 			{
-				vessel.Orbit.UpdateOrbit(_currentTime);
+				vessel.Orbit?.UpdateOrbit(_currentTime);
 			}
 		}
 

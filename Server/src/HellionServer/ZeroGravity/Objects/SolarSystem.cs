@@ -434,9 +434,10 @@ public class SolarSystem
 		{
 			Dictionary<long, KnownVesselsMessage.KnownVessel> knownVessels = [];
 			HashSet<long> personallyKnownVesselGuids = [];
-			if (player.Parent is SpaceObjectVessel parentVessel)
+			SpaceObjectVessel occupiedMainVessel = (player.Parent as SpaceObjectVessel)?.MainVessel;
+			if (occupiedMainVessel != null)
 			{
-				personallyKnownVesselGuids.Add(parentVessel.MainVessel.Guid);
+				personallyKnownVesselGuids.Add(occupiedMainVessel.Guid);
 			}
 			if (player.AuthorizedSpawnPoint?.Ship.MainVessel is { } home)
 			{
@@ -470,7 +471,23 @@ public class SolarSystem
 				if (personallyKnownVesselGuids.Contains(vessel.Guid) || (!vessel.IsDebrisFragment && (vessel.IsAlwaysVisible || vessel.IsDistressSignalActive
 					|| vessel.AllVessels.Any((SpaceObjectVessel module) => module.AuthorizedPersonel.Any((AuthorizedPerson person) => person.PlayerId == player.PlayerId)))))
 				{
-					knownVessels[vessel.Guid] = vessel.DescribeForNavigationMap(vessel.Orbit, vessel.GetCompoundSignature(), isTracked: true);
+					KnownVesselsMessage.KnownVessel knownVessel = vessel.DescribeForNavigationMap(vessel.Orbit, vessel.GetCompoundSignature(), isTracked: true);
+					if (vessel == occupiedMainVessel && vessel.CurrentCourse is { IsInProgress: true } course)
+					{
+						knownVessel.Warp = new KnownVesselsMessage.WarpInProgress
+						{
+							ReferenceBodyGuid = course.WarpPath.ReferenceBody.Guid,
+							StartPosition = course.WarpPath.StartPosition.ToArray(),
+							EndPosition = course.WarpPath.EndPosition.ToArray(),
+							StartTime = course.WarpPath.StartTime,
+							EndTime = course.WarpPath.EndTime
+						};
+					}
+					knownVessels[vessel.Guid] = knownVessel;
+				}
+				else if (vessel.IsWarping)
+				{
+					player.LastKnownVessels.Remove(vessel.Guid);
 				}
 				else if (radar != null && !vessel.IsDebrisFragment && radar.DetectsPassively(vessel, sensitivityMultiplier))
 				{

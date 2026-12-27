@@ -25,6 +25,20 @@ namespace OpenHellion.Network.Messages
 	public class KnownVesselsMessage : NetworkData
 	{
 		[ProtoContract(ImplicitFields = ImplicitFields.AllPublic)]
+		public struct WarpInProgress
+		{
+			public long ReferenceBodyGuid;
+
+			public double[] StartPosition;
+
+			public double[] EndPosition;
+
+			public double StartTime;
+
+			public double EndTime;
+		}
+
+		[ProtoContract(ImplicitFields = ImplicitFields.AllPublic)]
 		public struct KnownVessel
 		{
 			public long Guid;
@@ -38,6 +52,8 @@ namespace OpenHellion.Network.Messages
 			public long SpawnRuleId;
 
 			public OrbitData Orbit;
+
+			public WarpInProgress? Warp;
 
 			public double Signature;
 

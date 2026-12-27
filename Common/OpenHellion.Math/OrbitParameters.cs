@@ -587,7 +587,7 @@ namespace OpenHellion.Math
 			velocity = VelocityAtTrueAnomaly(angleRad, fillRelativeData);
 		}
 
-		public void FillPositionAndVelocityAfterTime(double time, bool fillRelativeData, ref Vector3D position, ref Vector3D velocity)
+		public void FillPositionAndVelocityAfterTime(double time, bool fillRelativeData, out Vector3D position, out Vector3D velocity)
 		{
 			position = PositionAfterTime(time, fillRelativeData);
 			velocity = VelocityAfterTime(time, fillRelativeData);

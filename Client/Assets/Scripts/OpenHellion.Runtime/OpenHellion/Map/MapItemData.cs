@@ -50,11 +50,17 @@ namespace OpenHellion.Map
 
 		public OrbitParameters Orbit { get; private set; }
 
+		private WarpPath _warpPath;
+
+		private SolarSystem _solarSystem;
+
 		public CelestialBody ParentCelesitalBody { get; private set; }
 
 		public double Radius => 30.0;
 
-		public Vector3D Position => Orbit.Position;
+		public Vector3D Position => Orbit != null
+			? Orbit.Position
+			: _warpPath.ReferenceBody.Position + _warpPath.GetPositionRelativeToReferenceBody(_solarSystem.CurrentTime);
 
 		public string Description => string.IsNullOrEmpty(Registration) ? Type.ToString() : Registration;
 
@@ -93,9 +99,19 @@ namespace OpenHellion.Map
 			IsTracked = data.IsTracked;
 			IsAlwaysVisible = data.IsAlwaysVisible;
 			IsDistressSignalActive = data.IsDistressSignalActive;
-			Orbit ??= new OrbitParameters();
+			_solarSystem = world.SolarSystem;
 			ParentCelesitalBody = world.SolarSystem.FindCelestialBody(data.Orbit.ParentGUID);
-			data.Orbit.InitialiseOrbit(Orbit, ParentCelesitalBody.Orbit, world.SolarSystem.CurrentTime);
+			if (data.Warp is { } warp)
+			{
+				Orbit = null;
+				_warpPath = new WarpPath(world.SolarSystem.FindCelestialBody(warp.ReferenceBodyGuid).Orbit,
+					warp.StartPosition.ToVector3D(), warp.EndPosition.ToVector3D(), warp.StartTime, warp.EndTime);
+			}
+			else
+			{
+				Orbit ??= new OrbitParameters();
+				data.Orbit.InitialiseOrbit(Orbit, ParentCelesitalBody.Orbit, world.SolarSystem.CurrentTime);
+			}
 		}
 	}
 }
