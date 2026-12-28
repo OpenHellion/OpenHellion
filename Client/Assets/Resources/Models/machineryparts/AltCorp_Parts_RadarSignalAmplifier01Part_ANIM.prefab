@@ -706,7 +706,6 @@ GameObject:
   - component: {fileID: 4596356136854117}
   - component: {fileID: 33397718843286280}
   - component: {fileID: 23851754265215187}
-  - component: {fileID: 64173773893492225}
   - component: {fileID: 114101383876402062}
   m_Layer: 0
   m_Name: TierLabel1
@@ -770,20 +769,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
---- !u!64 &64173773893492225
-MeshCollider:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1747594295441341}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  m_Convex: 0
-  m_CookingOptions: 14
-  m_SkinWidth: 0.01
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &114101383876402062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -809,7 +794,6 @@ GameObject:
   - component: {fileID: 4462289130425052}
   - component: {fileID: 33295619217331563}
   - component: {fileID: 23683724484682828}
-  - component: {fileID: 64390737134668580}
   - component: {fileID: 114416756132378869}
   m_Layer: 0
   m_Name: TierLabel2
@@ -873,20 +857,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
---- !u!64 &64390737134668580
-MeshCollider:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1333784612534492}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  m_Convex: 0
-  m_CookingOptions: 14
-  m_SkinWidth: 0.01
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &114416756132378869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -912,7 +882,6 @@ GameObject:
   - component: {fileID: 4725004334558963}
   - component: {fileID: 33129008469803581}
   - component: {fileID: 23009347164795815}
-  - component: {fileID: 64309884630175404}
   - component: {fileID: 114728414567777967}
   m_Layer: 0
   m_Name: TierLabel3
@@ -976,20 +945,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
---- !u!64 &64309884630175404
-MeshCollider:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1540626968735513}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  m_Convex: 0
-  m_CookingOptions: 14
-  m_SkinWidth: 0.01
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &114728414567777967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1015,7 +970,6 @@ GameObject:
   - component: {fileID: 4867633283611266}
   - component: {fileID: 33274357137683018}
   - component: {fileID: 23073284591173111}
-  - component: {fileID: 64265084277676779}
   - component: {fileID: 114908306972307909}
   m_Layer: 0
   m_Name: TierLabel4
@@ -1079,20 +1033,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
---- !u!64 &64265084277676779
-MeshCollider:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1127555279944854}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  m_Convex: 0
-  m_CookingOptions: 14
-  m_SkinWidth: 0.01
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &114908306972307909
 MonoBehaviour:
   m_ObjectHideFlags: 0

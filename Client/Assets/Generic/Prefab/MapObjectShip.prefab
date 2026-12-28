@@ -242,7 +242,6 @@ GameObject:
   - component: {fileID: 4475040575935714}
   - component: {fileID: 33017970597267269}
   - component: {fileID: 23967368201915612}
-  - component: {fileID: 64931335824988167}
   m_Layer: 13
   m_Name: Quad (1)
   m_TagString: Untagged
@@ -315,20 +314,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &64931335824988167
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1172902119450105}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1199460727984997
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,7 +408,6 @@ GameObject:
   - component: {fileID: 4128757213512307}
   - component: {fileID: 33718771238084843}
   - component: {fileID: 23222893479078602}
-  - component: {fileID: 64358406360516504}
   m_Layer: 13
   m_Name: Quad
   m_TagString: Untagged
@@ -496,20 +480,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &64358406360516504
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1283254996579871}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1339076631982525
 GameObject:
   m_ObjectHideFlags: 0
@@ -556,7 +526,6 @@ GameObject:
   - component: {fileID: 4803937117535860}
   - component: {fileID: 33015478920879012}
   - component: {fileID: 23510513597091388}
-  - component: {fileID: 64368404883944013}
   m_Layer: 13
   m_Name: Quad (1)
   m_TagString: Untagged
@@ -629,20 +598,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &64368404883944013
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1343982043847995}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1350636516115776
 GameObject:
   m_ObjectHideFlags: 0
@@ -885,7 +840,6 @@ GameObject:
   - component: {fileID: 4750242946075959}
   - component: {fileID: 33095901179033483}
   - component: {fileID: 23232097932552154}
-  - component: {fileID: 64134957544898893}
   m_Layer: 13
   m_Name: Quad
   m_TagString: Untagged
@@ -958,20 +912,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &64134957544898893
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1482305838398192}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1612754872022304
 GameObject:
   m_ObjectHideFlags: 0

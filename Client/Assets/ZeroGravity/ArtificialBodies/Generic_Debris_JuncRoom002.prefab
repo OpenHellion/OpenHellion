@@ -61131,7 +61131,7 @@ GameObject:
   - component: {fileID: 8227856963934747195}
   - component: {fileID: 5997981856787770343}
   - component: {fileID: 6698247848804811114}
-  - component: {fileID: 5109926137067588630}
+  - component: {fileID: 2282511134362985572}
   m_Layer: 0
   m_Name: Quad
   m_TagString: Untagged
@@ -61211,8 +61211,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &5109926137067588630
-MeshCollider:
+--- !u!65 &2282511134362985572
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -61229,10 +61229,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 0.0222222}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8304301057063861661
 GameObject:
   m_ObjectHideFlags: 0
