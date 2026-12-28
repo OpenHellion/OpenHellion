@@ -178,7 +178,7 @@ public class AkAmbientInspector : AkEventInspector
         if (in_multiPosType != m_AkAmbient.multiPositionTypeLabel)
         {
             //Get all AkAmbients in the scene
-            var akAmbients = FindObjectsOfType<AkAmbient>();
+            var akAmbients = FindObjectsByType<AkAmbient>();
 
             //Find the first AkAmbient that is in multiPosition_Mode and that has the same event as the current AkAmbient
             for (var i = 0; i < akAmbients.Length; i++)
@@ -206,7 +206,7 @@ public class AkAmbientInspector : AkEventInspector
         else if (!HasSameTriggers(triggerList) || UnityEngine.Event.current.type == UnityEngine.EventType.ValidateCommand &&
                  UnityEngine.Event.current.commandName == "UndoRedoPerformed")
         {
-            var akAmbients = FindObjectsOfType<AkAmbient>();
+            var akAmbients = FindObjectsByType<AkAmbient>();
             SetMultiPosTrigger(akAmbients);
         }
     }
@@ -257,7 +257,7 @@ public class AkAmbientInspector : AkEventInspector
             }
             else
             {
-                var akAmbiants = FindObjectsOfType<AkAmbient>();
+                var akAmbiants = FindObjectsByType<AkAmbient>();
 
                 for (var i = 0; i < akAmbiants.Length; i++)
                 {
@@ -271,7 +271,7 @@ public class AkAmbientInspector : AkEventInspector
         }
         else
         {
-            var akAmbiants = FindObjectsOfType<AkAmbient>();
+            var akAmbiants = FindObjectsByType<AkAmbient>();
 
             for (var i = 0; i < akAmbiants.Length; i++)
             {

@@ -310,7 +310,7 @@ public class AkWwisePostImportCallbackSetup
 
 		var settings = AkWwiseEditorSettings.Instance;
 		// Look for a game object which has the initializer component
-		var AkInitializers = UnityEngine.Object.FindObjectsOfType<AkInitializer>();
+		var AkInitializers = UnityEngine.Object.FindObjectsByType<AkInitializer>();
 		if (AkInitializers.Length == 0)
 		{
 			if (settings.CreateWwiseGlobal)

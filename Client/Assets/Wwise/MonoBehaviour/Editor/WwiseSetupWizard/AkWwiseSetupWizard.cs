@@ -140,7 +140,7 @@ public class WwiseSetupWizard
 		foreach (var objectType in wwiseComponentTypes)
 		{
 			// Get all objects in the scene with the specified type.
-			var objects = UnityEngine.Object.FindObjectsOfType(objectType);
+			var objects = UnityEngine.Object.FindObjectsByType(objectType);
 			if (objects != null && objects.Length > 0)
 				objectTypeMap[objectType] = objects;
 		}
@@ -537,9 +537,6 @@ public class WwiseSetupWizard
 		// 10. Change the SoundBanks options so it adds Max Radius information in the Wwise project
 		if (!SetSoundbankSettings())
 			UnityEngine.Debug.LogWarning("WwiseUnity: Could not modify Wwise Project to generate the header file!");
-
-		// 11. Activate XboxOne network sockets.
-		AkXboxOneUtils.EnableXboxOneNetworkSockets();
 	}
 
 	// Create a Wwise Global object containing the initializer and terminator scripts. Set the SoundBank path of the initializer script.
@@ -547,7 +544,7 @@ public class WwiseSetupWizard
 	private static void CreateWwiseGlobalObject()
 	{
 		// Look for a game object which has the initializer component
-		var AkInitializers = UnityEngine.Object.FindObjectsOfType<AkInitializer>();
+		var AkInitializers = UnityEngine.Object.FindObjectsByType<AkInitializer>();
 		if (AkInitializers.Length > 0)
 			UnityEditor.Undo.DestroyObjectImmediate(AkInitializers[0].gameObject);
 
@@ -610,7 +607,7 @@ public class WwiseSetupWizard
 		// on the first scene of a new project
 		if (camera == null)
 		{
-			var cameraArray = UnityEngine.Object.FindObjectsOfType<UnityEngine.Camera>();
+			var cameraArray = UnityEngine.Object.FindObjectsByType<UnityEngine.Camera>();
 			if (cameraArray.Length > 0)
 			{
 				foreach (var entry in cameraArray)

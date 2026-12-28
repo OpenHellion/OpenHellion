@@ -140,7 +140,7 @@ public class AkEnvironmentPortalInspector : UnityEditor.Editor
 		if (myCollider == null)
 			return;
 
-		var environments = FindObjectsOfType<AkEnvironment>();
+		var environments = FindObjectsByType<AkEnvironment>();
 		foreach (var environment in environments)
 		{
 			var otherCollider = environment.gameObject.GetComponent<UnityEngine.Collider>();

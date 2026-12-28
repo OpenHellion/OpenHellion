@@ -40,7 +40,7 @@ public class AkPortalManager
 
 	static AkPortalManager()
 	{
-		//This constructor is called before any game object is created when there is a compilation which makes the 'FindObjectsOfType' function return null.
+		//This constructor is called before any game object is created when there is a compilation which makes the 'FindObjectsByType' function return null.
 		//So we register the init function to be called at hte first update.
 		UnityEditor.EditorApplication.update += Init;
 	}
@@ -69,12 +69,12 @@ public class AkPortalManager
 	public void Populate()
 	{
 		//Add all environments in the scene to the environment list 
-		var akEnv = UnityEngine.Object.FindObjectsOfType<AkEnvironment>();
+		var akEnv = UnityEngine.Object.FindObjectsByType<AkEnvironment>();
 		s_portalManager.EnvironmentList.Clear();
 		s_portalManager.EnvironmentList.AddRange(akEnv);
 
 		//Add all portals in the scene to the portal list 
-		var akPortals = UnityEngine.Object.FindObjectsOfType<AkEnvironmentPortal>();
+		var akPortals = UnityEngine.Object.FindObjectsByType<AkEnvironmentPortal>();
 		s_portalManager.PortalList.Clear();
 		s_portalManager.PortalList.AddRange(akPortals);
 

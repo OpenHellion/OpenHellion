@@ -324,7 +324,7 @@ public class AkGameObj : UnityEngine.MonoBehaviour
 			var fullSceneListenerMask = 0;
 
 			// Get all AkAudioListeners in the scene.
-			var listenerObjects = FindObjectsOfType<AkAudioListener>();
+			var listenerObjects = FindObjectsByType<AkAudioListener>();
 			foreach (var listener in listenerObjects)
 			{
 				// Add AkGameObj to AkAudioListeners
