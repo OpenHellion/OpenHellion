@@ -10,7 +10,6 @@ namespace ZeroGravity
 	{
 		public enum Type
 		{
-			Distance = 1,
 			PlayerInside = 2,
 			PlayerOutside = 3
 		}
@@ -24,8 +23,6 @@ namespace ZeroGravity
 		}
 
 		[SerializeField] private Type occluderType;
-
-		[SerializeField] private float occlusionDistance;
 
 		[SerializeField] private List<GameObject> occlusionObjects;
 
@@ -42,16 +39,6 @@ namespace ZeroGravity
 		public Type OccluderType
 		{
 			get { return occluderType; }
-		}
-
-		public float OcclusionDistance
-		{
-			get { return occlusionDistance; }
-		}
-
-		public float OcclusionDistanceSquared
-		{
-			get { return occlusionDistance * occlusionDistance; }
 		}
 
 		private void Awake()
@@ -142,7 +129,7 @@ namespace ZeroGravity
 
 		public void ShowOccludedObjects(bool show)
 		{
-			if (show == areObjectsVisible || (!show && !ZeroOcclusion.UseOcclusion))
+			if (show == areObjectsVisible)
 			{
 				return;
 			}
@@ -180,17 +167,6 @@ namespace ZeroGravity
 				if (@object != null && @object.Obj != null)
 				{
 					@object.Obj.SetActive(areObjectsVisible);
-				}
-			}
-		}
-
-		public void DestroyOcclusionObjects()
-		{
-			foreach (WholeObject @object in objects)
-			{
-				if (@object != null && @object.Obj != null)
-				{
-					Destroy(@object.Obj);
 				}
 			}
 		}

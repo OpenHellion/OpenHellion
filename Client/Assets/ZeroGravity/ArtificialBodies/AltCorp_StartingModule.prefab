@@ -15491,6 +15491,7 @@ GameObject:
   - component: {fileID: 5445951876976274891}
   - component: {fileID: 3666886357556990279}
   - component: {fileID: 138823730469921329}
+  - component: {fileID: 4307393541325147478}
   m_Layer: 0
   m_Name: AltCorp_Clamps_LockingMechanism_STATIC
   m_TagString: Untagged
@@ -86548,6 +86549,7 @@ GameObject:
   - component: {fileID: 1653309803873331611}
   - component: {fileID: 5429640777511167075}
   - component: {fileID: 1335814709187162397}
+  - component: {fileID: 5434807018064957434}
   m_Layer: 0
   m_Name: AltCorp_Clamps_LockingMechanism_STATIC
   m_TagString: Untagged
@@ -126665,10 +126667,30 @@ MonoBehaviour:
   - {fileID: 1418272830195636248}
   - {fileID: 8210783385292480812}
   - {fileID: 1964096549673799631}
+  - {fileID: 1436163721010374498}
+  - {fileID: 3678741387749033403}
+  - {fileID: 4019393468283499140}
+  - {fileID: 5593108240619521983}
+  - {fileID: 6801873369634442028}
+  - {fileID: 7889303493422269911}
+  - {fileID: 8543949661351076777}
+  - {fileID: 8564833661304034877}
+  - {fileID: 8586725255120564944}
+  - {fileID: 9101053988680838255}
   renderers:
   - {fileID: 8702151433131780292}
   - {fileID: 1991252400128768607}
-  lights: []
+  lights:
+  - {fileID: 9184579496880131480}
+  - {fileID: 64514428302433533}
+  - {fileID: 2463116956811312385}
+  - {fileID: 53940667380129623}
+  - {fileID: 3620790308336485786}
+  - {fileID: 908073915047664723}
+  - {fileID: 6852885812349881399}
+  - {fileID: 5366135596032230568}
+  - {fileID: 830687162594837120}
+  - {fileID: 1933597043953654053}
   objects:
   - Obj: {fileID: 2151595550718764353}
     Parent: {fileID: 2856370658988134129}
@@ -287692,6 +287714,7 @@ GameObject:
   - component: {fileID: 3511420342075806001}
   - component: {fileID: 4742766350271280239}
   - component: {fileID: 6943105646206194479}
+  - component: {fileID: 5550897575186721386}
   m_Layer: 0
   m_Name: AltCorp_Clamps_LockingMechanism_STATIC
   m_TagString: Untagged
@@ -480712,6 +480735,7 @@ GameObject:
   - component: {fileID: 1646167493610847827}
   - component: {fileID: 1763443101172252019}
   - component: {fileID: 2167564051511935794}
+  - component: {fileID: 4566249600897363347}
   m_Layer: 0
   m_Name: AltCorp_Clamps_LockingMechanism_STATIC
   m_TagString: Untagged
@@ -485921,3 +485945,103 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6846672973152162296, guid: 622ba875e72ea024783133daf828002d, type: 3}
   m_PrefabInstance: {fileID: 2986506554381136067}
   m_PrefabAsset: {fileID: 0}
+--- !u!205 &4307393541325147478
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314313567712317234}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.0045069456, y: 0.08934589, z: -0.123648286}
+  m_Size: 0.70709157
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.02
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 138823730469921329}
+    - renderer: {fileID: 5233985912409604566}
+    - renderer: {fileID: 3440312602458874870}
+    - renderer: {fileID: 1933972100490622067}
+  - screenRelativeHeight: 0
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &5434807018064957434
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450895998170455065}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.0045069456, y: 0.08934589, z: -0.123648286}
+  m_Size: 0.70709157
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.02
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1335814709187162397}
+    - renderer: {fileID: 7922427707016793117}
+    - renderer: {fileID: 708703002932236341}
+    - renderer: {fileID: 3597197050978541608}
+  - screenRelativeHeight: 0
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &5550897575186721386
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5448526117896381655}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.0045069456, y: 0.08934589, z: -0.123648286}
+  m_Size: 0.70709157
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.02
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6943105646206194479}
+    - renderer: {fileID: 3885410840923700428}
+    - renderer: {fileID: 6289787844243676767}
+    - renderer: {fileID: 3896457156477962421}
+  - screenRelativeHeight: 0
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &4566249600897363347
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9133273568557007663}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.0045069456, y: 0.08934589, z: -0.123648286}
+  m_Size: 0.70709157
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.02
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2167564051511935794}
+    - renderer: {fileID: 1707277081270968915}
+    - renderer: {fileID: 8775436668462635274}
+    - renderer: {fileID: 7650981689499586530}
+  - screenRelativeHeight: 0
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1

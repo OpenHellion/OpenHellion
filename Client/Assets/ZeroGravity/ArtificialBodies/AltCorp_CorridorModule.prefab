@@ -63615,27 +63615,9 @@ MonoBehaviour:
   occlusionObjects:
   - {fileID: 3872085532609974603}
   - {fileID: 2062009750732384572}
-  - {fileID: 4934000608071064139}
-  - {fileID: 4467665570951894445}
-  - {fileID: 7036475633747885150}
-  - {fileID: 4271119858421933213}
-  - {fileID: 5781100711008299689}
-  - {fileID: 794141612658813896}
   - {fileID: 6577075971402180925}
   - {fileID: 1919200307892987239}
   - {fileID: 5391174111350518355}
-  - {fileID: 1333302138051061166}
-  - {fileID: 7744005367115505296}
-  - {fileID: 1183617671997714510}
-  - {fileID: 5515127823189405425}
-  - {fileID: 4682759171286919024}
-  - {fileID: 1180111492399034601}
-  - {fileID: 1454303913602081741}
-  - {fileID: 6895782934586628477}
-  - {fileID: 4323488968679963561}
-  - {fileID: 6035362278593602636}
-  - {fileID: 5967330034978883896}
-  - {fileID: 1247873316109258573}
   - {fileID: 4286629873431874155}
   - {fileID: 6292934197326457955}
   - {fileID: 1385018529823072432}
@@ -63658,48 +63640,12 @@ MonoBehaviour:
     Parent: {fileID: 2939145204935111960}
   - Obj: {fileID: 683046506488631342}
     Parent: {fileID: 2939145204935111960}
-  - Obj: {fileID: 4934000608071064139}
-    Parent: {fileID: 3723454233075796150}
-  - Obj: {fileID: 4467665570951894445}
-    Parent: {fileID: 3723454233075796150}
-  - Obj: {fileID: 7036475633747885150}
-    Parent: {fileID: 8696472715095837634}
-  - Obj: {fileID: 4271119858421933213}
-    Parent: {fileID: 3337182860281772305}
-  - Obj: {fileID: 5781100711008299689}
-    Parent: {fileID: 7829561280336093361}
-  - Obj: {fileID: 794141612658813896}
-    Parent: {fileID: 941222612427509296}
   - Obj: {fileID: 6577075971402180925}
     Parent: {fileID: 627373488059052205}
   - Obj: {fileID: 1919200307892987239}
     Parent: {fileID: 627373488059052205}
   - Obj: {fileID: 5391174111350518355}
     Parent: {fileID: 627373488059052205}
-  - Obj: {fileID: 1333302138051061166}
-    Parent: {fileID: 2806044436732483650}
-  - Obj: {fileID: 7744005367115505296}
-    Parent: {fileID: 2806044436732483650}
-  - Obj: {fileID: 1183617671997714510}
-    Parent: {fileID: 1593528183443627111}
-  - Obj: {fileID: 5515127823189405425}
-    Parent: {fileID: 4415390207843929954}
-  - Obj: {fileID: 4682759171286919024}
-    Parent: {fileID: 4379954853385391012}
-  - Obj: {fileID: 1180111492399034601}
-    Parent: {fileID: 8171550569585042655}
-  - Obj: {fileID: 1454303913602081741}
-    Parent: {fileID: 995321827578505597}
-  - Obj: {fileID: 6895782934586628477}
-    Parent: {fileID: 8670491321754800152}
-  - Obj: {fileID: 4323488968679963561}
-    Parent: {fileID: 3723454233075796150}
-  - Obj: {fileID: 6035362278593602636}
-    Parent: {fileID: 2806044436732483650}
-  - Obj: {fileID: 5967330034978883896}
-    Parent: {fileID: 2806044436732483650}
-  - Obj: {fileID: 1247873316109258573}
-    Parent: {fileID: 3723454233075796150}
   - Obj: {fileID: 4286629873431874155}
     Parent: {fileID: 3053651092824041181}
   - Obj: {fileID: 6292934197326457955}
@@ -84015,8 +83961,10 @@ MonoBehaviour:
   - {fileID: 8870007596216878582}
   - {fileID: 1802640490206729647}
   - {fileID: 7804470599100762349}
+  - {fileID: 1105625823358341415}
   renderers: []
-  lights: []
+  lights:
+  - {fileID: 8154893406579571635}
   objects:
   - Obj: {fileID: 2923066645083856489}
     Parent: {fileID: 7252110806027548343}
@@ -95508,6 +95456,9 @@ LODGroup:
   - screenRelativeHeight: 0.023046577
     fadeTransitionWidth: 0
     renderers:
+    - renderer: {fileID: 1545692505060685677}
+    - renderer: {fileID: 1762923299953756473}
+    - renderer: {fileID: 3935371829494640333}
     - renderer: {fileID: 2125104926934706356}
   - screenRelativeHeight: 0
     fadeTransitionWidth: 0
@@ -119051,9 +119002,12 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.05
+  - screenRelativeHeight: 0.02
     fadeTransitionWidth: 0
     renderers:
+    - renderer: {fileID: 5625864612865317921}
+    - renderer: {fileID: 1382046233482940305}
+    - renderer: {fileID: 1211676055744780382}
     - renderer: {fileID: 5645516628827742214}
   - screenRelativeHeight: 0
     fadeTransitionWidth: 0
@@ -147573,6 +147527,7 @@ GameObject:
   - component: {fileID: 7952993307152735592}
   - component: {fileID: 7488760748191446728}
   - component: {fileID: 3510980807213975443}
+  - component: {fileID: 4862979319883304585}
   m_Layer: 0
   m_Name: AltCorp_Clamps_LockingMechanism_STATIC
   m_TagString: Untagged
@@ -154514,6 +154469,7 @@ GameObject:
   - component: {fileID: 3337182860281772305}
   - component: {fileID: 883861704505483091}
   - component: {fileID: 2418971241297926613}
+  - component: {fileID: 4990334547892610711}
   m_Layer: 0
   m_Name: AltCorp_Clamps_LockingMechanism_STATIC
   m_TagString: Untagged
@@ -192764,3 +192720,53 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4859447031607538782, guid: 622ba875e72ea024783133daf828002d, type: 3}
   m_PrefabInstance: {fileID: 4203409770992281989}
   m_PrefabAsset: {fileID: 0}
+--- !u!205 &4862979319883304585
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6895782934586628477}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.0045069456, y: 0.08934589, z: -0.123648286}
+  m_Size: 0.70709157
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.02
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3510980807213975443}
+    - renderer: {fileID: 5973144801242980936}
+    - renderer: {fileID: 401821141893425695}
+    - renderer: {fileID: 4697153405384200129}
+  - screenRelativeHeight: 0
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &4990334547892610711
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7036475633747885150}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.0045069456, y: 0.08934589, z: -0.123648286}
+  m_Size: 0.70709157
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.02
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2418971241297926613}
+    - renderer: {fileID: 7412701764278524784}
+    - renderer: {fileID: 2896732579491174499}
+    - renderer: {fileID: 4869245885008025284}
+  - screenRelativeHeight: 0
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1

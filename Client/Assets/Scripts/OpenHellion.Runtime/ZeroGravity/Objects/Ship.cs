@@ -1396,7 +1396,7 @@ namespace ZeroGravity.Objects
 			}
 
 			SceneObjectsLoaded = true;
-			ZeroOcclusion.CheckOcclusionFor(this, onlyCheckDistance: false);
+			UpdateOcclusion();
 			DiagnosticsLog.Write($"ship load: '{VesselRegistration}' ({Guid}) done");
 		}
 
@@ -1759,10 +1759,10 @@ namespace ZeroGravity.Objects
 
 				DockedToMainVessel.UpdateArtificialBodyPosition(updateChildren: true);
 				DockUndockCompleted(isDock: true, isInitialize: true);
-				ZeroOcclusion.CheckOcclusionFor(MainVessel, onlyCheckDistance: false);
+				MainVessel.UpdateOcclusion();
 				foreach (SpaceObjectVessel allDockedVessel3 in MainVessel.AllDockedVessels)
 				{
-					ZeroOcclusion.CheckOcclusionFor(allDockedVessel3, onlyCheckDistance: false);
+					allDockedVessel3.UpdateOcclusion();
 				}
 			}
 
@@ -1951,16 +1951,16 @@ Quaternion.Lerp(startingRotation, targetRot, Mathf.SmoothStep(0f, 1f, _lerpTimer
 			World.SolarSystem.CenterPlanets();
 			MyPlayer.Instance.UpdateCameraPositions();
 			DockUndockCompleted(isDock: false, isInitialize: false);
-			ZeroOcclusion.CheckOcclusionFor(MainVessel, onlyCheckDistance: false);
+			MainVessel.UpdateOcclusion();
 			foreach (SpaceObjectVessel allDockedVessel5 in MainVessel.AllDockedVessels)
 			{
-				ZeroOcclusion.CheckOcclusionFor(allDockedVessel5, onlyCheckDistance: false);
+				allDockedVessel5.UpdateOcclusion();
 			}
 
-			ZeroOcclusion.CheckOcclusionFor(dockedToShip.MainVessel, onlyCheckDistance: false);
+			dockedToShip.MainVessel.UpdateOcclusion();
 			foreach (SpaceObjectVessel allDockedVessel6 in dockedToShip.MainVessel.AllDockedVessels)
 			{
-				ZeroOcclusion.CheckOcclusionFor(allDockedVessel6, onlyCheckDistance: false);
+				allDockedVessel6.UpdateOcclusion();
 			}
 
 		}
@@ -2031,7 +2031,7 @@ Quaternion.Lerp(startingRotation, targetRot, Mathf.SmoothStep(0f, 1f, _lerpTimer
 				}
 			}
 
-			ZeroOcclusion.AddOccludersFrom(this);
+			FindOccluders();
 			if (!SceneHelper.CompareTags(Tag, "_RescueVessel") ||
 				MyPlayer.Instance.IsInVesselHierarchy(this) || !(_warpEndEffect != null))
 			{

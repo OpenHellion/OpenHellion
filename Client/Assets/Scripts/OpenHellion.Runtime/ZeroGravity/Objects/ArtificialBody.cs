@@ -106,11 +106,6 @@ namespace ZeroGravity.Objects
 			base.DestroyGeometry();
 			if (GeometryRoot != null)
 			{
-				if (this is SpaceObjectVessel)
-				{
-					ZeroOcclusion.DestroyOcclusionObjectsFor(this as SpaceObjectVessel);
-				}
-
 				SceneHelper.RemoveCubemapProbes(GeometryRoot, World);
 				Destroy(GeometryRoot);
 			}

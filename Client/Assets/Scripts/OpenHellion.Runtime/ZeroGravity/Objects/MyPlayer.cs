@@ -2402,8 +2402,6 @@ namespace ZeroGravity.Objects
 				GUI.HorizontalSlider(new Rect(45f, 81f, 350f, 30f), FpsController.JetpackFuel, 0f, 10f);
 			}
 
-			GUI.Label(new Rect(15f, 225f, 320f, 30f),
-				"Occlusion status: " + (!ZeroOcclusion.UseOcclusion ? "Inactive" : "Active"));
 			GUI.Label(new Rect(Screen.width - 250, 250f, 320f, 30f), "Latency: " + World.LatencyMs + " ms");
 			if (_shotDebugList.Count > 0)
 			{
@@ -2666,19 +2664,19 @@ namespace ZeroGravity.Objects
 			UpdateCameraPositions();
 			if (spaceObjectVessel != null)
 			{
-				ZeroOcclusion.CheckOcclusionFor(spaceObjectVessel, onlyCheckDistance: false);
+				spaceObjectVessel.UpdateOcclusion();
 				foreach (SpaceObjectVessel allDockedVessel3 in spaceObjectVessel.AllDockedVessels)
 				{
-					ZeroOcclusion.CheckOcclusionFor(allDockedVessel3, onlyCheckDistance: false);
+					allDockedVessel3.UpdateOcclusion();
 				}
 			}
 
 			if (spaceObjectVessel2 != null)
 			{
-				ZeroOcclusion.CheckOcclusionFor(spaceObjectVessel2, onlyCheckDistance: false);
+				spaceObjectVessel2.UpdateOcclusion();
 				foreach (SpaceObjectVessel allDockedVessel4 in spaceObjectVessel2.AllDockedVessels)
 				{
-					ZeroOcclusion.CheckOcclusionFor(allDockedVessel4, onlyCheckDistance: false);
+					allDockedVessel4.UpdateOcclusion();
 				}
 			}
 
@@ -2732,10 +2730,10 @@ namespace ZeroGravity.Objects
 				ToggleRagdoll(false);
 			}
 
-			ZeroOcclusion.CheckOcclusionFor(mainVessel, onlyCheckDistance: false);
+			mainVessel.UpdateOcclusion();
 			foreach (SpaceObjectVessel dockedVessel in mainVessel.AllDockedVessels)
 			{
-				ZeroOcclusion.CheckOcclusionFor(dockedVessel, onlyCheckDistance: false);
+				dockedVessel.UpdateOcclusion();
 			}
 		}
 
@@ -3139,13 +3137,13 @@ namespace ZeroGravity.Objects
 			SceneQuestTrigger.OnTriggerInChildren(vessel.GeometryRoot, SceneQuestTriggerEvent.EnterVessel);
 			if (spaceObjectVessel != null)
 			{
-				ZeroOcclusion.CheckOcclusionFor(spaceObjectVessel, onlyCheckDistance: false);
+				spaceObjectVessel.UpdateOcclusion();
 				spaceObjectVessel.ToggleOptimization(optimizationEnabled: true);
 			}
 
 			if (vessel != null)
 			{
-				ZeroOcclusion.CheckOcclusionFor(vessel, onlyCheckDistance: false);
+				vessel.UpdateOcclusion();
 				vessel.ToggleOptimization(optimizationEnabled: false);
 			}
 		}

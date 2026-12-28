@@ -123,6 +123,18 @@ namespace ZeroGravity.Objects
 
 		internal bool OffSpeedHelper = true;
 
+		private const float OcclusionDistanceHysteresis = 5f;
+
+		private ZeroOccluder _playerInsideOccluder;
+
+		private ZeroOccluder _playerOutsideOccluder;
+
+		private bool _isHiddenByDistance;
+
+		private readonly List<Renderer> _renderersHiddenByDistance = new List<Renderer>();
+
+		private readonly List<Light> _lightsHiddenByDistance = new List<Light>();
+
 		public float MaxHealth { get; protected set; }
 
 		public bool EngineOnLine => Engine != null && Engine.Status == SystemStatus.Online;
@@ -520,7 +532,141 @@ namespace ZeroGravity.Objects
 			}
 
 			base.UpdatePositionAndRotation(setLocalPositionAndRotation);
-			ZeroOcclusion.CheckOcclusionFor(this, onlyCheckDistance: true);
+			UpdateDistanceOcclusion();
+		}
+
+		protected void FindOccluders()
+		{
+			foreach (ZeroOccluder occluder in GeometryRoot.GetComponentsInChildren<ZeroOccluder>(includeInactive: true))
+			{
+				if (occluder.OccluderType == ZeroOccluder.Type.PlayerInside)
+				{
+					_playerInsideOccluder = occluder;
+				}
+				else
+				{
+					_playerOutsideOccluder = occluder;
+				}
+			}
+		}
+
+		public void UpdateOcclusion()
+		{
+			if (MyPlayer.Instance == null)
+			{
+				return;
+			}
+
+			ShowGeometryHiddenByDistance();
+
+			bool isPlayerInAssembly = MyPlayer.Instance.Parent is SpaceObjectVessel playerVessel && playerVessel.MainVessel == MainVessel;
+			if (isPlayerInAssembly)
+			{
+				if (_playerOutsideOccluder != null)
+				{
+					_playerOutsideOccluder.ShowOccludedObjects(true);
+				}
+
+				if (_playerInsideOccluder != null && !IsPlayerInRoomOpenToOutside())
+				{
+					_playerInsideOccluder.ShowOccludedObjects(false);
+				}
+			}
+			else
+			{
+				if (_playerInsideOccluder != null)
+				{
+					_playerInsideOccluder.ShowOccludedObjects(true);
+				}
+
+				if (_playerOutsideOccluder != null)
+				{
+					_playerOutsideOccluder.ShowOccludedObjects(false);
+				}
+			}
+
+			UpdateDistanceOcclusion();
+		}
+
+		private void UpdateDistanceOcclusion()
+		{
+			if (!SceneObjectsLoaded || MyPlayer.Instance == null)
+			{
+				return;
+			}
+
+			float hideDistance = World.ModuleOcclusionDistance + (_isHiddenByDistance ? 0f : OcclusionDistanceHysteresis);
+			bool shouldHide = MyPlayer.Instance.Parent is SpaceObjectVessel playerVessel && playerVessel != this &&
+			                  playerVessel.MainVessel == MainVessel && !IsPlayerInRoomOpenToOutside() &&
+			                  (MyPlayer.Instance.transform.position - transform.position).sqrMagnitude > hideDistance * hideDistance;
+			if (shouldHide == _isHiddenByDistance)
+			{
+				return;
+			}
+
+			if (!shouldHide)
+			{
+				ShowGeometryHiddenByDistance();
+				return;
+			}
+
+			_isHiddenByDistance = true;
+
+			HashSet<Component> itemComponents = new HashSet<Component>();
+			foreach (DynamicObject item in GeometryRoot.GetComponentsInChildren<DynamicObject>(includeInactive: true))
+			{
+				itemComponents.UnionWith(item.GetComponentsInChildren<Renderer>(includeInactive: true));
+				itemComponents.UnionWith(item.GetComponentsInChildren<Light>(includeInactive: true));
+			}
+
+			foreach (Renderer moduleRenderer in GeometryRoot.GetComponentsInChildren<Renderer>(includeInactive: true))
+			{
+				if (!moduleRenderer.forceRenderingOff && !itemComponents.Contains(moduleRenderer))
+				{
+					moduleRenderer.forceRenderingOff = true;
+					_renderersHiddenByDistance.Add(moduleRenderer);
+				}
+			}
+
+			foreach (Light moduleLight in GeometryRoot.GetComponentsInChildren<Light>(includeInactive: true))
+			{
+				if (moduleLight.enabled && !itemComponents.Contains(moduleLight))
+				{
+					moduleLight.enabled = false;
+					_lightsHiddenByDistance.Add(moduleLight);
+				}
+			}
+		}
+
+		private void ShowGeometryHiddenByDistance()
+		{
+			foreach (Renderer moduleRenderer in _renderersHiddenByDistance)
+			{
+				if (moduleRenderer != null)
+				{
+					moduleRenderer.forceRenderingOff = false;
+				}
+			}
+
+			foreach (Light moduleLight in _lightsHiddenByDistance)
+			{
+				if (moduleLight != null)
+				{
+					moduleLight.enabled = true;
+				}
+			}
+
+			_renderersHiddenByDistance.Clear();
+			_lightsHiddenByDistance.Clear();
+			_isHiddenByDistance = false;
+		}
+
+		private static bool IsPlayerInRoomOpenToOutside()
+		{
+			SceneTriggerRoom currentRoom = MyPlayer.Instance.CurrentRoomTrigger;
+			SceneTriggerRoom enteredRoom = MyPlayer.Instance.EnterVesselRoomTrigger;
+			return (currentRoom != null && currentRoom.DisablePlayerInsideOccluder) ||
+			       (enteredRoom != null && enteredRoom.DisablePlayerInsideOccluder);
 		}
 
 		public void ActivateSelfDestruct(float time)

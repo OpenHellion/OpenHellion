@@ -43,6 +43,8 @@ namespace OpenHellion
 
 		public float DROP_MAX_TIME = 3f;
 
+		public float ModuleOcclusionDistance = 60f;
+
 		public List<DebrisField> DebrisFields = new List<DebrisField>();
 
 		[Title("Solar system and prefabs")]
@@ -1360,10 +1362,10 @@ namespace OpenHellion
 
 					if (parent is SpaceObjectVessel parentVessel)
 					{
-						ZeroOcclusion.CheckOcclusionFor(parentVessel.MainVessel, onlyCheckDistance: false);
+						parentVessel.MainVessel.UpdateOcclusion();
 						foreach (SpaceObjectVessel dockedVessel in parentVessel.MainVessel.AllDockedVessels)
 						{
-							ZeroOcclusion.CheckOcclusionFor(dockedVessel, onlyCheckDistance: false);
+							dockedVessel.UpdateOcclusion();
 						}
 					}
 				}

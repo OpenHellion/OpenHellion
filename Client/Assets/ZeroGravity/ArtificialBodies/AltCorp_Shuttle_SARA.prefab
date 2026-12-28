@@ -10881,6 +10881,7 @@ GameObject:
   - component: {fileID: 8792380441335058349}
   - component: {fileID: 1753884666210955687}
   - component: {fileID: 7359442808124962419}
+  - component: {fileID: 6023868751123313902}
   m_Layer: 0
   m_Name: AltCorp_Clamps_LockingMechanism_STATIC
   m_TagString: Untagged
@@ -352770,6 +352771,7 @@ GameObject:
   - component: {fileID: 8262028805719004967}
   - component: {fileID: 9160947875354638374}
   - component: {fileID: 8828283669652191585}
+  - component: {fileID: 6388913313596282000}
   m_Layer: 0
   m_Name: AltCorp_Clamps_LockingMechanism_STATIC
   m_TagString: Untagged
@@ -694178,3 +694180,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2575458387912928984, guid: 4e6c8db309bf72447aaebc4fe05c1a92, type: 3}
   m_PrefabInstance: {fileID: 8457007398034034084}
   m_PrefabAsset: {fileID: 0}
+--- !u!205 &6023868751123313902
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 162051660091101483}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.0045069456, y: 0.08934589, z: -0.123648286}
+  m_Size: 0.70709157
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.02
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 7359442808124962419}
+    - renderer: {fileID: 4322942223264944774}
+    - renderer: {fileID: 5159515394861776465}
+    - renderer: {fileID: 6312436162127486503}
+  - screenRelativeHeight: 0
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &6388913313596282000
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4846041448656879202}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.0045069456, y: 0.08934589, z: -0.123648286}
+  m_Size: 0.70709157
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.02
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8828283669652191585}
+    - renderer: {fileID: 3794714489934219791}
+    - renderer: {fileID: 3160244651595774724}
+    - renderer: {fileID: 5760448903739416667}
+  - screenRelativeHeight: 0
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
