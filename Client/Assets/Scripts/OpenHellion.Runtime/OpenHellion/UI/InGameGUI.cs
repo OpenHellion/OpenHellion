@@ -149,12 +149,6 @@ namespace OpenHellion.UI
 
 		public bool IsInputFieldIsActive;
 
-		public Material HighlightSlotMaterial;
-
-		public Texture HighlightSlotNormal;
-
-		public Texture HighlightSlotItemHere;
-
 		private int _busyLoadingActiveCount;
 
 		public bool IsConfirmBoxActive;

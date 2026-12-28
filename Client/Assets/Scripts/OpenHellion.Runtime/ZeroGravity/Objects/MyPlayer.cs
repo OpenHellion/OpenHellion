@@ -174,8 +174,6 @@ namespace ZeroGravity.Objects
 
 		private int _shootingRaycastMask;
 
-		private int _highlightAttachPointMask;
-
 		public AnimatorHelper animHelper;
 
 		public Transform HelmetPlacementTransform;
@@ -193,10 +191,6 @@ namespace ZeroGravity.Objects
 		public long HomeStationGUID;
 
 		public bool SendDockUndockMsg;
-
-		private readonly List<GameObject> _higlightedAttachPoints = new List<GameObject>();
-
-		private const float HighlightAttachPointsRange = 5f;
 
 		private bool _cruiseControl;
 
@@ -456,8 +450,6 @@ namespace ZeroGravity.Objects
 			_shootingRaycastMask = (1 << LayerMask.NameToLayer("Default")) |
 								   (1 << LayerMask.NameToLayer("DynamicObject")) |
 								   (1 << LayerMask.NameToLayer("Player"));
-			_highlightAttachPointMask = (1 << LayerMask.NameToLayer("Default")) |
-										(1 << LayerMask.NameToLayer("InteractiveTriggers"));
 
 			EventSystem.AddListener(typeof(PlayerShootingMessage), PlayerShootingMessageListener);
 			EventSystem.AddListener(typeof(PlayerStatsMessage), PlayerStatMessageListener);
@@ -1358,37 +1350,6 @@ namespace ZeroGravity.Objects
 			if (ControlsSubsystem.GetButtonDown(ControlsSubsystem.ConfigAction.ToggleJetpack))
 			{
 				FpsController.ToggleJetPack();
-			}
-
-			if (ControlsSubsystem.GetButtonDown(ControlsSubsystem.ConfigAction.FreeLook))
-			{
-				if (Inventory.ItemInHands == null)
-				{
-					HighlightAttachPoints();
-				}
-				else
-				{
-					Item itemInHands = Inventory.ItemInHands;
-					GenericItemSubType? generic = null;
-					MachineryPartType? part = null;
-					int? partTier = null;
-					if (itemInHands is GenericItem)
-					{
-						generic = (itemInHands as GenericItem).SubType;
-					}
-
-					if (itemInHands is MachineryPart)
-					{
-						part = (itemInHands as MachineryPart).PartType;
-						partTier = (itemInHands as MachineryPart).Tier;
-					}
-
-					HighlightAttachPoints(itemInHands.Type, generic, part, partTier);
-				}
-			}
-			else if (ControlsSubsystem.GetButtonUp(ControlsSubsystem.ConfigAction.FreeLook))
-			{
-				Invoke(nameof(HideHighlightedAttachPoints), 5f);
 			}
 
 			if (ControlsSubsystem.GetButtonDown(ControlsSubsystem.ConfigAction.Melee) && animHelper.CanMelee &&
@@ -3287,41 +3248,6 @@ namespace ZeroGravity.Objects
 			return Parent == vessel || vessel.AllVessels.Contains(Parent as SpaceObjectVessel);
 		}
 
-		public void HighlightAttachPoints(ItemType? item = null, GenericItemSubType? generic = null,
-			MachineryPartType? part = null, int? partTier = null)
-		{
-			Collider[] array = Physics.OverlapSphere(transform.position, HighlightAttachPointsRange,
-				_highlightAttachPointMask, QueryTriggerInteraction.Collide);
-			foreach (Collider collider in array)
-			{
-				BaseSceneAttachPoint baseSceneAttachPoint = collider.GetComponentInParent<BaseSceneAttachPoint>();
-				if (baseSceneAttachPoint != null && baseSceneAttachPoint.Collider == collider && (!item.HasValue ||
-						baseSceneAttachPoint.CanAttachItemType(item.Value, generic, part, partTier)))
-				{
-					if (!item.HasValue)
-					{
-						World.InGameGUI.HighlightSlotMaterial.mainTexture =
-							World.InGameGUI.HighlightSlotNormal;
-					}
-					else
-					{
-						World.InGameGUI.HighlightSlotMaterial.mainTexture =
-							World.InGameGUI.HighlightSlotItemHere;
-					}
-				}
-			}
-		}
-
-		public void HideHighlightedAttachPoints()
-		{
-			foreach (GameObject higlightedAttachPoint in _higlightedAttachPoints)
-			{
-				higlightedAttachPoint.SetActive(value: false);
-			}
-
-			_higlightedAttachPoints.Clear();
-		}
-
 		public void MeleeAttack()
 		{
 			SpaceObject parent = Instance.Parent is not SpaceObjectVessel
@@ -3482,8 +3408,6 @@ namespace ZeroGravity.Objects
 			{
 				FpsController.CameraController.ToggleFreeLook(isActive: true);
 			}
-
-			HideHighlightedAttachPoints();
 		}
 	}
 }
