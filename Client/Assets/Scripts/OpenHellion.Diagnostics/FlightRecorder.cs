@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using Conditional = System.Diagnostics.ConditionalAttribute;
 
 namespace OpenHellion.Diagnostics
 {
-	public static class FlightRecorder
+	public static partial class FlightRecorder
 	{
 		public enum FlightEventKind : byte
 		{
@@ -39,8 +40,10 @@ namespace OpenHellion.Diagnostics
 
 		private static readonly FlightEvent[] _events = new FlightEvent[EventCapacity];
 
+		[AutoStaticsCleanup]
 		private static int _recordedMessageCount;
 
+		[AutoStaticsCleanup]
 		private static int _recordedEventCount;
 
 		private static IEnumerable<FlightEvent> StoredMessagesAndEvents => _messages.Take(Math.Min(_recordedMessageCount, MessageCapacity))

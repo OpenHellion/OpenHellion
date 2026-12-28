@@ -29,6 +29,7 @@ using OpenHellion.Data;
 using OpenHellion.Network.Messages;
 using ZeroGravity.UI;
 using OpenHellion.Utility;
+using Unity.Scripting.LifecycleManagement;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -38,7 +39,7 @@ namespace OpenHellion
 	/// <summary>
 	///		A class that has data and functions that we can call anywhere in the game. This means that this class always exists, and can be called from anywhere.
 	/// </summary>
-	public class Globals : MonoBehaviour
+	public partial class Globals : MonoBehaviour
 	{
 		private static readonly uint NetworkDataHash = ClassHasher.GetClassHashCode(typeof(NetworkData));
 
@@ -46,6 +47,7 @@ namespace OpenHellion
 
 		public static readonly uint CombinedHash = NetworkDataHash * SceneDataHash;
 
+		[AutoStaticsCleanup]
 		public static ServerConnectionInfo? LastConnectedServer;
 
 		[NonSerialized] public Action OnHellionQuit;

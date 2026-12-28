@@ -1,14 +1,17 @@
 using System;
 using System.IO;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using Conditional = System.Diagnostics.ConditionalAttribute;
 
 namespace OpenHellion.Diagnostics
 {
-	public static class DiagnosticsLog
+	public static partial class DiagnosticsLog
 	{
-		private static StreamWriter _log;
+		[AutoStaticsCleanup]
+		private static StreamWriter _log = null;
 
+		[AutoStaticsCleanup]
 		private static int _frameOfLastRecorderDump = -1;
 
 		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]

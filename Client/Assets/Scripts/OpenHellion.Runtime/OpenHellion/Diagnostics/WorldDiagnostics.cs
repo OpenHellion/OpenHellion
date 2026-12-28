@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using ZeroGravity;
 using ZeroGravity.LevelDesign;
@@ -11,7 +12,7 @@ using Conditional = System.Diagnostics.ConditionalAttribute;
 
 namespace OpenHellion.Diagnostics
 {
-	public static class WorldDiagnostics
+	public static partial class WorldDiagnostics
 	{
 		public sealed class DiagnosticsState
 		{
@@ -89,22 +90,31 @@ namespace OpenHellion.Diagnostics
 
 		private const double ClockErrorLogIntervalSeconds = 30.0;
 
+		[AutoStaticsCleanup]
 		private static (long Guid, Vector3 Offset, float RelativeSpeed)[] _rebaseSnapshot;
 
+		[AutoStaticsCleanup]
 		private static long _rebaseFromAnchor;
 
+		[AutoStaticsCleanup]
 		private static bool _anchorWasDisplaced;
 
+		[AutoStaticsCleanup]
 		private static bool _playerPivotWasMissing;
 
+		[AutoStaticsCleanup]
 		private static float _nextInvariantCheckUnscaledTime;
 
+		[AutoStaticsCleanup]
 		private static double _clockErrorIntervalStartTime;
 
+		[AutoStaticsCleanup]
 		private static int _clockErrorMessageCount;
 
+		[AutoStaticsCleanup]
 		private static double _lowestClockMinusMessageTime;
 
+		[AutoStaticsCleanup]
 		private static double _highestClockMinusMessageTime;
 
 		public static bool TryGather(out DiagnosticsState state)

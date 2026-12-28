@@ -240,10 +240,10 @@ namespace OpenHellion.UI
 				}
 			}
 
-			if (isThrowing && throwTimer <= World.DROP_MAX_TIME)
+			if (isThrowing && throwTimer <= _world.DROP_MAX_TIME)
 			{
 				throwTimer += Time.deltaTime;
-				ThrowingFiller.fillAmount = throwTimer / World.DROP_MAX_TIME;
+				ThrowingFiller.fillAmount = throwTimer / _world.DROP_MAX_TIME;
 			}
 
 			if (_isNotificationActive)

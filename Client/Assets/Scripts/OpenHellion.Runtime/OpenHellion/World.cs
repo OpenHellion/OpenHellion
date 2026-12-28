@@ -35,13 +35,13 @@ namespace OpenHellion
 
 		public float RCS_ROTATION_SENSITIVITY = 5f;
 
-		public static double CELESTIAL_BODY_RADIUS_MULTIPLIER = 1.0;
+		public double CELESTIAL_BODY_RADIUS_MULTIPLIER = 1.0;
 
-		public static float DROP_THRESHOLD = 0.2f;
+		public float DROP_THRESHOLD = 0.2f;
 
-		public static float DROP_MAX_FORCE = 8f;
+		public float DROP_MAX_FORCE = 8f;
 
-		public static float DROP_MAX_TIME = 3f;
+		public float DROP_MAX_TIME = 3f;
 
 		public List<DebrisField> DebrisFields = new List<DebrisField>();
 

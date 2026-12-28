@@ -28,6 +28,7 @@ using OpenHellion.Network.Messages;
 using Cysharp.Threading.Tasks;
 using OpenHellion.Network.Serialisation;
 using OpenHellion.Network.Transport;
+using Unity.Scripting.LifecycleManagement;
 
 #if UNITY_EDITOR
 using System.Linq;
@@ -35,8 +36,9 @@ using System.Linq;
 
 namespace OpenHellion.Net
 {
-	public class NetworkController : MonoBehaviour
+	public partial class NetworkController : MonoBehaviour
 	{
+		[AutoStaticsCleanup]
 		private static ClientTransport _gameTransport;
 
 		private static NetworkController _instance;
@@ -193,6 +195,7 @@ namespace OpenHellion.Net
 		private void OnDestroy()
 		{
 			_gameTransport?.Disconnect();
+			_gameTransport = null;
 		}
 
 		/// <summary>

@@ -296,7 +296,7 @@ namespace ZeroGravity.Objects
 				celestialBody.Set(data.ParentGUID != 0 ? FindCelestialBody(data.ParentGUID) : null,
 					data.Name,
 					data.Mass,
-					data.Radius * World.CELESTIAL_BODY_RADIUS_MULTIPLIER,
+					data.Radius * _world.CELESTIAL_BODY_RADIUS_MULTIPLIER,
 					data.RotationPeriod,
 					data.Eccentricity,
 					data.SemiMajorAxis,
