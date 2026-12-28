@@ -70,8 +70,10 @@ Shader "ParticleLitShader"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _LIGHT_COOKIES
             #pragma multi_compile _ _LIGHT_LAYERS
+            #pragma multi_compile_fragment _ _VOLUMETRIC_FOG
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include_with_pragmas "Assets/OpenHellion/Graphics/Shaders/OpenHellion/ExposureAndFog.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
 
@@ -117,7 +119,8 @@ Shader "ParticleLitShader"
             float3 GetLightColor(Varyings input, out float additionalLights)
             {
                 Light mainLight = GetMainLight();
-                float3 lightColor = mainLight.color * mainLight.distanceAttenuation;
+                float3 lightColor = mainLight.color * mainLight.distanceAttenuation
+                    * ComputeMainLightFogAttenuation(input.positionWS, mainLight.direction);
                 additionalLights = 0.0;
 
             #if defined(_ADDITIONAL_LIGHTS)
@@ -172,7 +175,7 @@ Shader "ParticleLitShader"
                 float3 lightColor = GetLightColor(input, additionalLights);
                 float3 color = albedo * lightColor + _UnlitColor.rgb * (1.0 + additionalLights);
                 float alpha = texel.a * _Color.a * input.color.a * fade;
-                return float4(color, alpha);
+                return float4(ApplyExposureAndFog(color, alpha, FOG_BLEND_ALPHA, input.positionCS), alpha);
             }
             ENDHLSL
         }

@@ -355,8 +355,6 @@ ScriptMapper:
       second: Hidden/ProBuilder/FacePicker
     - first: {fileID: 4800000, guid: 55b70779e46d65e4c8e7f4d526abb3f4, type: 3}
       second: ZeroGravity/Effects/NavMapObject
-    - first: {fileID: 4800000, guid: a81c1cbd66a265e46a17ea64582ca126, type: 3}
-      second: ZeroGravity/Effects/WarpShader
     - first: {fileID: 4800000, guid: 9675fbd2afdf1e448bdb2b26c8a33d52, type: 3}
       second: Hidden/PostProcessing/GrainBaker
     - first: {fileID: 4800000, guid: b7fa1f994f4ca9c44ac1161287704cd7, type: 3}

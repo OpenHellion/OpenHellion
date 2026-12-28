@@ -34,8 +34,10 @@ Shader "ZeroGravity/Effects/OrbitShader"
             #pragma target 3.0
             #pragma vertex OrbitVertex
             #pragma fragment OrbitFragment
+            #pragma multi_compile_fragment _ _EXPOSURE
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareExposureTexture.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
@@ -75,8 +77,8 @@ Shader "ZeroGravity/Effects/OrbitShader"
                 float2 uv = input.uv;
                 uv.x -= (_AnimationOffset + _Time.x) * _Speed;
 
-                float4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv) * _Color;
-                return color * input.color;
+                float4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv) * _Color * input.color;
+                return float4(ClampExposed(GetPreExposureMultiplier() * color.rgb), color.a);
             }
             ENDHLSL
         }

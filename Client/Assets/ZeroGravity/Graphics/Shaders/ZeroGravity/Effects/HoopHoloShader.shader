@@ -52,6 +52,7 @@ Shader "ZeroGravity/Effects/HoopHoloShader"
             #pragma fragment HoopFragment
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include_with_pragmas "Assets/OpenHellion/Graphics/Shaders/OpenHellion/ExposureAndFog.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
 
             TEXTURE2D(_MainTex);
@@ -115,7 +116,8 @@ Shader "ZeroGravity/Effects/HoopHoloShader"
                 float4 rings = SAMPLE_TEXTURE2D(_animTex, sampler_animTex, float2(distanceFromCentre * 0.5 - _animSpeed * _Time.x, 0.0));
                 float4 color = rings * SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
 
-                return glow * _multiplier + color;
+                float4 hologram = glow * _multiplier + color;
+                return float4(ApplyExposureAndFog(hologram.rgb, hologram.a, FOG_BLEND_ADDITIVE, input.positionCS), hologram.a);
             }
             ENDHLSL
         }

@@ -56,6 +56,9 @@ Shader "ZeroGravity/Effects/PlanetHighlight"
             #pragma target 3.0
             #pragma vertex PlanetHighlightVertex
             #pragma fragment PlanetHighlightFragment
+            #pragma multi_compile_fragment _ _EXPOSURE
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareExposureTexture.hlsl"
 
             struct Attributes
             {
@@ -82,7 +85,7 @@ Shader "ZeroGravity/Effects/PlanetHighlight"
 
             float4 PlanetHighlightFragment(Varyings input) : SV_Target
             {
-                return float4(GetRimColor(input.positionWS, input.normalWS), 1.0);
+                return float4(ClampExposed(GetPreExposureMultiplier() * GetRimColor(input.positionWS, input.normalWS)), 1.0);
             }
             ENDHLSL
         }

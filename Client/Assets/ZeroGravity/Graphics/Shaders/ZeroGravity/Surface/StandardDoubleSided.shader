@@ -56,9 +56,10 @@ Shader "ZeroGravity/Surface/StandardDoubleSided"
         LOD 300
 
         HLSLINCLUDE
-        // Fade and Transparent: no SSAO, decals or screen-space shadows from the opaque depth behind.
+        // Fade and Transparent: no SSAO, decals, screen-space shadows or reflections from the opaque depth behind.
         #if defined(_ALPHABLEND_ON) || defined(_ALPHAPREMULTIPLY_ON)
             #define _SURFACE_TYPE_TRANSPARENT 1
+            #define _SCREENSPACEREFLECTIONS_OFF 1
         #endif
         // Standard's "Glossy Reflections" off is URP's environment reflections off.
         #if defined(_GLOSSYREFLECTIONS_OFF)
@@ -155,6 +156,27 @@ Shader "ZeroGravity/Surface/StandardDoubleSided"
         #endif
         }
 
+        half2 GetMetallicGloss(float2 uv, half albedoAlpha)
+        {
+            half2 metallicGloss;
+        #if defined(_METALLICGLOSSMAP)
+            half4 metallicGlossMap = SAMPLE_TEXTURE2D(_MetallicGlossMap, sampler_MetallicGlossMap, uv);
+            #if defined(_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A)
+                metallicGloss = half2(metallicGlossMap.r, albedoAlpha);
+            #else
+                metallicGloss = metallicGlossMap.ra;
+            #endif
+            metallicGloss.y *= _GlossMapScale;
+        #else
+            #if defined(_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A)
+                metallicGloss = half2(_Metallic, albedoAlpha * _GlossMapScale);
+            #else
+                metallicGloss = half2(_Metallic, _Glossiness);
+            #endif
+        #endif
+            return metallicGloss;
+        }
+
         // Unpacks like the built-in pipeline's UnpackScaleNormal. It scales xy before rebuilding z,
         // so the result differs from URP's UnpackNormalScale when the scale is not 1.
         half3 UnpackScaledNormal(half4 packedNormal, half scale)
@@ -204,23 +226,7 @@ Shader "ZeroGravity/Surface/StandardDoubleSided"
             albedo *= LerpWhiteTo(detailAlbedo * colorSpaceDouble, mask);
         #endif
 
-            half2 metallicGloss;
-        #if defined(_METALLICGLOSSMAP)
-            half4 metallicGlossMap = SAMPLE_TEXTURE2D(_MetallicGlossMap, sampler_MetallicGlossMap, texCoords.xy);
-            #if defined(_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A)
-                metallicGloss = half2(metallicGlossMap.r, mainTex.a);
-            #else
-                metallicGloss = metallicGlossMap.ra;
-            #endif
-            metallicGloss.y *= _GlossMapScale;
-        #else
-            #if defined(_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A)
-                metallicGloss = half2(_Metallic, mainTex.a * _GlossMapScale);
-            #else
-                metallicGloss = half2(_Metallic, _Glossiness);
-            #endif
-        #endif
-
+            half2 metallicGloss = GetMetallicGloss(texCoords.xy, mainTex.a);
             half occlusion = SAMPLE_TEXTURE2D(_OcclusionMap, sampler_OcclusionMap, texCoords.xy).g;
 
             surfaceData = (SurfaceData)0;
@@ -321,11 +327,13 @@ Shader "ZeroGravity/Surface/StandardDoubleSided"
             inputData.fogCoord = InitializeInputDataFog(float4(input.positionWS, 1.0), input.fogFactorAndVertexLight.x);
             inputData.vertexLighting = input.fogFactorAndVertexLight.yzw;
             inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+            inputData.preExposureMultiplier = GetPreExposureMultiplier();
 
             // Screen-space irradiance belongs to the opaque surface in each pixel, not to Fade and
             // Transparent surfaces in front of it.
         #if defined(_SCREEN_SPACE_IRRADIANCE) && !defined(_SURFACE_TYPE_TRANSPARENT)
-            inputData.bakedGI = SAMPLE_GI(_ScreenSpaceIrradiance, input.positionCS.xy);
+            inputData.bakedGI = SampleScreenSpaceGI(input.positionCS.xy, GetInvPreExposureMultiplier());
+            inputData.shadowMask = half4(1, 1, 1, 1);
         #elif defined(PROBE_VOLUMES_L1) || defined(PROBE_VOLUMES_L2)
             inputData.bakedGI = SAMPLE_GI(input.vertexSH, GetAbsolutePositionWS(inputData.positionWS), inputData.normalWS,
                                           inputData.viewDirectionWS, input.positionCS.xy, input.probeOcclusion, inputData.shadowMask);
@@ -381,12 +389,16 @@ Shader "ZeroGravity/Surface/StandardDoubleSided"
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_REFLECTION
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             #pragma multi_compile_fragment _ _SCREEN_SPACE_IRRADIANCE
             #pragma multi_compile_fragment _ _DBUFFER_MRT1 _DBUFFER_MRT2 _DBUFFER_MRT3
             #pragma multi_compile_fragment _ _LIGHT_COOKIES
+            #pragma multi_compile_fragment _ _VOLUMETRIC_FOG
+            #pragma multi_compile_fragment _ _EXPOSURE
+            #pragma multi_compile_fragment _FOG_ANALYTIC _FOG_VOLUMETRIC
             #pragma multi_compile _ _LIGHT_LAYERS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include_with_pragmas "Packages/com.unity.render-pipelines.core/ShaderLibrary/FoveatedRenderingKeywords.hlsl"
@@ -425,14 +437,20 @@ Shader "ZeroGravity/Surface/StandardDoubleSided"
 
                 // Transparent premultiplies the diffuse part by alpha (URP's BRDF does that under
                 // _ALPHAPREMULTIPLY_ON) and, as Standard does, lets reflectivity hide the background.
-                half4 color = UniversalFragmentPBR(inputData, surfaceData);
+                URP_LIGHT_ACCUM4 color = UniversalFragmentPBR(inputData, surfaceData);
             #if defined(_ALPHAPREMULTIPLY_ON)
                 half oneMinusReflectivity = OneMinusReflectivityMetallic(surfaceData.metallic);
                 color.a = 1.0 - oneMinusReflectivity + surfaceData.alpha * oneMinusReflectivity;
             #elif !defined(_ALPHABLEND_ON)
                 color.a = 1.0;
             #endif
-                outColor = half4(MixFog(color.rgb, inputData.fogCoord), color.a);
+                color.rgb = ClampExposed(inputData.preExposureMultiplier * MixFog(color.rgb, inputData.fogCoord));
+            #if defined(_ALPHAPREMULTIPLY_ON)
+                color.rgb = MixVolumetricFog(color.rgb, color.a, 0.0, true, input.positionCS);
+            #elif defined(_ALPHABLEND_ON)
+                color.rgb = MixVolumetricFog(color.rgb, color.a, 0.0, false, input.positionCS);
+            #endif
+                outColor = color;
             #ifdef _WRITE_RENDERING_LAYERS
                 outRenderingLayers = EncodeMeshRenderingLayer();
             #endif
@@ -467,6 +485,7 @@ Shader "ZeroGravity/Surface/StandardDoubleSided"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_REFLECTION
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fragment _ _DBUFFER_MRT1 _DBUFFER_MRT2 _DBUFFER_MRT3
             #pragma multi_compile_fragment _ _RENDER_PASS_ENABLED
@@ -478,6 +497,8 @@ Shader "ZeroGravity/Surface/StandardDoubleSided"
             #pragma multi_compile_fragment _ REFLECTION_PROBE_ROTATION
             #pragma multi_compile _ LOD_FADE_CROSSFADE
             #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
+            #pragma multi_compile_fragment _ _EXPOSURE
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_IRRADIANCE
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ProbeVolumeVariants.hlsl"
             #pragma multi_compile_instancing
             #pragma instancing_options renderinglayer
@@ -509,12 +530,13 @@ Shader "ZeroGravity/Surface/StandardDoubleSided"
                 InitializeBRDFData(surfaceData.albedo, surfaceData.metallic, surfaceData.specular, surfaceData.smoothness,
                                    surfaceData.alpha, brdfData);
                 inputData.bakedGI = 0.0;
-                half3 globalIllumination = GlobalIllumination(brdfData, (BRDFData)0, 0, inputData.bakedGI, surfaceData.occlusion,
+                URP_LIGHT_ACCUM3 globalIllumination = GlobalIllumination(brdfData, (BRDFData)0, 0, inputData.bakedGI, surfaceData.occlusion,
                                                               inputData.positionWS, inputData.normalWS, inputData.viewDirectionWS,
                                                               inputData.normalizedScreenSpaceUV);
 
                 return PackGBuffersBRDFData(brdfData, inputData, surfaceData.smoothness,
-                                            surfaceData.emission + globalIllumination, surfaceData.occlusion);
+                                            ClampExposed(inputData.preExposureMultiplier * (surfaceData.emission + globalIllumination)),
+                                            surfaceData.occlusion);
             }
             ENDHLSL
         }
@@ -690,9 +712,11 @@ Shader "ZeroGravity/Surface/StandardDoubleSided"
             #pragma shader_feature_local _PARALLAXMAP
             #pragma shader_feature_local_fragment _ALPHATEST_ON
             #pragma shader_feature_local_fragment _DETAIL_MULX2
+            #pragma shader_feature_local_fragment _METALLICGLOSSMAP
             #pragma shader_feature_local_fragment _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
 
             #pragma multi_compile _ LOD_FADE_CROSSFADE
+            #pragma multi_compile_fragment _ _WRITE_SMOOTHNESS
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
             #pragma multi_compile_instancing
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
@@ -754,10 +778,39 @@ Shader "ZeroGravity/Surface/StandardDoubleSided"
 
                 outNormalWS = half4(TransformSurfaceNormalToWorld(GetNormalTS(texCoords), input.tangentWS, input.bitangentWS,
                                                                   input.normalWS), 0.0);
+            #if defined(_WRITE_SMOOTHNESS)
+                outNormalWS.a = GetMetallicGloss(texCoords.xy, SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, texCoords.xy).a).y;
+            #endif
             #ifdef _WRITE_RENDERING_LAYERS
                 outRenderingLayers = EncodeMeshRenderingLayer();
             #endif
             }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "MotionVectors"
+            Tags { "LightMode" = "MotionVectors" }
+
+            ColorMask RG
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex MotionVectorsVertex
+            #pragma fragment MotionVectorsFragment
+
+            #pragma shader_feature_local _ALPHATEST_ON
+            #pragma shader_feature_local_fragment _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+            #pragma multi_compile _ LOD_FADE_CROSSFADE
+            #pragma multi_compile_instancing
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+
+            #if defined(_ALPHATEST_ON)
+                #define CLIP_MOTION_VECTORS(uv0) ClipCutout(GetAlpha(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, TRANSFORM_TEX(uv0, _MainTex)).a))
+            #endif
+            #include "Assets/OpenHellion/Graphics/Shaders/OpenHellion/MotionVectorsPass.hlsl"
             ENDHLSL
         }
 

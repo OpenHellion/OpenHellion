@@ -48,8 +48,10 @@ Shader "ZeroGravity/Effects/NavMapObject"
             #pragma target 3.0
             #pragma vertex NavMapObjectVertex
             #pragma fragment NavMapObjectFragment
+            #pragma multi_compile_fragment _ _EXPOSURE
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareExposureTexture.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
@@ -107,7 +109,7 @@ Shader "ZeroGravity/Effects/NavMapObject"
                 color = pulse * color;
                 color *= lerp(1.0, _clickedColor.rgb, _click);
 
-                return float4(color, texel.a * _Tint.a);
+                return float4(ClampExposed(GetPreExposureMultiplier() * color), texel.a * _Tint.a);
             }
             ENDHLSL
         }

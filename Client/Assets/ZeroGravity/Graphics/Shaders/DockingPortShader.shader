@@ -54,6 +54,7 @@ Shader "DockingPortShader"
             #pragma fragment DockingPortFragment
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include_with_pragmas "Assets/OpenHellion/Graphics/Shaders/OpenHellion/ExposureAndFog.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float __dirty;
@@ -105,7 +106,7 @@ Shader "DockingPortShader"
                 float fromTip4 = fromTip * fromTip;
                 fromTip4 *= fromTip4;
                 float3 color = 2.0 * fromTip * fromTip4 + _Color.rgb;
-                return float4(color, alpha);
+                return float4(ApplyExposureAndFog(color, alpha, FOG_BLEND_ALPHA, input.positionCS), alpha);
             }
             ENDHLSL
         }

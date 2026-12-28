@@ -77,6 +77,7 @@ Shader "Custom/FuzzyObject"
             #pragma target 3.0
             #pragma vertex FuzzyObjectVertex
             #pragma fragment FuzzyObjectFragment
+            #pragma multi_compile_fragment _ _EXPOSURE
 
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _LIGHT_FALLOFF_QUADRATIC
@@ -90,6 +91,7 @@ Shader "Custom/FuzzyObject"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareExposureTexture.hlsl"
 
             TEXTURE2D(_MainTexture);    SAMPLER(sampler_MainTexture);
             TEXTURE2D(_PannerTexture);  SAMPLER(sampler_PannerTexture);
@@ -173,7 +175,8 @@ Shader "Custom/FuzzyObject"
                 // The albedo is black, so ambient light (SH) adds nothing.
                 inputData.bakedGI = 0.0;
 
-                return UniversalFragmentPBR(inputData, surfaceData);
+                float4 color = UniversalFragmentPBR(inputData, surfaceData);
+                return float4(ClampExposed(GetPreExposureMultiplier() * color.rgb), color.a);
             }
             ENDHLSL
         }

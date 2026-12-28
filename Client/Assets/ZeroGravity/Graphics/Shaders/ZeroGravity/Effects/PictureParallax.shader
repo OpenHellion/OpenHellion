@@ -211,8 +211,13 @@ Shader "ZeroGravity/Effects/PictureParallax"
             inputData.shadowCoord = float4(0, 0, 0, 0);
         #endif
             inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+            inputData.preExposureMultiplier = GetPreExposureMultiplier();
             // No ambient light from probes or lightmaps, as in the original.
+        #if defined(_SCREEN_SPACE_IRRADIANCE)
+            inputData.bakedGI = SampleScreenSpaceGI(input.positionCS.xy, GetInvPreExposureMultiplier());
+        #else
             inputData.bakedGI = 0.0;
+        #endif
             inputData.shadowMask = half4(1, 1, 1, 1);
         }
 
@@ -241,11 +246,15 @@ Shader "ZeroGravity/Effects/PictureParallax"
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_REFLECTION
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_IRRADIANCE
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             #pragma multi_compile_fragment _ _DBUFFER_MRT1 _DBUFFER_MRT2 _DBUFFER_MRT3
             #pragma multi_compile_fragment _ _LIGHT_COOKIES
+            #pragma multi_compile_fragment _ _VOLUMETRIC_FOG
+            #pragma multi_compile_fragment _ _EXPOSURE
             #pragma multi_compile _ _LIGHT_LAYERS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include_with_pragmas "Packages/com.unity.render-pipelines.core/ShaderLibrary/FoveatedRenderingKeywords.hlsl"
@@ -278,8 +287,8 @@ Shader "ZeroGravity/Effects/PictureParallax"
                 ApplyDecalToSurfaceData(input.positionCS, surfaceData, inputData);
             #endif
 
-                half4 color = UniversalFragmentPBR(inputData, surfaceData);
-                outColor = half4(color.rgb, 1.0);
+                URP_LIGHT_ACCUM4 color = UniversalFragmentPBR(inputData, surfaceData);
+                outColor = half4(ClampExposed(inputData.preExposureMultiplier * color.rgb), 1.0);
             #ifdef _WRITE_RENDERING_LAYERS
                 outRenderingLayers = EncodeMeshRenderingLayer();
             #endif
@@ -301,6 +310,8 @@ Shader "ZeroGravity/Effects/PictureParallax"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_REFLECTION
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_IRRADIANCE
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fragment _ _DBUFFER_MRT1 _DBUFFER_MRT2 _DBUFFER_MRT3
             #pragma multi_compile_fragment _ _RENDER_PASS_ENABLED
@@ -310,6 +321,7 @@ Shader "ZeroGravity/Effects/PictureParallax"
             #pragma multi_compile_fragment _ REFLECTION_PROBE_ROTATION
             #pragma multi_compile _ LOD_FADE_CROSSFADE
             #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
+            #pragma multi_compile_fragment _ _EXPOSURE
             #pragma multi_compile_instancing
             #pragma instancing_options renderinglayer
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
@@ -338,12 +350,13 @@ Shader "ZeroGravity/Effects/PictureParallax"
                 BRDFData brdfData;
                 InitializeBRDFData(surfaceData.albedo, surfaceData.metallic, surfaceData.specular, surfaceData.smoothness,
                                    surfaceData.alpha, brdfData);
-                half3 globalIllumination = GlobalIllumination(brdfData, (BRDFData)0, 0, inputData.bakedGI, surfaceData.occlusion,
+                URP_LIGHT_ACCUM3 globalIllumination = GlobalIllumination(brdfData, (BRDFData)0, 0, inputData.bakedGI, surfaceData.occlusion,
                                                               inputData.positionWS, inputData.normalWS, inputData.viewDirectionWS,
                                                               inputData.normalizedScreenSpaceUV);
 
                 return PackGBuffersBRDFData(brdfData, inputData, surfaceData.smoothness,
-                                            surfaceData.emission + globalIllumination, surfaceData.occlusion);
+                                            ClampExposed(inputData.preExposureMultiplier * (surfaceData.emission + globalIllumination)),
+                                            surfaceData.occlusion);
             }
             ENDHLSL
         }
@@ -464,6 +477,7 @@ Shader "ZeroGravity/Effects/PictureParallax"
             #pragma fragment DepthNormalsFragment
 
             #pragma multi_compile _ LOD_FADE_CROSSFADE
+            #pragma multi_compile_fragment _ _WRITE_SMOOTHNESS
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
             #pragma multi_compile_instancing
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
@@ -485,10 +499,33 @@ Shader "ZeroGravity/Effects/PictureParallax"
                 // Normal-mapped normals for SSAO and other screen-space effects.
                 half3 normalTS = SampleNormalTS(input.uv);
                 outNormalWS = half4(TransformPictureNormalToWorld(normalTS, input.normalWS, input.tangentWS, input.bitangentWS), 0.0);
+            #if defined(_WRITE_SMOOTHNESS)
+                outNormalWS.a = 1.0 - SAMPLE_TEXTURE2D(_Roughness, sampler_Roughness, TRANSFORM_TEX(input.uv, _Roughness)).r;
+            #endif
             #ifdef _WRITE_RENDERING_LAYERS
                 outRenderingLayers = EncodeMeshRenderingLayer();
             #endif
             }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "MotionVectors"
+            Tags { "LightMode" = "MotionVectors" }
+
+            ColorMask RG
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex MotionVectorsVertex
+            #pragma fragment MotionVectorsFragment
+
+            #pragma multi_compile _ LOD_FADE_CROSSFADE
+            #pragma multi_compile_instancing
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+
+            #include "Assets/OpenHellion/Graphics/Shaders/OpenHellion/MotionVectorsPass.hlsl"
             ENDHLSL
         }
 

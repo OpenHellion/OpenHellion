@@ -69,6 +69,7 @@ Shader "Custom/ScannerCone"
             #pragma target 3.0
             #pragma vertex ScannerConeVertex
             #pragma fragment ScannerConeFragment
+            #pragma multi_compile_fragment _ _EXPOSURE
 
             #pragma shader_feature_local _SCANNERPANNINGONOFF_ON
 
@@ -84,6 +85,7 @@ Shader "Custom/ScannerCone"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareExposureTexture.hlsl"
 
             TEXTURE2D(_ScannerTexture);     SAMPLER(sampler_ScannerTexture);
             TEXTURE2D(_GradientMask);       SAMPLER(sampler_GradientMask);
@@ -156,7 +158,8 @@ Shader "Custom/ScannerCone"
                 // The albedo is black, so ambient light (SH) adds nothing.
                 inputData.bakedGI = 0.0;
 
-                return UniversalFragmentPBR(inputData, surfaceData);
+                float4 color = UniversalFragmentPBR(inputData, surfaceData);
+                return float4(ClampExposed(GetPreExposureMultiplier() * color.rgb), color.a);
             }
             ENDHLSL
         }

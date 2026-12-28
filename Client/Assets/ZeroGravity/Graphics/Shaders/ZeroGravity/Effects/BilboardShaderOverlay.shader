@@ -54,6 +54,7 @@ Shader "ZeroGravity/Effects/BilboardShaderOverlay"
             #pragma fragment BillboardFragment
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include_with_pragmas "Assets/OpenHellion/Graphics/Shaders/OpenHellion/ExposureAndFog.hlsl"
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
@@ -121,7 +122,8 @@ Shader "ZeroGravity/Effects/BilboardShaderOverlay"
                 float glow = GetPulse(input.depth01) * _glowMultiplier + 1.0;
 
                 float3 color = texel.rgb * _Brightness * _Tint.rgb * glow;
-                return float4(color, texel.a * _Tint.a);
+                float alpha = texel.a * _Tint.a;
+                return float4(ApplyExposureAndFog(color, alpha, FOG_BLEND_ALPHA, input.positionCS), alpha);
             }
             ENDHLSL
         }

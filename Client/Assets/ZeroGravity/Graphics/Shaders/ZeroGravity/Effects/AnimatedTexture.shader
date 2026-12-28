@@ -44,6 +44,7 @@ Shader "ZeroGravity/Effects/AnimatedTexture"
             #pragma fragment AnimatedTextureFragment
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include_with_pragmas "Assets/OpenHellion/Graphics/Shaders/OpenHellion/ExposureAndFog.hlsl"
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
@@ -98,7 +99,8 @@ Shader "ZeroGravity/Effects/AnimatedTexture"
 
                 float alpha = saturate(shape * _Color.a);
                 float3 color = saturate(_Color.rgb);
-                return float4(color, alpha) * _Brightness;
+                float4 brightened = float4(color, alpha) * _Brightness;
+                return float4(ApplyExposureAndFog(brightened.rgb, brightened.a, FOG_BLEND_ALPHA, input.positionCS), brightened.a);
             }
             ENDHLSL
         }

@@ -40,8 +40,10 @@ Shader "ZeroGravity/Effects/BilboardShader"
             #pragma target 3.0
             #pragma vertex BillboardVertex
             #pragma fragment BillboardFragment
+            #pragma multi_compile_fragment _ _EXPOSURE
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareExposureTexture.hlsl"
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
@@ -82,7 +84,7 @@ Shader "ZeroGravity/Effects/BilboardShader"
             float4 BillboardFragment(Varyings input) : SV_Target
             {
                 float3 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).rgb;
-                return float4(color * _Brightness * _Tint.rgb, 1.0);
+                return float4(ClampExposed(GetPreExposureMultiplier() * color * _Brightness * _Tint.rgb), 1.0);
             }
             ENDHLSL
         }

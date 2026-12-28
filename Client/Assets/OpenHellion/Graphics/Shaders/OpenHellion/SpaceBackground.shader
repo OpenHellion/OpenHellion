@@ -31,8 +31,10 @@ Shader "OpenHellion/SpaceBackground"
             #pragma target 2.0
             #pragma vertex SpaceBackgroundVertex
             #pragma fragment SpaceBackgroundFragment
+            #pragma multi_compile_fragment _ _EXPOSURE
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareExposureTexture.hlsl"
 
             TEXTURE2D(_SpaceBackgroundTex);
 
@@ -58,7 +60,8 @@ Shader "OpenHellion/SpaceBackground"
                 // The same screen UV URP uses to sample its own camera textures, so the flip for render
                 // textures is handled the same way.
                 float2 uv = GetNormalizedScreenSpaceUV(input.positionCS);
-                return float4(SAMPLE_TEXTURE2D_LOD(_SpaceBackgroundTex, sampler_LinearClamp, uv, 0).rgb, 1.0);
+                float3 background = SAMPLE_TEXTURE2D_LOD(_SpaceBackgroundTex, sampler_LinearClamp, uv, 0).rgb;
+                return float4(ClampExposed(GetPreExposureMultiplier() * background), 1.0);
             }
             ENDHLSL
         }

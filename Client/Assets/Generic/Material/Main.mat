@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Main
-  m_Shader: {fileID: 203, guid: 0000000000000000f000000000000000, type: 0}
+  m_Shader: {fileID: 4800000, guid: 5f0f0ce0b90e4c46a3c409c79e21efa9, type: 3}
   m_ShaderKeywords:
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
@@ -26,6 +26,7 @@ Material:
     - _Angle: 1
     - _BumpAmt: 30
     - _ColorStrength: 1
+    - _DstBlend: 10
     - _InvFade: 7
     - _Shininess: 0.01
     m_Colors:

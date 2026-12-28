@@ -71,11 +71,14 @@ Shader "ZeroGravity/Particles/StardustShader"
             #pragma target 3.0
             #pragma vertex StardustVertex
             #pragma fragment StardustFragment
+            #pragma multi_compile_fragment _ _EXPOSURE
             #pragma multi_compile_instancing
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareExposureTexture.hlsl"
 
             float4 StardustFragment(Varyings input) : SV_Target
             {
-                return float4(input.color.a * _ParticleColor.rgb, 1.0);
+                return float4(ClampExposed(GetPreExposureMultiplier() * input.color.a * _ParticleColor.rgb), 1.0);
             }
             ENDHLSL
         }

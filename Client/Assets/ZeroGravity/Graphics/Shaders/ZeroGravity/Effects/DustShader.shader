@@ -57,8 +57,10 @@ Shader "ZeroGravity/Effects/DustShader"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _LIGHT_COOKIES
             #pragma multi_compile _ _LIGHT_LAYERS
+            #pragma multi_compile_fragment _ _VOLUMETRIC_FOG
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include_with_pragmas "Assets/OpenHellion/Graphics/Shaders/OpenHellion/ExposureAndFog.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
             TEXTURE2D(_Spec);
@@ -98,7 +100,8 @@ Shader "ZeroGravity/Effects/DustShader"
             // the rest with their distance, cone and cookie attenuation.
             float3 GetLightColor(Varyings input)
             {
-                float3 lightColor = GetMainLight().color;
+                Light mainLight = GetMainLight();
+                float3 lightColor = mainLight.color * ComputeMainLightFogAttenuation(input.positionWS, mainLight.direction);
 
             #if defined(_ADDITIONAL_LIGHTS) || USE_CLUSTER_LIGHT_LOOP
                 InputData inputData = (InputData)0;
@@ -137,7 +140,7 @@ Shader "ZeroGravity/Effects/DustShader"
 
                 float alpha = dot(mote, float3(0.3, 0.59, 0.11)) * input.color.a;
                 float3 color = mote * GetLightColor(input) * input.color.rgb;
-                return float4(color, alpha);
+                return float4(ApplyExposureAndFog(color, alpha, FOG_BLEND_ALPHA, input.positionCS), alpha);
             }
             ENDHLSL
         }

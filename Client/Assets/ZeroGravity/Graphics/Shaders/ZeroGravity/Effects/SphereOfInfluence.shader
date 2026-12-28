@@ -103,6 +103,9 @@ Shader "ZeroGravity/Effects/SphereOfInfluence"
             #pragma target 3.0
             #pragma vertex SphereOfInfluenceVertex
             #pragma fragment SphereOfInfluenceFragment
+            #pragma multi_compile_fragment _ _EXPOSURE
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareExposureTexture.hlsl"
 
             struct Varyings
             {
@@ -127,7 +130,7 @@ Shader "ZeroGravity/Effects/SphereOfInfluence"
 
             float4 SphereOfInfluenceFragment(Varyings input) : SV_Target
             {
-                return float4(GetSphereColor(input.uv, input.bandPhase, input.positionWS, input.normalWS), 1.0);
+                return float4(ClampExposed(GetPreExposureMultiplier() * GetSphereColor(input.uv, input.bandPhase, input.positionWS, input.normalWS)), 1.0);
             }
             ENDHLSL
         }

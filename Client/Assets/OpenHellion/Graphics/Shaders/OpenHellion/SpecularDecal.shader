@@ -224,6 +224,16 @@ Shader "OpenHellion/SpecularDecal"
 			}
 			return surface;
 		}
+
+		// The ambient light that the surface under the decal gets.
+		half3 SampleAmbientLight(float2 positionCS, half3 normalWS)
+		{
+		#if defined(_SCREEN_SPACE_IRRADIANCE)
+			return SampleScreenSpaceGI(positionCS, GetInvPreExposureMultiplier());
+		#else
+			return SampleSH(normalWS);
+		#endif
+		}
 		ENDHLSL
 
 		Pass
@@ -260,6 +270,8 @@ Shader "OpenHellion/SpecularDecal"
 			#pragma multi_compile_fragment _DECAL_NORMAL_BLEND_LOW _DECAL_NORMAL_BLEND_MEDIUM _DECAL_NORMAL_BLEND_HIGH
 			#pragma multi_compile_fragment _ _DECAL_LAYERS
 			#pragma multi_compile_fragment _ _RENDER_PASS_ENABLED
+			#pragma multi_compile_fragment _ _SCREEN_SPACE_IRRADIANCE
+			#pragma multi_compile_fragment _ _EXPOSURE
 			#pragma shader_feature_local_fragment _MASK_CLIP
 			#pragma shader_feature_local_fragment _EMISSION_FLOW
 
@@ -285,7 +297,14 @@ Shader "OpenHellion/SpecularDecal"
 				normalBuffer = _NormalBufferWrites > 1.0
 					? half4(surface.normalWS, surface.normalWeight)
 					: half4(0.0, 0.0, 0.0, lerp(1.0, surface.smoothness, surface.specularWeight));
-				lightingBuffer = half4(SampleSH(surface.normalWS) * premultipliedAlbedo + surface.emission, surface.albedoWeight) * surface.emissionFlow;
+				// Decals that multiply (DstColor) output a factor for the light already in the buffer, not light of their own.
+				float3 light = surface.emission;
+				if (_SrcBlend != 2.0)
+				{
+					light += SampleAmbientLight(input.positionCS.xy, surface.normalWS) * premultipliedAlbedo;
+					light = ClampExposed(GetPreExposureMultiplier() * light);
+				}
+				lightingBuffer = half4(light, surface.albedoWeight) * surface.emissionFlow;
 			}
 			ENDHLSL
 		}
@@ -314,6 +333,9 @@ Shader "OpenHellion/SpecularDecal"
 			#pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
 			#pragma multi_compile_fragment _DECAL_NORMAL_BLEND_LOW _DECAL_NORMAL_BLEND_MEDIUM _DECAL_NORMAL_BLEND_HIGH
 			#pragma multi_compile_fragment _ _DECAL_LAYERS
+			#pragma multi_compile_fragment _ _SCREEN_SPACE_IRRADIANCE
+			#pragma multi_compile_fragment _ _EXPOSURE
+			#pragma multi_compile_fragment _ _VOLUMETRIC_FOG
 			#pragma multi_compile_fog
 			#pragma shader_feature_local_fragment _MASK_CLIP
 			#pragma shader_feature_local_fragment _EMISSION_FLOW
@@ -340,7 +362,7 @@ Shader "OpenHellion/SpecularDecal"
 				inputData.viewDirectionWS = GetWorldSpaceNormalizeViewDir(surface.positionWS);
 				inputData.shadowCoord = TransformWorldToShadowCoord(surface.positionWS);
 				inputData.fogCoord = ComputeFogFactor(TransformWorldToHClip(surface.positionWS).z);
-				inputData.bakedGI = SampleSH(surface.normalWS);
+				inputData.bakedGI = SampleAmbientLight(input.positionCS.xy, surface.normalWS);
 				inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
 				inputData.shadowMask = half4(1.0, 1.0, 1.0, 1.0);
 
@@ -351,8 +373,8 @@ Shader "OpenHellion/SpecularDecal"
 				surfaceData.occlusion = 1.0;
 				surfaceData.alpha = 1.0;
 
-				half3 color = UniversalFragmentPBR(inputData, surfaceData).rgb * surface.albedoWeight + surface.emission * surface.emissionFlow;
-				return half4(MixFog(color, inputData.fogCoord), surface.albedoWeight);
+				float3 color = UniversalFragmentPBR(inputData, surfaceData).rgb * surface.albedoWeight + surface.emission * surface.emissionFlow;
+				return half4(ClampExposed(GetPreExposureMultiplier() * MixFog(color, inputData.fogCoord)), surface.albedoWeight);
 			}
 			ENDHLSL
 		}

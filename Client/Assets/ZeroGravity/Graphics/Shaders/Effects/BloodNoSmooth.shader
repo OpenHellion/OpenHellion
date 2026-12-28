@@ -43,8 +43,10 @@ Shader "Effects/BloodNoSmooth"
             #pragma target 3.0
             #pragma vertex BloodVertex
             #pragma fragment BloodFragment
+            #pragma multi_compile_fragment _FOG_ANALYTIC _FOG_VOLUMETRIC
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/VolumetricFog.hlsl"
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
@@ -83,7 +85,9 @@ Shader "Effects/BloodNoSmooth"
 
                 // Multiplied into the screen: white (no change) where transparent, the blood's colour where opaque.
                 float coverage = blood.a * 0.666667;
-                return float4(saturate(blood.rgb * coverage + (1.0 - coverage)), 1.0);
+                float3 multiplier = saturate(blood.rgb * coverage + (1.0 - coverage));
+                const half multiplyBlend = 3.0;
+                return float4(MixVolumetricFog(multiplier, 1.0, multiplyBlend, false, input.positionCS), 1.0);
             }
             ENDHLSL
         }

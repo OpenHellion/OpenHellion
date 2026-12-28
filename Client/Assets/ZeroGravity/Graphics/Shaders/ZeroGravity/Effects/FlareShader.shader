@@ -52,6 +52,7 @@ Shader "ZeroGravity/Effects/FlareShader"
             #pragma fragment FlareFragment
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include_with_pragmas "Assets/OpenHellion/Graphics/Shaders/OpenHellion/ExposureAndFog.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
 
             TEXTURE2D(_MainTex);
@@ -161,7 +162,8 @@ Shader "ZeroGravity/Effects/FlareShader"
                 float visibility = 1.0 - input.occlusion;
                 float3 color = mainColor * visibility + secondColor * visibility;
                 color = color * _Brightness * _Tint.rgb;
-                return float4(color, 1.0) * max(_GlobalIntensity, 0.0);
+                float intensity = max(_GlobalIntensity, 0.0);
+                return float4(ApplyExposureAndFog(color * intensity, intensity, FOG_BLEND_ADDITIVE, input.positionCS), intensity);
             }
             ENDHLSL
         }

@@ -44,6 +44,7 @@ Shader "ZeroGravity/Effects/ParticleGlow"
             #pragma fragment GlowFragment
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include_with_pragmas "Assets/OpenHellion/Graphics/Shaders/OpenHellion/ExposureAndFog.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float _Multiplier;
@@ -77,7 +78,7 @@ Shader "ZeroGravity/Effects/ParticleGlow"
                 float falloff = 1.0 - length(input.uv * 2.0 - 1.0);
                 float3 color = max(falloff, 0.0) * (falloff * input.color.rgb);
                 color = color * input.color.a * _Multiplier;
-                return float4(color, 1.0);
+                return float4(ApplyExposureAndFog(color, 1.0, FOG_BLEND_ADDITIVE, input.positionCS), 1.0);
             }
             ENDHLSL
         }

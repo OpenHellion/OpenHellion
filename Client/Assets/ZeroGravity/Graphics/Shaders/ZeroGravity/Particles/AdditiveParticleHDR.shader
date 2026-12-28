@@ -39,6 +39,7 @@ Shader "ZeroGravity/Particles/AdditiveParticleHDR"
             #pragma fragment AdditiveParticleFragment
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include_with_pragmas "Assets/OpenHellion/Graphics/Shaders/OpenHellion/ExposureAndFog.hlsl"
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
@@ -76,7 +77,8 @@ Shader "ZeroGravity/Particles/AdditiveParticleHDR"
                 float4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color;
 
                 // Premultiply by alpha, so that Blend One One fades with it.
-                return color.a * (color * _Emission);
+                float4 emission = color.a * (color * _Emission);
+                return float4(ApplyExposureAndFog(emission.rgb, emission.a, FOG_BLEND_ADDITIVE, input.positionCS), emission.a);
             }
             ENDHLSL
         }

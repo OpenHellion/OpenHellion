@@ -140,7 +140,7 @@ Shader "ZeroGravity/Surface/StandardTransparentClose"
 
             // URP Lit's keywords, without static and dynamic lightmaps (the original had none), without
             // realtime shadows (it received none), and without what URP skips for transparent surfaces:
-            // SSAO, decals, and screen-space irradiance, which holds the opaque surface behind.
+            // SSAO, decals, and screen-space irradiance and reflections, which hold the opaque surface behind.
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _LIGHT_FALLOFF_QUADRATIC
             #pragma multi_compile _ EVALUATE_SH_MIXED EVALUATE_SH_VERTEX
@@ -148,6 +148,9 @@ Shader "ZeroGravity/Surface/StandardTransparentClose"
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
             #pragma multi_compile_fragment _ _LIGHT_COOKIES
+            #pragma multi_compile_fragment _ _VOLUMETRIC_FOG
+            #pragma multi_compile_fragment _ _EXPOSURE
+            #pragma multi_compile_fragment _FOG_ANALYTIC _FOG_VOLUMETRIC
             #pragma multi_compile _ _LIGHT_LAYERS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include_with_pragmas "Packages/com.unity.render-pipelines.core/ShaderLibrary/FoveatedRenderingKeywords.hlsl"
@@ -219,6 +222,7 @@ Shader "ZeroGravity/Surface/StandardTransparentClose"
                 inputData.fogCoord = InitializeInputDataFog(float4(input.positionWS, 1.0), input.fogFactorAndVertexLight.x);
                 inputData.vertexLighting = input.fogFactorAndVertexLight.yzw;
                 inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+                inputData.preExposureMultiplier = GetPreExposureMultiplier();
 
             #if defined(PROBE_VOLUMES_L1) || defined(PROBE_VOLUMES_L2)
                 inputData.bakedGI = SAMPLE_GI(input.vertexSH, GetAbsolutePositionWS(inputData.positionWS), inputData.normalWS,
@@ -250,8 +254,10 @@ Shader "ZeroGravity/Surface/StandardTransparentClose"
                 InitializeInputData(input, surfaceData.normalTS, inputData);
 
                 // Blended with SrcAlpha, so the colour is not premultiplied (as the original's alpha:fade).
-                half4 color = UniversalFragmentPBR(inputData, surfaceData);
-                outColor = half4(MixFog(color.rgb, inputData.fogCoord), color.a);
+                URP_LIGHT_ACCUM4 color = UniversalFragmentPBR(inputData, surfaceData);
+                color.rgb = ClampExposed(inputData.preExposureMultiplier * MixFog(color.rgb, inputData.fogCoord));
+                color.rgb = MixVolumetricFog(color.rgb, color.a, 0.0, false, input.positionCS);
+                outColor = color;
             #ifdef _WRITE_RENDERING_LAYERS
                 outRenderingLayers = EncodeMeshRenderingLayer();
             #endif
