@@ -703,49 +703,54 @@ namespace ZeroGravity.Objects
 				{
 					try
 					{
-						SceneTriggerRoom structureObject4 = GetStructureObject<SceneTriggerRoom>(roomTrigger.InSceneID);
-						if (structureObject4.AirPressure < 1f && roomTrigger.AirPressure == 1f)
+						SceneTriggerRoom roomStructure = GetStructureObject<SceneTriggerRoom>(roomTrigger.InSceneID);
+						if (roomStructure.AirPressure < 1f && roomTrigger.AirPressure == 1f)
 						{
-							SceneQuestTrigger.OnTrigger(structureObject4.gameObject, SceneQuestTriggerEvent.Pressurize);
+							SceneQuestTrigger.OnTrigger(roomStructure.gameObject, SceneQuestTriggerEvent.Pressurize);
 						}
-						else if (structureObject4.AirPressure > 0f && roomTrigger.AirPressure == 0f)
+						else if (roomStructure.AirPressure > 0f && roomTrigger.AirPressure == 0f)
 						{
-							SceneQuestTrigger.OnTrigger(structureObject4.gameObject,
+							SceneQuestTrigger.OnTrigger(roomStructure.gameObject,
 								SceneQuestTriggerEvent.Depressurize);
 						}
 
-						short compoundRoomID = structureObject4.CompoundRoomID;
-						if (structureObject4.UseGravity != roomTrigger.UseGravity)
+						short compoundRoomID = roomStructure.CompoundRoomID;
+						if (roomStructure.UseGravity != roomTrigger.UseGravity)
 						{
-							structureObject4.UseGravity = roomTrigger.UseGravity;
-							MyPlayer.Instance.CheckRoomTrigger(structureObject4);
+							roomStructure.UseGravity = roomTrigger.UseGravity;
+							MyPlayer.Instance.CheckRoomTrigger(roomStructure);
 							DynamicObject[] componentsInChildren =
 								TransferableObjectsRoot.GetComponentsInChildren<DynamicObject>();
 							foreach (DynamicObject dynamicObject in componentsInChildren)
 							{
-								dynamicObject.CheckRoomTrigger(structureObject4);
+								dynamicObject.CheckRoomTrigger(roomStructure);
 							}
 
 							Corpse[] componentsInChildren2 = TransferableObjectsRoot.GetComponentsInChildren<Corpse>();
 							foreach (Corpse corpse in componentsInChildren2)
 							{
-								corpse.CheckRoomTrigger(structureObject4);
+								corpse.CheckRoomTrigger(roomStructure);
 							}
 						}
 
-						structureObject4.AirFiltering = roomTrigger.AirFiltering;
-						structureObject4.AirPressure = roomTrigger.AirPressure;
-						structureObject4.AirQuality = roomTrigger.AirQuality;
-						structureObject4.AirPressureChangeRate = roomTrigger.AirPressureChangeRate;
-						structureObject4.AirQualityChangeRate = roomTrigger.AirQualityChangeRate;
-						structureObject4.PressurizationStatus = roomTrigger.PressurizationStatus;
-						structureObject4.CompoundRoomID = roomTrigger.CompoundRoomID;
-						structureObject4.Fire = roomTrigger.Fire;
-						structureObject4.Breach = roomTrigger.Breach;
-						bool flag5 = structureObject4.GravityMalfunction != roomTrigger.GravityMalfunction &&
-									 MyPlayer.Instance.CurrentRoomTrigger == structureObject4;
-						structureObject4.GravityMalfunction = roomTrigger.GravityMalfunction;
-						structureObject4.ExecuteBehaviourScripts();
+						roomStructure.AirFiltering = roomTrigger.AirFiltering;
+						roomStructure.AirPressure = roomTrigger.AirPressure;
+						roomStructure.AirQuality = roomTrigger.AirQuality;
+						roomStructure.AirPressureChangeRate = roomTrigger.AirPressureChangeRate;
+						roomStructure.AirQualityChangeRate = roomTrigger.AirQualityChangeRate;
+						roomStructure.PressurizationStatus = roomTrigger.PressurizationStatus;
+						roomStructure.CompoundRoomID = roomTrigger.CompoundRoomID;
+						roomStructure.Fire = roomTrigger.Fire;
+						roomStructure.Breach = roomTrigger.Breach;
+						bool flag5 = roomStructure.GravityMalfunction != roomTrigger.GravityMalfunction &&
+									 MyPlayer.Instance.CurrentRoomTrigger == roomStructure;
+						roomStructure.GravityMalfunction = roomTrigger.GravityMalfunction;
+						foreach (OtherPlayer otherPlayer in TransferableObjectsRoot.GetComponentsInChildren<OtherPlayer>())
+						{
+							otherPlayer.CheckRoomTrigger(roomStructure);
+						}
+
+						roomStructure.ExecuteBehaviourScripts();
 						if (flag5)
 						{
 							MyPlayer.Instance.CheckRoomTrigger(null);
@@ -755,13 +760,13 @@ namespace ZeroGravity.Objects
 							MyPlayer.Instance.LockedToTrigger is SceneTriggerLifeSupportPanel)
 						{
 							(MyPlayer.Instance.LockedToTrigger as SceneTriggerLifeSupportPanel).MyLifeSupport
-								.UpdateRoom(structureObject4);
+								.UpdateRoom(roomStructure);
 						}
 
 						if (MyPlayer.Instance.CurrentRoomTrigger != null &&
 							((MyPlayer.Instance.CurrentRoomTrigger.CompoundRoomID == compoundRoomID &&
 							  compoundRoomID != roomTrigger.CompoundRoomID) ||
-							 MyPlayer.Instance.CurrentRoomTrigger.CompoundRoomID == structureObject4.CompoundRoomID))
+							 MyPlayer.Instance.CurrentRoomTrigger.CompoundRoomID == roomStructure.CompoundRoomID))
 						{
 							flag4 = true;
 						}

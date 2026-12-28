@@ -638,6 +638,7 @@ namespace ZeroGravity.Objects
 
 		public override void OnGravityChanged(Vector3 oldGravity)
 		{
+			tpsController.UpdateCollider();
 		}
 
 		public override void RoomChanged(SceneTriggerRoom prevRoomTrigger)

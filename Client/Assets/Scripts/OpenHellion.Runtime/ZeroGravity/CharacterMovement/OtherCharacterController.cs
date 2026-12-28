@@ -112,6 +112,7 @@ namespace ZeroGravity.CharacterMovement
 		public void SetPlayer(OtherPlayer pl)
 		{
 			player = pl;
+			UpdateCollider();
 		}
 
 		public void RecreateRig()
@@ -311,11 +312,10 @@ Quaternion.Lerp(_ragdollStartData[(byte)bone.Key].LocalRotation.ToQuaternion(),
 			RagdollComponent.ToggleRagdoll(enabled, null);
 		}
 
-		public void ToggleKinematic(bool? isKinematic = null)
+		public void UpdateCollider()
 		{
-			bool flag = isKinematic.HasValue && isKinematic.Value;
-			collider0G.enabled = !flag && IsZeroG;
-			collider1G.enabled = !flag && !IsZeroG;
+			collider0G.enabled = IsZeroG;
+			collider1G.enabled = !IsZeroG;
 		}
 
 		public void ModifyPositionAndRotation(Vector3? position = null, Quaternion? rotation = null)

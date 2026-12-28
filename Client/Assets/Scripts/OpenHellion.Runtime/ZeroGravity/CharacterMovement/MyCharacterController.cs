@@ -149,6 +149,8 @@ namespace ZeroGravity.CharacterMovement
 
 		private const float CrouchColliderCenter = -0.935f;
 
+		private const float OtherPlayerBlockingRange = 3f;
+
 		[FormerlySerializedAs("crouchLerpSpeed")] [SerializeField] private float _crouchLerpSpeed = 1.5f;
 
 		[FormerlySerializedAs("zgAtmosphereAngularDrag")] [SerializeField] private float _zgAtmosphereAngularDrag = 1.5f;
@@ -423,9 +425,35 @@ namespace ZeroGravity.CharacterMovement
 
 		private void FixedUpdate()
 		{
+			Collider[] nearbyOtherPlayerColliders = Array.FindAll(
+				Physics.OverlapSphere(transform.position, OtherPlayerBlockingRange, 1 << gameObject.layer,
+					QueryTriggerInteraction.Ignore),
+				nearbyCollider => nearbyCollider.TryGetComponent<OtherPlayer>(out _));
+			if (nearbyOtherPlayerColliders.Length > 0)
+			{
+				foreach (Collider ownCollider in GetComponentsInChildren<Collider>())
+				{
+					if (ownCollider.gameObject.layer != gameObject.layer)
+					{
+						continue;
+					}
+
+					foreach (Collider otherPlayerCollider in nearbyOtherPlayerColliders)
+					{
+						Physics.IgnoreCollision(ownCollider, otherPlayerCollider);
+					}
+				}
+			}
+
 			if (!_myPlayer.PlayerReady)
 			{
 				return;
+			}
+
+			if (!RigidBody.isKinematic)
+			{
+				RigidBody.linearVelocity =
+					LimitVelocityTowardsOtherPlayers(RigidBody.linearVelocity, nearbyOtherPlayerColliders);
 			}
 
 			if (_isZeroG)
@@ -444,7 +472,7 @@ namespace ZeroGravity.CharacterMovement
 					}
 				}
 
-				Update1GMovement();
+				Update1GMovement(nearbyOtherPlayerColliders);
 			}
 
 			_canGrabWall = Physics.CheckSphere(_centerOfMass.position, 0.8f, _collisionLayerMask,
@@ -466,6 +494,29 @@ namespace ZeroGravity.CharacterMovement
 			{
 				StarDustParticle.Stop();
 			}
+		}
+
+		private Vector3 LimitVelocityTowardsOtherPlayers(Vector3 velocity, Collider[] nearbyOtherPlayerColliders)
+		{
+			foreach (Collider otherPlayerCollider in nearbyOtherPlayerColliders)
+			{
+				if (!Physics.ComputePenetration(GetCollider(), transform.position + velocity * Time.fixedDeltaTime,
+					    transform.rotation, otherPlayerCollider, otherPlayerCollider.transform.position,
+					    otherPlayerCollider.transform.rotation, out Vector3 directionAwayFromOtherPlayer,
+					    out float overlapAfterStep))
+				{
+					continue;
+				}
+
+				float speedTowardsOtherPlayer = -Vector3.Dot(velocity, directionAwayFromOtherPlayer);
+				if (speedTowardsOtherPlayer > 0f)
+				{
+					velocity += directionAwayFromOtherPlayer *
+					            Mathf.Min(speedTowardsOtherPlayer, overlapAfterStep / Time.fixedDeltaTime);
+				}
+			}
+
+			return velocity;
 		}
 
 		private void CheckLegDistanceFromFloor()
@@ -720,7 +771,7 @@ namespace ZeroGravity.CharacterMovement
 			}
 		}
 
-		private void Update1GMovement()
+		private void Update1GMovement(Collider[] nearbyOtherPlayerColliders)
 		{
 			_cameraController.SetLeanRightAxis(0f);
 			if (_isOnLadder)
@@ -887,9 +938,11 @@ namespace ZeroGravity.CharacterMovement
 						if (Mathf.Abs(_currForwardVelocity) > float.Epsilon ||
 						    Mathf.Abs(_currRightVelocity) > float.Epsilon)
 						{
+							Vector3 walkingVelocity = _currMovementDirection *
+							                          Mathf.Sqrt(_currForwardVelocity * _currForwardVelocity +
+							                                     _currRightVelocity * _currRightVelocity);
 							RigidBody.AddForce(
-								_currMovementDirection * Mathf.Sqrt(_currForwardVelocity * _currForwardVelocity +
-								                                   _currRightVelocity * _currRightVelocity) -
+								LimitVelocityTowardsOtherPlayers(walkingVelocity, nearbyOtherPlayerColliders) -
 								RigidBody.linearVelocity, ForceMode.VelocityChange);
 						}
 						else
