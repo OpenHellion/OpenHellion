@@ -554,64 +554,17 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		}
 		Debug.State($"player {Guid} quest trigger message received: quest {message.QuestID} trigger {message.TriggerID}");
 		Quest quest = Quests.FirstOrDefault((Quest m) => m.ID == message.QuestID);
-		if (quest == null || (quest.DependencyQuests != null && Quests.FirstOrDefault((Quest m) => quest.DependencyQuests.Contains(m.ID) && m.Status != QuestStatus.Completed) != null))
+		if (quest == null)
 		{
-			Debug.State($"player {Guid} quest {message.QuestID} trigger {message.TriggerID} rejected: quest missing or dependency quests unfinished");
+			Debug.State($"player {Guid} quest {message.QuestID} trigger {message.TriggerID} rejected: quest missing");
 			return;
 		}
-		QuestTrigger qt = quest.QuestTriggers.FirstOrDefault((QuestTrigger m) => m.ID == message.TriggerID);
-		if (qt is not { Status: QuestStatus.Active })
+		foreach (Quest changedQuest in await quest.CompleteTriggerAsync(message.TriggerID, Quests))
 		{
-			Debug.State($"player {Guid} quest {message.QuestID} trigger {message.TriggerID} rejected: trigger status {qt?.Status.ToString() ?? "missing"}");
-			return;
-		}
-		await qt.SetQuestStatusAsync(QuestStatus.Completed);
-		await qt.UpdateDependentTriggers(quest);
-		List<Task> tasks = new List<Task>();
-		if (qt.Type == QuestTriggerType.Activate && quest.Status == QuestStatus.Inactive)
-		{
-			quest.UpdateActivation();
-			if (quest.ActivationDependencyTpe == QuestTriggerDependencyTpe.Any)
+			await NetworkController.SendAsync(message.Sender, new QuestStatsMessage
 			{
-				foreach (QuestTrigger aqt in quest.QuestTriggers.Where((QuestTrigger m) => m.Type == QuestTriggerType.Activate))
-				{
-					await aqt.SetQuestStatusAsync(QuestStatus.Completed);
-				}
-			}
-		}
-		else if (qt.Type == QuestTriggerType.Complete && !quest.IsFineshed)
-		{
-			quest.UpdateCompletion();
-			if (quest.Status == QuestStatus.Completed)
-			{
-				foreach (Quest aaq in Quests.Where((Quest m) => m.AutoActivate && m.DependencyQuests.Contains(quest.ID) && m.Status == QuestStatus.Inactive))
-				{
-					List<Quest> depQuests = aaq.DependencyQuests.Select((uint m) => Quests.First((Quest n) => n.ID == m)).ToList();
-					if (depQuests.Count() == depQuests.Count((Quest m) => m.Status == QuestStatus.Completed))
-					{
-						aaq.Status = QuestStatus.Active;
-						foreach (QuestTrigger aaqt in aaq.QuestTriggers.Where((QuestTrigger m) => m.Type == QuestTriggerType.Activate && m.Status != QuestStatus.Completed))
-						{
-							await aaqt.SetQuestStatusAsync(QuestStatus.Completed);
-							await aaqt.UpdateDependentTriggers(aaq);
-						}
-					}
-					tasks.Add(
-						NetworkController.SendAsync(message.Sender, new QuestStatsMessage
-						{
-							QuestDetails = aaq.GetDetails()
-						}
-					));
-				}
-			}
-		}
-		await NetworkController.SendAsync(message.Sender, new QuestStatsMessage
-		{
-			QuestDetails = quest.GetDetails()
-		});
-		foreach (Task t in tasks)
-		{
-			await t;
+				QuestDetails = changedQuest.GetDetails()
+			});
 		}
 	}
 
@@ -627,36 +580,12 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		{
 			return;
 		}
-		quest.Status = QuestStatus.Completed;
-		foreach (QuestTrigger qt in quest.QuestTriggers)
+		foreach (Quest changedQuest in await quest.SkipAsync(Quests))
 		{
-			await qt.SetQuestStatusAsync(QuestStatus.Completed);
-		}
-		List<Task> tasks = new List<Task>();
-		foreach (Quest aaq in Quests.Where((Quest m) => m.AutoActivate && m.DependencyQuests.Contains(quest.ID) && m.Status == QuestStatus.Inactive))
-		{
-			List<Quest> depQuests = aaq.DependencyQuests.Select((uint m) => Quests.First((Quest n) => n.ID == m)).ToList();
-			if (depQuests.Count() == depQuests.Count((Quest m) => m.Status == QuestStatus.Completed))
+			await NetworkController.SendAsync(message.Sender, new QuestStatsMessage
 			{
-				aaq.Status = QuestStatus.Active;
-				foreach (QuestTrigger aaqt in aaq.QuestTriggers.Where((QuestTrigger m) => m.Type == QuestTriggerType.Activate && m.Status != QuestStatus.Completed))
-				{
-					await aaqt.SetQuestStatusAsync(QuestStatus.Completed);
-					await aaqt.UpdateDependentTriggers(aaq);
-				}
-			}
-			tasks.Add(NetworkController.SendAsync(message.Sender, new QuestStatsMessage
-				{
-					QuestDetails = aaq.GetDetails()
-				}));
-		}
-		await NetworkController.SendAsync(message.Sender, new QuestStatsMessage
-		{
-			QuestDetails = quest.GetDetails()
-		});
-		foreach (Task t in tasks)
-		{
-			await t;
+				QuestDetails = changedQuest.GetDetails()
+			});
 		}
 	}
 

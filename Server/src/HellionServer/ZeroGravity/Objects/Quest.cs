@@ -84,6 +84,71 @@ public class Quest
 		};
 	}
 
+	public async Task<List<Quest>> CompleteTriggerAsync(uint triggerId, List<Quest> playerQuests)
+	{
+		if (DependencyQuests != null && playerQuests.Any((Quest m) => DependencyQuests.Contains(m.ID) && m.Status != QuestStatus.Completed))
+		{
+			Debug.State($"player {Player.Guid} quest {ID} trigger {triggerId} rejected: dependency quests unfinished");
+			return [];
+		}
+		QuestTrigger trigger = QuestTriggers.FirstOrDefault((QuestTrigger m) => m.ID == triggerId);
+		if (trigger is not { Status: QuestStatus.Active })
+		{
+			Debug.State($"player {Player.Guid} quest {ID} trigger {triggerId} rejected: trigger status {trigger?.Status.ToString() ?? "missing"}");
+			return [];
+		}
+		await trigger.SetQuestStatusAsync(QuestStatus.Completed);
+		await trigger.UpdateDependentTriggers(this);
+		if (trigger.Type == QuestTriggerType.Activate && Status == QuestStatus.Inactive)
+		{
+			UpdateActivation();
+			if (ActivationDependencyTpe == QuestTriggerDependencyTpe.Any)
+			{
+				foreach (QuestTrigger activationTrigger in QuestTriggers.Where((QuestTrigger m) => m.Type == QuestTriggerType.Activate))
+				{
+					await activationTrigger.SetQuestStatusAsync(QuestStatus.Completed);
+				}
+			}
+		}
+		else if (trigger.Type == QuestTriggerType.Complete && !IsFineshed)
+		{
+			UpdateCompletion();
+			if (Status == QuestStatus.Completed)
+			{
+				return [.. await AutoActivateDependentQuestsAsync(playerQuests), this];
+			}
+		}
+		return [this];
+	}
+
+	public async Task<List<Quest>> SkipAsync(List<Quest> playerQuests)
+	{
+		Status = QuestStatus.Completed;
+		foreach (QuestTrigger trigger in QuestTriggers)
+		{
+			await trigger.SetQuestStatusAsync(QuestStatus.Completed);
+		}
+		return [.. await AutoActivateDependentQuestsAsync(playerQuests), this];
+	}
+
+	private async Task<List<Quest>> AutoActivateDependentQuestsAsync(List<Quest> playerQuests)
+	{
+		List<Quest> dependentQuests = playerQuests.Where((Quest m) => m.AutoActivate && m.DependencyQuests.Contains(ID) && m.Status == QuestStatus.Inactive).ToList();
+		foreach (Quest dependentQuest in dependentQuests)
+		{
+			if (dependentQuest.DependencyQuests.All((uint dependencyId) => playerQuests.First((Quest m) => m.ID == dependencyId).Status == QuestStatus.Completed))
+			{
+				dependentQuest.Status = QuestStatus.Active;
+				foreach (QuestTrigger activationTrigger in dependentQuest.QuestTriggers.Where((QuestTrigger m) => m.Type == QuestTriggerType.Activate && m.Status != QuestStatus.Completed))
+				{
+					await activationTrigger.SetQuestStatusAsync(QuestStatus.Completed);
+					await activationTrigger.UpdateDependentTriggers(dependentQuest);
+				}
+			}
+		}
+		return dependentQuests;
+	}
+
 	public void UpdateActivation()
 	{
 		if (Status == QuestStatus.Inactive)
