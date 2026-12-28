@@ -158,8 +158,8 @@ Mesh:
   m_PreBakeTriangleCollisionMesh: 0
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
-  'm_MeshMetrics[0]': 17.835304
-  'm_MeshMetrics[1]': 3.2083042
+  'm_MeshMetrics[0]': 17.815119
+  'm_MeshMetrics[1]': 3.0713007
   m_MeshOptimizationFlags: -1
   m_StreamData:
     serializedVersion: 2
