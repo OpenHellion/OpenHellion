@@ -1368,9 +1368,7 @@ namespace ZeroGravity.Objects
 		{
 			DiagnosticsLog.Write($"ship load: '{VesselRegistration}' ({Guid}) loading structure scene {SceneId}");
 			LoadStructureScenes(template, GeometryRoot.transform, shipObjects);
-			DiagnosticsLog.Write($"ship load: '{VesselRegistration}' ({Guid}) structure scene {SceneId} loaded");
 			UpdateShipObjects(shipObjects, isInitialize: true);
-			DiagnosticsLog.Write($"ship load: '{VesselRegistration}' ({Guid}) ship objects updated");
 
 			OnSceneLoaded();
 			if (shipObjects is { SecurityData: not null } && SecuritySystem != null)

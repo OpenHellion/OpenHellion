@@ -96,7 +96,6 @@ namespace OpenHellion
 		{
 			GlobalGUI.ShowLoadingScreen(GlobalGUI.LoadingScreenType.ConnectingToGame);
 
-			DiagnosticsLog.Write("login: loading world scene");
 			await SceneManager.LoadSceneAsync("WorldScene", LoadSceneMode.Single);
 			DiagnosticsLog.Write("login: world scene loaded");
 
@@ -107,8 +106,6 @@ namespace OpenHellion
 			{
 				await NetworkController.ConnectToGame(server.IpAddress, server.GamePort, _world.OnDisconnectedFromServer);
 				Globals.LastConnectedServer = server;
-
-				DiagnosticsLog.Write("login: connected");
 
 				LogInRequest logInRequest = new LogInRequest
 				{
@@ -124,8 +121,7 @@ namespace OpenHellion
 				{
 					GlobalGUI.ShowLoadingScreen(GlobalGUI.LoadingScreenType.LoadWorld);
 
-					bool wasLoginSuccessful = await _world.OnLogin(response, _spawn);
-					DiagnosticsLog.Write($"login: world loaded, success {wasLoginSuccessful}");
+					await _world.OnLogin(response, _spawn);
 
 					Destroy(gameObject);
 					return;

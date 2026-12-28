@@ -156,7 +156,6 @@ public class QuestIndicators : MonoBehaviour
 						(KeyValuePair<IMapMainObject, MapObject> m) =>
 							m.Key is MapItemData item && item.Guid == trigger.StationMainVesselGUID)
 					.Value;
-				DiagnosticsLog.Write($"quest map marker: quest {trigger.Quest.ID} trigger {trigger.ID} target {trigger.StationMainVesselGUID} map object {(value != null ? value.name + " at " + value.Position.transform.position : "none")} map open {_world.Map.gameObject.activeInHierarchy} existing {MapQuestIndicators.ContainsKey(trigger)}");
 				if (value != null && !MapQuestIndicators.ContainsKey(trigger))
 				{
 					QuestIndicatorUI component = Instantiate(MapQuestIndicatorPrefab, MapIndicatorParent)
@@ -187,7 +186,6 @@ public class QuestIndicators : MonoBehaviour
 
 	public void RemoveMarkersOnMap()
 	{
-		DiagnosticsLog.Write($"quest map markers removed: {MapQuestIndicators.Count}, in-world indicators remaining {SceneQuestTriggers.Count}");
 		foreach (QuestTrigger key in MapQuestIndicators.Keys)
 		{
 			Destroy(MapQuestIndicators[key].Item2.gameObject);

@@ -1012,7 +1012,6 @@ namespace OpenHellion
 							shipData.Tag,shipData.SceneId, shipData.CollidersCenterOffset, shipData.IsDebrisFragment, shipData.IsDistressSignalActive,
 							shipData.IsAlwaysVisible, shipData.DockingControlsDisabled, shipData.SecurityPanelsLocked, shipData.VesselObjects, shipData.DockedVessels,
 							shipData.Guid == mainObjectGuid || (shipData.DockedVessels != null && shipData.DockedVessels.Any(m => m.Guid == mainObjectGuid)));
-						DiagnosticsLog.Write($"mass spawn: ship '{shipData.VesselRegistration}' ({shipData.Guid}) scene {shipData.SceneId} with {shipData.DockedVessels?.Length ?? 0} docked created");
 					}
 					catch (Exception ex)
 					{
@@ -1098,7 +1097,6 @@ namespace OpenHellion
 					}
 				}
 			}
-			DiagnosticsLog.Write("mass spawn: done");
 		}
 
 
@@ -1251,7 +1249,6 @@ namespace OpenHellion
 			SolarSystem.Set(this, GameObject.Find("/SolarSystemRoot/SunRoot").transform,
 				GameObject.Find("/SolarSystemRoot/PlanetsRoot").transform, logInResponse.ServerTime);
 			SolarSystem.LoadDataFromResources();
-			DiagnosticsLog.Write("login: solar system data loaded");
 
 			_characterData = logInResponse.Data;
 			MyPlayer.SpawnMyPlayer(this, logInResponse.GUID, _characterData);
@@ -1318,7 +1315,6 @@ namespace OpenHellion
 
 			try
 			{
-				DiagnosticsLog.Write("login: spawn request sent");
 				var spawnResponse = await NetworkController.SendReceiveAsync(playerSpawnRequest, 10000) as PlayerSpawnResponse;
 				DiagnosticsLog.Write($"login: spawn response received, {spawnResponse.AllNearbySpaceObjects?.Length} nearby objects");
 

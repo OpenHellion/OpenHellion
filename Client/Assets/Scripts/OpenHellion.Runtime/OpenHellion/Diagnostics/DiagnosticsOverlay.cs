@@ -40,9 +40,6 @@ namespace OpenHellion.Diagnostics
 			}
 
 			float now = Time.unscaledTime;
-			DiagnosticsLog.Assert(!hadState || WorldDiagnostics.Row(_state, WorldDiagnostics.GravityRow) == _rows[WorldDiagnostics.GravityRow] ||
-				WorldDiagnostics.Row(_state, WorldDiagnostics.RoomRow) != _rows[WorldDiagnostics.RoomRow],
-				$"gravity changed without a room change: {_rows[WorldDiagnostics.GravityRow]} -> {WorldDiagnostics.Row(_state, WorldDiagnostics.GravityRow)}");
 			for (int row = 0; row < WorldDiagnostics.RowCount; row++)
 			{
 				string text = WorldDiagnostics.Row(_state, row);
