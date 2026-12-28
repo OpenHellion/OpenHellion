@@ -80,7 +80,6 @@ namespace ZeroGravity.Objects
 			}
 
 			InitInventory();
-			tpsController.PlayerName = PlayerName;
 		}
 
 		private void InitInventory()

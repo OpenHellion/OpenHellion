@@ -8,6 +8,7 @@ using ZeroGravity;
 using ZeroGravity.LevelDesign;
 using OpenHellion.Math;
 using ZeroGravity.Objects;
+using ZeroGravity.ShipComponents;
 using Conditional = System.Diagnostics.ConditionalAttribute;
 
 namespace OpenHellion.Diagnostics
@@ -51,6 +52,7 @@ namespace OpenHellion.Diagnostics
 			public int VesselsNotLoaded;
 			public int DynamicObjects;
 			public int Players;
+			public readonly List<string> SystemProblems = new List<string>();
 		}
 
 		public const int ParentRow = 0;
@@ -157,6 +159,46 @@ namespace OpenHellion.Diagnostics
 				state.ParentMaxHealth = parentVessel.MaxHealth;
 				state.ParentDockedTo = parentVessel.DockedToVessel != null ? parentVessel.DockedToVessel.Guid : 0;
 				state.ParentLoaded = parentVessel.SceneObjectsLoaded;
+
+				foreach (SubSystem subSystem in parentVessel.SubSystems.Values)
+				{
+					AddSystemProblem(state.SystemProblems, subSystem, subSystem.DebugInfo);
+				}
+
+				foreach (Generator generator in parentVessel.Generators.Values)
+				{
+					AddSystemProblem(state.SystemProblems, generator, generator.DebugInfo);
+				}
+
+				foreach (ResourceContainer container in parentVessel.ResourceContainers.Values)
+				{
+					if (container.IsInUse && container.Capacity > 0f && container.Quantity <= 0f)
+					{
+						state.SystemProblems.Add($"{container.name}  empty");
+					}
+				}
+
+				foreach (SceneTriggerRoom vesselRoom in parentVessel.RoomTriggers.Values)
+				{
+					if (vesselRoom.Breach || vesselRoom.Fire || vesselRoom.GravityMalfunction)
+					{
+						state.SystemProblems.Add($"{(string.IsNullOrEmpty(vesselRoom.RoomName) ? vesselRoom.name : vesselRoom.RoomName)}" +
+						                         $"{(vesselRoom.Breach ? "  breach" : "")}{(vesselRoom.Fire ? "  fire" : "")}" +
+						                         $"{(vesselRoom.GravityMalfunction ? "  gravity malfunction" : "")}");
+					}
+				}
+
+				void AddSystemProblem(List<string> systemProblems, VesselSystem system, string debugInfo)
+				{
+					if (system.SecondaryStatus is not (SystemSecondaryStatus.Malfunction or SystemSecondaryStatus.Defective))
+					{
+						return;
+					}
+
+					string reason = (debugInfo ?? "").Replace($"Vessel {parentVessel.Guid}\n", "").Trim().Replace("\n", "; ");
+					systemProblems.Add($"{system.name}  {system.SecondaryStatus.ToString().ToLowerInvariant()}" +
+					                         $"{(system.AutoRestart ? "  auto-restart" : "")}{(reason.Length > 0 ? $"  {reason}" : "")}");
+				}
 			}
 
 			if (parent is ArtificialBody parentBody)

@@ -37,15 +37,11 @@ namespace ZeroGravity.CharacterMovement
 
 		public float TargetMouseLookUpPos;
 
-		private string _playerName;
-
 		public Animator TPSAnimator;
 
 		public bool inPlayerColliders;
 
 		public Outfit CurrentOutfit;
-
-		private Transform _playerNameTransform;
 
 		private Vector3 _velocity = Vector3.zero;
 
@@ -68,8 +64,6 @@ namespace ZeroGravity.CharacterMovement
 		public RagdollHelper RagdollComponent;
 
 		public AnimatorHelper animHelper;
-
-		private Transform myPlayerCameraTransform;
 
 		public Transform hips;
 
@@ -99,16 +93,6 @@ namespace ZeroGravity.CharacterMovement
 
 		private float _translateLerpHelper;
 
-		public string PlayerName
-		{
-			get { return _playerName; }
-			set
-			{
-				transform.Find("Name").GetComponent<TextMesh>().text = value; // TODO move this to OtherPlayer and make textmeshpro
-				_playerName = value;
-			}
-		}
-
 		public void SetPlayer(OtherPlayer pl)
 		{
 			player = pl;
@@ -125,8 +109,6 @@ namespace ZeroGravity.CharacterMovement
 
 		private void Start()
 		{
-			_playerNameTransform = transform.Find("Name");
-			myPlayerCameraTransform = MyPlayer.Instance.FpsController.MainCamera.transform;
 			if (player == null)
 			{
 				player = GetComponent<OtherPlayer>();
@@ -164,21 +146,6 @@ Quaternion.Lerp(_ragdollStartData[(byte)bone.Key].LocalRotation.ToQuaternion(),
 		{
 			UpdateAnimator();
 			UpdateRagdollData();
-			if (MyPlayer.Instance.ShowGUIElements)
-			{
-				if (!_playerNameTransform.gameObject.activeInHierarchy)
-				{
-					_playerNameTransform.gameObject.SetActive(true);
-				}
-
-				_playerNameTransform.rotation = Quaternion.LookRotation(
-					_playerNameTransform.position - myPlayerCameraTransform.position, myPlayerCameraTransform.up);
-			}
-			else if (_playerNameTransform.gameObject.activeInHierarchy)
-			{
-				_playerNameTransform.gameObject.SetActive(false);
-			}
-
 			player.UpdateMovement();
 		}
 

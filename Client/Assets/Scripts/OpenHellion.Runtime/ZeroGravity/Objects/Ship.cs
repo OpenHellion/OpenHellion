@@ -37,8 +37,6 @@ namespace ZeroGravity.Objects
 
 		public Vector3 AutoStabilize = Vector3.zero;
 
-		[NonSerialized] public float[] ResDebug;
-
 		public Vector3 CurrRcsMoveThrust;
 
 		public Vector3 CurrRcsRotationThrust;

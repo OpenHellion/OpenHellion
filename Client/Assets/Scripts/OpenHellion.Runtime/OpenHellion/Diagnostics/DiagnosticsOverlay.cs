@@ -10,6 +10,7 @@ namespace OpenHellion.Diagnostics
 		private const float FlashSeconds = 2f;
 		private const float StaleSeconds = 1f;
 		private const float Margin = 10f;
+		private const float ScreenHeightPerFontSize = 54f;
 
 		private bool _visible;
 		private WorldDiagnostics.DiagnosticsState _state;
@@ -69,11 +70,23 @@ namespace OpenHellion.Diagnostics
 				return;
 			}
 
-			_style ??= new GUIStyle(GUI.skin.label) { fontSize = 14, normal = { textColor = Color.white } };
+			_style ??= new GUIStyle(GUI.skin.label) { wordWrap = false, normal = { textColor = Color.white } };
+			_style.fontSize = Mathf.RoundToInt(Screen.height / ScreenHeightPerFontSize);
 			float line = _style.lineHeight + 2f;
 			float now = Time.unscaledTime;
 
-			DrawGroup("player", WorldDiagnostics.ParentRow, WorldDiagnostics.ParentHealthRow, false, Margin);
+			float systemsTop = DrawGroup("player", WorldDiagnostics.ParentRow, WorldDiagnostics.ParentHealthRow, false, Margin) + line;
+			DrawLabel(Margin, systemsTop, Screen.width, "systems", Color.cyan);
+			if (_state.SystemProblems.Count == 0)
+			{
+				DrawLabel(Margin, systemsTop + line, Screen.width, _state.ParentIsVessel ? "no problems" : "not in a module", Color.white);
+			}
+
+			for (int problem = 0; problem < _state.SystemProblems.Count; problem++)
+			{
+				DrawLabel(Margin, systemsTop + (problem + 1) * line, Screen.width, _state.SystemProblems[problem], Color.red);
+			}
+
 			float parentTop = DrawGroup("network", WorldDiagnostics.LatencyRow, WorldDiagnostics.ObjectsRow, true, Margin);
 			float roomTop = DrawGroup("parent object", WorldDiagnostics.ParentHealthRow, WorldDiagnostics.RoomAirRow, true, parentTop + line);
 			DrawGroup("room", WorldDiagnostics.RoomAirRow, WorldDiagnostics.LatencyRow, true, roomTop + line);
