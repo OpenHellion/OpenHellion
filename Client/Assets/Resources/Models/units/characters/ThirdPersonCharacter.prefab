@@ -2654,8 +2654,6 @@ GameObject:
   - component: {fileID: 95301946663388085}
   - component: {fileID: 114322962369120714}
   - component: {fileID: 114695658152599336}
-  - component: {fileID: 114468136475777583}
-  - component: {fileID: 114381784507337048}
   - component: {fileID: 114278398838612712}
   m_Layer: 11
   m_Name: OutfitMale
@@ -2733,73 +2731,8 @@ MonoBehaviour:
   animMain: {fileID: 95301946663388085}
   animBob: {fileID: 0}
   player: {fileID: 0}
-  aimIKController: {fileID: 114381784507337048}
   defaultPickup: {fileID: 0}
   defaultThrow: {fileID: 0}
---- !u!114 &114468136475777583
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1287028090729060}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c9ffe814b1898e4da07ffc79d2df46b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  timeStep: 0
-  fixTransforms: 1
-  solver:
-    IKPosition: {x: 0, y: 0, z: 0}
-    IKPositionWeight: 0
-    root: {fileID: 4336801855446295}
-    target: {fileID: 4031420861352666}
-    tolerance: 0
-    maxIterations: 4
-    useRotationLimits: 1
-    XY: 0
-    bones:
-    - transform: {fileID: 4284938593431904}
-      weight: 1
-      solverPosition: {x: 0, y: 0, z: 0}
-      solverRotation: {x: 0, y: 0, z: 0, w: 0}
-      defaultLocalPosition: {x: -0.108491905, y: -7.105427e-17, z: -3.330669e-18}
-      defaultLocalRotation: {x: 0.00021226036, y: 0.0040687816, z: -0.054557312, w: 0.9985023}
-      length: 0
-      axis: {x: 0, y: 0, z: 0}
-    - transform: {fileID: 4010103878540176}
-      weight: 1
-      solverPosition: {x: 0, y: 0, z: 0}
-      solverRotation: {x: 0, y: 0, z: 0, w: 0}
-      defaultLocalPosition: {x: -0.117484756, y: 1.6431301e-16, z: 1.0269563e-17}
-      defaultLocalRotation: {x: -0.00016593246, y: 0.0025487926, z: -0.062505595,
-        w: 0.9980414}
-      length: 0
-      axis: {x: 0, y: 0, z: 0}
-    transform: {fileID: 0}
-    axis: {x: 0, y: 0, z: 1}
-    poleAxis: {x: 0, y: 1, z: 0}
-    polePosition: {x: 0, y: 0, z: 0}
-    poleWeight: 0
-    poleTarget: {fileID: 0}
-    clampWeight: 0.1
-    clampSmoothing: 2
---- !u!114 &114381784507337048
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1287028090729060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bddae11adcab4594a83586541f22c817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  aimIK: {fileID: 114468136475777583}
-  animHelper: {fileID: 114695658152599336}
-  weightLerpSpeed: 4
 --- !u!114 &114278398838612712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2950,7 +2883,6 @@ Transform:
   - {fileID: 4978193892345571}
   - {fileID: 4502690087476558}
   - {fileID: 4336801855446295}
-  - {fileID: 4259359459916040}
   - {fileID: 4978046736736899}
   - {fileID: 4118155519205532}
   - {fileID: 4895775221025250}
@@ -3012,7 +2944,6 @@ MonoBehaviour:
   TransitionHelperGO: {fileID: 1702260347651274}
   RagdollComponent: {fileID: 114322962369120714}
   animHelper: {fileID: 114695658152599336}
-  targetHelperParent: {fileID: 4501936515818988}
   hips: {fileID: 4653446183027745}
   spine2: {fileID: 4010103878540176}
   player: {fileID: 0}
@@ -3451,38 +3382,6 @@ Transform:
   m_Father: {fileID: 4086273133308771}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: -7.162655, y: 3.6243496, z: -42.968536}
---- !u!1 &1365164322665838
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4259359459916040}
-  m_Layer: 11
-  m_Name: CrouchHelper
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4259359459916040
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1365164322665838}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 4501936515818988}
-  m_Father: {fileID: 4953693310769371}
-  m_RootOrder: 5
-  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!1 &1365509210274925
 GameObject:
   m_ObjectHideFlags: 0
@@ -4630,37 +4529,6 @@ Transform:
   m_Father: {fileID: 4185948020102261}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 7.7579994, y: -2.3739996, z: -37.678}
---- !u!1 &1487777486254790
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4031420861352666}
-  m_Layer: 11
-  m_Name: TargetHelper
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4031420861352666
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1487777486254790}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.023, y: 0.028, z: 2.208}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4501936515818988}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
 --- !u!1 &1492653941742561
 GameObject:
   m_ObjectHideFlags: 0
@@ -7965,38 +7833,6 @@ SkinnedMeshRenderer:
     m_Center: {x: -1.3430208, y: 0.12481858, z: -0.2933784}
     m_Extent: {x: 0.077118635, y: 0.07416169, z: 0.08275239}
   m_DirtyAABB: 0
---- !u!1 &1780967379368499
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4501936515818988}
-  m_Layer: 11
-  m_Name: TargetParent
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4501936515818988
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1780967379368499}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.36, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 4031420861352666}
-  m_Father: {fileID: 4259359459916040}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1795943983088888
 GameObject:
   m_ObjectHideFlags: 0
@@ -9337,8 +9173,6 @@ GameObject:
   - component: {fileID: 95935479935389961}
   - component: {fileID: 114787501483081048}
   - component: {fileID: 114122592794935254}
-  - component: {fileID: 114295314350041879}
-  - component: {fileID: 114364881640421538}
   - component: {fileID: 114405388622960528}
   m_Layer: 11
   m_Name: OutfitFemale
@@ -9416,73 +9250,8 @@ MonoBehaviour:
   animMain: {fileID: 95935479935389961}
   animBob: {fileID: 0}
   player: {fileID: 0}
-  aimIKController: {fileID: 114364881640421538}
   defaultPickup: {fileID: 0}
   defaultThrow: {fileID: 0}
---- !u!114 &114295314350041879
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1941634147131878}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c9ffe814b1898e4da07ffc79d2df46b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  timeStep: 0
-  fixTransforms: 1
-  solver:
-    IKPosition: {x: 0, y: 0, z: 0}
-    IKPositionWeight: 0
-    root: {fileID: 4978046736736899}
-    target: {fileID: 4031420861352666}
-    tolerance: 0
-    maxIterations: 4
-    useRotationLimits: 1
-    XY: 0
-    bones:
-    - transform: {fileID: 4901757732228250}
-      weight: 1
-      solverPosition: {x: 0, y: 0, z: 0}
-      solverRotation: {x: 0, y: 0, z: 0, w: 0}
-      defaultLocalPosition: {x: -0.108491905, y: -7.105427e-17, z: -3.330669e-18}
-      defaultLocalRotation: {x: 0.00021226036, y: 0.0040687816, z: -0.054557312, w: 0.9985023}
-      length: 0
-      axis: {x: 0, y: 0, z: 0}
-    - transform: {fileID: 4126254236769589}
-      weight: 1
-      solverPosition: {x: 0, y: 0, z: 0}
-      solverRotation: {x: 0, y: 0, z: 0, w: 0}
-      defaultLocalPosition: {x: -0.117484756, y: 1.6431301e-16, z: 1.0269563e-17}
-      defaultLocalRotation: {x: -0.00016593246, y: 0.0025487926, z: -0.062505595,
-        w: 0.9980414}
-      length: 0
-      axis: {x: 0, y: 0, z: 0}
-    transform: {fileID: 0}
-    axis: {x: 0, y: 0, z: 1}
-    poleAxis: {x: 0, y: 1, z: 0}
-    polePosition: {x: 0, y: 0, z: 0}
-    poleWeight: 0
-    poleTarget: {fileID: 0}
-    clampWeight: 0.1
-    clampSmoothing: 2
---- !u!114 &114364881640421538
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1941634147131878}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bddae11adcab4594a83586541f22c817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  aimIK: {fileID: 114295314350041879}
-  animHelper: {fileID: 114122592794935254}
-  weightLerpSpeed: 4
 --- !u!114 &114405388622960528
 MonoBehaviour:
   m_ObjectHideFlags: 0

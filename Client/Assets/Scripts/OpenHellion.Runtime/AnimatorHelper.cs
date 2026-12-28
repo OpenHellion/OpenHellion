@@ -43,7 +43,6 @@ public class AnimatorHelper : MonoBehaviour
 	private static readonly int EmoteHash = Animator.StringToHash("Emote");
 	private static readonly int UsingToolHash = Animator.StringToHash("UsingTool");
 	private static readonly int TouchingFloorHash = Animator.StringToHash("TouchingFloor");
-	private static readonly int BaseDisabledHash = Animator.StringToHash("BaseDisabled");
 	private static readonly int VelocityForwardHash = Animator.StringToHash("VelocityForward");
 	private static readonly int VelocityRightHash = Animator.StringToHash("VelocityRight");
 	private static readonly int ZeroGForwardHash = Animator.StringToHash("ZeroGForward");
@@ -436,8 +435,6 @@ public class AnimatorHelper : MonoBehaviour
 
 	private ItemType _oldItemType;
 
-	public AimIKController aimIKController;
-
 	[SerializeField] private AnimationClip defaultPickup;
 
 	[SerializeField] private AnimationClip defaultThrow;
@@ -786,31 +783,6 @@ public class AnimatorHelper : MonoBehaviour
 	public void OverrideItemAnimations(ItemAnimations.FPSAnimations itemAnims, ItemType type, bool needsFullOverride,
 		Item item, bool overrideForPickup = false)
 	{
-		if (itemAnims is ItemAnimations.TPSAnimations)
-		{
-			if (needsFullOverride)
-			{
-				animMain.SetInteger(BaseDisabledHash, 1);
-			}
-			else
-			{
-				animMain.SetInteger(BaseDisabledHash, 0);
-			}
-
-			if (item is Weapon)
-			{
-				animMain.SetLayerWeight(10, (!item.useIkForTargeting) ? 1 : 0);
-				if (item.useIkForTargeting)
-				{
-					aimIKController.aimIK.solver.transform = item.ikTargetingPoint;
-				}
-				else
-				{
-					aimIKController.aimIK.solver.transform = null;
-				}
-			}
-		}
-
 		if (_player is MyPlayer)
 		{
 			bool? useSway = item.useSwayAnimations;

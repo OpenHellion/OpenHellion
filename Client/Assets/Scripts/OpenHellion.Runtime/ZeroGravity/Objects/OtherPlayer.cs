@@ -430,7 +430,6 @@ namespace ZeroGravity.Objects
 			}
 
 			tpsController.HeadSkin.bones = array;
-			tpsController.animHelper.aimIKController.UpdateIKBones();
 		}
 
 		private void Update()

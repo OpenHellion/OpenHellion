@@ -185,7 +185,7 @@ MonoBehaviour:
   ExplosionImpulse: 0
   ExplosionEffects: {fileID: 0}
   ExplosionSound: {fileID: 0}
-  ikTargetingPoint: {fileID: 4441689262938182}
+  ikTargetingPoint: {fileID: 0}
   _MaxHealth: 100
   _Health: 100
   _Armor: 0

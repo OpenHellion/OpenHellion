@@ -4244,8 +4244,7 @@ AnimatorState:
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 1101315251020594662}
-  m_StateMachineBehaviours:
-  - {fileID: 114588632336347410}
+  m_StateMachineBehaviours: []
   m_Position: {x: 0, y: 0, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -4260,17 +4259,6 @@ AnimatorState:
   m_MirrorParameter:
   m_CycleOffsetParameter:
   m_TimeParameter:
---- !u!114 &114588632336347410
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8560d6a012c76a34c8911c6fadc5ad71, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
 --- !u!1101 &1101315251020594662
 AnimatorStateTransition:
   serializedVersion: 3
@@ -4605,8 +4593,7 @@ AnimatorState:
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions: []
-  m_StateMachineBehaviours:
-  - {fileID: 114922587574315735}
+  m_StateMachineBehaviours: []
   m_Position: {x: 0, y: 250, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -4621,17 +4608,6 @@ AnimatorState:
   m_MirrorParameter:
   m_CycleOffsetParameter:
   m_TimeParameter:
---- !u!114 &114922587574315735
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8560d6a012c76a34c8911c6fadc5ad71, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
 --- !u!1102 &1102276851663637062
 AnimatorState:
   serializedVersion: 5
@@ -4642,8 +4618,7 @@ AnimatorState:
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions: []
-  m_StateMachineBehaviours:
-  - {fileID: 114922587574315735}
+  m_StateMachineBehaviours: []
   m_Position: {x: 250, y: 250, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -4672,8 +4647,7 @@ AnimatorState:
   - {fileID: 1101122215292127767}
   - {fileID: 1101651451460173156}
   - {fileID: 1101087572777482626}
-  m_StateMachineBehaviours:
-  - {fileID: 114922587574315735}
+  m_StateMachineBehaviours: []
   m_Position: {x: 500, y: 250, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -4948,8 +4922,7 @@ AnimatorState:
   - {fileID: 1101668806805917194}
   - {fileID: 1101681183482369099}
   - {fileID: 1101776895655955199}
-  m_StateMachineBehaviours:
-  - {fileID: 114922587574315735}
+  m_StateMachineBehaviours: []
   m_Position: {x: 750, y: 250, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -5141,8 +5114,7 @@ AnimatorState:
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions: []
-  m_StateMachineBehaviours:
-  - {fileID: 114432981478189552}
+  m_StateMachineBehaviours: []
   m_Position: {x: 0, y: 500, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -5157,17 +5129,6 @@ AnimatorState:
   m_MirrorParameter:
   m_CycleOffsetParameter:
   m_TimeParameter:
---- !u!114 &114432981478189552
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8560d6a012c76a34c8911c6fadc5ad71, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
 --- !u!1102 &1102212364792162144
 AnimatorState:
   serializedVersion: 5
@@ -5178,8 +5139,7 @@ AnimatorState:
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions: []
-  m_StateMachineBehaviours:
-  - {fileID: 114432981478189552}
+  m_StateMachineBehaviours: []
   m_Position: {x: 250, y: 500, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -5208,8 +5168,7 @@ AnimatorState:
   - {fileID: 1101229244617832138}
   - {fileID: 1101060194353008335}
   - {fileID: 1101384181354103002}
-  m_StateMachineBehaviours:
-  - {fileID: 114432981478189552}
+  m_StateMachineBehaviours: []
   m_Position: {x: 500, y: 500, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -5484,8 +5443,7 @@ AnimatorState:
   - {fileID: 1101066808285158843}
   - {fileID: 1101999430512444413}
   - {fileID: 1101281904721278198}
-  m_StateMachineBehaviours:
-  - {fileID: 114432981478189552}
+  m_StateMachineBehaviours: []
   m_Position: {x: 750, y: 500, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -5681,8 +5639,7 @@ AnimatorState:
   - {fileID: 1101574142060685674}
   - {fileID: 1101088069359504643}
   - {fileID: 1101604487798775460}
-  m_StateMachineBehaviours:
-  - {fileID: 114183994535289567}
+  m_StateMachineBehaviours: []
   m_Position: {x: 0, y: 750, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -5697,17 +5654,6 @@ AnimatorState:
   m_MirrorParameter:
   m_CycleOffsetParameter:
   m_TimeParameter:
---- !u!114 &114183994535289567
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8560d6a012c76a34c8911c6fadc5ad71, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
 --- !u!206 &206594821374739334
 BlendTree:
   m_ObjectHideFlags: 1
@@ -5912,8 +5858,7 @@ AnimatorState:
   - {fileID: 1101723038563048707}
   - {fileID: 1101004854077554871}
   - {fileID: 1101518765353034007}
-  m_StateMachineBehaviours:
-  - {fileID: 114183994535289567}
+  m_StateMachineBehaviours: []
   m_Position: {x: 250, y: 750, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -6362,8 +6307,7 @@ AnimatorState:
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 1101911926484914903}
-  m_StateMachineBehaviours:
-  - {fileID: 114749514363786215}
+  m_StateMachineBehaviours: []
   m_Position: {x: 250, y: 0, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -6378,17 +6322,6 @@ AnimatorState:
   m_MirrorParameter:
   m_CycleOffsetParameter:
   m_TimeParameter:
---- !u!114 &114749514363786215
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d16a86390d60f4c4ab45fbacc77fe0b2, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
 --- !u!206 &206125793492322257
 BlendTree:
   m_ObjectHideFlags: 1

@@ -939,8 +939,6 @@ namespace ZeroGravity.LevelDesign
 					player.tpsController.animHelper.SetParameterTrigger(AnimatorHelper.Triggers.UnlockImmediate);
 					player.tpsController.animHelper.ForceAnimationUpdate();
 				}
-
-				player.tpsController.animHelper.SetLayerWeight(AnimatorHelper.AnimatorLayers_TPS.MouseLookVertical, 1f);
 			}
 			else if (ParentVessel.World.CharacterInteractionStatesQueue.ContainsKey(_triggeredPlayerGuid))
 			{

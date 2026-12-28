@@ -120,8 +120,6 @@ namespace ZeroGravity.Objects
 
 		public bool NeedsFullAnimOverride;
 
-		public bool useIkForTargeting;
-
 		public bool forceAnimOverride;
 
 		public bool useSwayAnimations;
@@ -145,8 +143,6 @@ namespace ZeroGravity.Objects
 		[FormerlySerializedAs("Effects")] public ParticleSystem ExplosionEffects;
 
 		public SoundEffect ExplosionSound;
-
-		[Space(10f)] public Transform ikTargetingPoint;
 
 		[SerializeField] private float _MaxHealth = 100f;
 

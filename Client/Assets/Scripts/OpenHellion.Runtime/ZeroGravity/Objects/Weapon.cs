@@ -20,6 +20,8 @@ namespace ZeroGravity.Objects
 
 		[SerializeField] private Transform SpecialTipOfTheGun;
 
+		public Transform ikTargetingPoint;
+
 		private float lastFireTime;
 
 		private ItemSlot magazineSlot;

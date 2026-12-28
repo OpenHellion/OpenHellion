@@ -21,13 +21,15 @@ namespace ZeroGravity.CharacterMovement
 
 		private static readonly int FreeLookUpHash = Animator.StringToHash("FreeLookUp");
 
+		private static readonly int BaseDisabledHash = Animator.StringToHash("BaseDisabled");
+
 		private float _freeLookUpPos;
 
 		private float _freeLookRightPos;
 
 		private float _mouseLookUpPos;
 
-		private float _ikLookPos;
+		private float _spineAimWeight;
 
 		public float TargetFreeLookUpPos;
 
@@ -68,8 +70,6 @@ namespace ZeroGravity.CharacterMovement
 		public AnimatorHelper animHelper;
 
 		private Transform myPlayerCameraTransform;
-
-		public Transform targetHelperParent;
 
 		public Transform hips;
 
@@ -164,11 +164,6 @@ Quaternion.Lerp(_ragdollStartData[(byte)bone.Key].LocalRotation.ToQuaternion(),
 		{
 			UpdateAnimator();
 			UpdateRagdollData();
-			_ikLookPos = MathHelper.LerpValue(_ikLookPos, TargetMouseLookUpPos,
-				Time.deltaTime * LerpMouseLookUpAnimationRate);
-			targetHelperParent.transform.localRotation = Quaternion.Euler(new Vector3(0f - _ikLookPos,
-				targetHelperParent.transform.localRotation.eulerAngles.y,
-				targetHelperParent.transform.localRotation.eulerAngles.z));
 			if (MyPlayer.Instance.ShowGUIElements)
 			{
 				if (!_playerNameTransform.gameObject.activeInHierarchy)
@@ -187,6 +182,71 @@ Quaternion.Lerp(_ragdollStartData[(byte)bone.Key].LocalRotation.ToQuaternion(),
 			player.UpdateMovement();
 		}
 
+		private void UpdateSpineAimWeight()
+		{
+			if (!TPSAnimator.enabled)
+			{
+				_spineAimWeight = 0f;
+				return;
+			}
+
+			bool isInStance = animHelper.animationData.isInStance;
+			Item itemInHands = player.Inventory?.ItemInHands;
+			TPSAnimator.SetInteger(BaseDisabledHash,
+				isInStance && itemInHands != null && itemInHands.NeedsFullAnimOverride ? 1 : 0);
+
+			const int weaponLayer = (int)AnimatorHelper.AnimatorLayers_TPS.WeaponInteractions;
+			bool isReloading = TPSAnimator.GetCurrentAnimatorStateInfo(weaponLayer).IsName("Reload") ||
+			                   TPSAnimator.GetNextAnimatorStateInfo(weaponLayer).IsName("Reload");
+			bool isAimingWithSpine = itemInHands is Weapon weapon && weapon.ikTargetingPoint != null && !isReloading &&
+			                         animHelper.animationData.PlayerStance > (int)MyPlayer.PlayerStance.Passive;
+
+			const float spineAimBlendSpeed = 4f;
+			_spineAimWeight = isInStance
+				? Mathf.MoveTowards(_spineAimWeight, isAimingWithSpine ? 1f : 0f, spineAimBlendSpeed * Time.deltaTime)
+				: 0f;
+			animHelper.SetLayerWeight(AnimatorHelper.AnimatorLayers_TPS.MouseLookVertical, 1f - _spineAimWeight);
+		}
+
+		private void LateUpdate()
+		{
+			if (_spineAimWeight <= 0f || !TPSAnimator.enabled)
+			{
+				return;
+			}
+
+			Transform weaponAimPoint = player.Inventory?.ItemInHands is Weapon weapon ? weapon.ikTargetingPoint : null;
+			if (weaponAimPoint == null)
+			{
+				return;
+			}
+
+			Vector3 lookPivot = new Vector3(0f, 0.36f, 0f);
+			Vector3 targetFromLookPivot = new Vector3(0.023f, 0.028f, 2.208f);
+			Quaternion lookPitch = Quaternion.Euler(-85f * _mouseLookUpPos, 0f, 0f);
+			Vector3 directionToTarget = transform.TransformPoint(lookPivot + lookPitch * targetFromLookPivot) -
+			                            weaponAimPoint.position;
+			Vector3 aimTarget = weaponAimPoint.position + Vector3.Slerp(
+				weaponAimPoint.forward * directionToTarget.magnitude, directionToTarget, _spineAimWeight);
+
+			Transform lowerSpine = animHelper.GetBone(AnimatorHelper.HumanBones.Spine1);
+			Transform upperSpine = animHelper.GetBone(AnimatorHelper.HumanBones.Spine2);
+			const int aimPasses = 4;
+			for (int pass = 0; pass < aimPasses; pass++)
+			{
+				Quaternion lowerSpineCorrection =
+					Quaternion.FromToRotation(weaponAimPoint.forward, aimTarget - weaponAimPoint.position);
+				lowerSpine.rotation =
+					Quaternion.Lerp(Quaternion.identity, lowerSpineCorrection, 0.5f * _spineAimWeight) *
+					lowerSpine.rotation;
+
+				Quaternion upperSpineCorrection =
+					Quaternion.FromToRotation(weaponAimPoint.forward, aimTarget - weaponAimPoint.position);
+				upperSpine.rotation = Quaternion.Lerp(Quaternion.identity, upperSpineCorrection, _spineAimWeight) *
+				                      upperSpine.rotation;
+			}
+		}
+
 		public void UpdateAnimatorOneFrame()
 		{
 			animHelper.UpdateTPSAnimatorOneFrame();
@@ -203,11 +263,13 @@ Quaternion.Lerp(_ragdollStartData[(byte)bone.Key].LocalRotation.ToQuaternion(),
 						Time.deltaTime * LerpFreeLookUpAnimationRate);
 					_freeLookRightPos = MathHelper.LerpValue(_freeLookRightPos, TargetFreeLookRightPos,
 						Time.deltaTime * LerpFreeLookRightAnimationRate);
+					const float lookSnapDistance = 0.01f / 85f;
 					_mouseLookUpPos = MathHelper.LerpValue(_mouseLookUpPos, TargetMouseLookUpPos / 85f,
-						Time.deltaTime * LerpMouseLookUpAnimationRate);
+						Time.deltaTime * LerpMouseLookUpAnimationRate, lookSnapDistance);
 					TPSAnimator.SetFloat(FreeLookUpHash, _freeLookUpPos);
 					TPSAnimator.SetFloat(FreeLookRightHash, _freeLookRightPos);
 					TPSAnimator.SetFloat(MouseLookUpHash, _mouseLookUpPos);
+					UpdateSpineAimWeight();
 				}
 			}
 		}
@@ -294,7 +356,6 @@ Quaternion.Lerp(_ragdollStartData[(byte)bone.Key].LocalRotation.ToQuaternion(),
 			if (enabled)
 			{
 				RagdollComponent.ToggleRagdoll(enabled, corpse, _velocity);
-				player.AnimHelper.aimIKController.ToggleIK(false, true);
 				return;
 			}
 
