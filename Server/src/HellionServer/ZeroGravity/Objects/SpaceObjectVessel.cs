@@ -1554,6 +1554,7 @@ public abstract class SpaceObjectVessel : ArtificialBody
 		return ret;
 	}
 
+	// TODO: This only works on ships, as DistributionManager is ship only. Probably unfished code.
 	public VesselObjects GetVesselObjects()
 	{
 		VesselObjects vesselObject = new VesselObjects
