@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using OpenHellion;
 using UnityEngine;
@@ -360,7 +359,7 @@ namespace ZeroGravity
 					component.Icon.sprite = SpriteManager.Instance.GetSprite(item.ItemType);
 				}
 
-				component.SetSpawnOption(Path.GetFileName(item.PrefabPath));
+				component.SetSpawnOption(item.PrefabName);
 				component.GetComponent<Image>().color = col;
 			}
 		}

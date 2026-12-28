@@ -3466,7 +3466,6 @@
         "AttachPointInSceneId": 1129,
         "AuxData": {
           "SubType": 27,
-          "Look": "",
           "Category": 4,
           "ItemType": 1700,
           "Tier": 1,
@@ -36368,7 +36367,8 @@
         "InSceneID": 265,
         "ItemTypes": [],
         "GenericSubTypes": [
-          11
+          11,
+          28
         ],
         "MachineryPartTypes": [],
         "AttachPointType": 1
@@ -52675,7 +52675,6 @@
         "AttachPointInSceneId": 87,
         "AuxData": {
           "SubType": 27,
-          "Look": "",
           "Category": 4,
           "ItemType": 1700,
           "Tier": 2,
@@ -52995,7 +52994,6 @@
         "AttachPointInSceneId": 74,
         "AuxData": {
           "SubType": 15,
-          "Look": "",
           "Category": 0,
           "ItemType": 1700,
           "Tier": 1,
@@ -53045,7 +53043,6 @@
         "AttachPointInSceneId": 75,
         "AuxData": {
           "SubType": 15,
-          "Look": "",
           "Category": 0,
           "ItemType": 1700,
           "Tier": 1,
@@ -53095,7 +53092,6 @@
         "AttachPointInSceneId": 76,
         "AuxData": {
           "SubType": 15,
-          "Look": "",
           "Category": 0,
           "ItemType": 1700,
           "Tier": 1,
@@ -56474,8 +56470,7 @@
         ],
         "AttachPointInSceneId": 0,
         "AuxData": {
-          "SubType": 11,
-          "Look": "",
+          "SubType": 28,
           "Category": 0,
           "ItemType": 1700,
           "Tier": 1,
@@ -56524,8 +56519,7 @@
         ],
         "AttachPointInSceneId": 0,
         "AuxData": {
-          "SubType": 11,
-          "Look": "",
+          "SubType": 28,
           "Category": 0,
           "ItemType": 1700,
           "Tier": 1,
@@ -61616,7 +61610,6 @@
         "AttachPointInSceneId": 264,
         "AuxData": {
           "SubType": 4,
-          "Look": "",
           "Category": 0,
           "ItemType": 1700,
           "Tier": 1,
@@ -61665,8 +61658,7 @@
         ],
         "AttachPointInSceneId": 1116,
         "AuxData": {
-          "SubType": 11,
-          "Look": "",
+          "SubType": 28,
           "Category": 0,
           "ItemType": 1700,
           "Tier": 1,
@@ -62435,7 +62427,6 @@
         "AttachPointInSceneId": 1127,
         "AuxData": {
           "SubType": 2,
-          "Look": "",
           "Category": 0,
           "ItemType": 1700,
           "Tier": 1,
@@ -63484,7 +63475,8 @@
         "InSceneID": 1116,
         "ItemTypes": [],
         "GenericSubTypes": [
-          11
+          11,
+          28
         ],
         "MachineryPartTypes": [],
         "AttachPointType": 8
@@ -68074,7 +68066,6 @@
         "AttachPointInSceneId": 1235,
         "AuxData": {
           "SubType": 27,
-          "Look": "",
           "Category": 4,
           "ItemType": 1700,
           "Tier": 1,
@@ -74548,7 +74539,6 @@
         "AttachPointInSceneId": 1398,
         "AuxData": {
           "SubType": 27,
-          "Look": "",
           "Category": 4,
           "ItemType": 1700,
           "Tier": 2,
@@ -74603,7 +74593,6 @@
         "AttachPointInSceneId": 1399,
         "AuxData": {
           "SubType": 27,
-          "Look": "",
           "Category": 4,
           "ItemType": 1700,
           "Tier": 2,
@@ -79785,7 +79774,6 @@
         "AttachPointInSceneId": 1149,
         "AuxData": {
           "SubType": 7,
-          "Look": "",
           "Category": 0,
           "ItemType": 1700,
           "Tier": 1,
@@ -79825,7 +79813,6 @@
         "AttachPointInSceneId": 1150,
         "AuxData": {
           "SubType": 13,
-          "Look": "",
           "Category": 0,
           "ItemType": 1700,
           "Tier": 1,

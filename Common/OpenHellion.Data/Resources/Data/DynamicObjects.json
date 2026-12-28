@@ -2,11 +2,9 @@
   {
     "ItemID": 123,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Posters/Generic_Cosmetic_Poster_Bethyr",
-    "MetaGUID": "fcd70268805f6f647b7ed5a7397c3ff9",
+    "PrefabName": "Generic_Cosmetic_Poster_Bethyr",
     "DefaultAuxData": {
       "SubType": 9,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -35,11 +33,9 @@
   {
     "ItemID": 124,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Posters/Generic_Cosmetic_Poster_Burner",
-    "MetaGUID": "a8973810da932f14a9815fd80563c089",
+    "PrefabName": "Generic_Cosmetic_Poster_Burner",
     "DefaultAuxData": {
       "SubType": 21,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -68,11 +64,9 @@
   {
     "ItemID": 125,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Posters/Generic_Cosmetic_Poster_Everest",
-    "MetaGUID": "d98f01b1799b5d0419d836d93662fde7",
+    "PrefabName": "Generic_Cosmetic_Poster_Everest",
     "DefaultAuxData": {
       "SubType": 22,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -101,11 +95,9 @@
   {
     "ItemID": 126,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Posters/Generic_Cosmetic_Poster_Hellion",
-    "MetaGUID": "7da7099649c55184a912fb281cc44895",
+    "PrefabName": "Generic_Cosmetic_Poster_Hellion",
     "DefaultAuxData": {
       "SubType": 23,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -134,11 +126,9 @@
   {
     "ItemID": 127,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Posters/Generic_Cosmetic_Poster_Turret",
-    "MetaGUID": "2dbb08a781635704798f0e2aaa07cf0e",
+    "PrefabName": "Generic_Cosmetic_Poster_Turret",
     "DefaultAuxData": {
       "SubType": 25,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -167,11 +157,9 @@
   {
     "ItemID": 128,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Posters/Generic_Cosmetic_Poster_CrewQuarters",
-    "MetaGUID": "2dc2e0c7e9dc5104a987b13543dc474f",
+    "PrefabName": "Generic_Cosmetic_Poster_CrewQuarters",
     "DefaultAuxData": {
       "SubType": 24,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -200,11 +188,9 @@
   {
     "ItemID": 129,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Posters/Generic_Cosmetic_Poster_SonsOfEarth",
-    "MetaGUID": "c4f39628e1d7545499b514904330b5da",
+    "PrefabName": "Generic_Cosmetic_Poster_SonsOfEarth",
     "DefaultAuxData": {
       "SubType": 26,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -233,11 +219,9 @@
   {
     "ItemID": 55,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/AltCorp_Cosmetic_Basketball01",
-    "MetaGUID": "f57956ba0a3444f4aae873780baa9efa",
+    "PrefabName": "AltCorp_Cosmetic_Basketball01",
     "DefaultAuxData": {
       "SubType": 2,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -266,11 +250,9 @@
   {
     "ItemID": 56,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/AltCorp_Cosmetic_BasketballHoop01",
-    "MetaGUID": "c027ec39ff8cd1943b15c766f0828799",
+    "PrefabName": "AltCorp_Cosmetic_BasketballHoop01",
     "DefaultAuxData": {
       "SubType": 4,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -299,11 +281,9 @@
   {
     "ItemID": 57,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/AltCorp_Cosmetic_Cup01",
-    "MetaGUID": "55ab1b6a98441ef4990237c2029a0451",
+    "PrefabName": "AltCorp_Cosmetic_Cup01",
     "DefaultAuxData": {
       "SubType": 12,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -332,11 +312,9 @@
   {
     "ItemID": 58,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/AltCorp_Flag01",
-    "MetaGUID": "14aac41ab805cb04eaa27773c0649cfd",
+    "PrefabName": "AltCorp_Flag01",
     "DefaultAuxData": {
       "SubType": 1,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -365,11 +343,9 @@
   {
     "ItemID": 59,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Generic_Cosmetic_CoffeeMachine01",
-    "MetaGUID": "9b8bca53cc6aee743b63c634d8b642b2",
+    "PrefabName": "Generic_Cosmetic_CoffeeMachine01",
     "DefaultAuxData": {
       "SubType": 13,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -398,11 +374,9 @@
   {
     "ItemID": 60,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Generic_Cosmetic_LavaLamp01",
-    "MetaGUID": "e47e61cdc2d864540bcd93692e542982",
+    "PrefabName": "Generic_Cosmetic_LavaLamp01",
     "DefaultAuxData": {
       "SubType": 5,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -431,11 +405,9 @@
   {
     "ItemID": 61,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Generic_Cosmetic_Picture_Acteon",
-    "MetaGUID": "9d99904ce576d7e4980289a91aff78e8",
+    "PrefabName": "Generic_Cosmetic_Picture_Acteon",
     "DefaultAuxData": {
       "SubType": 11,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -464,11 +436,9 @@
   {
     "ItemID": 62,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Generic_Cosmetic_Picture_Atlas_Large",
-    "MetaGUID": "96b307e976ac1fc4b995d68b8e0c8f20",
+    "PrefabName": "Generic_Cosmetic_Picture_Atlas_Large",
     "DefaultAuxData": {
-      "SubType": 11,
-      "Look": "",
+      "SubType": 28,
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -489,7 +459,7 @@
     "DefaultBlueprint": false,
     "CompoundType": {
       "Type": 1700,
-      "SubType": 11,
+      "SubType": 28,
       "PartType": 0,
       "Tier": 1
     }
@@ -497,11 +467,9 @@
   {
     "ItemID": 63,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Generic_Cosmetic_Statue01",
-    "MetaGUID": "1bbb2304ae6c1d34c8798bed1a33174d",
+    "PrefabName": "Generic_Cosmetic_Statue01",
     "DefaultAuxData": {
       "SubType": 3,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -530,11 +498,9 @@
   {
     "ItemID": 64,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Generic_Cosmetic_TeslaLamp01",
-    "MetaGUID": "d6c6717b1f649b24d8f35aabf426140a",
+    "PrefabName": "Generic_Cosmetic_TeslaLamp01",
     "DefaultAuxData": {
       "SubType": 10,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -563,11 +529,9 @@
   {
     "ItemID": 65,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Generic_Plants_ZhikkaLeaf01",
-    "MetaGUID": "a1dd2e050e510254a884a862b6e3b678",
+    "PrefabName": "Generic_Plants_ZhikkaLeaf01",
     "DefaultAuxData": {
       "SubType": 7,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -596,11 +560,9 @@
   {
     "ItemID": 66,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/MedicalCorp_Cosmetic_PlantCanister01",
-    "MetaGUID": "0c6ab18105145864a8bafde13f02791a",
+    "PrefabName": "MedicalCorp_Cosmetic_PlantCanister01",
     "DefaultAuxData": {
       "SubType": 8,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -629,11 +591,9 @@
   {
     "ItemID": 67,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/MedicalCorp_Cosmetic_PlantRing01",
-    "MetaGUID": "3139a11a04df9cc4986a72814e2da40e",
+    "PrefabName": "MedicalCorp_Cosmetic_PlantRing01",
     "DefaultAuxData": {
       "SubType": 6,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -662,11 +622,9 @@
   {
     "ItemID": 122,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Cosmetic/Generic_Transport_Box",
-    "MetaGUID": "2fa5f1d0d7094034e81852ab499535c3",
+    "PrefabName": "Generic_Transport_Box",
     "DefaultAuxData": {
       "SubType": 20,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -710,6 +668,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -771,6 +730,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -832,6 +792,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -893,6 +854,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -954,6 +916,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1015,6 +978,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1076,6 +1040,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1137,6 +1102,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1198,6 +1164,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1259,6 +1226,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1320,6 +1288,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1381,6 +1350,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1442,6 +1412,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1503,6 +1474,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1564,6 +1536,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1625,6 +1598,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1686,6 +1660,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1747,6 +1722,7 @@
             9,
             10,
             11,
+            28,
             12,
             15,
             21,
@@ -1794,11 +1770,9 @@
   {
     "ItemID": 116,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Scrap/Generic_Scrap_BrokenArmature",
-    "MetaGUID": "d5d528e38d5eb654e9add0a2738b5c92",
+    "PrefabName": "Generic_Scrap_BrokenArmature",
     "DefaultAuxData": {
       "SubType": 14,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -1827,11 +1801,9 @@
   {
     "ItemID": 117,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Scrap/Generic_Scrap_ShatteredPlating",
-    "MetaGUID": "9970387bdd5532c4d826efa9df025243",
+    "PrefabName": "Generic_Scrap_ShatteredPlating",
     "DefaultAuxData": {
       "SubType": 15,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -1860,11 +1832,9 @@
   {
     "ItemID": 118,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Scrap/Generic_Scrap_FriedElectronics",
-    "MetaGUID": "934d680b12490c847a1ed593a9b92d1d",
+    "PrefabName": "Generic_Scrap_FriedElectronics",
     "DefaultAuxData": {
       "SubType": 16,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -1893,11 +1863,9 @@
   {
     "ItemID": 119,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Scrap/Generic_Scrap_DamagedTransmiter",
-    "MetaGUID": "d3264d6d861f0f347ab2adb5869234cb",
+    "PrefabName": "Generic_Scrap_DamagedTransmiter",
     "DefaultAuxData": {
       "SubType": 17,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -1926,11 +1894,9 @@
   {
     "ItemID": 120,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Scrap/Generic_Scrap_RupturedInsulation",
-    "MetaGUID": "428002aabb1f2d54283429644ce92bdc",
+    "PrefabName": "Generic_Scrap_RupturedInsulation",
     "DefaultAuxData": {
       "SubType": 18,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -1959,11 +1925,9 @@
   {
     "ItemID": 121,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Prop/Scrap/Generic_Scrap_BurnedPDU",
-    "MetaGUID": "2424c3d46d5334a49af74e934adbd533",
+    "PrefabName": "Generic_Scrap_BurnedPDU",
     "DefaultAuxData": {
       "SubType": 19,
-      "Look": "",
       "Category": 0,
       "ItemType": 1700,
       "Tier": 1,
@@ -1992,8 +1956,7 @@
   {
     "ItemID": 51,
     "ItemType": 203,
-    "PrefabPath": "Prefabs/Weapons/Military/MilitaryCorp_HandGun_Ammo01",
-    "MetaGUID": "3b1dd50702288504792fe10a7420474f",
+    "PrefabName": "MilitaryCorp_HandGun_Ammo01",
     "DefaultAuxData": {
       "BulletCount": 15,
       "MaxBulletCount": 15,
@@ -2025,8 +1988,7 @@
   {
     "ItemID": 44,
     "ItemType": 202,
-    "PrefabPath": "Prefabs/Weapons/Military/MilitaryCorp_RailgunSniper01_Magazine",
-    "MetaGUID": "74eecbd9c087c374b96060ca876a7723",
+    "PrefabName": "MilitaryCorp_RailgunSniper01_Magazine",
     "DefaultAuxData": {
       "BulletCount": 5,
       "MaxBulletCount": 5,
@@ -2058,8 +2020,7 @@
   {
     "ItemID": 32,
     "ItemType": 201,
-    "PrefabPath": "Prefabs/Weapons/Military/Military_AssaultRifle_Magazine",
-    "MetaGUID": "f8141c2e246e93945883890025794094",
+    "PrefabName": "Military_AssaultRifle_Magazine",
     "DefaultAuxData": {
       "BulletCount": 20,
       "MaxBulletCount": 20,
@@ -2091,8 +2052,7 @@
   {
     "ItemID": 80,
     "ItemType": 1801,
-    "PrefabPath": "Prefabs/Weapons/Military/MilitaryCorp_Weapons_EMPGrenade01",
-    "MetaGUID": "d35ebff0346ef1a4398a99394b885714",
+    "PrefabName": "MilitaryCorp_Weapons_EMPGrenade01",
     "DefaultAuxData": {
       "IsActive": false,
       "DetonationTime": 5.0,
@@ -2124,8 +2084,7 @@
   {
     "ItemID": 79,
     "ItemType": 1900,
-    "PrefabPath": "Prefabs/Weapons/Military/MilitaryCorp_Weapons_DeployableTurret01",
-    "MetaGUID": "47478e954d3d69e45bafb1277a4f4f91",
+    "PrefabName": "MilitaryCorp_Weapons_DeployableTurret01",
     "DefaultAuxData": {
       "IsActive": false,
       "Damage": 10.0,
@@ -2167,8 +2126,7 @@
   {
     "ItemID": 77,
     "ItemType": 1800,
-    "PrefabPath": "Prefabs/Weapons/Military/MilitaryCorp_Weapons_Grenade01",
-    "MetaGUID": "ce5f055e2ed38a14bb93778d4a9d6ba4",
+    "PrefabName": "MilitaryCorp_Weapons_Grenade01",
     "DefaultAuxData": {
       "IsActive": false,
       "DetonationTime": 5.0,
@@ -2200,8 +2158,7 @@
   {
     "ItemID": 49,
     "ItemType": 103,
-    "PrefabPath": "Prefabs/Weapons/Military/MilitaryCorp_HandGun01",
-    "MetaGUID": "041b8b6d82fb17840ad25f5cb4a75a45",
+    "PrefabName": "MilitaryCorp_HandGun01",
     "DefaultAuxData": {
       "CurrentMod": -1,
       "weaponMods": [
@@ -2261,8 +2218,7 @@
   {
     "ItemID": 50,
     "ItemType": 104,
-    "PrefabPath": "Prefabs/Weapons/Military/MilitaryCorp_HandGun02",
-    "MetaGUID": "e9620ecc97f0e7941ac8fdbb3ffe14e6",
+    "PrefabName": "MilitaryCorp_HandGun02",
     "DefaultAuxData": {
       "CurrentMod": -1,
       "weaponMods": [
@@ -2316,8 +2272,7 @@
   {
     "ItemID": 45,
     "ItemType": 102,
-    "PrefabPath": "Prefabs/Weapons/Military/MilitaryCorp_RailgunSniper01",
-    "MetaGUID": "7ec81cfc74c3a5545aba21b141d7d51a",
+    "PrefabName": "MilitaryCorp_RailgunSniper01",
     "DefaultAuxData": {
       "CurrentMod": -1,
       "weaponMods": [
@@ -2371,8 +2326,7 @@
   {
     "ItemID": 41,
     "ItemType": 101,
-    "PrefabPath": "Prefabs/Weapons/Military/Military_AssaultRailgun01",
-    "MetaGUID": "4685ecc43a0944b4e81e5ceafe316543",
+    "PrefabName": "Military_AssaultRailgun01",
     "DefaultAuxData": {
       "CurrentMod": -1,
       "weaponMods": [
@@ -2426,8 +2380,7 @@
   {
     "ItemID": 131,
     "ItemType": 105,
-    "PrefabPath": "Prefabs/Weapons/Military/Military_AssaultRailgun02",
-    "MetaGUID": "f6b45366e9703774eaafbc8e0cb63fd9",
+    "PrefabName": "Military_AssaultRailgun02",
     "DefaultAuxData": {
       "CurrentMod": -1,
       "weaponMods": [
@@ -2481,8 +2434,7 @@
   {
     "ItemID": 136,
     "ItemType": 600,
-    "PrefabPath": "Models/MachineryParts/MilitaryCorp_Parts_MilitaryNaniteCore_MDL",
-    "MetaGUID": "31ce0b0cf97309648afe5e5a648b138f",
+    "PrefabName": "MilitaryCorp_Parts_MilitaryNaniteCore_MDL",
     "DefaultAuxData": {
       "PartType": 29,
       "Category": 2,
@@ -2523,8 +2475,7 @@
   {
     "ItemID": 2,
     "ItemType": 100,
-    "PrefabPath": "Prefabs/Weapons/Alt_Corp/AltCorp_Rifle01",
-    "MetaGUID": "14bc385afc9d2454994577bc9c02e9fb",
+    "PrefabName": "AltCorp_Rifle01",
     "DefaultAuxData": {
       "CurrentMod": -1,
       "weaponMods": [
@@ -2584,8 +2535,7 @@
   {
     "ItemID": 3,
     "ItemType": 200,
-    "PrefabPath": "Prefabs/Weapons/Alt_Corp/AltCorp_Rifle01Magazine",
-    "MetaGUID": "b3bf4d34fdab6574b8fb994e53ffc8ce",
+    "PrefabName": "AltCorp_Rifle01Magazine",
     "DefaultAuxData": {
       "BulletCount": 20,
       "MaxBulletCount": 20,
@@ -2617,8 +2567,7 @@
   {
     "ItemID": 81,
     "ItemType": 1002,
-    "PrefabPath": "Prefabs/Tools/AltCorp_RefinedCanister",
-    "MetaGUID": "e535a8df7fbb5a143b20da3bbba8b165",
+    "PrefabName": "AltCorp_RefinedCanister",
     "DefaultAuxData": {
       "CargoCompartment": {
         "ID": 1,
@@ -2767,8 +2716,7 @@
   {
     "ItemID": 83,
     "ItemType": 1500,
-    "PrefabPath": "Prefabs/Tools/AltCorp_AsteroidScanner01",
-    "MetaGUID": "8f164c502b7f36a47bb7872ea34386f8",
+    "PrefabName": "AltCorp_AsteroidScanner01",
     "DefaultAuxData": {
       "timeToScan": 0.0,
       "penetrationLevel": 0,
@@ -2803,8 +2751,7 @@
   {
     "ItemID": 84,
     "ItemType": 700,
-    "PrefabPath": "Prefabs/Tools/AltCorp_HandDrill",
-    "MetaGUID": "e4936b63403f88243b429d7f3526dc4b",
+    "PrefabName": "AltCorp_HandDrill",
     "DefaultAuxData": {
       "BatteryConsumption": 1.0,
       "DrillingStrength": 3.0,
@@ -2884,8 +2831,7 @@
   {
     "ItemID": 85,
     "ItemType": 1000,
-    "PrefabPath": "Prefabs/Tools/AltCorp_OreCannister01",
-    "MetaGUID": "988de41e733d3cd45a8c6eda010749e2",
+    "PrefabName": "AltCorp_OreCannister01",
     "DefaultAuxData": {
       "CargoCompartment": {
         "ID": 1,
@@ -3023,8 +2969,7 @@
   {
     "ItemID": 86,
     "ItemType": 900,
-    "PrefabPath": "Prefabs/Tools/AltCorp_Parts_Battery01",
-    "MetaGUID": "804eda8c14ae5d644a923d9e16c543f0",
+    "PrefabName": "AltCorp_Parts_Battery01",
     "DefaultAuxData": {
       "CurrentPower": 100.0,
       "MaxPower": 100.0,
@@ -3061,11 +3006,9 @@
   {
     "ItemID": 134,
     "ItemType": 1700,
-    "PrefabPath": "Prefabs/Tools/AltCorp_DiamondCoreDrillBit",
-    "MetaGUID": "ffcb05a6d12473140a8bcc660f9433f8",
+    "PrefabName": "AltCorp_DiamondCoreDrillBit",
     "DefaultAuxData": {
       "SubType": 27,
-      "Look": "",
       "Category": 4,
       "ItemType": 1700,
       "Tier": 1,
@@ -3099,8 +3042,7 @@
   {
     "ItemID": 135,
     "ItemType": 1001,
-    "PrefabPath": "Prefabs/Tools/AltCorp_ResourceContainer01",
-    "MetaGUID": "0638b434752f78a4dae3a8544cf7fc42",
+    "PrefabName": "AltCorp_ResourceContainer01",
     "DefaultAuxData": {
       "CargoCompartment": {
         "ID": 1,
@@ -3195,8 +3137,7 @@
   {
     "ItemID": 89,
     "ItemType": 1600,
-    "PrefabPath": "Test/Vepenz/AltCorp_LogPanel01",
-    "MetaGUID": "896633c75f9b15a45847632bf50ed002",
+    "PrefabName": "AltCorp_LogPanel01",
     "DefaultAuxData": {
       "logID": 4,
       "Category": 0,
@@ -3227,8 +3168,7 @@
   {
     "ItemID": 91,
     "ItemType": 300,
-    "PrefabPath": "Models/Units/Characters/AltCorp_PressurisedSuite01",
-    "MetaGUID": "ec346b95b7193584b9c73e24673156eb",
+    "PrefabName": "AltCorp_PressurisedSuite01",
     "DefaultAuxData": {
       "InventorySlots": [
         {
@@ -3652,8 +3592,7 @@
   {
     "ItemID": 92,
     "ItemType": 400,
-    "PrefabPath": "Models/Units/Characters/AltCorp_PressurisedHelmet01",
-    "MetaGUID": "de6a5001b0d6b6440920c01dc0812a1d",
+    "PrefabName": "AltCorp_PressurisedHelmet01",
     "DefaultAuxData": {
       "IsLightActive": false,
       "IsVisorActive": false,
@@ -3709,8 +3648,7 @@
   {
     "ItemID": 93,
     "ItemType": 500,
-    "PrefabPath": "Models/Units/Characters/AltCorp_PressurisedJetPack01",
-    "MetaGUID": "1780f3c6589f0a240b2e647483107d8a",
+    "PrefabName": "AltCorp_PressurisedJetPack01",
     "DefaultAuxData": {
       "OxygenCompartment": {
         "ID": 0,
@@ -3810,8 +3748,7 @@
   {
     "ItemID": 94,
     "ItemType": 301,
-    "PrefabPath": "Models/Units/Characters/AltCorp_EVA01_EVASuit01",
-    "MetaGUID": "e242513f097884345962020c105906f8",
+    "PrefabName": "AltCorp_EVA01_EVASuit01",
     "DefaultAuxData": {
       "InventorySlots": [
         {
@@ -4308,8 +4245,7 @@
   {
     "ItemID": 95,
     "ItemType": 401,
-    "PrefabPath": "Models/Units/Characters/AltCorp_EVA01_Helmet01",
-    "MetaGUID": "fd15239581ffba247af07715a58ad2e4",
+    "PrefabName": "AltCorp_EVA01_Helmet01",
     "DefaultAuxData": {
       "IsLightActive": false,
       "IsVisorActive": false,
@@ -4366,8 +4302,7 @@
   {
     "ItemID": 96,
     "ItemType": 501,
-    "PrefabPath": "Models/Units/Characters/AltCorp_EVA01_BackPack01",
-    "MetaGUID": "0be3c45ac392b6d44a7b519f900bc87f",
+    "PrefabName": "AltCorp_EVA01_BackPack01",
     "DefaultAuxData": {
       "OxygenCompartment": {
         "ID": 0,
@@ -4457,8 +4392,7 @@
   {
     "ItemID": 97,
     "ItemType": 600,
-    "PrefabPath": "Models/MachineryParts/AltCorp_Parts_ResourceInjector01Part_ANIM",
-    "MetaGUID": "1b24ffa231ab96942ab10f9e3b5c7d8c",
+    "PrefabName": "AltCorp_Parts_ResourceInjector01Part_ANIM",
     "DefaultAuxData": {
       "PartType": 11,
       "Category": 2,
@@ -4494,8 +4428,7 @@
   {
     "ItemID": 98,
     "ItemType": 600,
-    "PrefabPath": "Models/MachineryParts/AltCorp_Parts_Catalysator01Prop_ANIM",
-    "MetaGUID": "ac0a27fba0965804db26e30c2f48a61b",
+    "PrefabName": "AltCorp_Parts_Catalysator01Prop_ANIM",
     "DefaultAuxData": {
       "PartType": 13,
       "Category": 2,
@@ -4531,8 +4464,7 @@
   {
     "ItemID": 99,
     "ItemType": 600,
-    "PrefabPath": "Models/MachineryParts/AltCorp_Parts_ContainmentFieldGenerator01Prop_ANIM",
-    "MetaGUID": "b5f495ecc5593264eb1673956e4aba44",
+    "PrefabName": "AltCorp_Parts_ContainmentFieldGenerator01Prop_ANIM",
     "DefaultAuxData": {
       "PartType": 10,
       "Category": 2,
@@ -4568,8 +4500,7 @@
   {
     "ItemID": 100,
     "ItemType": 600,
-    "PrefabPath": "Models/MachineryParts/AltCorp_Parts_ServoMotor01Part_ANIM",
-    "MetaGUID": "91ac8bffc9fcdd246a600c8fe26909d8",
+    "PrefabName": "AltCorp_Parts_ServoMotor01Part_ANIM",
     "DefaultAuxData": {
       "PartType": 2,
       "Category": 2,
@@ -4605,8 +4536,7 @@
   {
     "ItemID": 101,
     "ItemType": 600,
-    "PrefabPath": "Models/MachineryParts/AltCorp_Shuttle01_Prop01Prop_ANIM",
-    "MetaGUID": "90bc434a882c36c4fa5bf1c748c913b7",
+    "PrefabName": "AltCorp_Shuttle01_Prop01Prop_ANIM",
     "DefaultAuxData": {
       "PartType": 6,
       "Category": 2,
@@ -4647,8 +4577,7 @@
   {
     "ItemID": 105,
     "ItemType": 600,
-    "PrefabPath": "Models/MachineryParts/AltCorp_Parts_WarpGenerator01Part_ANIM",
-    "MetaGUID": "7ecb9b9d70017454c9148ecebc77b627",
+    "PrefabName": "AltCorp_Parts_WarpGenerator01Part_ANIM",
     "DefaultAuxData": {
       "PartType": 23,
       "Category": 2,
@@ -4684,8 +4613,7 @@
   {
     "ItemID": 107,
     "ItemType": 600,
-    "PrefabPath": "Models/MachineryParts/AltCorp_Parts_HEPLI01Part_ANIM",
-    "MetaGUID": "2a67a9ca19999214291de3bad04b361a",
+    "PrefabName": "AltCorp_Parts_HEPLI01Part_ANIM",
     "DefaultAuxData": {
       "PartType": 21,
       "Category": 2,
@@ -4721,8 +4649,7 @@
   {
     "ItemID": 108,
     "ItemType": 600,
-    "PrefabPath": "Models/MachineryParts/AltCorp_Parts_NaniteCore_MDL",
-    "MetaGUID": "79725b2cfff77c64cb905b17a24ba373",
+    "PrefabName": "AltCorp_Parts_NaniteCore_MDL",
     "DefaultAuxData": {
       "PartType": 19,
       "Category": 2,
@@ -4763,8 +4690,7 @@
   {
     "ItemID": 109,
     "ItemType": 600,
-    "PrefabPath": "Models/MachineryParts/AltCorp_WarpDrive01_SingularityCell01_MDL",
-    "MetaGUID": "88ca4c6000ff44b42b0b5c6a282ba88d",
+    "PrefabName": "AltCorp_WarpDrive01_SingularityCell01_MDL",
     "DefaultAuxData": {
       "PartType": 28,
       "Category": 2,
@@ -4800,8 +4726,7 @@
   {
     "ItemID": 137,
     "ItemType": 600,
-    "PrefabPath": "Models/MachineryParts/AltCorp_Parts_RadarSignalAmplifier01Part_ANIM",
-    "MetaGUID": "a672a6caa900df34a9ce10705825f578",
+    "PrefabName": "AltCorp_Parts_RadarSignalAmplifier01Part_ANIM",
     "DefaultAuxData": {
       "PartType": 9,
       "Category": 2,
@@ -4837,8 +4762,7 @@
   {
     "ItemID": 110,
     "ItemType": 1300,
-    "PrefabPath": "Prefabs/Tools/ScienceCorp_Medpack_Small01",
-    "MetaGUID": "9af1d4a4baed9754ea5fe8e2080c79f0",
+    "PrefabName": "ScienceCorp_Medpack_Small01",
     "DefaultAuxData": {
       "MaxHP": 30.0,
       "RegenRate": 10.0,
@@ -4870,8 +4794,7 @@
   {
     "ItemID": 111,
     "ItemType": 1301,
-    "PrefabPath": "Prefabs/Tools/ScienceCorp_Medpack_Large01",
-    "MetaGUID": "f75d9fcc7377ee745959b8906cd7f4f0",
+    "PrefabName": "ScienceCorp_Medpack_Large01",
     "DefaultAuxData": {
       "MaxHP": 60.0,
       "RegenRate": 15.0,
@@ -4903,8 +4826,7 @@
   {
     "ItemID": 112,
     "ItemType": 600,
-    "PrefabPath": "Models/MachineryParts/Generic_Parts_EMFieldController",
-    "MetaGUID": "d19d1409035213349bfa829065367770",
+    "PrefabName": "Generic_Parts_EMFieldController",
     "DefaultAuxData": {
       "PartType": 12,
       "Category": 2,
@@ -4940,8 +4862,7 @@
   {
     "ItemID": 114,
     "ItemType": 1400,
-    "PrefabPath": "Prefabs/Tools/Generic_Usable_HackingDevice",
-    "MetaGUID": "4b0f24f8baf759c48a2f5c6a93e1a774",
+    "PrefabName": "Generic_Usable_HackingDevice",
     "DefaultAuxData": {
       "Category": 3,
       "ItemType": 1400,
@@ -4976,8 +4897,7 @@
   {
     "ItemID": 115,
     "ItemType": 1100,
-    "PrefabPath": "Prefabs/Tools/Generic_Weapon_Crowbar",
-    "MetaGUID": "ba0218f3d97593a4f8e7184a503e0304",
+    "PrefabName": "Generic_Weapon_Crowbar",
     "DefaultAuxData": {
       "Damage": 60.0,
       "RateOfFire": 1.0,
@@ -5010,8 +4930,7 @@
   {
     "ItemID": 87,
     "ItemType": 2000,
-    "PrefabPath": "Prefabs/Tools/Generic_Tool_Welder",
-    "MetaGUID": "b15fd6169e26b964589ef54422dc6920",
+    "PrefabName": "Generic_Tool_Welder",
     "DefaultAuxData": {
       "RepairAmount": 50.0,
       "UsageCooldown": 1.0,
@@ -5081,8 +5000,7 @@
   {
     "ItemID": 88,
     "ItemType": 2001,
-    "PrefabPath": "Prefabs/Tools/Generic_Tool_FireExtinguisher",
-    "MetaGUID": "685f6bda556133e448b6a1a2caee5f8d",
+    "PrefabName": "Generic_Tool_FireExtinguisher",
     "DefaultAuxData": {
       "RepairAmount": 120.0,
       "UsageCooldown": 1.0,
@@ -5146,8 +5064,7 @@
   {
     "ItemID": 132,
     "ItemType": 402,
-    "PrefabPath": "Models/Units/Characters/AltCorp_PressurisedHelmet02",
-    "MetaGUID": "e012255f2f97d5847b5e4697e252b9e6",
+    "PrefabName": "AltCorp_PressurisedHelmet02",
     "DefaultAuxData": {
       "IsLightActive": false,
       "IsVisorActive": false,
@@ -5201,8 +5118,7 @@
   {
     "ItemID": 133,
     "ItemType": 502,
-    "PrefabPath": "Models/Units/Characters/AltCorp_PressurisedJetPack02",
-    "MetaGUID": "ec2153811be500248ac01e794b45f033",
+    "PrefabName": "AltCorp_PressurisedJetPack02",
     "DefaultAuxData": {
       "OxygenCompartment": {
         "ID": 0,
@@ -5298,8 +5214,7 @@
   {
     "ItemID": 130,
     "ItemType": 302,
-    "PrefabPath": "Models/Units/Characters/AltCorp_PressurisedSuite02",
-    "MetaGUID": "b3d0f812acdf76c47b802ae27a3ccc1c",
+    "PrefabName": "AltCorp_PressurisedSuite02",
     "DefaultAuxData": {
       "InventorySlots": [
         {

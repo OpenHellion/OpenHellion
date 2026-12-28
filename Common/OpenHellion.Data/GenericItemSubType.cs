@@ -29,6 +29,7 @@ namespace OpenHellion.Data
 		PosterCrewQuarters = 24,
 		PosterTurret = 25,
 		PosterSonsOfEarth = 26,
-		DiamondCoreDrillBit = 27
+		DiamondCoreDrillBit = 27,
+		PictureAtlas = 28
 	}
 }

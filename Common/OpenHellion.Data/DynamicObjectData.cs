@@ -6,9 +6,7 @@ namespace OpenHellion.Data
 
 		public ItemType ItemType;
 
-		public string PrefabPath;
-
-		public string MetaGUID;
+		public string PrefabName;
 
 		public DynamicObjectAuxData DefaultAuxData;
 

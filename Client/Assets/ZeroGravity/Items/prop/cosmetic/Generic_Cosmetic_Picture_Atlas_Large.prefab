@@ -374,7 +374,7 @@ MonoBehaviour:
     Stance3_CrouchWalk_Backward_Right: {fileID: 0}
     Stance3_CrouchWalk_Backward_Left: {fileID: 0}
     Stance3_CrouchWalk_Idle: {fileID: 0}
-  SubType: 11
+  SubType: 28
   FoldedItem: {fileID: 1513615294176434}
   FoldedColliders:
   - {fileID: 136275347318524501}

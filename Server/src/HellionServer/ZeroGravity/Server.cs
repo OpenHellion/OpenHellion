@@ -1373,7 +1373,7 @@ public sealed class Server
 					.FirstOrDefault(Inventory.NoneSlotID);
 				foreach (DynamicObjectData dod in StaticData.DynamicObjectsDataList.Values)
 				{
-					if (!dod.PrefabPath.ToLower().EndsWith(parts[1].ToLower()))
+					if (!dod.PrefabName.ToLower().EndsWith(parts[1].ToLower()))
 					{
 						continue;
 					}

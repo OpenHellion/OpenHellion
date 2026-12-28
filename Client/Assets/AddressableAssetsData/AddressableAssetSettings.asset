@@ -73,6 +73,7 @@ MonoBehaviour:
   m_GroupAssets:
   - {fileID: 11400000, guid: a18b194e51aba584da7897b0622510f3, type: 2}
   - {fileID: 11400000, guid: 5cc5696307d1bbe4290468e845e58115, type: 2}
+  - {fileID: 11400000, guid: a19a422e4f174cf0a08bfb6c03b65f8d, type: 2}
   - {fileID: 11400000, guid: b79773fa7290d2a4a82a28108e717dd2, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1

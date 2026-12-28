@@ -242180,6 +242180,10 @@ MonoBehaviour:
     GenericItemType: 11
     MachineryPartType: 0
     AttachPoint: {fileID: 1954706430008339340}
+  - ItemType: 1700
+    GenericItemType: 28
+    MachineryPartType: 0
+    AttachPoint: {fileID: 1954706430008339340}
   _isNearTrigger: 0
   ParentVessel: {fileID: 0}
   Collider: {fileID: 4021099571217230157}

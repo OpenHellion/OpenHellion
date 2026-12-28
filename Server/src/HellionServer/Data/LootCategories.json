@@ -1827,9 +1827,6 @@
               "Min": 15,
               "Max": 100
             },
-            "Look": [
-              "Flag_AltCorp01_MAT"
-            ],
             "AttachPointPriority": "Active"
           }
         ]
@@ -1844,18 +1841,12 @@
         "Items": [
           {
             "ItemType": "GenericItem",
-            "GenericItemSubType": "Picture",
-            "Look": [
-              "Picture_Atlas01_MAT"
-            ],
+            "GenericItemSubType": "PictureAtlas",
             "AttachPointPriority": "Active"
           },
           {
             "ItemType": "GenericItem",
             "GenericItemSubType": "Picture",
-            "Look": [
-              "Picture_Actaeon01_MAT"
-            ],
             "AttachPointPriority": "Active"
           }
         ]

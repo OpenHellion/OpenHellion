@@ -317,10 +317,6 @@ public static class SpawnManager
 				dat4.IsOn = data.IsActive.Value;
 			}
 		}
-		else if (defAuxData is GenericItemData dat && data.Look is { Count: > 0 })
-		{
-			dat.Look = data.Look[MathHelper.RandomRange(0, data.Look.Count)];
-		}
 		return defAuxData;
 	}
 

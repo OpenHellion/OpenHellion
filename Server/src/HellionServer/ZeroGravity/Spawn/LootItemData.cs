@@ -22,8 +22,6 @@ public class LootItemData
 
 	public float? Armor;
 
-	public List<string> Look;
-
 	public SpawnRange<float>? Power;
 
 	public SpawnRange<int>? Count;

@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
-using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects
 {
@@ -17,8 +16,6 @@ namespace ZeroGravity.Objects
 		[Space(35f)] [SerializeField] private GameObject UnfoldedItem;
 
 		[SerializeField] private List<Collider> UnfoldedColliders;
-
-		public string Look;
 
 		public string ItemName => SubType.ToLocalizedString();
 
@@ -42,36 +39,12 @@ namespace ZeroGravity.Objects
 		{
 			GenericItemData baseAuxData = GetBaseAuxData<GenericItemData>();
 			baseAuxData.SubType = SubType;
-			baseAuxData.Look = Look;
 			return baseAuxData;
 		}
 
 		private new void Start()
 		{
 			base.Start();
-		}
-
-		public override void ProcesStatsData(DynamicObjectStats dos)
-		{
-			base.ProcesStatsData(dos);
-			GenericItemStats genericItemStats = dos as GenericItemStats;
-			if (string.IsNullOrEmpty(genericItemStats.Look))
-			{
-				return;
-			}
-
-			Look = genericItemStats.Look;
-
-			string path = "Materials/GenericItem/" + SubType + "/" + Look;
-			Material material = Resources.Load<Material>(path);
-			if (material != null && UnfoldedItem != null)
-			{
-				Renderer[] componentsInChildren = UnfoldedItem.GetComponentsInChildren<Renderer>();
-				foreach (Renderer renderer in componentsInChildren)
-				{
-					renderer.material = material;
-				}
-			}
 		}
 
 		public override void ChangeEquip(EquipType type, Player pl)

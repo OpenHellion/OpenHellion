@@ -1,0 +1,393 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Items
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Items
+  m_GUID: ccf433e1cafa4e86a3d97a293249758f
+  m_SerializeEntries:
+  - m_GUID: 032ad7aefa1be1342880dd448ea4020b
+    m_Address: MedicalCorp_Cosmetic_PlantCanister01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 04ad05abdb80aa24eb9cec73151beafd
+    m_Address: Generic_Cosmetic_Picture_Acteon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 08394b29455626c49b6aa47206da57ed
+    m_Address: ScienceCorp_Medpack_Small01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0894f8c5122a2e041aee5e864228ccd6
+    m_Address: AltCorp_PressurisedSuite02
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c153b6042387214a8cc2c64c96a44d1
+    m_Address: Generic_Cosmetic_Poster_SonsOfEarth
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c45d8bef5c712f4a83e9fcc17ab8d71
+    m_Address: Generic_Scrap_BrokenArmature
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 12faf4a7a0c4ce242931641f4527a6fe
+    m_Address: AltCorp_Rifle01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 13693a29424c2344692fe602b6c05240
+    m_Address: MilitaryCorp_RailgunSniper01_Magazine
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2122635f663195a4eab621fdcd588cd2
+    m_Address: AltCorp_PressurisedHelmet01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2a3d0b1f877858b49a4545c3bd3ff421
+    m_Address: Generic_Cosmetic_LavaLamp01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2bbbb99ec04955c468f007862503b3d1
+    m_Address: Generic_Cosmetic_Poster_Burner
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2bcd897475c37b542893a9c0273462a7
+    m_Address: AltCorp_Cosmetic_Cup01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2ca067e4433316947bf835cc706faf65
+    m_Address: MedicalCorp_Cosmetic_PlantRing01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 357c74fb40569424bb48069e0ce6bc63
+    m_Address: AltCorp_OreCannister01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c41c8d72fd4c5146864f78902cf6487
+    m_Address: MilitaryCorp_RailgunSniper01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3d233de9dd33c5a43a19ddeda2909638
+    m_Address: Generic_Cosmetic_Statue01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 403b2b47ee8bceb408c6f87c98131e49
+    m_Address: Generic_Parts_EMFieldController
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 41259731d24a2924abb986da63cd25d4
+    m_Address: AltCorp_EVA01_EVASuit01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4179b63e7e2ddae44a12ab4e8129f309
+    m_Address: AltCorp_Flag01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4334de0390d6957488712351e6b6d434
+    m_Address: Generic_Cosmetic_Poster_CrewQuarters
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 46e427c3675d61c4a8e8f7f04f28fef1
+    m_Address: Generic_Plants_ZhikkaLeaf01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4c6e586233271ad4098cbe3be6701004
+    m_Address: AltCorp_Cosmetic_BasketballHoop01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4d939c73ae162e94da4cb1e71146113b
+    m_Address: MilitaryCorp_HandGun02
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 519d0940f3085d24eb0f64c767b548a5
+    m_Address: AltCorp_Parts_ContainmentFieldGenerator01Prop_ANIM
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 53b0cfac7f60d06488546583d3a6dbc3
+    m_Address: Generic_Scrap_RupturedInsulation
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5a994eca24f38174daf1c76cb6bea953
+    m_Address: Generic_Scrap_BurnedPDU
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b70d88d43a7eb84094df60cccc1af1a
+    m_Address: AltCorp_Parts_NaniteCore_MDL
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 61bc075270fd4d54abbafab5484c0aea
+    m_Address: Generic_Cosmetic_TeslaLamp01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 69246c1cdc3f10d408ef021cc4fe4a36
+    m_Address: AltCorp_Shuttle01_Prop01Prop_ANIM
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a404f2a06e647e48abdfe03596d97da
+    m_Address: Generic_Transport_Box
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ab384c78f0df8340bf9cd193a6fd764
+    m_Address: AltCorp_EVA01_BackPack01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6eb9d632aef0352459b99a9b1dba38f2
+    m_Address: Generic_Cosmetic_Picture_Atlas_Large
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 709fc860c8f33e542a9946b883ebb9b3
+    m_Address: Generic_Cosmetic_Poster_Bethyr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 713e4105817cefa4bb8bf23a9a920286
+    m_Address: Military_AssaultRailgun02
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74c7245cb33e6a54faf0d6a39e9c09b3
+    m_Address: AltCorp_HandDrill
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7a78309f89cb72a43bc29e70c3a56d84
+    m_Address: MilitaryCorp_Weapons_EMPGrenade01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8025baf5b5ee1554f8341453ee608434
+    m_Address: AltCorp_Cosmetic_Basketball01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8123ead078a2a9e4886bfa62868a7450
+    m_Address: Military_AssaultRailgun01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 821fc46e5e486f4408482c006f25c0ee
+    m_Address: MilitaryCorp_HandGun_Ammo01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 839995401e0117c4f89edfb2f88179d8
+    m_Address: AltCorp_Parts_WarpGenerator01Part_ANIM
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8449cbcc2d702404abe03265b854ce2a
+    m_Address: Military_AssaultRifle_Magazine
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 84812cb56adce2d4490e95801e71db8a
+    m_Address: AltCorp_Parts_HEPLI01Part_ANIM
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 858f092ef0982684eb837cb7efc3b4b9
+    m_Address: MilitaryCorp_Weapons_Grenade01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 85a6da5ee7e7d204c92bfa2e60baeae2
+    m_Address: AltCorp_RefinedCanister
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 85c4017ace4567c428508ae121831f0c
+    m_Address: AltCorp_Parts_Battery01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 89b69dc9775abd14d858e313801f6bdf
+    m_Address: AltCorp_PressurisedJetPack02
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8fd88011b57708448b1b3e0460f06fac
+    m_Address: Generic_Cosmetic_CoffeeMachine01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9098eaaabebb4274bb27af620b9b1222
+    m_Address: Generic_Scrap_DamagedTransmiter
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 933f274a0f14bd74cacf7797cf157fd9
+    m_Address: Generic_Usable_HackingDevice
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9898e059e8cba9643998bd8a51d0c230
+    m_Address: AltCorp_PressurisedSuite01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ad6dcfe838e119498e79b1980060120
+    m_Address: AltCorp_Parts_ResourceInjector01Part_ANIM
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9da2534a40c7ece45910f4af57cd4b21
+    m_Address: Generic_Cosmetic_Poster_Everest
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a373a47bc5258694ca03d8cea5d39f46
+    m_Address: MilitaryCorp_Parts_MilitaryNaniteCore_MDL
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a411d49fad153f9439407fc1a3a1a6f4
+    m_Address: AltCorp_DiamondCoreDrillBit
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a460a13c366bb4345b24eb5ed371f922
+    m_Address: MilitaryCorp_Weapons_DeployableTurret01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a9b4e23253676074d95e0f06fa7074d5
+    m_Address: Generic_Scrap_FriedElectronics
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a9b6165127a0233409f30e552e46f540
+    m_Address: AltCorp_Parts_Catalysator01Prop_ANIM
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ab333ec6a764d20479dfd3c181dd9b51
+    m_Address: Generic_Cosmetic_Poster_Hellion
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af40b8297687a2e4aa71732fbd35955d
+    m_Address: ScienceCorp_Medpack_Large01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b040d0dce106c2649b941684b4cbb00f
+    m_Address: AltCorp_ResourceContainer01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b55a28c426beffe418b82ee7b2698679
+    m_Address: AltCorp_WarpDrive01_SingularityCell01_MDL
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bda6105ee54b7d24190c6150b58ec23e
+    m_Address: Generic_Scrap_ShatteredPlating
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c061ce517cf941b4b950102533d3a223
+    m_Address: Generic_Tool_FireExtinguisher
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c742c0f7c6df8d84dbae45cd20558009
+    m_Address: Generic_Weapon_Crowbar
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c9f12d56fadb0644ca074e1a576b3a4b
+    m_Address: AltCorp_Parts_ServoMotor01Part_ANIM
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cad0f6daa0c779749b450040faeb3aae
+    m_Address: AltCorp_PressurisedJetPack01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d195638dba6a2c2428e712f0ed41690c
+    m_Address: AltCorp_EVA01_Helmet01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dfcca139ebb81574b9626e13a11aa172
+    m_Address: AltCorp_Rifle01Magazine
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e850af8bba6205e49a524ef6acfceb87
+    m_Address: AltCorp_Parts_RadarSignalAmplifier01Part_ANIM
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: efc0314de5028fc40b9cd9d68081cdff
+    m_Address: Generic_Cosmetic_Poster_Turret
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f2066f324ac87cd449830b68616dab1e
+    m_Address: AltCorp_AsteroidScanner01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f55762a9ad2a4c449944bfeeeaed5c77
+    m_Address: Generic_Tool_Welder
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7191ba14a67fce4596d81de09ecabc6
+    m_Address: MilitaryCorp_HandGun01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f91b2f57b8898d2469f0ec46e3ca7f49
+    m_Address: AltCorp_PressurisedHelmet02
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 088c7562b20dbc74faa9cf4e180a6590, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 5d07106193134c9a99443f349bcd2d47, type: 2}
+    - {fileID: 11400000, guid: d055cdf0b88d4d44a87460437b6d503e, type: 2}

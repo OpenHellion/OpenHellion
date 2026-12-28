@@ -17,7 +17,6 @@ namespace OpenHellion.Network.Messages
 	[ProtoInclude(10010, typeof(DisposableHackingToolStats))]
 	[ProtoInclude(10011, typeof(MachineryPartStats))]
 	[ProtoInclude(10013, typeof(LogItemStats))]
-	[ProtoInclude(10014, typeof(GenericItemStats))]
 	[ProtoInclude(10015, typeof(GrenadeStats))]
 	[ProtoInclude(10016, typeof(PortableTurretStats))]
 	[ProtoInclude(10017, typeof(RepairToolStats))]

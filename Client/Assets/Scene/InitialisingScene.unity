@@ -858,6 +858,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300018, guid: f97f5815356114d46b78154f74196dbe, type: 3}
   - Key: 11
     Sprite: {fileID: 21300038, guid: f97f5815356114d46b78154f74196dbe, type: 3}
+  - Key: 28
+    Sprite: {fileID: 21300038, guid: f97f5815356114d46b78154f74196dbe, type: 3}
   - Key: 12
     Sprite: {fileID: 21300016, guid: f97f5815356114d46b78154f74196dbe, type: 3}
   - Key: 13

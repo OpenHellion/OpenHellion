@@ -6,6 +6,7 @@ using OpenHellion;
 using OpenHellion.Math;
 using OpenHellion.Net;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Rendering.Universal;
 using ZeroGravity.CharacterMovement;
 using OpenHellion.Data;
@@ -476,14 +477,12 @@ namespace ZeroGravity.Objects
 			{
 				if (dynamicObject == null)
 				{
-					UnityEngine.Object prefab = Resources.Load(data.PrefabPath);
-					if (prefab == null)
+					GameObject gameObject = Addressables.InstantiateAsync(data.PrefabName, new Vector3(20000f, 20000f, 20000f), Quaternion.identity).WaitForCompletion();
+					if (gameObject == null)
 					{
-						Debug.LogErrorFormat("Could not find requested prefab on path {0}", data.PrefabPath);
-						return dynamicObject;
+						Debug.LogErrorFormat("Could not load item prefab {0}", data.PrefabName);
+						return null;
 					}
-					GameObject gameObject = Instantiate(prefab,
-						new Vector3(20000f, 20000f, 20000f), Quaternion.identity) as GameObject;
 					gameObject.SetActive(value: false);
 					dynamicObject = gameObject.GetComponent<DynamicObject>();
 					dynamicObject.World = world;
@@ -521,8 +520,8 @@ namespace ZeroGravity.Objects
 			}
 			catch (Exception ex)
 			{
-				Debug.LogErrorFormat("Failed to create dynamic object {0}, path {1}: {2}", details.GUID,
-					data.PrefabPath, ex);
+				Debug.LogErrorFormat("Failed to create dynamic object {0}, prefab {1}: {2}", details.GUID,
+					data.PrefabName, ex);
 				if (reused)
 				{
 					return dynamicObject;
@@ -552,6 +551,7 @@ namespace ZeroGravity.Objects
 			}
 
 			CheckNearbyObjects();
+			Addressables.ReleaseInstance(gameObject);
 		}
 
 		public override void EnterVessel(SpaceObjectVessel vessel)
