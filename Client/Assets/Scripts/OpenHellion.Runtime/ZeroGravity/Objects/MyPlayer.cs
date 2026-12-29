@@ -2303,6 +2303,7 @@ namespace ZeroGravity.Objects
 			headObject.transform.localPosition = new Vector3(0f, -1.34f, 0f);
 			headObject.transform.localRotation = Quaternion.identity;
 			headObject.transform.localScale = Vector3.one;
+			headObject.layer = LayerMask.NameToLayer("FirstPerson");
 
 			AnimatorHelper animatorHelper = genderItem.Outfit.GetComponent<AnimatorHelper>();
 			myPlayer.FpsController.AnimatorHelper = animatorHelper;
