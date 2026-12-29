@@ -829,7 +829,7 @@ namespace ZeroGravity.Objects
 				}
 			}
 
-			if (shipObjects.Doors != null)
+			if (shipObjects.Doors != null && !isInitialize)
 			{
 				foreach (DoorDetails door in shipObjects.Doors)
 				{
@@ -837,6 +837,7 @@ namespace ZeroGravity.Objects
 					{
 						SceneDoor structureObject6 = GetStructureObject<SceneDoor>(door.InSceneID);
 						structureObject6.SetDoorDetails(door);
+						structureObject6.SetRoomDetails(door);
 						structureObject6.UpdateDoorUI();
 					}
 					catch (Exception ex6)
@@ -1163,6 +1164,15 @@ namespace ZeroGravity.Objects
 				}
 			}
 
+			ConnectDoorRooms(this, vesselObjects);
+			if (dockedVessels != null)
+			{
+				foreach (DockedVesselData dockedVessel in dockedVessels)
+				{
+					ConnectDoorRooms(World.GetVessel(dockedVessel.Guid) as Ship, dockedVessel.VesselObjects);
+				}
+			}
+
 			// Resolve docking ports now that every vessel in the tree has loaded its scenes.
 			ApplyDockingPortDetails(this, vesselObjects);
 			if (dockedVessels != null)
@@ -1240,6 +1250,26 @@ namespace ZeroGravity.Objects
 				{
 					dockingPort.SetDetails(details, isInitialize: true);
 				}
+			}
+		}
+
+		private static void ConnectDoorRooms(Ship ship, VesselObjects vesselObjects)
+		{
+			if (vesselObjects?.Doors == null)
+			{
+				return;
+			}
+
+			foreach (DoorDetails doorDetails in vesselObjects.Doors)
+			{
+				if (!ship.Doors.TryGetValue(doorDetails.InSceneID, out SceneDoor door))
+				{
+					Debug.LogError($"Door {doorDetails.InSceneID} sent by the server does not exist on vessel {ship.Guid} ({ship.SceneId}).");
+					continue;
+				}
+
+				door.SetRoomDetails(doorDetails);
+				door.UpdateDoorUI();
 			}
 		}
 

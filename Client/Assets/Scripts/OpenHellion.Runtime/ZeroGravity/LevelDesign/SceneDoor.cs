@@ -132,6 +132,20 @@ namespace ZeroGravity.LevelDesign
 				: 0.5f;
 			_airFlowDirection = details.AirFlowDirection;
 			_airSpeed = details.AirSpeed;
+			_doorOpenTime = Time.time;
+			if (DepressurisationSounds.Count <= 0 || !(_airSpeed > 40f))
+			{
+				return;
+			}
+
+			foreach (SoundEffect depressurisationSound in DepressurisationSounds)
+			{
+				depressurisationSound.Play(2);
+			}
+		}
+
+		public void SetRoomDetails(DoorDetails details)
+		{
 			if (details.Room1ID != null)
 			{
 				SpaceObjectVessel vessel = ParentVessel.World.GetVessel(details.Room1ID.VesselGUID);
@@ -156,17 +170,6 @@ namespace ZeroGravity.LevelDesign
 			else
 			{
 				Room2 = null;
-			}
-
-			_doorOpenTime = Time.time;
-			if (DepressurisationSounds.Count <= 0 || !(_airSpeed > 40f))
-			{
-				return;
-			}
-
-			foreach (SoundEffect depressurisationSound in DepressurisationSounds)
-			{
-				depressurisationSound.Play(2);
 			}
 		}
 
