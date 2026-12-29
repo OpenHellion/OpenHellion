@@ -376,6 +376,9 @@ namespace ZeroGravity.Objects
 					SpaceObjectVessel parentShip = value.DockedToPort.ParentShip;
 					parentShip.DockedToMainVessel = mainVessel;
 					parentShip.DockedToVessel = this;
+					parentShip.TargetPosition = null;
+					parentShip.TargetRotation = null;
+					parentShip.SetVelocity(Vector3.zero, Vector3.zero);
 					mainVessel.AllDockedVessels.Add(parentShip);
 					DockedVessels.Add(parentShip);
 					parentShip.RecreateDockedVesselsTree(mainVessel, this);
