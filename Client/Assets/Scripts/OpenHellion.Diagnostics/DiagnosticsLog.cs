@@ -14,7 +14,7 @@ namespace OpenHellion.Diagnostics
 		[AutoStaticsCleanup]
 		private static int _frameOfLastRecorderDump = -1;
 
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		[Conditional("UNITY_INCLUDE_INSTRUMENTATION")]
 		public static void Write(string message)
 		{
 			_log ??= new StreamWriter(Path.Combine(Application.persistentDataPath,
@@ -22,7 +22,7 @@ namespace OpenHellion.Diagnostics
 			_log.WriteLine($"{DateTime.UtcNow:HH:mm:ss.ffff} f{Time.frameCount} {message}");
 		}
 
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		[Conditional("UNITY_ENABLE_CHECKS")]
 		public static void Assert(bool condition, string message)
 		{
 			if (condition)

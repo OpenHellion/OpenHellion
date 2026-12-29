@@ -49,7 +49,7 @@ namespace OpenHellion.Diagnostics
 		private static IEnumerable<FlightEvent> StoredMessagesAndEvents => _messages.Take(Math.Min(_recordedMessageCount, MessageCapacity))
 			.Concat(_events.Take(Math.Min(_recordedEventCount, EventCapacity)));
 
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		[Conditional("UNITY_ENABLE_CHECKS")]
 		public static void Record(FlightEventKind kind, long guid, long otherGuid, string detail)
 		{
 			FlightEvent flightEvent = new FlightEvent

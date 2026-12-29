@@ -1,4 +1,4 @@
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_INCLUDE_INSTRUMENTATION
 using UnityEngine;
 using UnityEngine.InputSystem;
 using ZeroGravity.Objects;

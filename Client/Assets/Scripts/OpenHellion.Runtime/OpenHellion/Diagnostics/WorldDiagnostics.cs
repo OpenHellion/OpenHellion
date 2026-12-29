@@ -284,7 +284,7 @@ namespace OpenHellion.Diagnostics
 			_ => false
 		};
 
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		[Conditional("UNITY_ENABLE_CHECKS")]
 		public static void SnapshotBeforeRebase(World world, MyPlayer player)
 		{
 			Vector3 playerVelocity = player.FpsController.Velocity;
@@ -294,7 +294,7 @@ namespace OpenHellion.Diagnostics
 				.ToArray();
 		}
 
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		[Conditional("UNITY_ENABLE_CHECKS")]
 		public static void AssertRebaseKeptRelativePositions(World world, MyPlayer player)
 		{
 			if (_rebaseSnapshot == null)
@@ -315,7 +315,7 @@ namespace OpenHellion.Diagnostics
 			_rebaseSnapshot = null;
 		}
 
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		[Conditional("UNITY_ENABLE_CHECKS")]
 		public static void AssertAnchorAtOrigin(World world)
 		{
 			bool anchorIsTopLevel = world.TryGetSpaceObject(world.AnchorGuid, out ArtificialBody anchor) &&
@@ -326,7 +326,7 @@ namespace OpenHellion.Diagnostics
 			_anchorWasDisplaced = anchorDisplaced;
 		}
 
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		[Conditional("UNITY_INCLUDE_INSTRUMENTATION")]
 		public static void RecordPlayerPivotGap(World world, MyPlayer player, MovementMessage movementMessage, float snapshotAgeSeconds)
 		{
 			if (player.Parent is not Pivot pivot || pivot.Guid != movementMessage.ParentGuid || movementMessage.ArtificialBodiesMovement == null)
@@ -360,7 +360,7 @@ namespace OpenHellion.Diagnostics
 			}
 		}
 
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		[Conditional("UNITY_INCLUDE_INSTRUMENTATION")]
 		public static void RecordSolarSystemClockError(World world, double messageSolarSystemTime)
 		{
 			double now = Time.realtimeSinceStartupAsDouble;
@@ -385,7 +385,7 @@ namespace OpenHellion.Diagnostics
 			_highestClockMinusMessageTime = System.Math.Max(_highestClockMinusMessageTime, clockMinusMessageTime);
 		}
 
-		[Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
+		[Conditional("UNITY_ENABLE_CHECKS")]
 		public static void CheckInvariantsPeriodically(MyPlayer player)
 		{
 			float now = Time.unscaledTime;
