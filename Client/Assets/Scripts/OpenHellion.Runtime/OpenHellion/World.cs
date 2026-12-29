@@ -1040,6 +1040,8 @@ namespace OpenHellion
 				}
 			}
 
+			await UniTask.Yield();
+
 			if (response.PivotObjects != null)
 			{
 				foreach (ObjectsInfoResponse.PivotData pivotData in response.PivotObjects)
