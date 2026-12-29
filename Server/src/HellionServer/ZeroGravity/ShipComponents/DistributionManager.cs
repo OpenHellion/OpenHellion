@@ -343,13 +343,13 @@ public class DistributionManager
 				{
 					sumArea += d.PassageArea;
 				}
-				if (area > sumArea && sumArea > 0f)
+				if (sumArea > 0f)
 				{
-					area = sumArea;
+					area = System.Math.Min(area, sumArea);
+					direction = 2;
+					qty = cr2.Volume * cr2.AirPressure;
+					rate = (float)(0.61 * area * System.Math.Sqrt(2f * cr2.AirPressure * 100000f / 1.225));
 				}
-				direction = 2;
-				qty = cr2.Volume * cr2.AirPressure;
-				rate = (float)(0.61 * area * System.Math.Sqrt(2f * cr2.AirPressure * 100000f / 1.225));
 			}
 			else if (cr2.AirPressure <= float.Epsilon)
 			{
@@ -357,13 +357,13 @@ public class DistributionManager
 				{
 					sumArea += d2.PassageArea;
 				}
-				if (area > sumArea && sumArea > 0f)
+				if (sumArea > 0f)
 				{
-					area = sumArea;
+					area = System.Math.Min(area, sumArea);
+					direction = 1;
+					qty = cr1.Volume * cr1.AirPressure;
+					rate = (float)(0.61 * area * System.Math.Sqrt(2f * cr1.AirPressure * 100000f / 1.225));
 				}
-				direction = 1;
-				qty = cr1.Volume * cr1.AirPressure;
-				rate = (float)(0.61 * area * System.Math.Sqrt(2f * cr1.AirPressure * 100000f / 1.225));
 			}
 			if (direction == 0)
 			{

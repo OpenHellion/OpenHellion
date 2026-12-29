@@ -57,7 +57,7 @@ namespace ZeroGravity.CharacterMovement
 			{
 				if (value)
 				{
-					if (ragdollState == RagdollState.Animated)
+					if (ragdollState != RagdollState.Ragdolled)
 					{
 						SetKinematic(false);
 						animHelper.ToggleMainAnimator(false);
