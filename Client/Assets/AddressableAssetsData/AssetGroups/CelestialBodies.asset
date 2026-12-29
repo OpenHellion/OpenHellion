@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: CelestialBodies
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: CelestialBodies
+  m_GUID: f5561fc63b144ea08e820b0bb7e49900
+  m_SerializeEntries:
+  - m_GUID: 085b93eba5827d049983797e7c29d57b
+    m_Address: BrokenMarble
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0d260b254431a614a86e9dbb0d9e2b75
+    m_Address: Teiora
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 115746e7b3b740149b88f4336db5ddc2
+    m_Address: Hirath
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1b96af93e2fad614d8706e7f0267e1b3
+    m_Address: Ulgorath
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 335e819e3a1aa3a4eade96d7f365b9f7
+    m_Address: Ia
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3643e12e6d5eb534f80b38a9115bca6a
+    m_Address: Arhlan
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3abe5983657bca641939ba549ff25887
+    m_Address: Sinha
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c59ad49a0a6c3e44aaa49a9fd7144a9
+    m_Address: BabyBethyr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 449ae9dd824fa844998bdc15a175bd29
+    m_Address: Nimath
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 544684da2473a374d80641bf00001a81
+    m_Address: Calipso
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5567bc746d38dab488291128a2b10e85
+    m_Address: Askatar
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 55b461f80d13fa04bb9bfcf7bb4fb62b
+    m_Address: Athnar
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b2967514996fc943a9760f1f66eebd4
+    m_Address: Burner
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 610e1fa09a42ce34fa81b826ac60f463
+    m_Address: Iblith
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 67bef0b8971b14d4d82786fa56222760
+    m_Address: Hellion
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7bb1a468a8a6fdd45a5cb3e2ebdab1dc
+    m_Address: Bethyr
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8e9e0213b31609142a9f0bc8cefbe5b3
+    m_Address: Everest
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa47b24ed9f010249b5c991e23c5276a
+    m_Address: Eridil
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c92f9a545c18cbf49a38316563105e6e
+    m_Address: HellionMap
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d0b3b68e4c50f2d4eb475ad2a78bfbd8
+    m_Address: Tasciana
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d41c9d57c1f8c9443ae64e38f4b62e06
+    m_Address: Enigma
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 088c7562b20dbc74faa9cf4e180a6590, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 971fda0aa2ae477582a4944c317b3b7d, type: 2}
+    - {fileID: 11400000, guid: b4f83ab1f3564a01b0a2f4ed7e3f3332, type: 2}

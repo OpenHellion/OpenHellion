@@ -303,10 +303,10 @@ namespace ZeroGravity.Objects
 					data.Inclination,
 					data.ArgumentOfPeriapsis,
 					data.LongitudeOfAscendingNode,
-					data.PlanetsPrefabPath,
+					data.PrefabName,
 					CurrentTime);
 
-				if (!string.IsNullOrEmpty(data.NavigationPrefabPath))
+				if (!string.IsNullOrEmpty(data.MapPrefabName))
 				{
 					_map.InitialiseMapObject(celestialBody, data);
 				}

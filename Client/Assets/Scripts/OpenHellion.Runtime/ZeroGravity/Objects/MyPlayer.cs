@@ -11,6 +11,7 @@ using OpenHellion.Objects;
 using OpenHellion.Social.RichPresence;
 using OpenHellion.UI;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using ZeroGravity.CharacterMovement;
@@ -2271,7 +2272,7 @@ namespace ZeroGravity.Objects
 		/// </summary>
 		public static void SpawnMyPlayer(World world, long guid, CharacterData character)
 		{
-			GameObject characterObject = Instantiate(Resources.Load("Models/Units/Characters/FirstPersonCharacter")) as GameObject;
+			GameObject characterObject = Addressables.InstantiateAsync("FirstPersonCharacter").WaitForCompletion();
 			characterObject.SetActive(false);
 
 			GenderSettings genderSettings = characterObject.GetComponent<GenderSettings>();
@@ -2298,9 +2299,7 @@ namespace ZeroGravity.Objects
 			myPlayer.World = world;
 			characterObject.name = "MyCharacter";
 
-			GameObject headObject =
-				Instantiate(Resources.Load("Models/Units/Characters/Heads/" + character.Gender + "/Head" +
-										   character.HeadType), characterObject.transform, true) as GameObject;
+			GameObject headObject = Addressables.InstantiateAsync(character.Gender + "Head" + character.HeadType, characterObject.transform, true).WaitForCompletion();
 			headObject.transform.localPosition = new Vector3(0f, -1.34f, 0f);
 			headObject.transform.localRotation = Quaternion.identity;
 			headObject.transform.localScale = Vector3.one;

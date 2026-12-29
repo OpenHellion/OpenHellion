@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Rendering;
 using ZeroGravity.CharacterMovement;
 using ZeroGravity.LevelDesign;
@@ -107,9 +108,7 @@ namespace ZeroGravity.Objects
 
 			world.TryGetSpaceObject(parentId, out ArtificialBody parent);
 
-			GameObject gameObject =
-				Instantiate(Resources.Load("Models/Units/Characters/ThirdPersonCharacter"),
-					new Vector3(20000f, 20000f, 20000f), Quaternion.identity) as GameObject;
+			GameObject gameObject = Addressables.InstantiateAsync("ThirdPersonCharacter", new Vector3(20000f, 20000f, 20000f), Quaternion.identity).WaitForCompletion();
 			gameObject.SetActive(value: false);
 			OtherPlayer otherPlayer = gameObject.AddComponent<OtherPlayer>();
 			otherPlayer.World = world;
@@ -135,16 +134,14 @@ namespace ZeroGravity.Objects
 
 			otherPlayer.AnimatorHelperHair = genderItem.Outfit.GetComponent<AnimatorHelper>();
 			otherPlayer.tpsController.Outfit = genderItem.Outfit;
-			GameObject headObject =
-				Instantiate(Resources.Load("Models/Units/Characters/Heads/" + gender + "/Head" + 1)) as GameObject;
+			GameObject headObject = Addressables.InstantiateAsync(gender + "Head1").WaitForCompletion();
 			headObject.transform.parent = gameObject.transform;
 			headObject.transform.SetLocalPositionAndRotation(new Vector3(0f, -1.34f, 0f), Quaternion.identity);
 			headObject.transform.localScale = Vector3.one;
 			headObject.GetComponent<SkinnedMeshRenderer>().shadowCastingMode = ShadowCastingMode.On;
-			if ((gender != 0 ? 1 : 0) != 0)
+			if (gender == Gender.Female)
 			{
-				otherPlayer.HairObject =
-					Instantiate(Resources.Load("Models/Units/Characters/Hairs/" + gender + "/Hair" + (gender != 0 ? 1 : 0))) as GameObject;
+				otherPlayer.HairObject = Addressables.InstantiateAsync("FemaleHair1").WaitForCompletion();
 				otherPlayer.HairObject.transform.parent =
 					otherPlayer.AnimatorHelperHair.GetBone(AnimatorHelper.HumanBones.Head);
 				otherPlayer.HairObject.transform.localPosition = Vector3.zero;

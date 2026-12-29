@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using OpenHellion;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using ZeroGravity.CharacterMovement;
 using ZeroGravity.LevelDesign;
 using OpenHellion.Math;
@@ -69,11 +70,8 @@ namespace ZeroGravity.Objects
 
 		public static Corpse Create(Corpse template)
 		{
-			GameObject gameObject = template.Gender != 0
-				? Instantiate(Resources.Load("Models/Units/Characters/CharacterCorpseFemale"),
-					new Vector3(20000f, 20000f, 20000f), Quaternion.identity) as GameObject
-				: Instantiate(Resources.Load("Models/Units/Characters/CharacterCorpse"),
-					new Vector3(20000f, 20000f, 20000f), Quaternion.identity) as GameObject;
+			string prefabName = template.Gender == Gender.Male ? "CharacterCorpse" : "CharacterCorpseFemale";
+			GameObject gameObject = Addressables.InstantiateAsync(prefabName, new Vector3(20000f, 20000f, 20000f), Quaternion.identity).WaitForCompletion();
 			gameObject.SetActive(value: false);
 			Corpse component = gameObject.GetComponent<Corpse>();
 			component.World = template.World;
@@ -114,11 +112,8 @@ namespace ZeroGravity.Objects
 				return null;
 			}
 
-			GameObject corpseGameObject = gender == 0
-				? Instantiate(Resources.Load("Models/Units/Characters/CharacterCorpse"),
-					new Vector3(20000f, 20000f, 20000f), Quaternion.identity) as GameObject
-				: Instantiate(Resources.Load("Models/Units/Characters/CharacterCorpseFemale"),
-					new Vector3(20000f, 20000f, 20000f), Quaternion.identity) as GameObject;
+			string prefabName = gender == Gender.Male ? "CharacterCorpse" : "CharacterCorpseFemale";
+			GameObject corpseGameObject = Addressables.InstantiateAsync(prefabName, new Vector3(20000f, 20000f, 20000f), Quaternion.identity).WaitForCompletion();
 			corpseGameObject.SetActive(value: false);
 			Corpse corpse = corpseGameObject.GetComponent<Corpse>();
 			corpse.World = world;
@@ -216,9 +211,7 @@ namespace ZeroGravity.Objects
 
 			if (Gender == Gender.Female)
 			{
-				GameObject gameObject =
-					Instantiate(Resources.Load("Models/Units/Characters/Hairs/Female/Hair1")) as
-						GameObject;
+				GameObject gameObject = Addressables.InstantiateAsync("FemaleHair1").WaitForCompletion();
 				gameObject.transform.parent = animHelper.GetBone(AnimatorHelper.HumanBones.Head);
 				gameObject.transform.localPosition = Vector3.zero;
 				gameObject.transform.localScale = Vector3.one;

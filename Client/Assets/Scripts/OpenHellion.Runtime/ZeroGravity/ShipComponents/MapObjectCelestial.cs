@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity.ShipComponents
@@ -99,8 +100,7 @@ namespace ZeroGravity.ShipComponents
 			if (MainObject != null)
 			{
 				CelestialBody celestialBody = MainObject as CelestialBody;
-				GameObject gameObject =
-					Instantiate(Resources.Load(CelestialBodyData.NavigationPrefabPath) as GameObject);
+				GameObject gameObject = Addressables.InstantiateAsync(CelestialBodyData.MapPrefabName).WaitForCompletion();
 				gameObject.SetLayerRecursively("Map");
 				gameObject.transform.SetParent(Visual);
 				gameObject.transform.localScale = Vector3.one;

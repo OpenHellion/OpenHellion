@@ -26,11 +26,9 @@ namespace OpenHellion.Data
 
 		public double LongitudeOfAscendingNode;
 
-		public string PlanetsPrefabPath;
+		public string PrefabName;
 
-		public string MainCameraPrefabPath;
-
-		public string NavigationPrefabPath;
+		public string MapPrefabName;
 
 		public float AsteroidGasBurstTimeMin;
 

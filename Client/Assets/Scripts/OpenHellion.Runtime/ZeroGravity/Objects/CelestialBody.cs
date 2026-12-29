@@ -1,6 +1,6 @@
-using System;
 using OpenHellion;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using OpenHellion.Math;
 
 namespace ZeroGravity.Objects
@@ -11,7 +11,7 @@ namespace ZeroGravity.Objects
 
 		public GameObject PlanetsSpaceGameObjectVisual;
 
-		public string PrefabPath;
+		public string PrefabName;
 
 		public float AsteroidGasBurstDmgMultiplier;
 
@@ -60,9 +60,9 @@ namespace ZeroGravity.Objects
 
 		public bool Set(CelestialBody parent, string name, double mass, double radius, double rotPeriod,
 			double eccentricity, double semiMajorAxis, double inclination, double argumentOfPeriapsis,
-			double longitudeOfAscendingNode, string prefabPath, double solarSystemTime)
+			double longitudeOfAscendingNode, string prefabName, double solarSystemTime)
 		{
-			PrefabPath = prefabPath;
+			PrefabName = prefabName;
 			Name = name;
 			ParentCelesitalBody = parent;
 			Radius = radius;
@@ -96,44 +96,31 @@ namespace ZeroGravity.Objects
 
 		public void CreateSunSpaceGameObject(Transform sunRoot)
 		{
-			try
-			{
-				GameObject gameObject = UnityEngine.Object.Instantiate(Resources.Load(PrefabPath) as GameObject);
-				gameObject.transform.SetParent(sunRoot);
-				gameObject.SetLayerRecursively("Sun");
-				gameObject.name = Name;
-				float num = (float)(Orbit.Radius / 149597870.7);
-				gameObject.transform.localScale = new Vector3(num, num, num);
-			}
-			catch (ArgumentException)
-			{
-				Debug.LogErrorFormat("Could not load {0} with path: {1}", Name, PrefabPath);
-			}
+			GameObject gameObject = Addressables.InstantiateAsync(PrefabName).WaitForCompletion();
+			gameObject.transform.SetParent(sunRoot);
+			gameObject.SetLayerRecursively("Sun");
+			gameObject.name = Name;
+			float num = (float)(Orbit.Radius / 149597870.7);
+			gameObject.transform.localScale = new Vector3(num, num, num);
 		}
 
 		public void CreatePlanetsSpaceGameObject(Transform planetsRoot)
 		{
-			try
-			{
-				GameObject parent = new GameObject(Name);
-				GameObject child = UnityEngine.Object.Instantiate(Resources.Load(PrefabPath) as GameObject);
-				child.transform.parent = parent.transform;
-				parent.SetLayerRecursively("Planets");
-				parent.transform.SetParent(planetsRoot);
-				child.name = Name + "_Visual";
-				float num = (float)(Orbit.Radius * 2.0 / 1000000.0);
-				child.transform.localScale = new Vector3(num, num, num);
-				PlanetsSpaceGameObject = parent;
-				PlanetsSpaceGameObjectVisual = child;
-			}
-			catch (ArgumentException)
-			{
-				Debug.LogErrorFormat("Could not load planet {0} with path: {1}", Name, PrefabPath);
-			}
+			GameObject child = Addressables.InstantiateAsync(PrefabName).WaitForCompletion();
+			GameObject parent = new GameObject(Name);
+			child.transform.parent = parent.transform;
+			parent.SetLayerRecursively("Planets");
+			parent.transform.SetParent(planetsRoot);
+			child.name = Name + "_Visual";
+			float num = (float)(Orbit.Radius * 2.0 / 1000000.0);
+			child.transform.localScale = new Vector3(num, num, num);
+			PlanetsSpaceGameObject = parent;
+			PlanetsSpaceGameObjectVisual = child;
 		}
 
 		public void DestroyPlanetsSpaceGameObject()
 		{
+			Addressables.ReleaseInstance(PlanetsSpaceGameObjectVisual);
 			UnityEngine.Object.Destroy(PlanetsSpaceGameObject);
 			PlanetsSpaceGameObject = null;
 			PlanetsSpaceGameObjectVisual = null;
