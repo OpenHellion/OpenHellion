@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.InteropServices;
 using OpenHellion;
 using OpenHellion.Map;
 using OpenHellion.State;
@@ -28,19 +26,6 @@ namespace ZeroGravity.ShipComponents
 		private static readonly int ClusterHash = Animator.StringToHash("cluster");
 
 		private static readonly int StopHash = Animator.StringToHash("Stop");
-
-
-		public struct POINT
-		{
-			public int x;
-
-			public int y;
-
-			public static implicit operator Point(POINT point)
-			{
-				return new Point(point.x, point.y);
-			}
-		}
 
 		[Title("Navigation")] public Map Map;
 
@@ -277,15 +262,6 @@ namespace ZeroGravity.ShipComponents
 				return 0f;
 			}
 		}
-
-// TODO find native solution
-#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-		[DllImport("user32.dll")]
-		private static extern bool SetCursorPos(int x, int y);
-
-		[DllImport("user32.dll")]
-		private static extern bool GetCursorPos(out POINT lpPoint);
-#endif
 
 		private void Start()
 		{
@@ -773,20 +749,14 @@ namespace ZeroGravity.ShipComponents
 				int num = (int)PitchSlider.handleRect.position.x;
 				SetScanningConePitch(359f);
 				int num2 = (int)PitchSlider.handleRect.position.x;
-#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-				GetCursorPos(out var lpPoint);
-				SetCursorPos(lpPoint.x + (num2 - num), lpPoint.y);
-#endif
+				Mouse.current.WarpCursorPosition(Mouse.current.position.ReadValue() + new Vector2(num2 - num, 0f));
 			}
 			else if (val == 360f)
 			{
 				int num3 = (int)PitchSlider.handleRect.position.x;
 				SetScanningConePitch(0f);
 				int num4 = (int)PitchSlider.handleRect.position.x;
-#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-				GetCursorPos(out var lpPoint2);
-				SetCursorPos(lpPoint2.x + (num4 - num3), lpPoint2.y);
-#endif
+				Mouse.current.WarpCursorPosition(Mouse.current.position.ReadValue() + new Vector2(num4 - num3, 0f));
 			}
 			else
 			{
@@ -815,20 +785,14 @@ namespace ZeroGravity.ShipComponents
 				int num = (int)YawSlider.handleRect.position.x;
 				SetScanningConeYaw(359f);
 				int num2 = (int)YawSlider.handleRect.position.x;
-#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-				GetCursorPos(out var lpPoint);
-				SetCursorPos(lpPoint.x + (num2 - num), lpPoint.y);
-#endif
+				Mouse.current.WarpCursorPosition(Mouse.current.position.ReadValue() + new Vector2(num2 - num, 0f));
 			}
 			else if (val == 360f)
 			{
 				int num3 = (int)YawSlider.handleRect.position.x;
 				SetScanningConeYaw(0f);
 				int num4 = (int)YawSlider.handleRect.position.x;
-#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-				GetCursorPos(out var lpPoint2);
-				SetCursorPos(lpPoint2.x + (num4 - num3), lpPoint2.y);
-#endif
+				Mouse.current.WarpCursorPosition(Mouse.current.position.ReadValue() + new Vector2(num4 - num3, 0f));
 			}
 			else
 			{
