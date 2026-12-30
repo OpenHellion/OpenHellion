@@ -175,7 +175,7 @@ namespace OpenHellion.UI
 		private ServerEntryUI CreateEntry(ServerConnectionInfo server)
 		{
 			ServerEntryUI entry = Instantiate(EntryPrefab, EntryHolder);
-			entry.Initialise(server, m => RequestJoin(m.Server, null).Forget(), DeleteCharacter, Remove);
+			entry.Initialise(server, m => RequestJoin(m.Server, null).Forget(), Remove);
 			_entries.Add(entry);
 			return entry;
 		}
@@ -455,22 +455,6 @@ namespace OpenHellion.UI
 					_entries.Remove(entry);
 					Destroy(entry.gameObject);
 					ApplyFilterAndSort();
-				});
-		}
-
-		private void DeleteCharacter(ServerEntryUI entry)
-		{
-			GlobalGUI.ShowConfirmMessageBox(Localization.DeleteCharacter, Localization.AreYouSureDeleteCharacter,
-				Localization.Yes, Localization.No, async delegate
-				{
-					await NetworkController.SendTcp(new DeleteCharacterRequest { PlayerId = Profile.PlayerId },
-						entry.Server.IpAddress, entry.Server.StatusPort, getResponse: false);
-
-					(ServerStatusResponse status, int ping) = await FetchStatus(entry.Server);
-					if (entry != null)
-					{
-						entry.Render(status, ping);
-					}
 				});
 		}
 

@@ -74,17 +74,11 @@ namespace OpenHellion.UI
 
 		public float LastAnnouncement { get; set; }
 
-		public void Initialise(ServerConnectionInfo server, Action<ServerEntryUI> onConnect,
-			Action<ServerEntryUI> onDeleteCharacter, Action<ServerEntryUI> onRemove)
+		public void Initialise(ServerConnectionInfo server, Action<ServerEntryUI> onConnect, Action<ServerEntryUI> onRemove)
 		{
 			Server = server;
 
 			Connect.onClick.AddListener(delegate { onConnect(this); });
-
-			if (DeleteCharacter is not null)
-			{
-				DeleteCharacter.onClick.AddListener(delegate { onDeleteCharacter(this); });
-			}
 
 			if (Remove is not null)
 			{

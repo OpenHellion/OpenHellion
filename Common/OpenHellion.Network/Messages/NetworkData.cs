@@ -61,8 +61,6 @@ namespace OpenHellion.Network.Messages
 	[ProtoInclude(351, typeof(MiningPointStatsMessage))]
 	[ProtoInclude(352, typeof(UpdateBlueprintsMessage))]
 	[ProtoInclude(354, typeof(UpdateVesselDataMessage))]
-	[ProtoInclude(406, typeof(DeleteCharacterRequest))]
-	[ProtoInclude(506, typeof(DeleteCharacterResponse))]
 	// OpenHellion messages below this line. (100x, state inform; 101x, movement; 102x, map; 103x, status messages; 104x, chat/system)
 	[ProtoInclude(1000, typeof(ObjectsInfoRequest))]
 	[ProtoInclude(1001, typeof(ObjectsInfoResponse))]

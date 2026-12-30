@@ -55,11 +55,6 @@ public class StatusConnection
 			{
 				case null:
 					return;
-				case DeleteCharacterRequest dcr:
-				{
-					Server.Instance.DeleteCharacter(dcr.PlayerId);
-					return;
-				}
 				case ServerStatusRequest ssr:
 				{
 					bool isPrivate = !Server.ServerPassword.IsNullOrEmpty();

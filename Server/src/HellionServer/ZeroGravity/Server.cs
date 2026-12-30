@@ -284,8 +284,6 @@ public sealed class Server
 
 	private readonly ConcurrentBag<Player> _playersToRemove = [];
 
-	private readonly ConcurrentQueue<string> _charactersToDelete = new();
-
 	private readonly ConcurrentDictionary<long, SpaceObjectVessel> _vessels = new();
 
 	private readonly ConcurrentDictionary<long, DynamicObject> _updateableDynamicObjects = new();
@@ -613,11 +611,6 @@ public sealed class Server
 		}
 		_players.TryRemove(player.Guid, out _);
 		SpaceObjects.TryRemove(player.FakeGuid, out _);
-	}
-
-	public void DeleteCharacter(string playerId)
-	{
-		_charactersToDelete.Enqueue(playerId);
 	}
 
 	public void Remove(SpaceObjectVessel vessel)
@@ -2607,16 +2600,6 @@ public sealed class Server
 		{
 			_players[player.Guid] = player;
 			SpaceObjects.TryAdd(player.FakeGuid, player);
-		}
-
-		while (_charactersToDelete.TryDequeue(out string playerId))
-		{
-			Player player = GetPlayerFromPlayerId(playerId);
-			if (player is not null && !NetworkController.IsPlayerConnected(player.Guid))
-			{
-				await ClearSpawnPointInvites(player);
-				await player.Destroy();
-			}
 		}
 
 		while (_playersToRemove.TryTake(out Player player))
