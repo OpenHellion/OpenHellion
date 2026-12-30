@@ -123,7 +123,12 @@ namespace OpenHellion.Network.Transport
 					await Task.Delay(5, token);
 					handler = await _server.AcceptAsync();
 				}
-				catch (Exception ex) when (ex is OperationCanceledException || ex is ObjectDisposedException || ex is SocketException)
+				catch (SocketException ex)
+				{
+					_onConnectionRejected(null, $"Connection could not be accepted: {ex.Message}");
+					continue;
+				}
+				catch (Exception) when (token.IsCancellationRequested)
 				{
 					break;
 				}

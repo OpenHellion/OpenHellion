@@ -47,10 +47,6 @@ public class StatusConnectionListener
 				StatusConnection connection = new StatusConnection(soc);
 				connection.Start();
 			}
-			catch (SocketException)
-			{
-				break;
-			}
 			catch
 			{
 				// Ignored
