@@ -56,38 +56,62 @@ namespace OpenHellion.Math
 
 		public static Vector3D ToVector3D(this float[] arr)
 		{
-			if (arr.Length == 3)
+			if (arr?.Length != 3)
 			{
-				return new Vector3D(arr[0], arr[1], arr[2]);
+				throw new System.ArgumentException($"Expected 3 values but got {arr?.Length.ToString() ?? "null"}.");
 			}
-			return Vector3D.Zero;
+
+			if (!float.IsFinite(arr[0]) || !float.IsFinite(arr[1]) || !float.IsFinite(arr[2]))
+			{
+				throw new System.ArgumentException($"Expected finite values but got {string.Join(", ", arr)}.");
+			}
+
+			return new Vector3D(arr[0], arr[1], arr[2]);
 		}
 
 		public static Vector3D ToVector3D(this double[] arr)
 		{
-			if (arr.Length == 3)
+			if (arr?.Length != 3)
 			{
-				return new Vector3D(arr[0], arr[1], arr[2]);
+				throw new System.ArgumentException($"Expected 3 values but got {arr?.Length.ToString() ?? "null"}.");
 			}
-			return Vector3D.Zero;
+
+			if (!double.IsFinite(arr[0]) || !double.IsFinite(arr[1]) || !double.IsFinite(arr[2]))
+			{
+				throw new System.ArgumentException($"Expected finite values but got {string.Join(", ", arr)}.");
+			}
+
+			return new Vector3D(arr[0], arr[1], arr[2]);
 		}
 
 		public static QuaternionD ToQuaternionD(this float[] arr)
 		{
-			if (arr.Length == 4)
+			if (arr?.Length != 4)
 			{
-				return new QuaternionD(arr[0], arr[1], arr[2], arr[3]);
+				throw new System.ArgumentException($"Expected 4 values but got {arr?.Length.ToString() ?? "null"}.");
 			}
-			return QuaternionD.Identity;
+
+			if (!float.IsFinite(arr[0]) || !float.IsFinite(arr[1]) || !float.IsFinite(arr[2]) || !float.IsFinite(arr[3]))
+			{
+				throw new System.ArgumentException($"Expected finite values but got {string.Join(", ", arr)}.");
+			}
+
+			return new QuaternionD(arr[0], arr[1], arr[2], arr[3]);
 		}
 
 		public static QuaternionD ToQuaternionD(this double[] arr)
 		{
-			if (arr.Length == 4)
+			if (arr?.Length != 4)
 			{
-				return new QuaternionD(arr[0], arr[1], arr[2], arr[3]);
+				throw new System.ArgumentException($"Expected 4 values but got {arr?.Length.ToString() ?? "null"}.");
 			}
-			return QuaternionD.Identity;
+
+			if (!double.IsFinite(arr[0]) || !double.IsFinite(arr[1]) || !double.IsFinite(arr[2]) || !double.IsFinite(arr[3]))
+			{
+				throw new System.ArgumentException($"Expected finite values but got {string.Join(", ", arr)}.");
+			}
+
+			return new QuaternionD(arr[0], arr[1], arr[2], arr[3]);
 		}
 
 		public static bool IsNotEpsilonZero(this float val, float epsilon = float.Epsilon)

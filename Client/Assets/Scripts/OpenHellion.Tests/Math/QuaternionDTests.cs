@@ -311,12 +311,15 @@ namespace OpenHellion.Tests
 		}
 
 		[Test]
-		public void ArrayToQuaternionD_PreservesOrder_AndFallsBackToIdentityOnWrongLength()
+		public void ArrayToQuaternionD_PreservesOrder_AndThrowsOnMalformedInput()
 		{
 			MathAssert.AreSameRotation(new QuaternionD(0.1, 0.2, 0.3, 0.4), new[] { 0.1, 0.2, 0.3, 0.4 }.ToQuaternionD());
 			MathAssert.AreSameRotation(new QuaternionD(0.5, -0.25, 0.125, 0.75), new[] { 0.5f, -0.25f, 0.125f, 0.75f }.ToQuaternionD());
-			MathAssert.AreSameRotation(QuaternionD.Identity, new[] { 0.1, 0.2, 0.3 }.ToQuaternionD());
-			MathAssert.AreSameRotation(QuaternionD.Identity, new[] { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f }.ToQuaternionD());
+			Assert.Throws<System.ArgumentException>(() => new[] { 0.1, 0.2, 0.3 }.ToQuaternionD());
+			Assert.Throws<System.ArgumentException>(() => new[] { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f }.ToQuaternionD());
+			Assert.Throws<System.ArgumentException>(() => new[] { 0.1, 0.2, 0.3, double.NaN }.ToQuaternionD());
+			Assert.Throws<System.ArgumentException>(() => new[] { float.NegativeInfinity, 0.2f, 0.3f, 0.4f }.ToQuaternionD());
+			Assert.Throws<System.ArgumentException>(() => ((double[])null).ToQuaternionD());
 		}
 	}
 }

@@ -255,12 +255,15 @@ namespace OpenHellion.Tests
 		}
 
 		[Test]
-		public void ArrayToVector3D_PreservesOrder_AndFallsBackToZeroOnWrongLength()
+		public void ArrayToVector3D_PreservesOrder_AndThrowsOnMalformedInput()
 		{
 			MathAssert.AreEqual(new Vector3D(1.0, 2.0, 3.0), new[] { 1.0, 2.0, 3.0 }.ToVector3D());
 			MathAssert.AreEqual(new Vector3D(1.0, 2.0, 3.0), new[] { 1f, 2f, 3f }.ToVector3D());
-			MathAssert.AreEqual(Vector3D.Zero, new[] { 1.0, 2.0 }.ToVector3D());
-			MathAssert.AreEqual(Vector3D.Zero, new[] { 1f, 2f, 3f, 4f }.ToVector3D());
+			Assert.Throws<System.ArgumentException>(() => new[] { 1.0, 2.0 }.ToVector3D());
+			Assert.Throws<System.ArgumentException>(() => new[] { 1f, 2f, 3f, 4f }.ToVector3D());
+			Assert.Throws<System.ArgumentException>(() => new[] { 1.0, double.NaN, 3.0 }.ToVector3D());
+			Assert.Throws<System.ArgumentException>(() => new[] { 1f, 2f, float.PositiveInfinity }.ToVector3D());
+			Assert.Throws<System.ArgumentException>(() => ((float[])null).ToVector3D());
 		}
 	}
 }

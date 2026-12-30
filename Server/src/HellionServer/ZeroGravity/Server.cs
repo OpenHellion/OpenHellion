@@ -2185,7 +2185,14 @@ public sealed class Server
 
 		foreach (Player player in AllPlayers)
 		{
-			await player.ApplyPendingMoveRequests();
+			try
+			{
+				await player.ApplyPendingMoveRequests();
+			}
+			catch (Exception ex)
+			{
+				player.DisconnectAfterFailedUpdate(ex);
+			}
 		}
 
 		(List<VesselPhysicsWorld.Contact> contacts, List<VesselPhysicsWorld.CollidedVesselMotion> collidedVesselMotions) = Physics.Step();
@@ -2275,9 +2282,17 @@ public sealed class Server
 			Player[] players = [.. AllPlayers.Where((Player m) => m.EnvironmentReady && m.IsAlive)];
 			foreach (Player player in players)
 			{
-				player.UpdateAnchor();
-				await SolarSystem.SendMovementMessageToPlayer(player);
+				try
+				{
+					player.UpdateAnchor();
+					await SolarSystem.SendMovementMessageToPlayer(player);
+				}
+				catch (Exception ex)
+				{
+					player.DisconnectAfterFailedUpdate(ex);
+				}
 			}
+			players = [.. players.Where((Player m) => m.EnvironmentReady)];
 			await SolarSystem.SendStateMessages(players);
 
 			HashSet<long> keepActive = [.. players.SelectMany(player => SpaceObjects.QueryRadius<SpaceObjectVessel>(player.Position, ActiveVesselKeepRadius)).Select(vessel => vessel.Guid)];

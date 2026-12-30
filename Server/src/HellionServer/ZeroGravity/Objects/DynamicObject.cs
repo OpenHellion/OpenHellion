@@ -104,6 +104,12 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 	/// </summary>
 	public void Place(SpaceObject target, Player sender, float[] position, float[] rotation, float[] velocity, float[] torque, float[] throwForce)
 	{
+		Vector3D? newLocalPosition = position?.ToVector3D();
+		QuaternionD? newLocalRotation = rotation?.ToQuaternionD();
+		System.Numerics.Vector3 velocityImpulse = ToVector3(velocity);
+		System.Numerics.Vector3 torqueImpulse = ToVector3(torque);
+		System.Numerics.Vector3 throwForceImpulse = ToVector3(throwForce);
+
 		if (target is SpaceObjectVessel vessel)
 		{
 			if (!MoveTo(new ItemLocation(LocationKind.Loose, vessel.Guid, 0)))
@@ -120,14 +126,14 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 			return;
 		}
 
-		if (position != null && rotation != null)
+		if (newLocalPosition.HasValue && newLocalRotation.HasValue)
 		{
-			LocalPosition = position.ToVector3D();
-			LocalRotation = rotation.ToQuaternionD();
+			LocalPosition = newLocalPosition.Value;
+			LocalRotation = newLocalRotation.Value;
 		}
 		if (velocity != null || torque != null || throwForce != null)
 		{
-			State.SetImpulse(Row, ToVector3(velocity), ToVector3(torque), ToVector3(throwForce));
+			State.SetImpulse(Row, velocityImpulse, torqueImpulse, throwForceImpulse);
 		}
 		if (Parent is not SpaceObjectVessel || sender.Parent == Parent)
 		{
@@ -138,7 +144,8 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 
 	private static System.Numerics.Vector3 ToVector3(float[] values)
 	{
-		return values is { Length: 3 } ? new System.Numerics.Vector3(values[0], values[1], values[2]) : System.Numerics.Vector3.Zero;
+		Vector3D vector = values?.ToVector3D() ?? Vector3D.Zero;
+		return new System.Numerics.Vector3((float)vector.X, (float)vector.Y, (float)vector.Z);
 	}
 
 	public void PickedUp()

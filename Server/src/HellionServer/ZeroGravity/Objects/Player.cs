@@ -113,6 +113,8 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 
 	private const double ResimPositionSlack = 2.0;
 
+	private const double MaxDistanceFromParent = 1000000.0;
+
 	private const double AcceptedJumpWarningDistance = 5.0;
 
 	private const double TransformCorrectionEpsilon = 0.01;
@@ -780,14 +782,33 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 				stabilisePivot.AdjustPositionAndVelocity(Vector3D.Zero, refVessel.Velocity - stabilisePivot.Velocity);
 			}
 
-			Vector3D reportedPosition = message.Position.ToVector3D();
-			QuaternionD reportedRotation = message.Rotation.ToQuaternionD();
-			Vector3D newVelocity = message.Velocity.ToVector3D();
+			Vector3D reportedPosition;
+			QuaternionD reportedRotation;
+			Vector3D newVelocity;
+			try
+			{
+				reportedPosition = message.Position.ToVector3D();
+				reportedRotation = message.Rotation.ToQuaternionD();
+				newVelocity = message.Velocity.ToVector3D();
+			}
+			catch (ArgumentException ex)
+			{
+				Debug.LogWarning("Refused malformed movement", Guid, DisplayName, ex.Message);
+				LastReportedPosition = null;
+				continue;
+			}
 
 			// What the client believes, whether or not we go on to accept it. The movement message
 			// compares this against where the player really is to decide whether we owe it a correction.
 			LastReportedPosition = reportedPosition;
 			LastReportedVelocity = newVelocity;
+
+			if (reportedPosition.Magnitude > MaxDistanceFromParent)
+			{
+				Debug.LogWarning("Refused movement too far from the parent", Guid, DisplayName, "reported", reportedPosition,
+					"previous", LocalPosition, "parent", Parent.Guid);
+				continue;
+			}
 
 			fastest = System.Math.Max(fastest, newVelocity.Magnitude);
 			if (gateArmed)
@@ -828,6 +849,20 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		{
 			_lastMoveRequestTime = Server.SolarSystemTime;
 		}
+	}
+
+	public void DisconnectAfterFailedUpdate(Exception exception)
+	{
+		Debug.LogError("Disconnecting player whose update threw", Guid, DisplayName, "parent", Parent?.Guid, "position", LocalPosition, exception);
+		if (!LocalPosition.IsValid() || !LocalVelocity.IsValid() || !double.IsFinite(QuaternionD.Dot(LocalRotation, LocalRotation)))
+		{
+			LocalPosition = Vector3D.Zero;
+			LocalRotation = QuaternionD.Identity;
+			LocalVelocity = Vector3D.Zero;
+		}
+		EnvironmentReady = false;
+		PlayerReady = false;
+		NetworkController.DisconnectClient(Guid);
 	}
 
 	/// <summary>
@@ -1139,6 +1174,7 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 		LastMovementMessageSolarSystemTime = -1.0;
 		_lastMoveRequestTime = -1.0;
 		_lastAnimationMessageTime = -1.0;
+		_pendingMoveRequests.Clear();
 		try
 		{
 			if (Parent is Ship ship && isOutsideRoom)

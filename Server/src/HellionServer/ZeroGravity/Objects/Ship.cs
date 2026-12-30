@@ -323,6 +323,10 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			return;
 		}
 
+		Vector3D thrust = message.Thrust?.ToVector3D() ?? Vector3D.Zero;
+		Vector3D requestedRotation = message.Rotation?.ToVector3D() ?? Vector3D.Zero;
+		Vector3D? autoStabilise = message.AutoStabilise?.ToVector3D();
+
 		LastProcessedInputSequence = message.Sequence;
 
 		bool updateDM = false;
@@ -349,13 +353,12 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 			Engine.ReverseThrust = _engineThrustPercentage < 0.0;
 		}
 
-		Vector3D thrust = message.Thrust != null ? message.Thrust.ToVector3D() : Vector3D.Zero;
 		if (thrust.SqrMagnitude > 1.0)
 		{
 			thrust = thrust.Normalized;
 		}
 		bool steer = CurrentCourse == null || !CurrentCourse.IsInProgress;
-		Vector3D rotation = steer && message.Rotation != null ? message.Rotation.ToVector3D() : Vector3D.Zero;
+		Vector3D rotation = steer ? requestedRotation : Vector3D.Zero;
 		if (rotation.SqrMagnitude > 1.0)
 		{
 			rotation = rotation.Normalized;
@@ -380,9 +383,9 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 				}
 			}
 
-			if (message.AutoStabilise != null)
+			if (autoStabilise is { } stabiliseAxes)
 			{
-				ship._stabilize = message.AutoStabilise.ToVector3D();
+				ship._stabilize = stabiliseAxes;
 				ship._stabilizeResetTimer = 0.0;
 				ship.RCS.OperationRate = ship.RCS.MaxOperationRate;
 			}
