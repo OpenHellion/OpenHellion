@@ -701,41 +701,18 @@ namespace ZeroGravity.Objects
 				(Slot as ItemSlot).RemoveItem();
 			}
 
-			if (this is Outfit && (InvSlotID != data.InventorySlotID || DynamicObj.Parent != spaceObject))
+			if (this is Outfit outfit && (InvSlotID != data.InventorySlotID || DynamicObj.Parent != spaceObject))
 			{
-				if (data.InventorySlotID == -2)
+				if (InvSlotID == InventorySlot.OutfitSlotID && InvSlot.Inventory.Outfit == this)
 				{
-					if (spaceObject is MyPlayer)
-					{
-						(this as Outfit).EquipOutfit(MyPlayer.Instance, checkHands: false);
-					}
-					else if (spaceObject is OtherPlayer)
-					{
-						(spaceObject as OtherPlayer).EquipOutfit(this as Outfit);
-					}
-					else if (spaceObject is Corpse)
-					{
-						(spaceObject as Corpse).EquipOutfit(this as Outfit);
-					}
-
-					return;
+					InvSlot.Inventory.SetOutfit(null);
 				}
 
-				if (InvSlotID == -2)
+				if (data.InventorySlotID == InventorySlot.OutfitSlotID)
 				{
-					if (DynamicObj.Parent is MyPlayer)
-					{
-						(this as Outfit).TakeOffOutfit(MyPlayer.Instance, sendToServer: false);
-					}
-					else if (DynamicObj.Parent is OtherPlayer &&
-					         (DynamicObj.Parent as OtherPlayer).Inventory.Outfit == this)
-					{
-						(DynamicObj.Parent as OtherPlayer).TakeOffOutfit();
-					}
-					else if (DynamicObj.Parent is Corpse && (DynamicObj.Parent as Corpse).Inventory.Outfit == this)
-					{
-						(DynamicObj.Parent as Corpse).TakeOffOutfit();
-					}
+					Inventory wearerInventory = spaceObject is Corpse corpse ? corpse.Inventory : ((Player)spaceObject).Inventory;
+					wearerInventory.SetOutfit(outfit);
+					return;
 				}
 			}
 
@@ -1251,25 +1228,25 @@ namespace ZeroGravity.Objects
 					select m).ToList();
 				if (this is Outfit)
 				{
-					if (DynamicObj.Parent is MyPlayer && MyPlayer.Instance.CurrentOutfit == this)
+					if (DynamicObj.Parent is MyPlayer && MyPlayer.Instance.Inventory.Outfit == this)
 					{
 						list.AddRange(
 							(from m in MyPlayer.Instance.Outfit.GetComponentsInChildren<Renderer>(includeInactive: true)
 								where m.GetComponentInParent<Item>() == null
 								select m).ToList());
 						list.AddRange(
-							(from m in MyPlayer.Instance.CurrentOutfit.FoldedOutfitTrans
+							(from m in MyPlayer.Instance.Inventory.Outfit.FoldedOutfitTrans
 									.GetComponentsInChildren<Renderer>(includeInactive: true)
 								where m.GetComponentInParent<Item>() == null
 								select m).ToList());
 						list.AddRange(
-							(from m in MyPlayer.Instance.CurrentOutfit.OutfitTrans.GetComponentsInChildren<Renderer>(
+							(from m in MyPlayer.Instance.Inventory.Outfit.OutfitTrans.GetComponentsInChildren<Renderer>(
 									includeInactive: true)
 								where m.GetComponentInParent<Item>() == null
 								select m).ToList());
 					}
 					else if (DynamicObj.Parent is OtherPlayer &&
-					         (DynamicObj.Parent as OtherPlayer).tpsController.CurrentOutfit == this)
+					         (DynamicObj.Parent as OtherPlayer).Inventory.Outfit == this)
 					{
 						list.AddRange(
 							(from m in (DynamicObj.Parent as OtherPlayer).tpsController.Outfit
@@ -1277,12 +1254,12 @@ namespace ZeroGravity.Objects
 								where m.GetComponentInParent<Item>() == null
 								select m).ToList());
 						list.AddRange(
-							(from m in (DynamicObj.Parent as OtherPlayer).tpsController.CurrentOutfit.FoldedOutfitTrans
+							(from m in (DynamicObj.Parent as OtherPlayer).Inventory.Outfit.FoldedOutfitTrans
 									.GetComponentsInChildren<Renderer>(includeInactive: true)
 								where m.GetComponentInParent<Item>() == null
 								select m).ToList());
 						list.AddRange(
-							(from m in (DynamicObj.Parent as OtherPlayer).tpsController.CurrentOutfit.OutfitTrans
+							(from m in (DynamicObj.Parent as OtherPlayer).Inventory.Outfit.OutfitTrans
 									.GetComponentsInChildren<Renderer>(includeInactive: true)
 								where m.GetComponentInParent<Item>() == null
 								select m).ToList());

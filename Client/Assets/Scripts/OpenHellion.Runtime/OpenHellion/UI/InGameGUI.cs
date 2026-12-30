@@ -518,7 +518,7 @@ namespace OpenHellion.UI
 		{
 			if (val)
 			{
-				if (MyPlayer.Instance.Inventory.ItemInHands is Outfit && MyPlayer.Instance.CurrentOutfit == null)
+				if (MyPlayer.Instance.Inventory.ItemInHands is Outfit && MyPlayer.Instance.Inventory.Outfit == null)
 				{
 					TooltipEquip.SetActive(value: true);
 					return;

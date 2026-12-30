@@ -88,7 +88,7 @@ namespace ZeroGravity.Objects
 			if (Inventory == null)
 			{
 				tpsController.RecreateRig();
-				Inventory = new Inventory(this, tpsController.animHelper);
+				Inventory = new Inventory(this, tpsController.animHelper, tpsController.Outfit, tpsController.BasicOutfitHolder, RefreshOutfitData);
 			}
 		}
 
@@ -161,8 +161,6 @@ namespace ZeroGravity.Objects
 				otherPlayer.AnimatorHelperHair.GetBone(AnimatorHelper.HumanBones.Spine2);
 			otherPlayer.UpdateReferenceHead();
 			otherPlayer.RefreshOutfitData();
-			otherPlayer.tpsController.TransitionHelperGO.transform.parent =
-				otherPlayer.AnimatorHelperHair.GetBone(AnimatorHelper.HumanBones.Spine2);
 			otherPlayer.tpsController.TransitionHelperGO.GetComponent<TransitionTriggerHelper>()
 				.SetTransferableObject(otherPlayer);
 			otherPlayer.tpsController.SetPlayer(otherPlayer);
@@ -242,124 +240,6 @@ namespace ZeroGravity.Objects
 			}
 		}
 
-		public void SetOutfitParent(List<Transform> children, Transform parentTransform, bool activeGeometry)
-		{
-			foreach (Transform child in children)
-			{
-				child.parent = parentTransform;
-				child.localScale = Vector3.one;
-				child.localPosition = Vector3.zero;
-				child.localRotation =
-					Quaternion.Euler(!(child.name == "Root") ? Vector3.zero : new Vector3(0f, 90f, -90f));
-				child.gameObject.SetActive(activeGeometry);
-			}
-		}
-
-		public void EquipOutfit(Outfit o)
-		{
-			o.FoldedOutfitTrans.gameObject.SetActive(value: false);
-			o.transform.parent = transform;
-			RemoveOutfit();
-			tpsController.CurrentOutfit = o;
-			SetOutfitParent(o.OutfitTrans.GetChildren(), tpsController.Outfit, activeGeometry: true);
-			RefreshOutfitData();
-			tpsController.TransitionHelperGO.transform.parent =
-				AnimHelper.GetBone(AnimatorHelper.HumanBones.Spine2);
-			tpsController.TransitionHelperGO.transform.Reset();
-			Inventory.SetOutfit(o);
-			InventorySlot inventorySlot = tpsController.CurrentOutfit.GetSlotsByGroup(InventorySlot.Group.Helmet).Values
-				.FirstOrDefault();
-			if (inventorySlot != null && inventorySlot.Item != null)
-			{
-				Helmet helmet = inventorySlot.Item as Helmet;
-				helmet.ChangeEquip(Item.EquipType.EquipInventory, this);
-				helmet.gameObject.SetActive(value: true);
-				helmet.AttachToObject(inventorySlot, sendAttachMessage: false);
-			}
-
-			InventorySlot inventorySlot2 = tpsController.CurrentOutfit.GetSlotsByGroup(InventorySlot.Group.Jetpack)
-				.Values.FirstOrDefault();
-			if (inventorySlot2 != null && inventorySlot2.Item != null)
-			{
-				Jetpack jetpack = inventorySlot2.Item as Jetpack;
-				jetpack.ChangeEquip(Item.EquipType.EquipInventory, this);
-				jetpack.gameObject.SetActive(value: true);
-				jetpack.AttachToObject(inventorySlot2, sendAttachMessage: false);
-			}
-
-			if (HairObject != null)
-			{
-				HairObject.transform.parent = AnimatorHelperHair.GetBone(AnimatorHelper.HumanBones.Head);
-				HairObject.transform.localPosition = Vector3.zero;
-				HairObject.transform.localScale = Vector3.one;
-				hairMesh = HairObject.GetComponent<SkinnedMeshRenderer>();
-			}
-		}
-
-		private void RemoveOutfit()
-		{
-			if (tpsController.CurrentOutfit != null)
-			{
-				tpsController.CurrentOutfit.SetOutfitParent(tpsController.Outfit.GetChildren(),
-					tpsController.CurrentOutfit.OutfitTrans);
-				tpsController.CurrentOutfit.FoldedOutfitTrans.gameObject.SetActive(value: true);
-				return;
-			}
-
-			foreach (Transform child in tpsController.Outfit.GetChildren())
-			{
-				child.parent = tpsController.BasicOutfitHolder;
-				child.gameObject.SetActive(value: false);
-			}
-		}
-
-		public void TakeOffOutfit()
-		{
-			InventorySlot inventorySlot = tpsController.CurrentOutfit.GetSlotsByGroup(InventorySlot.Group.Helmet).Values
-				.FirstOrDefault();
-			if (inventorySlot != null && inventorySlot.Item != null)
-			{
-				Helmet helmet = inventorySlot.Item as Helmet;
-				helmet.ChangeEquip(Item.EquipType.Inventory, this);
-				helmet.gameObject.SetActive(value: false);
-				helmet.transform.parent = tpsController.CurrentOutfit.transform;
-			}
-
-			InventorySlot inventorySlot2 = tpsController.CurrentOutfit.GetSlotsByGroup(InventorySlot.Group.Jetpack)
-				.Values.FirstOrDefault();
-			if (inventorySlot2 != null && inventorySlot2.Item != null)
-			{
-				Jetpack jetpack = inventorySlot2.Item as Jetpack;
-				jetpack.ChangeEquip(Item.EquipType.Inventory, this);
-				jetpack.gameObject.SetActive(value: false);
-				jetpack.transform.parent = tpsController.CurrentOutfit.transform;
-			}
-
-			RemoveOutfit();
-			foreach (Transform child in tpsController.BasicOutfitHolder.GetChildren())
-			{
-				child.parent = tpsController.Outfit;
-				child.localPosition = Vector3.zero;
-				child.localRotation =
-					Quaternion.Euler(!(child.name == "Root") ? Vector3.zero : new Vector3(0f, 90f, -90f));
-				child.gameObject.SetActive(value: true);
-			}
-
-			tpsController.CurrentOutfit = null;
-			RefreshOutfitData();
-			Inventory.SetOutfit(null);
-			tpsController.TransitionHelperGO.transform.parent =
-				AnimHelper.GetBone(AnimatorHelper.HumanBones.Spine2);
-			tpsController.TransitionHelperGO.transform.Reset();
-			if (HairObject != null)
-			{
-				HairObject.transform.parent = AnimatorHelperHair.GetBone(AnimatorHelper.HumanBones.Head);
-				HairObject.transform.localPosition = Vector3.zero;
-				HairObject.transform.localScale = Vector3.one;
-				hairMesh = HairObject.GetComponent<SkinnedMeshRenderer>();
-			}
-		}
-
 		public void ProcessMovementMessage(long parentGuid, Vector3 position, Quaternion rotation, float freeLookX, float freeLookY,
 			float mouseLook, Dictionary<byte, RagdollItemData> ragdollData, CharacterAnimationData animationData, sbyte[] jetpackDirection)
 		{
@@ -414,7 +294,7 @@ namespace ZeroGravity.Objects
 			tpsController.ReferenceHead.bones = array;
 		}
 
-		public void RefreshOutfitData()
+		private void RefreshOutfitData()
 		{
 			tpsController.animHelper.RebindAndReload();
 			tpsController.RagdollComponent.RefreshRagdollVariables();
@@ -426,6 +306,12 @@ namespace ZeroGravity.Objects
 			}
 
 			tpsController.HeadSkin.bones = array;
+			tpsController.TransitionHelperGO.transform.parent = bone;
+			tpsController.TransitionHelperGO.transform.Reset();
+			if (HairObject != null)
+			{
+				HairObject.transform.SetParent(tpsController.animHelper.GetBone(AnimatorHelper.HumanBones.Head), worldPositionStays: false);
+			}
 		}
 
 		private void Update()

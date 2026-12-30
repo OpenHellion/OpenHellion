@@ -140,9 +140,9 @@ namespace ZeroGravity.UI
 		{
 			get
 			{
-				if (MyPlayer.Instance.CurrentOutfit != null)
+				if (MyPlayer.Instance.Inventory.Outfit != null)
 				{
-					if (MyPlayer.Instance.CurrentOutfit.Armor >
+					if (MyPlayer.Instance.Inventory.Outfit.Armor >
 						MyPlayer.Instance.World.GetPlayerExposureDamage(
 							MyPlayer.Instance.World.SolarSystemPosition(MyPlayer.Instance.transform.position).Magnitude))
 					{
@@ -280,7 +280,7 @@ namespace ZeroGravity.UI
 				HeartBeat.color = Colors.White;
 			}
 
-			if (MyPlayer.Instance.CurrentOutfit != null)
+			if (MyPlayer.Instance.Inventory.Outfit != null)
 			{
 				if (ArmorOk)
 				{
@@ -430,7 +430,7 @@ namespace ZeroGravity.UI
 
 		public void UpdateQuickSlots()
 		{
-			if (MyPlayer.Instance.CurrentOutfit != null)
+			if (MyPlayer.Instance.Inventory.Outfit != null)
 			{
 				QuickSlotsHolder.Activate(value: true);
 				List<ItemType> gre = new List<ItemType>
@@ -444,13 +444,13 @@ namespace ZeroGravity.UI
 					ItemType.AltairMedpackSmall,
 					ItemType.AltairResourceContainer
 				};
-				PrimarySlot.SetActive(MyPlayer.Instance.CurrentOutfit.GetSlotsByGroup(InventorySlot.Group.Primary)
+				PrimarySlot.SetActive(MyPlayer.Instance.Inventory.Outfit.GetSlotsByGroup(InventorySlot.Group.Primary)
 					.Values.FirstOrDefault()?.Item != null);
-				SecondarySlot.SetActive(MyPlayer.Instance.CurrentOutfit.GetSlotsByGroup(InventorySlot.Group.Secondary)
+				SecondarySlot.SetActive(MyPlayer.Instance.Inventory.Outfit.GetSlotsByGroup(InventorySlot.Group.Secondary)
 					.Values.FirstOrDefault()?.Item != null);
-				GranadeSlot.SetActive(MyPlayer.Instance.CurrentOutfit.GetAllSlots().Values
+				GranadeSlot.SetActive(MyPlayer.Instance.Inventory.Outfit.GetAllSlots().Values
 					.FirstOrDefault((InventorySlot m) => m.Item != null && gre.Contains(m.Item.Type)) != null);
-				ConsumableSlot.SetActive(MyPlayer.Instance.CurrentOutfit.GetAllSlots().Values
+				ConsumableSlot.SetActive(MyPlayer.Instance.Inventory.Outfit.GetAllSlots().Values
 					.FirstOrDefault((InventorySlot m) => m.Item != null && con.Contains(m.Item.Type)) != null);
 			}
 			else

@@ -307,7 +307,7 @@ namespace ZeroGravity.Objects
 				case AnimatorHelper.ReloadStepType.ReloadEnd:
 					if (pl is MyPlayer)
 					{
-						pl.Inventory.HandsSlot.UI.UpdateSlot();
+						UpdateUI();
 						if (currentReloadItem != null)
 						{
 							pl.Inventory.AddToInventoryOrDrop(currentReloadItem, null);
@@ -371,7 +371,7 @@ namespace ZeroGravity.Objects
 		{
 			if (Battery != null && DynamicObj.Parent is MyPlayer)
 			{
-				if (MyPlayer.Instance.CurrentOutfit == null)
+				if (MyPlayer.Instance.Inventory.Outfit == null)
 				{
 					Battery.RequestDrop();
 				}
@@ -384,7 +384,7 @@ namespace ZeroGravity.Objects
 
 		public void RemoveCanister()
 		{
-			if (MyPlayer.Instance.CurrentOutfit == null)
+			if (MyPlayer.Instance.Inventory.Outfit == null)
 			{
 				Canister.RequestDrop();
 			}

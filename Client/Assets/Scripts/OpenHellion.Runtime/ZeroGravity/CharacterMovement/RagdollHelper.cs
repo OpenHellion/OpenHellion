@@ -245,8 +245,6 @@ namespace ZeroGravity.CharacterMovement
 				for (int i = 0; i < ragdollColliders.Count; i++)
 				{
 					ragdollColliders[i].isTrigger = false;
-					ragdollColliders[i].material.dynamicFriction = 1f;
-					ragdollColliders[i].material.staticFriction = 1f;
 					ragdollRigidBodies[i].useGravity = false;
 					ragdollRigidBodies[i].AddForce(force, ForceMode.VelocityChange);
 				}
@@ -257,8 +255,6 @@ namespace ZeroGravity.CharacterMovement
 				for (int j = 0; j < ragdollColliders.Count; j++)
 				{
 					ragdollColliders[j].isTrigger = true;
-					ragdollColliders[j].material.dynamicFriction = 0f;
-					ragdollColliders[j].material.staticFriction = 0f;
 				}
 			}
 		}

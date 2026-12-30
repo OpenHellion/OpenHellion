@@ -2,48 +2,53 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenHellion.Data;
+using UnityEngine;
 using ZeroGravity.Objects;
 
 namespace ZeroGravity
 {
 	public class Inventory : ISlotContainer
 	{
-		private Player m_parentPlayer;
+		private readonly Player _parentPlayer;
 
-		private Corpse m_parentCorpse;
+		private readonly Corpse _parentCorpse;
 
-		private MyPlayer m_myPlayer;
+		private readonly MyPlayer _myPlayer;
 
-		private AnimatorHelper m_animHelper;
+		private readonly AnimatorHelper _animHelper;
 
-		private InventorySlot m_outfitSlot;
+		private readonly Transform _bodyHolder;
 
-		private InventorySlot m_handsSlot;
+		private readonly Transform _basicBodyHolder;
 
-		public Action OnOutfitChanged;
+		private readonly Action _refreshBody;
+
+		private readonly InventorySlot _outfitSlot;
+
+		private readonly InventorySlot _handsSlot;
 
 		public SpaceObject Parent
 		{
 			get
 			{
-				if (m_parentPlayer != null)
+				if (_parentPlayer != null)
 				{
-					return m_parentPlayer;
+					return _parentPlayer;
 				}
 
-				return m_parentCorpse;
+				return _parentCorpse;
 			}
 		}
 
 		public Outfit Outfit { get; private set; }
 
-		public InventorySlot OutfitSlot => m_outfitSlot;
+		public InventorySlot OutfitSlot => _outfitSlot;
 
-		public InventorySlot HandsSlot => m_handsSlot;
+		public InventorySlot HandsSlot => _handsSlot;
 
-		public Item ItemInHands => m_handsSlot.Item;
+		public Item ItemInHands => _handsSlot.Item;
 
-		public bool CanDrop => m_animHelper.CanDrop;
+		public bool CanDrop => _animHelper.CanDrop;
 
 		public Item AnimationItem { get; private set; }
 
@@ -55,32 +60,19 @@ namespace ZeroGravity
 
 		public Item.ItemAnimationType AnimationItemAnimType { get; private set; }
 
-		public Inventory(Player parent, AnimatorHelper aHelper)
+		public Inventory(SpaceObject parent, AnimatorHelper aHelper, Transform bodyHolder, Transform basicBodyHolder, Action refreshBody)
 		{
-			m_animHelper = aHelper;
-			m_parentPlayer = parent;
-			m_parentCorpse = null;
-			if (parent is MyPlayer)
-			{
-				m_myPlayer = parent as MyPlayer;
-			}
-
-			m_handsSlot =
+			_animHelper = aHelper;
+			_parentPlayer = parent as Player;
+			_parentCorpse = parent as Corpse;
+			_myPlayer = parent as MyPlayer;
+			_bodyHolder = bodyHolder;
+			_basicBodyHolder = basicBodyHolder;
+			_refreshBody = refreshBody;
+			_handsSlot =
 				InventorySlot.CreateHandsSlot(
-					m_animHelper.GetBone(AnimatorHelper.HumanBones.RightInteractBone).gameObject, this);
-			m_outfitSlot = InventorySlot.CreateOutfitSlot(Parent.gameObject, this);
-		}
-
-		public Inventory(Corpse parent, AnimatorHelper aHelper)
-		{
-			m_animHelper = aHelper;
-			m_parentPlayer = null;
-			m_parentCorpse = parent;
-			m_myPlayer = null;
-			m_handsSlot =
-				InventorySlot.CreateHandsSlot(
-					m_animHelper.GetBone(AnimatorHelper.HumanBones.RightInteractBone).gameObject, this);
-			m_outfitSlot = InventorySlot.CreateOutfitSlot(Parent.gameObject, this);
+					_animHelper.GetBone(AnimatorHelper.HumanBones.RightInteractBone).gameObject, this);
+			_outfitSlot = InventorySlot.CreateOutfitSlot(Parent.gameObject, this);
 		}
 
 		public void SetAnimationItem(Item item, InventorySlot startSlot, InventorySlot destinationSlot, bool isDrop)
@@ -96,9 +88,9 @@ namespace ZeroGravity
 			switch (id)
 			{
 				case -1:
-					return m_handsSlot;
+					return _handsSlot;
 				case -2:
-					return m_outfitSlot;
+					return _outfitSlot;
 				default:
 					if (Outfit != null)
 					{
@@ -132,40 +124,112 @@ namespace ZeroGravity
 				(KeyValuePair<short, InventorySlot> v) => v.Value);
 		}
 
-		public void SetOutfit(Outfit outfit)
+		public void SetOutfit(Outfit newOutfit)
 		{
-			if (Outfit != null && Outfit != outfit)
+			if (newOutfit == Outfit)
 			{
-				foreach (InventorySlot value in Outfit.InventorySlots.Values)
-				{
-					value.SetInventory(null);
-				}
+				return;
 			}
 
-			Outfit = outfit;
+			if (_myPlayer != null)
+			{
+				_myPlayer.ToggleMeshRendereres(enableMesh: true);
+			}
+
 			if (Outfit != null)
 			{
-				foreach (InventorySlot value2 in Outfit.InventorySlots.Values)
+				ToggleHelmetAndJetpack(isWorn: false);
+				foreach (InventorySlot slot in Outfit.InventorySlots.Values)
 				{
-					value2.SetInventory(this);
+					slot.SetInventory(null);
+				}
+
+				MoveBody(_bodyHolder, Outfit.OutfitTrans, isVisible: true);
+				Outfit.FoldedOutfitTrans.gameObject.SetActive(value: true);
+			}
+			else
+			{
+				MoveBody(_bodyHolder, _basicBodyHolder, isVisible: false);
+			}
+
+			Outfit = newOutfit;
+			if (Outfit != null)
+			{
+				foreach (InventorySlot slot in Outfit.InventorySlots.Values)
+				{
+					slot.SetInventory(this);
+				}
+
+				Outfit.transform.parent = Parent.transform;
+				Outfit.FoldedOutfitTrans.gameObject.SetActive(value: false);
+				MoveBody(Outfit.OutfitTrans, _bodyHolder, isVisible: true);
+			}
+			else
+			{
+				MoveBody(_basicBodyHolder, _bodyHolder, isVisible: true);
+			}
+
+			_refreshBody();
+			_outfitSlot.SetItem(Outfit, sendMessage: false);
+			_handsSlot.SetAttachPoint(ItemType.None,
+				_animHelper.GetBone(AnimatorHelper.HumanBones.RightInteractBone).gameObject,
+				hideAttachedObject: false);
+			if (_parentPlayer != null)
+			{
+				_parentPlayer.RefreshTargetingPoints();
+			}
+
+			if (Outfit != null)
+			{
+				foreach (InventorySlot slot in Outfit.InventorySlots.Values)
+				{
+					if (slot.Item != null)
+					{
+						slot.Item.AttachToObject(slot, sendAttachMessage: false);
+					}
+				}
+
+				ToggleHelmetAndJetpack(isWorn: true);
+			}
+
+			if (_myPlayer != null && _myPlayer.World.SimulationGUI.PlayerOverview.Inventory.gameObject.activeInHierarchy)
+			{
+				_myPlayer.World.SimulationGUI.PlayerOverview.Inventory.Toggle(true);
+			}
+		}
+
+		private static void MoveBody(Transform from, Transform to, bool isVisible)
+		{
+			foreach (Transform bodyPart in from.GetChildren())
+			{
+				bodyPart.parent = to;
+				bodyPart.localScale = Vector3.one;
+				bodyPart.SetLocalPositionAndRotation(Vector3.zero, bodyPart.name == "Root" ? Quaternion.Euler(-0.0281f, 90f, -90f) : Quaternion.identity);
+				bodyPart.gameObject.SetActive(isVisible);
+			}
+		}
+
+		private void ToggleHelmetAndJetpack(bool isWorn)
+		{
+			if (_parentPlayer == null)
+			{
+				return;
+			}
+
+			foreach (InventorySlot slot in Outfit.InventorySlots.Values)
+			{
+				if (slot.Item == null || slot.SlotGroup is not (InventorySlot.Group.Helmet or InventorySlot.Group.Jetpack))
+				{
+					continue;
+				}
+
+				slot.Item.ChangeEquip(isWorn ? Item.EquipType.EquipInventory : Item.EquipType.Inventory, _parentPlayer);
+				slot.Item.gameObject.SetActive(isWorn);
+				if (!isWorn)
+				{
+					slot.Item.transform.parent = Outfit.transform;
 				}
 			}
-
-			if (m_myPlayer != null)
-			{
-				m_myPlayer.CurrentOutfit = Outfit;
-			}
-
-			m_outfitSlot.SetItem(outfit, sendMessage: false);
-			m_handsSlot.SetAttachPoint(ItemType.None,
-				m_animHelper.GetBone(AnimatorHelper.HumanBones.RightInteractBone).gameObject,
-				hideAttachedObject: false);
-			if (m_parentPlayer != null)
-			{
-				m_parentPlayer.RefreshTargetingPoints();
-			}
-
-			OnOutfitChanged?.Invoke();
 		}
 
 		public InventorySlot FindEmptyOutfitSlot(Item item, bool museBeEquip = false)
@@ -189,7 +253,7 @@ namespace ZeroGravity
 
 		public bool DropItem(Item item, InventorySlot oldSlot)
 		{
-			if (m_myPlayer == null)
+			if (_myPlayer == null)
 			{
 				return false;
 			}
@@ -212,14 +276,10 @@ namespace ZeroGravity
 
 		public void AnimationItem_EventStart()
 		{
-			if (AnimationItem != null && m_parentPlayer != null)
+			if (AnimationItem != null && _parentPlayer != null)
 			{
-				AnimationItem.AttachToBone(m_parentPlayer, AnimatorHelper.HumanBones.RightInteractBone);
+				AnimationItem.AttachToBone(_parentPlayer, AnimatorHelper.HumanBones.RightInteractBone);
 			}
-		}
-
-		public void AnimationItem_EventEnd(int data)
-		{
 		}
 
 		public bool ItemPlacedOnSlot(Item item, InventorySlot newSlot, InventorySlot oldSlot)
@@ -270,7 +330,7 @@ namespace ZeroGravity
 			{
 				if (newSlot.Item != null)
 				{
-					if (m_handsSlot.Item.CanGoDirectlyToInventory)
+					if (_handsSlot.Item.CanGoDirectlyToInventory)
 					{
 						if (oldSlot != null && oldSlot.CanFitItem(newSlot.Item))
 						{
@@ -316,19 +376,19 @@ namespace ZeroGravity
 
 		public void ReleasePrimaryForItemInHands()
 		{
-			if (m_handsSlot.Item != null)
+			if (_handsSlot.Item != null)
 			{
-				m_handsSlot.Item.PrimaryReleased();
+				_handsSlot.Item.PrimaryReleased();
 			}
 		}
 
 		public void ItemAddedToHands(Item item)
 		{
-			if (m_myPlayer != null)
+			if (_myPlayer != null)
 			{
-				m_myPlayer.animHelper.OverrideItemAnimations(item.fpsAnimations, item.Type, item.NeedsFullAnimOverride,
+				_myPlayer.animHelper.OverrideItemAnimations(item.fpsAnimations, item.Type, item.NeedsFullAnimOverride,
 					item);
-				m_myPlayer.ItemAddedToHands(item);
+				_myPlayer.ItemAddedToHands(item);
 			}
 			else if (Parent is OtherPlayer)
 			{
@@ -339,31 +399,31 @@ namespace ZeroGravity
 
 		public void RemoveItemFromHands(bool resetStance)
 		{
-			m_handsSlot.SetItem(null);
-			if (m_myPlayer != null && resetStance)
+			_handsSlot.SetItem(null);
+			if (_myPlayer != null && resetStance)
 			{
 				ExitCombatStance();
-				m_myPlayer.ResetLookingAtItem();
+				_myPlayer.ResetLookingAtItem();
 			}
 		}
 
 		public bool StoreItemInHands()
 		{
-			return m_handsSlot.Item == null || AddToInventory(m_handsSlot.Item, null, m_handsSlot);
+			return _handsSlot.Item == null || AddToInventory(_handsSlot.Item, null, _handsSlot);
 		}
 
 		public void ExitCombatStance()
 		{
-			if (m_myPlayer != null)
+			if (_myPlayer != null)
 			{
-				m_myPlayer.ChangeStance(MyPlayer.PlayerStance.Passive, 1f);
-				m_animHelper.SetParameter(null, null, null, null, null, null, null, null, false);
+				_myPlayer.ChangeStance(MyPlayer.PlayerStance.Passive, 1f);
+				_animHelper.SetParameter(null, null, null, null, null, null, null, null, false);
 			}
 		}
 
 		public bool CheckIfItemInHandsIsType<T>()
 		{
-			return m_handsSlot.Item != null && typeof(T).IsAssignableFrom(m_handsSlot.Item.GetType());
+			return _handsSlot.Item != null && typeof(T).IsAssignableFrom(_handsSlot.Item.GetType());
 		}
 	}
 }

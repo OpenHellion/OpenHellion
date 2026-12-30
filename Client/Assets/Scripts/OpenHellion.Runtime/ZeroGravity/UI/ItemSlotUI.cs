@@ -47,17 +47,8 @@ namespace ZeroGravity.UI
 		{
 			if (Item == null)
 			{
-				if (IsLootSlot)
-				{
-					InventoryUI.AllSlots.Remove(this);
-					InventoryUI.LootSlots.Remove(this);
-					Destroy(gameObject);
-				}
-				else
-				{
-					Icon.sprite = Slot.GetIcon();
-					Icon.color = Colors.Gray;
-				}
+				Icon.sprite = Slot.GetIcon();
+				Icon.color = Colors.Gray;
 			}
 			else
 			{

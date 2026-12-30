@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using OpenHellion;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -11,7 +10,7 @@ using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects
 {
-	public class Corpse : SpaceObjectTransferable, ISlotContainer
+	public class Corpse : SpaceObjectTransferable
 	{
 		private class CorpsePart
 		{
@@ -51,8 +50,6 @@ namespace ZeroGravity.Objects
 		private GameObject hairObject;
 
 		public override SpaceObjectType Type => SpaceObjectType.Corpse;
-
-		public Outfit CurrentOutfit { get; private set; }
 
 		public Rigidbody RigidBody => corpseParts[hipsKey].RBody;
 
@@ -106,8 +103,7 @@ namespace ZeroGravity.Objects
 			corpseGameObject.SetActive(value: true);
 			corpse.ragdollComponent.ToggleRagdoll(enabled: true, corpse);
 
-			// Register before spawning the loot: each item's attach data names this corpse as its parent
-			// and is resolved through World.GetSpaceObject during ProcessAttachData.
+			// Register before spawning the loot.
 			world.AddSpaceObject(corpse);
 			corpse.SpawnInventory(dynamicObjects);
 
@@ -138,7 +134,7 @@ namespace ZeroGravity.Objects
 		{
 			if (Inventory == null)
 			{
-				Inventory = new Inventory(this, animHelper);
+				Inventory = new Inventory(this, animHelper, outfitTransform, basicOutfitHolder, RefreshOutfitData);
 			}
 		}
 
@@ -200,69 +196,6 @@ namespace ZeroGravity.Objects
 			}
 		}
 
-		private void RemoveOutfit()
-		{
-			if (CurrentOutfit != null)
-			{
-				CurrentOutfit.SetOutfitParent(outfitTransform.GetChildren(), CurrentOutfit.OutfitTrans);
-				CurrentOutfit.FoldedOutfitTrans.gameObject.SetActive(value: true);
-				return;
-			}
-
-			foreach (Transform child in outfitTransform.GetChildren())
-			{
-				child.parent = basicOutfitHolder;
-				child.gameObject.SetActive(value: false);
-			}
-		}
-
-		public void SetOutfitParent(List<Transform> children, Transform parentTransform, bool activeGeometry)
-		{
-			foreach (Transform child in children)
-			{
-				child.parent = parentTransform;
-				child.localScale = Vector3.one;
-				child.localPosition = Vector3.zero;
-				child.localRotation =
-					Quaternion.Euler(!(child.name == "Root") ? Vector3.zero : new Vector3(0f, 90f, -90f));
-				child.gameObject.SetActive(activeGeometry);
-			}
-		}
-
-		public void EquipOutfit(Outfit o)
-		{
-			o.FoldedOutfitTrans.gameObject.SetActive(value: false);
-			o.transform.parent = transform;
-			RemoveOutfit();
-			CurrentOutfit = o;
-			SetOutfitParent(o.OutfitTrans.GetChildren(), outfitTransform, activeGeometry: true);
-			RefreshOutfitData();
-			Inventory.SetOutfit(o);
-		}
-
-		public void TakeOffOutfit()
-		{
-			ragdollComponent.ToggleRagdoll(enabled: false, this);
-			foreach (RagdollCollider suitCollider in outfitTransform.GetComponentsInChildren<RagdollCollider>(includeInactive: true))
-			{
-				suitCollider.CorpseObject = null;
-			}
-
-			Dictionary<AnimatorHelper.HumanBones, Transform> suitBones = new Dictionary<AnimatorHelper.HumanBones, Transform>(animHelper.GetBones());
-			RemoveOutfit();
-			CurrentOutfit = null;
-			SetOutfitParent(basicOutfitHolder.GetChildren(), outfitTransform, activeGeometry: true);
-			RefreshOutfitData();
-			foreach (KeyValuePair<AnimatorHelper.HumanBones, Transform> suitBone in suitBones)
-			{
-				animHelper.GetBone(suitBone.Key).localRotation = suitBone.Value.localRotation;
-			}
-
-			animHelper.GetBone(AnimatorHelper.HumanBones.Hips).localPosition = suitBones[AnimatorHelper.HumanBones.Hips].localPosition;
-			ragdollComponent.ToggleRagdoll(enabled: true, this);
-			Inventory.SetOutfit(null);
-		}
-
 		private void RefreshHeadBones()
 		{
 			Transform[] array = new Transform[headSkin.bones.Length];
@@ -275,8 +208,18 @@ namespace ZeroGravity.Objects
 			headSkin.bones = array;
 		}
 
-		public void RefreshOutfitData()
+		private void RefreshOutfitData()
 		{
+			Dictionary<AnimatorHelper.HumanBones, Transform> previousBones = new Dictionary<AnimatorHelper.HumanBones, Transform>(animHelper.GetBones());
+			ragdollComponent.ToggleRagdoll(enabled: false, this);
+			foreach (Transform previousBone in previousBones.Values)
+			{
+				if (previousBone.TryGetComponent(out RagdollCollider previousCollider))
+				{
+					previousCollider.CorpseObject = null;
+				}
+			}
+
 			animHelper.CreateRig();
 			ragdollComponent.RefreshRagdollVariables();
 			ReconnectAllBones();
@@ -289,11 +232,14 @@ namespace ZeroGravity.Objects
 			{
 				hairObject.transform.SetParent(animHelper.GetBone(AnimatorHelper.HumanBones.Head), worldPositionStays: false);
 			}
-		}
 
-		public InventorySlot GetInventorySlot(short attachedToID)
-		{
-			return Inventory.GetSlotByID(attachedToID);
+			foreach (KeyValuePair<AnimatorHelper.HumanBones, Transform> previousBone in previousBones)
+			{
+				animHelper.GetBone(previousBone.Key).localRotation = previousBone.Value.localRotation;
+			}
+
+			animHelper.GetBone(AnimatorHelper.HumanBones.Hips).localPosition = previousBones[AnimatorHelper.HumanBones.Hips].localPosition;
+			ragdollComponent.ToggleRagdoll(enabled: true, this);
 		}
 
 		public void AddForce(Vector3 force, ForceMode forceMode)
@@ -455,50 +401,6 @@ namespace ZeroGravity.Objects
 			{
 				AddForce(relativeVelocity, ForceMode.VelocityChange);
 			}
-		}
-
-		public InventorySlot GetSlotByID(short id)
-		{
-			switch (id)
-			{
-				case -1:
-					return Inventory.HandsSlot;
-				case -2:
-					return Inventory.OutfitSlot;
-				default:
-					if (CurrentOutfit != null)
-					{
-						return CurrentOutfit.GetSlotByID(id);
-					}
-
-					return null;
-			}
-		}
-
-		public Dictionary<short, InventorySlot> GetAllSlots()
-		{
-			InventorySlot inventorySlot =
-				CurrentOutfit.InventorySlots.Values.FirstOrDefault((InventorySlot m) =>
-					m.SlotGroup == InventorySlot.Group.Jetpack);
-			InventorySlot inventorySlot2 =
-				CurrentOutfit.InventorySlots.Values.FirstOrDefault((InventorySlot m) =>
-					m.SlotGroup == InventorySlot.Group.Helmet);
-			Dictionary<short, InventorySlot> dictionary = new Dictionary<short, InventorySlot>
-			{
-				{ -1, Inventory.HandsSlot },
-				{ -2, Inventory.OutfitSlot },
-				{ inventorySlot.SlotID, inventorySlot },
-				{ inventorySlot2.SlotID, inventorySlot2 }
-			};
-			return dictionary;
-		}
-
-		public Dictionary<short, InventorySlot> GetSlotsByGroup(InventorySlot.Group group)
-		{
-			return (from m in GetAllSlots()
-				where m.Value.SlotGroup == @group
-				select m).ToDictionary((KeyValuePair<short, InventorySlot> k) => k.Key,
-				(KeyValuePair<short, InventorySlot> v) => v.Value);
 		}
 	}
 }

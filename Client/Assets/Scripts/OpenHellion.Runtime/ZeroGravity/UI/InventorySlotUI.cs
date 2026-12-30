@@ -24,34 +24,8 @@ namespace ZeroGravity.UI
 					return true;
 				}
 
-				if (InventoryUI.DraggingItem is Outfit)
-				{
-					if (Slot == InventoryUI.Inventory.OutfitSlot && (InventoryUI.DraggingItem.Slot.Parent is MyPlayer ||
-					                                                 InventoryUI.DraggingItem.Slot is
-						                                                 BaseSceneAttachPoint))
-					{
-						return Slot.Item != null;
-					}
-
-					if (InventoryUI.DraggingItem.Slot.Parent is Corpse)
-					{
-						return Slot.Item != null || Slot != InventoryUI.Inventory.HandsSlot;
-					}
-
-					return true;
-				}
-
-				if (Slot.CanFitItem(InventoryUI.DraggingItem))
-				{
-					if (Slot.Item != null && InventoryUI.DraggingItem.Slot.Parent is Corpse)
-					{
-						return true;
-					}
-
-					return false;
-				}
-
-				return true;
+				return !Slot.CanFitItem(InventoryUI.DraggingItem) ||
+				       (Slot.Item != null && InventoryUI.DraggingItem.Slot.Parent is Corpse);
 			}
 		}
 
@@ -72,8 +46,6 @@ namespace ZeroGravity.UI
 		{
 			if (Item == null && IsLootSlot)
 			{
-				InventoryUI.AllSlots.Remove(this);
-				InventoryUI.LootSlots.Remove(this);
 				Destroy(gameObject);
 			}
 			else

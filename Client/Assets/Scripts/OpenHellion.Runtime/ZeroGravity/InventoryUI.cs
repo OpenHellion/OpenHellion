@@ -14,24 +14,6 @@ namespace ZeroGravity
 	{
 		public GameObject NoSuit;
 
-		public GameObject ItemsHolder;
-
-		public List<AbstractSlotUI> AllSlots = new List<AbstractSlotUI>();
-
-		public List<AbstractSlotUI> LootSlots = new List<AbstractSlotUI>();
-
-		public List<AbstractSlotUI> ApSlots = new List<AbstractSlotUI>();
-
-		public List<AbstractSlotUI> ContainerItemSlots = new List<AbstractSlotUI>();
-
-		public List<AbstractSlotUI> SelectedItemSlots = new List<AbstractSlotUI>();
-
-		public InventoryGroupUI ProximityGroup;
-
-		public InventoryGroupUI LootGroup;
-
-		public InventoryGroupUI SlotGroup;
-
 		[Title("Slots")] public Transform GroupsHolder;
 
 		public InventoryGroupUI GroupPrefab;
@@ -101,17 +83,21 @@ namespace ZeroGravity
 
 		[Title("ItemSlots")] public bool ShowItemSlots;
 
+		private InventoryGroupUI _proximityGroup;
+
+		private InventoryGroupUI _itemSlotGroup;
+
 		public Inventory Inventory => MyPlayer.Instance.Inventory;
 
 		private void Awake()
 		{
-			Inventory.OnOutfitChanged += UpdateArmorAndHealth;
 			PlayerName.text = MyPlayer.Instance.PlayerName;
 		}
 
 		private void OnEnable()
 		{
 			InventoryCharacterPreview.Instance.Camera.gameObject.SetActive(true);
+			InventoryCharacterPreview.Instance.ResetPosition();
 		}
 
 		private void OnDisable()
@@ -129,18 +115,9 @@ namespace ZeroGravity
 				HideTooltip();
 			}
 
-			if (OtherHolder.activeInHierarchy && LootSlots.Count <= 0 && ApSlots.Count <= 0 &&
-			    ContainerItemSlots.Count <= 0)
-			{
-				OtherHolder.SetActive(value: false);
-			}
-			else if (!OtherHolder.activeInHierarchy &&
-			         (LootSlots.Count > 0 || (ApSlots.Count > 0 && ContainerItemSlots.Count > 0)))
-			{
-				OtherHolder.SetActive(value: true);
-			}
+			OtherHolder.SetActive(OtherHolder.GetComponentInChildren<AbstractSlotUI>(includeInactive: true) != null);
 
-			if (ApSlots.Count > 0)
+			if (_proximityGroup != null)
 			{
 				ProximityLootRefresh();
 			}
@@ -148,44 +125,75 @@ namespace ZeroGravity
 
 		public void Toggle(bool val)
 		{
-			InitializeSlots();
 			gameObject.SetActive(val);
-			if (val)
+			if (!val)
 			{
-				ClearOther();
-				UpdateUI();
-				CheckLooting();
-				CheckProximityAttachPoints();
-				UpdateArmorAndHealth();
-				InventoryCharacterPreview.Instance.ResetPosition();
-				this.CancelInvoke(RefreshPreviewCharacter);
-				this.Invoke(RefreshPreviewCharacter, 0.1f);
+				return;
 			}
-		}
 
-		private void RefreshPreviewCharacter()
-		{
-			InventoryCharacterPreview.Instance.RefreshPreviewCharacter(Inventory);
-		}
-
-		private void ClearOther()
-		{
-			OtherHolder.DestroyAll<InventoryGroupUI>();
-			LootSlots.Clear();
-			ApSlots.Clear();
-			ContainerItemSlots.Clear();
-			OtherHolder.SetActive(value: false);
-		}
-
-		public void UpdateUI()
-		{
+			transform.DestroyAll<InventorySlotUI>();
+			transform.DestroyAll<InventoryGroupUI>();
 			NoSuit.SetActive(Inventory.OutfitSlot.Item == null);
-			ItemsHolder.SetActive(Inventory.OutfitSlot.Item != null);
 			DeselectItem();
 			HideTooltip();
-			DraggingItem = null;
-			DraggingObject.SetActive(value: false);
-			IsDragging = false;
+			UpdateArmorAndHealth();
+
+			foreach (IGrouping<InventorySlot.Group, InventorySlot> slotsInGroup in Inventory.GetAllSlots().Values
+				         .GroupBy(slot => slot.SlotGroup))
+			{
+				Transform slotHolder = slotsInGroup.Key switch
+				{
+					InventorySlot.Group.Outfit => SuitSlot,
+					InventorySlot.Group.Hands => HandSlot,
+					InventorySlot.Group.Helmet => HelmetSlot,
+					InventorySlot.Group.Jetpack => JetpackSlot,
+					InventorySlot.Group.Primary => PrimarySlot,
+					InventorySlot.Group.Secondary => SecondarySlot,
+					_ => CreateGroup(slotsInGroup.Key.ToLocalizedString().ToUpper(), GroupsHolder).SlotHolder
+				};
+				foreach (InventorySlot slot in slotsInGroup)
+				{
+					CreateInventorySlot(slot, slotHolder);
+				}
+			}
+
+			if (LootingTarget != null && !ReferenceEquals(LootingTarget, Inventory.Outfit))
+			{
+				Transform lootHolder = CreateOtherGroup(Localization.Loot.ToUpper()).SlotHolder;
+				if (LootingTarget is ISlotContainer slotContainer)
+				{
+					foreach (InventorySlot slot in slotContainer.GetAllSlots().Values.Where(slot => slot.Item != null))
+					{
+						CreateInventorySlot(slot, lootHolder, lootSlot: true);
+					}
+				}
+				else if (LootingTarget is Item lootedItem)
+				{
+					foreach (ItemSlot slot in lootedItem.Slots.Values)
+					{
+						CreateItemSlot(slot, lootHolder);
+					}
+				}
+			}
+
+			CheckProximityAttachPoints();
+		}
+
+		private InventoryGroupUI CreateGroup(string groupName, Transform holder)
+		{
+			InventoryGroupUI inventoryGroupUI = Instantiate(GroupPrefab, holder);
+			inventoryGroupUI.transform.Reset();
+			inventoryGroupUI.Name.text = groupName;
+			inventoryGroupUI.Inventory = this;
+			return inventoryGroupUI;
+		}
+
+		private InventoryGroupUI CreateOtherGroup(string groupName)
+		{
+			InventoryGroupUI inventoryGroupUI = CreateGroup(groupName, OtherGroupsHolder);
+			inventoryGroupUI.transform.SetAsFirstSibling();
+			inventoryGroupUI.LootAllButton.SetActive(value: true);
+			return inventoryGroupUI;
 		}
 
 		public void SelectItem(Item itm)
@@ -206,12 +214,6 @@ namespace ZeroGravity
 			DropButton.SetActive(SelectedItem != SuitSlot.GetComponentInChildren<InventorySlotUI>().Item);
 			ContainerSlotsButton.SetActive(SelectedItem.IsSlotContainer);
 			ItemSlotsHolder.DestroyAll<AbstractSlotUI>();
-			foreach (AbstractSlotUI selectedItemSlot in SelectedItemSlots)
-			{
-				AllSlots.Remove(selectedItemSlot);
-			}
-
-			SelectedItemSlots.Clear();
 			if (itm.IsSlotContainer || itm.Slots.Count <= 0)
 			{
 				return;
@@ -229,6 +231,9 @@ namespace ZeroGravity
 			ShowItemSlots = false;
 			CheckItemSlots();
 			SelectedItemHolder.SetActive(value: false);
+			DraggingItem = null;
+			DraggingObject.SetActive(value: false);
+			IsDragging = false;
 			RefreshSlots();
 		}
 
@@ -256,83 +261,24 @@ namespace ZeroGravity
 
 		public void RemoveOutfit()
 		{
-			if (MyPlayer.Instance.CurrentOutfit != null && MyPlayer.Instance.CurrentOutfit.CanRemoveOutfit())
+			if (MyPlayer.Instance.Inventory.Outfit != null && MyPlayer.Instance.Inventory.Outfit.CanRemoveOutfit())
 			{
-				MyPlayer.Instance.CurrentOutfit.RequestAttach(MyPlayer.Instance.Inventory.HandsSlot);
+				MyPlayer.Instance.Inventory.Outfit.RequestAttach(MyPlayer.Instance.Inventory.HandsSlot);
 			}
 		}
 
 		public void DropItem()
 		{
 			SelectedItem.RequestDrop();
-			UpdateUI();
+			DeselectItem();
 		}
 
 		public void RefreshSlots()
 		{
-			foreach (AbstractSlotUI allSlot in AllSlots)
+			foreach (AbstractSlotUI slot in GetComponentsInChildren<AbstractSlotUI>(includeInactive: true))
 			{
-				if (allSlot != null)
-				{
-					if (SelectedItem != null && allSlot.Item == SelectedItem)
-					{
-						allSlot.Selected.SetActive(value: true);
-					}
-					else
-					{
-						allSlot.Selected.SetActive(value: false);
-					}
-				}
+				slot.Selected.SetActive(SelectedItem != null && slot.Item == SelectedItem);
 			}
-		}
-
-		public void InitializeSlots()
-		{
-			transform.DestroyAll<InventorySlotUI>();
-			transform.DestroyAll<InventoryGroupUI>();
-			AllSlots.Clear();
-			foreach (InventorySlot.Group item in Inventory.GetAllSlots().Values.Select((InventorySlot m) => m.SlotGroup)
-				         .Distinct())
-			{
-				switch (item)
-				{
-					case InventorySlot.Group.Outfit:
-						CreateInventorySlot(Inventory.GetSlotsByGroup(item).First().Value, SuitSlot);
-						continue;
-					case InventorySlot.Group.Hands:
-						CreateInventorySlot(Inventory.GetSlotsByGroup(item).First().Value, HandSlot);
-						continue;
-					case InventorySlot.Group.Helmet:
-						CreateInventorySlot(Inventory.GetSlotsByGroup(item).First().Value, HelmetSlot);
-						continue;
-					case InventorySlot.Group.Jetpack:
-						CreateInventorySlot(Inventory.GetSlotsByGroup(item).First().Value, JetpackSlot);
-						continue;
-					case InventorySlot.Group.Primary:
-						CreateInventorySlot(Inventory.GetSlotsByGroup(item).First().Value, PrimarySlot);
-						continue;
-					case InventorySlot.Group.Secondary:
-						CreateInventorySlot(Inventory.GetSlotsByGroup(item).First().Value, SecondarySlot);
-						continue;
-				}
-
-				InventoryGroupUI inventoryGroupUI = Instantiate(GroupPrefab, GroupsHolder);
-				inventoryGroupUI.transform.Reset();
-				inventoryGroupUI.Name.text = item.ToLocalizedString().ToUpper();
-				inventoryGroupUI.Inventory = this;
-				foreach (InventorySlot value in Inventory.GetSlotsByGroup(item).Values)
-				{
-					CreateInventorySlot(value, inventoryGroupUI.SlotHolder);
-				}
-			}
-		}
-
-		private void SetDefaultSlots(InventorySlotUI slotUI, InventorySlot.Group group)
-		{
-			slotUI.Slot = Inventory.GetSlotsByGroup(group).First().Value;
-			slotUI.Slot.UI = slotUI;
-			slotUI.UpdateSlot();
-			AllSlots.Add(slotUI);
 		}
 
 		private void CreateInventorySlot(InventorySlot slot, Transform holder, bool lootSlot = false)
@@ -354,12 +300,9 @@ namespace ZeroGravity
 			{
 				slot.UI.GetComponent<Image>().color = Colors.Gray;
 			}
-
-			AllSlots.Add(componentInChildren);
-			LootSlots.Add(componentInChildren);
 		}
 
-		private void CreateItemSlot(ItemSlot slot, Transform holder, bool looting = false, bool isContainer = false)
+		private void CreateItemSlot(ItemSlot slot, Transform holder)
 		{
 			GameObject gameObject = Instantiate(ItemSlotPrefab.gameObject, holder);
 			gameObject.transform.Reset();
@@ -368,24 +311,10 @@ namespace ZeroGravity
 			componentInChildren.Slot = slot;
 			componentInChildren.UpdateSlot();
 			slot.UI = componentInChildren;
-			slot.UI.IsLootSlot = false;
 			slot.UI.GetComponent<Image>().color = Colors.Gray;
-			AllSlots.Add(componentInChildren);
-			if (isContainer)
-			{
-				ContainerItemSlots.Add(componentInChildren);
-			}
-			else if (looting)
-			{
-				LootSlots.Add(componentInChildren);
-			}
-			else
-			{
-				SelectedItemSlots.Add(componentInChildren);
-			}
 		}
 
-		private void CreateAPSlot(BaseSceneAttachPoint ap, Transform holder, bool lootSlot = false)
+		private void CreateAPSlot(BaseSceneAttachPoint ap, Transform holder)
 		{
 			GameObject gameObject = Instantiate(AttachPointPrefab.gameObject, holder);
 			gameObject.transform.Reset();
@@ -394,7 +323,6 @@ namespace ZeroGravity
 			componentInChildren.AttachPoint = ap;
 			componentInChildren.UpdateSlot();
 			ap.UI = componentInChildren;
-			ap.UI.IsLootSlot = lootSlot;
 			if (Colors.AttachPointSlotColor.TryGetValue(ap.GetType(), out var value))
 			{
 				ap.UI.GetComponent<Image>().color = value;
@@ -403,109 +331,34 @@ namespace ZeroGravity
 			{
 				ap.UI.GetComponent<Image>().color = Colors.Gray;
 			}
-
-			AllSlots.Add(componentInChildren);
-			ApSlots.Add(componentInChildren);
-		}
-
-		public void CheckLooting()
-		{
-			if (LootGroup != null)
-			{
-				LootGroup.SlotHolder.DestroyAll<AbstractSlotUI>();
-				Destroy(LootGroup.gameObject);
-				LootGroup = null;
-			}
-
-			foreach (AbstractSlotUI lootSlot in LootSlots)
-			{
-				AllSlots.Remove(lootSlot);
-			}
-
-			LootSlots.Clear();
-			if (LootingTarget == null)
-			{
-				return;
-			}
-
-			InventoryGroupUI inventoryGroupUI = Instantiate(GroupPrefab, OtherGroupsHolder.transform);
-			inventoryGroupUI.transform.Reset();
-			inventoryGroupUI.transform.SetAsFirstSibling();
-			inventoryGroupUI.Name.text = Localization.Loot.ToUpper();
-			inventoryGroupUI.Inventory = this;
-			inventoryGroupUI.LootAllButton.SetActive(value: true);
-			LootGroup = inventoryGroupUI;
-			if (LootingTarget is ISlotContainer)
-			{
-				foreach (InventorySlot value in (LootingTarget as ISlotContainer).GetAllSlots().Values)
-				{
-					if (!(value.Item == null))
-					{
-						CreateInventorySlot(value, LootGroup.SlotHolder, lootSlot: true);
-					}
-				}
-			}
-			else if (LootingTarget is Item)
-			{
-				foreach (ItemSlot value2 in (LootingTarget as Item).Slots.Values)
-				{
-					CreateItemSlot(value2, LootGroup.SlotHolder, looting: true);
-				}
-			}
-
-			OtherHolder.SetActive(value: true);
 		}
 
 		public void CheckItemSlots()
 		{
-			if (SlotGroup != null)
+			if (_itemSlotGroup != null)
 			{
-				SlotGroup.SlotHolder.DestroyAll<AbstractSlotUI>();
-				Destroy(SlotGroup.gameObject);
-				SlotGroup = null;
+				Destroy(_itemSlotGroup.gameObject);
 			}
 
-			foreach (AbstractSlotUI containerItemSlot in ContainerItemSlots)
-			{
-				AllSlots.Remove(containerItemSlot);
-			}
-
-			ContainerItemSlots.Clear();
-			if (!(SelectedItem != null) || !ShowItemSlots)
+			if (SelectedItem == null || !ShowItemSlots)
 			{
 				return;
 			}
 
-			InventoryGroupUI inventoryGroupUI = Instantiate(GroupPrefab, OtherGroupsHolder.transform);
-			inventoryGroupUI.transform.Reset();
-			inventoryGroupUI.transform.SetAsFirstSibling();
-			inventoryGroupUI.Name.text = SelectedItem.Name;
-			inventoryGroupUI.Inventory = this;
-			inventoryGroupUI.LootAllButton.SetActive(value: true);
-			SlotGroup = inventoryGroupUI;
-			foreach (ItemSlot value in SelectedItem.Slots.Values)
+			_itemSlotGroup = CreateOtherGroup(SelectedItem.Name);
+			foreach (ItemSlot slot in SelectedItem.Slots.Values)
 			{
-				CreateItemSlot(value, SlotGroup.SlotHolder, looting: false, isContainer: true);
+				CreateItemSlot(slot, _itemSlotGroup.SlotHolder);
 			}
-
-			OtherHolder.SetActive(value: true);
 		}
 
 		public void CheckProximityAttachPoints()
 		{
-			if (ProximityGroup != null)
+			if (_proximityGroup != null)
 			{
-				ProximityGroup.SlotHolder.DestroyAll<AbstractSlotUI>();
-				Destroy(ProximityGroup.gameObject);
-				ProximityGroup = null;
+				Destroy(_proximityGroup.gameObject);
 			}
 
-			foreach (AttachPointSlotUI apSlot in ApSlots)
-			{
-				AllSlots.Remove(apSlot);
-			}
-
-			ApSlots.Clear();
 			_apLootingList.Clear();
 			fillAPList(_apLootingList);
 			if (_apLootingList.Count <= 0)
@@ -513,23 +366,14 @@ namespace ZeroGravity
 				return;
 			}
 
-			InventoryGroupUI inventoryGroupUI = Instantiate(GroupPrefab, OtherGroupsHolder.transform);
-			inventoryGroupUI.transform.Reset();
-			inventoryGroupUI.transform.SetAsFirstSibling();
-			inventoryGroupUI.Name.text = Localization.ProximityLoot.ToUpper();
-			inventoryGroupUI.LootAllButton.SetActive(value: true);
-			inventoryGroupUI.Inventory = this;
-			ProximityGroup = inventoryGroupUI;
+			_proximityGroup = CreateOtherGroup(Localization.ProximityLoot.ToUpper());
 			foreach (BaseSceneAttachPoint item in _apLootingList.OrderBy((BaseSceneAttachPoint m) => m.StandardTip))
 			{
-				if (item.Item == null || (Inventory.Parent is MyPlayer &&
-				                          item.Item.CanPlayerPickUp(Inventory.Parent as MyPlayer)))
+				if (item.Item == null || item.Item.CanPlayerPickUp(MyPlayer.Instance))
 				{
-					CreateAPSlot(item, ProximityGroup.SlotHolder);
+					CreateAPSlot(item, _proximityGroup.SlotHolder);
 				}
 			}
-
-			OtherHolder.SetActive(value: true);
 		}
 
 		private void ProximityLootRefresh()

@@ -1786,10 +1786,7 @@ public class AnimatorHelper : MonoBehaviour
 
 	private void EquipEnd(int equipping)
 	{
-		if (_player is MyPlayer player)
-		{
-			player.EquipAnimationEnd(equipping);
-		}
+		// Not used.
 	}
 
 	private void HelmetToggleCanvas(int state)

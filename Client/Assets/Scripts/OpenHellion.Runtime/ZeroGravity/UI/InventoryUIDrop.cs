@@ -12,7 +12,7 @@ namespace ZeroGravity.UI
 			if (Inventory.IsDragging && Inventory.DraggingItem != null)
 			{
 				Inventory.DraggingItem.RequestDrop();
-				Inventory.UpdateUI();
+				Inventory.DeselectItem();
 			}
 		}
 

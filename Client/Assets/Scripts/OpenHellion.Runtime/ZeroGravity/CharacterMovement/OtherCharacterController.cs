@@ -41,8 +41,6 @@ namespace ZeroGravity.CharacterMovement
 
 		public bool inPlayerColliders;
 
-		public Outfit CurrentOutfit;
-
 		private Vector3 _velocity = Vector3.zero;
 
 		public Transform Outfit;

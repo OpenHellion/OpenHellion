@@ -217,7 +217,7 @@ namespace ZeroGravity.Objects
 
 		public bool CanFitItem(Item item)
 		{
-			if (item is Outfit && SlotType == InventorySlotData.Type.Hands && Item != null)
+			if (item is Outfit && Item != null)
 			{
 				return false;
 			}
@@ -227,7 +227,7 @@ namespace ZeroGravity.Objects
 				return false;
 			}
 
-			return slotType == InventorySlotData.Type.Hands || attachPoints.ContainsKey(item.Type);
+			return slotType == InventorySlotData.Type.Hands || (SlotID == OutfitSlotID && item is Outfit) || attachPoints.ContainsKey(item.Type);
 		}
 
 		public bool CanFitAnyItemType(params ItemType[] itemTypes)

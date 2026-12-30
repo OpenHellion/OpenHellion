@@ -27,7 +27,7 @@ namespace ZeroGravity.UI
 
 				if (InventoryUI.IsDragging && InventoryUI.DraggingItem != null)
 				{
-					if (AttachPoint.CanFitItem(InventoryUI.DraggingItem) || IsLootSlot)
+					if (AttachPoint.CanFitItem(InventoryUI.DraggingItem))
 					{
 						return false;
 					}
@@ -56,13 +56,7 @@ namespace ZeroGravity.UI
 		{
 			if (Item == null)
 			{
-				if (IsLootSlot)
-				{
-					InventoryUI.AllSlots.Remove(this);
-					InventoryUI.LootSlots.Remove(this);
-					Destroy(gameObject);
-				}
-				else if (AttachPoint.GetIcon() == null)
+				if (AttachPoint.GetIcon() == null)
 				{
 					Icon.sprite = SpriteManager.Instance.GetSprite(AttachPoint.StandardTip);
 					Icon.color = Colors.SlotGray;

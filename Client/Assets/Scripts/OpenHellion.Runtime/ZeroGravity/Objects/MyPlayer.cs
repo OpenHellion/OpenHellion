@@ -24,6 +24,7 @@ using Random = UnityEngine.Random;
 
 namespace ZeroGravity.Objects
 {
+	[RequireComponent(typeof(ImpactDetector))]
 	public class MyPlayer : Player
 	{
 		public delegate void InteractLockDelegate();
@@ -118,8 +119,6 @@ namespace ZeroGravity.Objects
 
 		[Title("Outfit")]
 		private InventoryUI _inventoryUI;
-
-		public Outfit CurrentOutfit;
 
 		public Helmet CurrentHelmet;
 
@@ -804,11 +803,6 @@ namespace ZeroGravity.Objects
 		public void EquipAnimStart()
 		{
 			Inventory.AnimationItem_EventStart();
-		}
-
-		public void EquipAnimationEnd(int equipping)
-		{
-			Inventory.AnimationItem_EventEnd(equipping);
 		}
 
 		private IEnumerator LerpHealthEffect()
@@ -2309,7 +2303,7 @@ namespace ZeroGravity.Objects
 			myPlayer.FpsController.AnimatorHelper = animatorHelper;
 			myPlayer.animHelper = animatorHelper;
 			myPlayer.FpsController.CameraController.animatorHelper = animatorHelper;
-			myPlayer.Inventory = new Inventory(myPlayer, animatorHelper);
+			myPlayer.Inventory = new Inventory(myPlayer, animatorHelper, genderItem.Outfit, myPlayer.BasicOutfitHolder, myPlayer.RefreshOutfitData);
 			myPlayer._inventoryUI = world.InGameGUI.InventoryUI;
 
 			myPlayer.HeadSkin = headObject.GetComponent<SkinnedMeshRenderer>();
@@ -2759,12 +2753,20 @@ namespace ZeroGravity.Objects
 			HeadSkin.bones = array;
 		}
 
-		public void RefreshOutfitData()
+		private void RefreshOutfitData()
 		{
 			animHelper.RebindAndReload();
 			ragdollComponent.RefreshRagdollVariables();
 			RefreshHeadBones();
 			FpsController.RefreshOutfitData(Outfit);
+			if (Inventory.Outfit != null && !FpsController.RagdollChestRigidbody.TryGetComponent(out ImpactDetector _))
+			{
+				ImpactDetector playerImpactDetector = GetComponent<ImpactDetector>();
+				ImpactDetector outfitImpactDetector = FpsController.RagdollChestRigidbody.gameObject.AddComponent<ImpactDetector>();
+				outfitImpactDetector.ImpactSound = playerImpactDetector.ImpactSound;
+				outfitImpactDetector.VelocityThrashold = playerImpactDetector.VelocityThrashold;
+				outfitImpactDetector.CooldownTime = playerImpactDetector.CooldownTime;
+			}
 		}
 
 		private Dictionary<byte, RagdollItemData> GetRagdollData()
@@ -2882,7 +2884,7 @@ namespace ZeroGravity.Objects
 			foreach (SkinnedMeshRenderer skinnedMeshRenderer in componentsInChildren)
 			{
 				if (!ArmSkins.Contains(skinnedMeshRenderer) &&
-					(CurrentOutfit == null || !CurrentOutfit.ArmSkins.Contains(skinnedMeshRenderer)))
+					(Inventory.Outfit == null || !Inventory.Outfit.ArmSkins.Contains(skinnedMeshRenderer)))
 				{
 					skinnedMeshRenderer.shadowCastingMode =
 						enableMesh ? ShadowCastingMode.On : ShadowCastingMode.ShadowsOnly;
@@ -3148,8 +3150,8 @@ namespace ZeroGravity.Objects
 
 		public void CheckEquipmentAchievement()
 		{
-			if (!(CurrentOutfit == null) && !(CurrentHelmet == null) && !(FpsController.CurrentJetpack == null) &&
-				!IsAdmin && CurrentOutfit.Type == ItemType.SoePressurisedSuit &&
+			if (Inventory.Outfit != null && !(CurrentHelmet == null) && !(FpsController.CurrentJetpack == null) &&
+				!IsAdmin && Inventory.Outfit.Type == ItemType.SoePressurisedSuit &&
 				CurrentHelmet.Type == ItemType.SoePressurisedHelmet &&
 				FpsController.CurrentJetpack.Type == ItemType.SoePressurisedJetpack)
 			{
