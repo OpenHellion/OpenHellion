@@ -1,0 +1,17 @@
+[
+  {
+    "Version": "0.3",
+    "Name": "FreeRoamSteropes",
+    "Invulnerable": false,
+    "Structures": [
+      {
+        "StructureID": 0,
+        "StructureType": "AltCorp_Shuttle_CECA",
+        "Invulnerable": false,
+        "AirPressure": 1,
+        "AirQuality": 1,
+        "DockingPorts": []
+      }
+    ]
+  }
+]

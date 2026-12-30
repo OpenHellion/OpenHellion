@@ -989,6 +989,8 @@ MonoBehaviour:
   SpawnPointScreen: {fileID: 2498123227351368003}
   SpawnPointsHolder: {fileID: 1705093289943410331}
   SpawnPointOptionPrefab: {fileID: 1475563485330003590, guid: e95c867e086f1134aab9be76f604f712, type: 3}
+  CurrentSpawnPointScreenshot: {fileID: 8302603987311494043}
+  CurrentSpawnPointDescription: {fileID: 1884410269444438960}
 --- !u!1 &3353870833002222751
 GameObject:
   m_ObjectHideFlags: 0

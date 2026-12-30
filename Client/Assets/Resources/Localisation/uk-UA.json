@@ -822,12 +822,8 @@
   "EquipSuitFirst": "Спочатку одягніть костюм",
   "FreeRoamSteropes": "Вільний Steropes",
   "MiningSteropes": "Новий шахтарський Steropes",
-  "SteropesNearRandomStation": "Новий Steropes біля випадкової станції",
-  "SteropesNearDoomedOutpost": "Новий Steropes поблизу приреченої станції",
   "MiningArges": "Новий шахтарський Arges",
   "FreeRoamArges": "Новий вільний Arges",
   "SpawnMiningDescription": "Почніть з корабля і з основним обладнанням недалеко від астероїду багатого на руду",
-  "SpawnFreeRoamDescription": "Почніть з корабля і з основним обладнанням на випадковій стабільній орбіті",
-  "SpawnPremadeStationDescription": "Почніть з корабля і з основним обладнанням недалеко від випадкової готової станції",
-  "SpawnDoomedDescription": "Почніть з корабля і з основним обладнанням на орбіті зіткнення недалеко від приреченої станції"
+  "SpawnFreeRoamDescription": "Почніть з корабля і з основним обладнанням на випадковій стабільній орбіті"
 }

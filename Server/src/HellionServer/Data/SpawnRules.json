@@ -40,6 +40,166 @@
     "IsVisibleOnRadar": false
   },
   {
+    "RuleName": "FreeRoamSteropes",
+    "Orbit": {
+      "CelestialBody": "Bethyr",
+      "PeriapsisDistance_Km": {
+        "Min": 42000,
+        "Max": 43500
+      },
+      "ApoapsisDistance_Km": {
+        "Min": 45000,
+        "Max": 50000
+      },
+      "Inclination_Deg": {
+        "Min": 0,
+        "Max": 30
+      },
+      "ArgumentOfPeriapsis_Deg": {
+        "Min": 0,
+        "Max": 359
+      },
+      "LongitudeOfAscendingNode_Deg": {
+        "Min": 0,
+        "Max": 359
+      },
+      "TrueAnomaly_Deg": {
+        "Min": 0,
+        "Max": 359
+      },
+      "UseCurrentSolarSystemTime": true
+    },
+    "LocationType": "StartingScene",
+    "LocationTag": "StartingScene",
+    "StationBlueprint": "FreeRoamSteropes",
+    "RespawnTimer_Minutes": 0,
+    "NumberOfClusters": {
+      "Min": 1,
+      "Max": 1
+    },
+    "IsVisibleOnRadar": false
+  },
+  {
+    "RuleName": "FreeRoamArges",
+    "Orbit": {
+      "CelestialBody": "Bethyr",
+      "PeriapsisDistance_Km": {
+        "Min": 42000,
+        "Max": 43500
+      },
+      "ApoapsisDistance_Km": {
+        "Min": 45000,
+        "Max": 50000
+      },
+      "Inclination_Deg": {
+        "Min": 0,
+        "Max": 30
+      },
+      "ArgumentOfPeriapsis_Deg": {
+        "Min": 0,
+        "Max": 359
+      },
+      "LongitudeOfAscendingNode_Deg": {
+        "Min": 0,
+        "Max": 359
+      },
+      "TrueAnomaly_Deg": {
+        "Min": 0,
+        "Max": 359
+      },
+      "UseCurrentSolarSystemTime": true
+    },
+    "LocationType": "StartingScene",
+    "LocationTag": "StartingScene",
+    "StationBlueprint": "FreeRoamArges",
+    "RespawnTimer_Minutes": 0,
+    "NumberOfClusters": {
+      "Min": 1,
+      "Max": 1
+    },
+    "IsVisibleOnRadar": false
+  },
+  {
+    "RuleName": "MiningSteropes",
+    "Orbit": {
+      "CelestialBody": "Bethyr",
+      "PeriapsisDistance_Km": {
+        "Min": 42000,
+        "Max": 43500
+      },
+      "ApoapsisDistance_Km": {
+        "Min": 45000,
+        "Max": 50000
+      },
+      "Inclination_Deg": {
+        "Min": 0,
+        "Max": 30
+      },
+      "ArgumentOfPeriapsis_Deg": {
+        "Min": 0,
+        "Max": 359
+      },
+      "LongitudeOfAscendingNode_Deg": {
+        "Min": 0,
+        "Max": 359
+      },
+      "TrueAnomaly_Deg": {
+        "Min": 0,
+        "Max": 359
+      },
+      "UseCurrentSolarSystemTime": true
+    },
+    "LocationType": "StartingScene",
+    "LocationTag": "StartingScene",
+    "StationBlueprint": "MiningSteropes",
+    "RespawnTimer_Minutes": 0,
+    "NumberOfClusters": {
+      "Min": 1,
+      "Max": 1
+    },
+    "IsVisibleOnRadar": false
+  },
+  {
+    "RuleName": "MiningArges",
+    "Orbit": {
+      "CelestialBody": "Bethyr",
+      "PeriapsisDistance_Km": {
+        "Min": 42000,
+        "Max": 43500
+      },
+      "ApoapsisDistance_Km": {
+        "Min": 45000,
+        "Max": 50000
+      },
+      "Inclination_Deg": {
+        "Min": 0,
+        "Max": 30
+      },
+      "ArgumentOfPeriapsis_Deg": {
+        "Min": 0,
+        "Max": 359
+      },
+      "LongitudeOfAscendingNode_Deg": {
+        "Min": 0,
+        "Max": 359
+      },
+      "TrueAnomaly_Deg": {
+        "Min": 0,
+        "Max": 359
+      },
+      "UseCurrentSolarSystemTime": true
+    },
+    "LocationType": "StartingScene",
+    "LocationTag": "StartingScene",
+    "StationBlueprint": "MiningArges",
+    "RespawnTimer_Minutes": 0,
+    "NumberOfClusters": {
+      "Min": 1,
+      "Max": 1
+    },
+    "IsVisibleOnRadar": false
+  },
+  {
     "RuleName": "Start1",
     "Orbit": {
       "CelestialBody": "Bethyr",

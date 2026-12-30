@@ -37,12 +37,19 @@ namespace OpenHellion.UI
 	/// </summary>
 	public class SpawnSelectionGUI : MonoBehaviour
 	{
+		private enum SpawnPointScreenState
+		{
+			InvitedSpawnPoints,
+			DebugStarts
+		}
+
 		public enum StartingPointOption
 		{
 			NewGame = 2,
 			FreshStart = 3,
 			Continue = 4,
 			Invite = 5,
+			CustomStartingPoint = 6,
 			Eva = 7,
 			StrandedMiner = 8,
 			Soe = 9
@@ -62,11 +69,19 @@ namespace OpenHellion.UI
 
 		public SpawnPointOptionUI SpawnPointOptionPrefab;
 
+		public RawImage CurrentSpawnPointScreenshot;
+
+		public Text CurrentSpawnPointDescription;
+
 		private const int InvitePollIntervalMs = 5000;
 
 		private Action<SpawnPointDetails> _onSpawnChosen;
 
 		private Action _onExit;
+
+		private List<SpawnPointDetails> _invitesSpawnPoints = new List<SpawnPointDetails>();
+
+		private SpawnPointScreenState _spawnPointScreenState;
 
 		private void Awake()
 		{
@@ -101,7 +116,7 @@ namespace OpenHellion.UI
 			_onExit = onExit;
 			gameObject.SetActive(true);
 			Button inviteOptionButton = ShowStartingPoints(canContinue);
-			ShowInvitedSpawnPoints(spawnPoints ?? new List<SpawnPointDetails>(), inviteOptionButton);
+			UpdateInvitedSpawnPoints(spawnPoints ?? new List<SpawnPointDetails>(), inviteOptionButton);
 			PollInvitedSpawnPoints(pollInvitesCallback, onChosen, inviteOptionButton).Forget();
 		}
 
@@ -171,22 +186,6 @@ namespace OpenHellion.UI
 			{
 				ChooseFreshStart(SpawnSetupType.Start4);
 			});
-
-			if (Debug.isDebugBuild)
-			{
-				StartingPointOptionData testShipData = ScriptableObject.CreateInstance<StartingPointOptionData>();
-				testShipData.Type = StartingPointOption.FreshStart;
-				testShipData.Background = freshStartUI.Data.Background;
-				testShipData.Title = "Test ship";
-				testShipData.Description = "Development only. Crew quarters, command and life support modules, always spawned the same way.";
-				StartingPointOptionUI testShipUI = Instantiate(StartingPointUI, FreshStartSpawnOptions);
-				testShipUI.Type = StartingPointOption.FreshStart;
-				testShipUI.Data = testShipData;
-				testShipUI.GetComponent<Button>().onClick.AddListener(delegate
-				{
-					ChooseFreshStart(SpawnSetupType.TestShip);
-				});
-			}
 		}
 
 		private void ChooseFreshStart(SpawnSetupType setupType)
@@ -220,7 +219,7 @@ namespace OpenHellion.UI
 
 				if (invitedSpawnPoints is not null)
 				{
-					ShowInvitedSpawnPoints(invitedSpawnPoints, inviteOptionButton);
+					UpdateInvitedSpawnPoints(invitedSpawnPoints, inviteOptionButton);
 				}
 			}
 		}
@@ -274,30 +273,95 @@ namespace OpenHellion.UI
 				.AddListener(delegate { ChooseSpawn(continueSpawnPoint); });
 			continueOptionUI.GetComponent<Button>().interactable = canContinue;
 
-			// In single player mode add a custom starting point option, while in multiplayer add an invite starting point option.
-			StartingPointOptionUI inviteCustomOptionUI = Instantiate(StartingPointUI, SpawnOptions);
-			inviteCustomOptionUI.Type = StartingPointOption.Invite;
-			inviteCustomOptionUI.Data = StartingPointData.FirstOrDefault(m => m.Type == StartingPointOption.Invite);
-			inviteCustomOptionUI.GetComponent<Button>().onClick.AddListener(delegate
-			{
-				SpawnPointScreen.SetActive(value: true);
-			});
-			InstantiateFreshStartOptions();
-			return inviteCustomOptionUI.GetComponent<Button>();
-		}
+			StartingPointOptionUI inviteOptionUI = Instantiate(StartingPointUI, SpawnOptions);
+			inviteOptionUI.Type = StartingPointOption.Invite;
+			inviteOptionUI.Data = StartingPointData.FirstOrDefault(m => m.Type == StartingPointOption.Invite);
+			inviteOptionUI.GetComponent<Button>().onClick.AddListener(ShowInvitedSpawnPoints);
 
-		private void ShowInvitedSpawnPoints(List<SpawnPointDetails> invitedSpawnPoints, Button inviteOptionButton)
-		{
-			SpawnPointsHolder.DestroyAll<SpawnPointOptionUI>();
-			foreach (SpawnPointDetails spawnPoint in invitedSpawnPoints)
+			if (Debug.isDebugBuild)
 			{
-				CreateInviteSpawnPoints(spawnPoint);
+				StartingPointOptionUI customStartOptionUI = Instantiate(StartingPointUI, SpawnOptions);
+				customStartOptionUI.Type = StartingPointOption.CustomStartingPoint;
+				customStartOptionUI.Data = StartingPointData.FirstOrDefault(m => m.Type == StartingPointOption.CustomStartingPoint);
+				if (canContinue)
+				{
+					customStartOptionUI.GetComponent<Button>().onClick.AddListener(
+						() => GlobalGUI.ShowConfirmMessageBox(Localization.FreshStartConfrimTitle, Localization.FreshStartConfrimText,
+							Localization.Yes, Localization.No, ShowDebugStarts));
+				}
+				else
+				{
+					customStartOptionUI.GetComponent<Button>().onClick.AddListener(ShowDebugStarts);
+				}
 			}
 
+			InstantiateFreshStartOptions();
+			return inviteOptionUI.GetComponent<Button>();
+		}
+
+		private void ShowDebugStarts()
+		{
+			_spawnPointScreenState = SpawnPointScreenState.DebugStarts;
+			SpawnPointsHolder.DestroyAll<SpawnPointOptionUI>();
+
+			(SpawnSetupType SetupType, string Name, string Description)[] debugStarts =
+			{
+				(SpawnSetupType.TestShip, "Test ship", Localization.SpawnTestShipDescription),
+				(SpawnSetupType.FreeRoamSteropes, Localization.FreeRoamSteropes, Localization.SpawnFreeRoamDescription),
+				(SpawnSetupType.FreeRoamArges, Localization.FreeRoamArges, Localization.SpawnFreeRoamDescription),
+				(SpawnSetupType.MiningSteropes, Localization.MiningSteropes, Localization.SpawnMiningDescription),
+				(SpawnSetupType.MiningArges, Localization.MiningArges, Localization.SpawnMiningDescription)
+			};
+			foreach ((SpawnSetupType setupType, string name, string description) in debugStarts)
+			{
+				SpawnPointOptionUI option = Instantiate(SpawnPointOptionPrefab, SpawnPointsHolder);
+				option.Initialise(name, string.Empty, delegate
+				{
+					SpawnPointScreen.SetActive(value: false);
+					ChooseFreshStart(setupType);
+				}, () => ShowSpawnPointInfo(Globals.SpriteManager.GetTexture(setupType), description));
+			}
+
+			ShowSpawnPointInfo(Globals.SpriteManager.GetTexture(debugStarts[0].SetupType), debugStarts[0].Description);
+			SpawnPointScreen.SetActive(value: true);
+		}
+
+		private void ShowSpawnPointInfo(Texture2D screenshot, string description)
+		{
+			CurrentSpawnPointScreenshot.texture = screenshot;
+			CurrentSpawnPointDescription.text = description;
+		}
+
+		private void ShowInvitedSpawnPoints()
+		{
+			_spawnPointScreenState = SpawnPointScreenState.InvitedSpawnPoints;
+			ShowSpawnPointInfo(Globals.SpriteManager.DefaultSceneTexture, string.Empty);
+			ListInvitedSpawnPoints();
+			SpawnPointScreen.SetActive(value: true);
+		}
+
+		private void UpdateInvitedSpawnPoints(List<SpawnPointDetails> invitedSpawnPoints, Button inviteOptionButton)
+		{
+			_invitesSpawnPoints = invitedSpawnPoints;
 			inviteOptionButton.interactable = invitedSpawnPoints.Count > 0;
+			if (_spawnPointScreenState != SpawnPointScreenState.InvitedSpawnPoints)
+			{
+				return;
+			}
+
+			ListInvitedSpawnPoints();
 			if (invitedSpawnPoints.Count == 0)
 			{
 				SpawnPointScreen.SetActive(value: false);
+			}
+		}
+
+		private void ListInvitedSpawnPoints()
+		{
+			SpawnPointsHolder.DestroyAll<SpawnPointOptionUI>();
+			foreach (SpawnPointDetails spawnPoint in _invitesSpawnPoints)
+			{
+				CreateInviteSpawnPoints(spawnPoint);
 			}
 		}
 

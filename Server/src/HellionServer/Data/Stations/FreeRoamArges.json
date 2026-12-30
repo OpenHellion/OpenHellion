@@ -1,0 +1,17 @@
+[
+  {
+    "Version": "0.3",
+    "Name": "FreeRoamArges",
+    "Invulnerable": false,
+    "Structures": [
+      {
+        "StructureID": 0,
+        "StructureType": "AltCorp_Shuttle_SARA",
+        "Invulnerable": false,
+        "AirPressure": 1,
+        "AirQuality": 1,
+        "DockingPorts": []
+      }
+    ]
+  }
+]

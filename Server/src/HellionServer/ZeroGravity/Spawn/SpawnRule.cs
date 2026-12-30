@@ -432,8 +432,13 @@ public class SpawnRule
 		{
 			mainVessel.StartingSetId = startingSetId;
 		}
+		Ship startingShip = mainVessels.OfType<Ship>().First();
+		if (mainVessels[0] is Asteroid asteroid)
+		{
+			startingShip.Rotation = QuaternionD.LookRotation(asteroid.Position - startingShip.Position);
+		}
 		await DistributeLoot(vessels);
-		return mainVessels[0];
+		return startingShip;
 	}
 
 	public Task<SpaceObjectVessel> ExecuteRule(bool force = false)

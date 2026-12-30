@@ -14,5 +14,5 @@ MonoBehaviour:
   Type: 6
   Background: {fileID: 21300000, guid: 420e9985e2c54db47b531697f25f1193, type: 3}
   Title: Custom start
-  Description: Choose any of the cryopods in the Hellion system as your starting point.
+  Description: Development only. Start in the test ship, or in a Steropes or Arges in free roam or near an asteroid.
   DisabledDescription:

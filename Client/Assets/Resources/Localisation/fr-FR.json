@@ -822,12 +822,8 @@
   "EquipSuitFirst": "Mettez la combinaison d'abord",
   "FreeRoamSteropes": "New free roam Steropes",
   "MiningSteropes": "New mining Steropes",
-  "SteropesNearRandomStation": "New Steropes near random station",
-  "SteropesNearDoomedOutpost": "New Steropes near doomed outpost",
   "MiningArges": "New mining Arges",
   "FreeRoamArges": "New free roam Arges",
   "SpawnMiningDescription": "Commencez avec un vaisseau et l’équipement de base proche d'un astéroïde riche en minerais choisi aléatoirement",
-  "SpawnFreeRoamDescription": "Commencez avec un vaisseau et l’équipement de base sur une orbite stable choisie aléatoirement",
-  "SpawnPremadeStationDescription": "Commencez avec un vaisseau et l’équipement de base sur une station choisie aléatoirement",
-  "SpawnDoomedDescription": "Commencez avec un vaisseau et l’équipement de base sur une orbite de collision à proximité d’un avant-poste en ruine"
+  "SpawnFreeRoamDescription": "Commencez avec un vaisseau et l’équipement de base sur une orbite stable choisie aléatoirement"
 }

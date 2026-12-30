@@ -796,7 +796,8 @@ public sealed class Server
 			return false;
 		}
 #if !DEBUG
-		if (setupType == SpawnSetupType.TestShip)
+		if (setupType is SpawnSetupType.FreeRoamSteropes or SpawnSetupType.FreeRoamArges
+			or SpawnSetupType.MiningSteropes or SpawnSetupType.MiningArges or SpawnSetupType.TestShip)
 		{
 			return false;
 		}
@@ -831,6 +832,11 @@ public sealed class Server
 				if (foundShip == null || foundSpawnPoint == null)
 				{
 					Debug.LogError("FAILED TO SPAWN STARTING SETUP", pl.Guid, foundShip?.Guid ?? -1);
+				}
+				else if (setupType is SpawnSetupType.FreeRoamSteropes or SpawnSetupType.FreeRoamArges
+			or SpawnSetupType.MiningSteropes or SpawnSetupType.MiningArges)
+				{
+					foundShip.AddAuthorizedPerson(pl, pl, pl.DisplayName, AuthorizedPersonRank.CommandingOfficer);
 				}
 				break;
 		}

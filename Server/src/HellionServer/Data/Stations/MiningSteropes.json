@@ -1,0 +1,36 @@
+[
+  {
+    "Version": "0.3",
+    "Name": "MiningSteropes asteroid",
+    "Invulnerable": false,
+    "Structures": [
+      {
+        "StructureID": 0,
+        "StructureType": "Asteroid02",
+        "Invulnerable": false,
+        "DockingPorts": []
+      }
+    ]
+  },
+  {
+    "Version": "0.3",
+    "Name": "MiningSteropes",
+    "Invulnerable": false,
+    "MatchVelocity": true,
+    "LocalPosition": [
+      0,
+      0,
+      -330
+    ],
+    "Structures": [
+      {
+        "StructureID": 0,
+        "StructureType": "AltCorp_Shuttle_CECA",
+        "Invulnerable": false,
+        "AirPressure": 1,
+        "AirQuality": 1,
+        "DockingPorts": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "Version": "0.3",
+    "Name": "MiningArges asteroid",
+    "Invulnerable": false,
+    "Structures": [
+      {
+        "StructureID": 0,
+        "StructureType": "Asteroid02",
+        "Invulnerable": false,
+        "DockingPorts": []
+      }
+    ]
+  },
+  {
+    "Version": "0.3",
+    "Name": "MiningArges",
+    "Invulnerable": false,
+    "MatchVelocity": true,
+    "LocalPosition": [
+      0,
+      0,
+      -330
+    ],
+    "Structures": [
+      {
+        "StructureID": 0,
+        "StructureType": "AltCorp_Shuttle_SARA",
+        "Invulnerable": false,
+        "AirPressure": 1,
+        "AirQuality": 1,
+        "DockingPorts": []
+      }
+    ]
+  }
+]

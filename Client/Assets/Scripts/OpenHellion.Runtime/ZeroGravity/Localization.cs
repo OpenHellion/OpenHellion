@@ -1788,13 +1788,15 @@ namespace ZeroGravity
 
 		public static string MiningSteropes;
 
-		public static string SteropesNearRandomStation;
-
-		public static string SteropesNearDoomedOutpost;
-
 		public static string MiningArges;
 
 		public static string FreeRoamArges;
+
+		public static string SpawnMiningDescription;
+
+		public static string SpawnFreeRoamDescription;
+
+		public static string SpawnTestShipDescription;
 
 		public static string HoldToStabilize;
 
@@ -2127,8 +2129,6 @@ namespace ZeroGravity
 				{ SpawnSetupType.FreeRoamSteropes, FreeRoamSteropes },
 				{ SpawnSetupType.MiningArges, MiningArges },
 				{ SpawnSetupType.MiningSteropes, MiningSteropes },
-				{ SpawnSetupType.SteropesNearRandomStation, SteropesNearRandomStation },
-				{ SpawnSetupType.SteropesNearDoomedOutpost, SteropesNearDoomedOutpost },
 				{ RepairPointDamageType.Breach, Breach },
 				{ RepairPointDamageType.Fire, Fire },
 				{ RepairPointDamageType.System, System },

@@ -32,8 +32,11 @@ namespace OpenHellion.UI
 
 		public GameObject Selected;
 
-		public void Initialise(string name, string crew, Action onClick)
+		private Action _onPointerEnter;
+
+		public void Initialise(string name, string crew, Action onClick, Action onPointerEnter = null)
 		{
+			_onPointerEnter = onPointerEnter;
 			Name.text = crew.IsNullOrEmpty() ? name : name + "\n" + crew;
 
 			if (Selected is not null)
@@ -50,6 +53,8 @@ namespace OpenHellion.UI
 			{
 				Selected.SetActive(true);
 			}
+
+			_onPointerEnter?.Invoke();
 		}
 
 		public void OnPointerExit(PointerEventData eventData)
