@@ -1396,11 +1396,10 @@ public class Player : SpaceObjectTransferable, IPersistantObject, IAirConsumer
 				continue;
 			}
 			double sphereRadius = (vessel.Position - origin).Magnitude * coneHalfAngleTangent * radar.UnidentifiedSphereSize;
-			Random offsetRandom = new((int)(Guid ^ vessel.Guid ^ ((Guid ^ vessel.Guid) >> 32)));
-			Vector3D offsetDirection = new Vector3D(offsetRandom.NextDouble() * 2.0 - 1.0, offsetRandom.NextDouble() * 2.0 - 1.0, offsetRandom.NextDouble() * 2.0 - 1.0).Normalized;
+			Vector3D offsetDirection = new Vector3D(Random.Shared.NextDouble() * 2.0 - 1.0, Random.Shared.NextDouble() * 2.0 - 1.0, Random.Shared.NextDouble() * 2.0 - 1.0).Normalized;
 			UnidentifiedRadarEchoes[vessel.Guid] = new UnidentifiedRadarEcho
 			{
-				SphereCentre = vessel.Position + offsetDirection * sphereRadius * offsetRandom.NextDouble(),
+				SphereCentre = vessel.Position + offsetDirection * sphereRadius * Random.Shared.NextDouble(),
 				SphereRadius = sphereRadius,
 				CreatedSolarSystemTime = now
 			};

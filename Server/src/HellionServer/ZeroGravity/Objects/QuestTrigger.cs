@@ -9,41 +9,13 @@ namespace ZeroGravity.Objects;
 
 public class QuestTrigger
 {
-	public class QuestTriggerID
+	public record QuestTriggerID
 	{
 		public long PlayerGUID;
 
 		public uint QuestID;
 
 		public uint ID;
-
-		public override bool Equals(object obj)
-		{
-			return this == obj as QuestTriggerID;
-		}
-
-		public override int GetHashCode()
-		{
-			return new object[(int)checked((nint)PlayerGUID), QuestID, ID].GetHashCode();
-		}
-
-		public static bool operator ==(QuestTriggerID x, QuestTriggerID y)
-		{
-			if (ReferenceEquals(x, y))
-			{
-				return true;
-			}
-			if (x is null || y is null)
-			{
-				return false;
-			}
-			return x.PlayerGUID == y.PlayerGUID && x.QuestID == y.QuestID && x.ID == y.ID;
-		}
-
-		public static bool operator !=(QuestTriggerID x, QuestTriggerID y)
-		{
-			return !(x == y);
-		}
 	}
 
 	public uint ID;

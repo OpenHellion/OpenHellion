@@ -13,35 +13,6 @@ namespace ZeroGravity.ShipComponents;
 
 public class DistributionManager
 {
-	public class ShortArrayComparer : IEqualityComparer<short[]>
-	{
-		public bool Equals(short[] x, short[] y)
-		{
-			if (x.Length != y.Length)
-			{
-				return false;
-			}
-			for (int i = 0; i < x.Length; i++)
-			{
-				if (x[i] != y[i])
-				{
-					return false;
-				}
-			}
-			return true;
-		}
-
-		public int GetHashCode(short[] obj)
-		{
-			long result = 17L;
-			for (int i = 0; i < obj.Length; i++)
-			{
-				result = result * 23 + obj[i];
-			}
-			return (int)(result & 0xFFFFFFF);
-		}
-	}
-
 	public class CompoundRoom
 	{
 		public float Volume;
