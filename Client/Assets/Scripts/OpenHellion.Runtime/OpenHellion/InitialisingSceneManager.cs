@@ -90,7 +90,7 @@ namespace OpenHellion
 			HiResTime.Start();
 
 			// Set some hard limits.
-			if (SystemInfo.systemMemorySize < 4000 || SystemInfo.processorFrequency < 2000)
+			if (SystemInfo.systemMemorySize < 4000)
 			{
 				Debug.LogError("System has invalid specifications. Exiting...");
 				GlobalGUI.ShowErrorMessage(Localization.SystemError, Localization.InvalidSystemSpesifications,
