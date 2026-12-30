@@ -1836,6 +1836,7 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 				}
 			}
 		}
+		Dictionary<ResourceType, float> recycleResources = mode == RecycleMode.ResearchOnly ? null : Item.GetRecycleResources(item);
 		if (item is Grenade && mode != RecycleMode.ResearchOnly)
 		{
 			await item.TakeDamage(TypeOfDamage.Impact, MaxHealth, forceTakeDamage: true);
@@ -1844,11 +1845,6 @@ public class Ship : SpaceObjectVessel, IPersistantObject
 		{
 			await item.DestroyItem();
 		}
-		if (mode == RecycleMode.ResearchOnly)
-		{
-			return;
-		}
-		Dictionary<ResourceType, float> recycleResources = Item.GetRecycleResources(item);
 		if (recycleResources == null)
 		{
 			return;
