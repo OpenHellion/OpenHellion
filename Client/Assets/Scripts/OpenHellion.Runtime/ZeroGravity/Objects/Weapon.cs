@@ -141,8 +141,7 @@ namespace ZeroGravity.Objects
 
 			if (list.Count > 0)
 			{
-				list.OrderBy((Magazine x) => x.Quantity).Reverse();
-				Reload(list[0]);
+				Reload(list.OrderByDescending((Magazine magazine) => magazine.Quantity).First());
 			}
 		}
 
