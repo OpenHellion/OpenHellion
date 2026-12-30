@@ -179,6 +179,11 @@ namespace ZeroGravity
 				_parentPlayer.RefreshTargetingPoints();
 			}
 
+			if (_myPlayer != null && _myPlayer.World.SimulationGUI.PlayerOverview.Inventory.gameObject.activeInHierarchy)
+			{
+				_myPlayer.World.SimulationGUI.PlayerOverview.Inventory.Toggle(true);
+			}
+
 			if (Outfit != null)
 			{
 				foreach (InventorySlot slot in Outfit.InventorySlots.Values)
@@ -190,11 +195,6 @@ namespace ZeroGravity
 				}
 
 				ToggleHelmetAndJetpack(isWorn: true);
-			}
-
-			if (_myPlayer != null && _myPlayer.World.SimulationGUI.PlayerOverview.Inventory.gameObject.activeInHierarchy)
-			{
-				_myPlayer.World.SimulationGUI.PlayerOverview.Inventory.Toggle(true);
 			}
 		}
 
