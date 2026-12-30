@@ -516,7 +516,7 @@ namespace ZeroGravity.Objects
 			Vector3 shotRotation;
 			if (otherPlayer)
 			{
-				Transform shooterParent = World.GetObject(shotData.parentGUID, shotData.parentType).transform;
+				Transform shooterParent = World.GetSpaceObject<SpaceObject>(shotData.parentGUID).transform;
 				shotPosition = shooterParent.TransformPoint(shotData.Position.ToVector3());
 				shotRotation = shotData.Orientation.ToVector3();
 			}
@@ -648,7 +648,7 @@ namespace ZeroGravity.Objects
 		private void PlayerShootingMessageListener(NetworkData data)
 		{
 			PlayerShootingMessage playerShootingMessage = data as PlayerShootingMessage;
-			OtherPlayer player = World.GetPlayer(playerShootingMessage.GUID);
+			OtherPlayer player = World.GetSpaceObject<OtherPlayer>(playerShootingMessage.GUID);
 			if (player != null)
 			{
 				Attack(playerShootingMessage.ShotData, player.CurrentActiveItem, 0f, 0f, otherPlayer: true);
@@ -2384,7 +2384,7 @@ namespace ZeroGravity.Objects
 			Pivot pivotWeAreLeaving = Parent as Pivot;
 			if (pivotWeAreLeaving != null)
 			{
-				World.RemoveArtificialBody(pivotWeAreLeaving);
+				World.RemoveSpaceObject(pivotWeAreLeaving);
 				foreach (SpaceObjectVessel stationVessel in vessel.AllVessels)
 				{
 					SceneQuestTrigger.OnTriggerInChildren(stationVessel.GeometryRoot,
@@ -3079,7 +3079,7 @@ namespace ZeroGravity.Objects
 
 			if (LookingAtTrigger == null || !LookingAtTrigger.GetID().Equals(ltm.TriggerID))
 			{
-				SpaceObjectVessel vessel = World.GetVessel(ltm.TriggerID.VesselGUID);
+				SpaceObjectVessel vessel = World.GetSpaceObject<SpaceObjectVessel>(ltm.TriggerID.VesselGUID);
 				if (vessel != null)
 				{
 					LookingAtTrigger = vessel.GeometryRoot.GetComponentsInChildren<BaseSceneTrigger>()

@@ -651,7 +651,7 @@ namespace ZeroGravity.ShipComponents
 			}
 
 			planetMaxZoom = 8.45228E+09f / FocusObject.Radius * ClosestSunScale;
-			SpaceObjectVessel homeVessel = _world.GetVessel(MyPlayer.Instance.HomeStationGUID);
+			SpaceObjectVessel homeVessel = _world.GetSpaceObject<SpaceObjectVessel>(MyPlayer.Instance.HomeStationGUID);
 			if (homeVessel != null)
 			{
 				Home = AllMapObjects.FirstOrDefault((KeyValuePair<IMapMainObject, MapObject> m) =>

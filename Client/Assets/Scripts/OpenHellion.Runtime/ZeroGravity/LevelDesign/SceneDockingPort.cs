@@ -110,7 +110,7 @@ namespace ZeroGravity.LevelDesign
 			if (details.DockingStatus)
 			{
 				IsSlave = true;
-				Ship ship = ParentShip.World.GetVessel(details.DockedToID.VesselGUID) as Ship;
+				Ship ship = ParentShip.World.GetSpaceObject<Ship>(details.DockedToID.VesselGUID);
 				if (ship == null)
 				{
 					if (!isInitialize)

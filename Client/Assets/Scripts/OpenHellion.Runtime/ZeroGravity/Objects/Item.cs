@@ -511,7 +511,7 @@ namespace ZeroGravity.Objects
 				Pivot pivotItemIsLeaving = DynamicObj.Parent != obj ? DynamicObj.Parent as Pivot : null;
 				if (pivotItemIsLeaving != null)
 				{
-					World.RemoveArtificialBody(pivotItemIsLeaving);
+					World.RemoveSpaceObject(pivotItemIsLeaving);
 				}
 
 				if (AttachPoint != null && AttachPoint != attachPoint)
@@ -682,7 +682,7 @@ namespace ZeroGravity.Objects
 
 		public void ProcessAttachData(DynamicObjectAttachData data, SpaceObject prevParent = null)
 		{
-			SpaceObject spaceObject = World.GetObject(data.ParentGUID, data.ParentType);
+			SpaceObject spaceObject = World.GetSpaceObject<SpaceObject>(data.ParentGUID);
 			if (spaceObject == null)
 			{
 				Debug.LogErrorFormat("Could not find space object to attach item to. {0}, {1}, {2}", name, data.ParentGUID,

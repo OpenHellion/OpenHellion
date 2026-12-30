@@ -114,8 +114,6 @@ namespace OpenHellion
 
 		public IEnumerable<Corpse> AllCorpses => _spaceObjects.Values.OfType<Corpse>();
 
-		[NonSerialized] public readonly ConcurrentDictionary<long, SpaceObjectVessel> ActiveVessels = new();
-
 		public IEnumerable<ArtificialBody> AllArtificialBodies => _spaceObjects.Values.OfType<ArtificialBody>();
 
 		private readonly ConcurrentDictionary<long, SpaceObject> _spaceObjects = new();
@@ -227,9 +225,9 @@ namespace OpenHellion
 		private void ShipCollisionMessageListener(NetworkData data)
 		{
 			ShipCollisionMessage shipCollisionMessage = data as ShipCollisionMessage;
-			if (GetVessel(shipCollisionMessage.ShipOne) != MyPlayer.Instance.Parent &&
+			if (GetSpaceObject<SpaceObjectVessel>(shipCollisionMessage.ShipOne) != MyPlayer.Instance.Parent &&
 			    (shipCollisionMessage.ShipTwo == 0 ||
-			     GetVessel(shipCollisionMessage.ShipTwo) != MyPlayer.Instance.Parent) ||
+			     GetSpaceObject<SpaceObjectVessel>(shipCollisionMessage.ShipTwo) != MyPlayer.Instance.Parent) ||
 			    shipCollisionMessage.CollisionVelocity <= float.Epsilon)
 			{
 				return;
@@ -237,7 +235,7 @@ namespace OpenHellion
 
 			MyPlayer.Instance.FpsController.CameraController.cameraShakeController.CamShake(0.8f, 0.3f, 15f, 15f,
 				useSparks: true);
-			VesselHealthSounds[] healthSoundsArray = GetVessel(shipCollisionMessage.ShipOne).GeometryRoot
+			VesselHealthSounds[] healthSoundsArray = GetSpaceObject<SpaceObjectVessel>(shipCollisionMessage.ShipOne).GeometryRoot
 				.GetComponentsInChildren<VesselHealthSounds>();
 			foreach (VesselHealthSounds vesselHealthSounds in healthSoundsArray)
 			{
@@ -246,7 +244,7 @@ namespace OpenHellion
 
 			if (shipCollisionMessage.ShipTwo != 0)
 			{
-				VesselHealthSounds[] vesselHealthSoundsArray = GetVessel(shipCollisionMessage.ShipTwo).GeometryRoot
+				VesselHealthSounds[] vesselHealthSoundsArray = GetSpaceObject<SpaceObjectVessel>(shipCollisionMessage.ShipTwo).GeometryRoot
 					.GetComponentsInChildren<VesselHealthSounds>();
 				foreach (VesselHealthSounds vesselHealthSounds in vesselHealthSoundsArray)
 				{
@@ -269,7 +267,7 @@ namespace OpenHellion
 		private void DestroyObjectMessageListener(NetworkData data)
 		{
 			DestroyObjectMessage destroyObjectMessage = data as DestroyObjectMessage;
-			SpaceObject obj = GetObject(destroyObjectMessage.ID, destroyObjectMessage.ObjectType);
+			SpaceObject obj = GetSpaceObject<SpaceObject>(destroyObjectMessage.ID);
 			if (obj == null || obj.Type is SpaceObjectType.PlayerPivot
 				or SpaceObjectType.DynamicObjectPivot or SpaceObjectType.CorpsePivot)
 			{
@@ -362,182 +360,48 @@ namespace OpenHellion
 			}
 		}
 
+		public bool SpaceObjectExist(long guid)
+		{
+			return TryGetSpaceObject(guid, out SpaceObject _);
+		}
+
+		public T GetSpaceObject<T>(long guid) where T : SpaceObject
+		{
+			TryGetSpaceObject(guid, out T spaceObject);
+			return spaceObject;
+		}
+
 		public bool TryGetSpaceObject<T>(long guid, out T spaceObject) where T : SpaceObject
 		{
-			if (_spaceObjects.TryGetValue(guid, out SpaceObject found) && found != null && found is T typed)
+			SpaceObject found = MyPlayer.Instance != null && MyPlayer.Instance.Guid == guid
+				? MyPlayer.Instance
+				: _spaceObjects.GetValueOrDefault(guid);
+			spaceObject = found != null ? found as T : null;
+			return spaceObject != null;
+		}
+
+		public void AddSpaceObject(SpaceObject spaceObject)
+		{
+			if (_spaceObjects.TryAdd(spaceObject.Guid, spaceObject))
 			{
-				spaceObject = typed;
-				return true;
-			}
-
-			spaceObject = null;
-			return false;
-		}
-
-		public void AddPlayer(long guid, OtherPlayer pl)
-		{
-			FlightRecorder.Record(FlightRecorder.FlightEventKind.Spawned, guid, 0, nameof(OtherPlayer));
-			_spaceObjects.TryAdd(guid, pl);
-		}
-
-		public void RemovePlayer(long guid)
-		{
-			FlightRecorder.Record(FlightRecorder.FlightEventKind.Despawned, guid, 0, nameof(OtherPlayer));
-			_spaceObjects.TryRemove(guid, out _);
-		}
-
-		public OtherPlayer GetPlayer(long guid)
-		{
-			if (_spaceObjects.TryGetValue(guid, out var value) && value is OtherPlayer player)
-			{
-				return player;
-			}
-
-			if (MyPlayer.Instance != null && MyPlayer.Instance.Parent != null &&
-			    MyPlayer.Instance.Parent is SpaceObjectVessel)
-			{
-				OtherPlayer[] componentsInChildren = (MyPlayer.Instance.Parent as SpaceObjectVessel).MainVessel
-					.GetComponentsInChildren<OtherPlayer>();
-				foreach (OtherPlayer otherPlayer in componentsInChildren)
-				{
-					if (otherPlayer.Guid == guid)
-					{
-						Debug.LogWarning("Player not stored in space objects array, but exists in game: " + guid);
-						AddPlayer(otherPlayer.Guid, otherPlayer);
-						return otherPlayer;
-					}
-				}
-			}
-
-			OtherPlayer[] componentsInChildren2 = SpaceObjectsRoot.GetComponentsInChildren<OtherPlayer>();
-			foreach (OtherPlayer otherPlayer2 in componentsInChildren2)
-			{
-				if (otherPlayer2.Guid == guid)
-				{
-					Debug.LogWarning("Player not stored in space objects array, but exists in game: " + guid);
-					AddPlayer(otherPlayer2.Guid, otherPlayer2);
-					return otherPlayer2;
-				}
-			}
-
-			Debug.LogWarning("Could not find player in world with guid: " + guid);
-
-			return null;
-		}
-
-		public void AddDynamicObject(long guid, DynamicObject obj)
-		{
-			FlightRecorder.Record(FlightRecorder.FlightEventKind.Spawned, guid, 0, nameof(DynamicObject));
-			_spaceObjects.TryAdd(guid, obj);
-		}
-
-		public void RemoveDynamicObject(long guid, DynamicObject obj)
-		{
-			if (_spaceObjects.TryGetValue(guid, out SpaceObject registered) && registered == obj)
-			{
-				FlightRecorder.Record(FlightRecorder.FlightEventKind.Despawned, guid, 0, nameof(DynamicObject));
-				_spaceObjects.TryRemove(guid, out _);
-			}
-		}
-
-		public DynamicObject GetDynamicObject(long guid)
-		{
-			_spaceObjects.TryGetValue(guid, out SpaceObject value);
-			return value as DynamicObject;
-		}
-
-		public void AddCorpse(long guid, Corpse obj)
-		{
-			FlightRecorder.Record(FlightRecorder.FlightEventKind.Spawned, guid, 0, nameof(Corpse));
-			_spaceObjects.TryAdd(guid, obj);
-		}
-
-		public void RemoveCorpse(long guid)
-		{
-			FlightRecorder.Record(FlightRecorder.FlightEventKind.Despawned, guid, 0, nameof(Corpse));
-			_spaceObjects.TryRemove(guid, out _);
-		}
-
-		public Corpse GetCorpse(long guid)
-		{
-			if (_spaceObjects.TryGetValue(guid, out var corpse) && corpse is Corpse corpseObject)
-			{
-				return corpseObject;
-			}
-
-			if (MyPlayer.Instance != null && MyPlayer.Instance.Parent != null)
-			{
-				Corpse[] corpsesInGame = MyPlayer.Instance.Parent.GetComponentsInChildren<Corpse>();
-				foreach (Corpse corpseInGame in corpsesInGame)
-				{
-					if (corpseInGame.Guid == guid)
-					{
-						Debug.LogWarning("Corpse not stored in space objects array, but exists in game: " + guid);
-						AddCorpse(corpseInGame.Guid, corpseInGame);
-						return corpseInGame;
-					}
-				}
-			}
-
-			Corpse[] componentsInChildren2 = SpaceObjectsRoot.GetComponentsInChildren<Corpse>();
-			foreach (Corpse corpse2 in componentsInChildren2)
-			{
-				if (corpse2.Guid == guid)
-				{
-					Debug.LogWarning("Corpse not stored in space objects array, but exists in game: " + guid);
-					AddCorpse(corpse2.Guid, corpse2);
-					return corpse2;
-				}
-			}
-
-			Debug.Log("Could not find corpse in world with guid: " + guid);
-
-			return null;
-		}
-
-		public void AddArtificialBody(ArtificialBody body)
-		{
-			FlightRecorder.Record(FlightRecorder.FlightEventKind.Spawned, body.Guid, 0, body.GetType().Name);
-			if (_spaceObjects.TryGetValue(body.Guid, out SpaceObject registered) && !ReferenceEquals(registered, body))
-			{
-				throw new InvalidOperationException($"Guid {body.Guid} of {body.GetType().Name} is already used by {registered.GetType().Name}.");
-			}
-
-			_spaceObjects.TryAdd(body.Guid, body);
-		}
-
-		public void RemoveArtificialBody(ArtificialBody body)
-		{
-			if (body == null || !_spaceObjects.TryGetValue(body.Guid, out SpaceObject registered) ||
-			    !ReferenceEquals(registered, body))
-			{
+				FlightRecorder.Record(FlightRecorder.FlightEventKind.Spawned, spaceObject.Guid, 0, spaceObject.GetType().Name);
 				return;
 			}
 
-			FlightRecorder.Record(FlightRecorder.FlightEventKind.Despawned, body.Guid, 0, body.GetType().Name);
-			_spaceObjects.TryRemove(body.Guid, out _);
+			SpaceObject registered = _spaceObjects[spaceObject.Guid];
+			if (!ReferenceEquals(registered, spaceObject))
+			{
+				throw new InvalidOperationException($"Guid {spaceObject.Guid} of {spaceObject.GetType().Name} is already used by {registered.GetType().Name}.");
+			}
 		}
 
-		public SpaceObjectVessel GetVessel(long guid)
+		public void RemoveSpaceObject(SpaceObject spaceObject)
 		{
-			if (_spaceObjects.TryGetValue(guid, out SpaceObject value) && value is SpaceObjectVessel spaceObject)
+			if (_spaceObjects.TryGetValue(spaceObject.Guid, out SpaceObject registered) && ReferenceEquals(registered, spaceObject))
 			{
-				return spaceObject;
+				_spaceObjects.TryRemove(spaceObject.Guid, out _);
+				FlightRecorder.Record(FlightRecorder.FlightEventKind.Despawned, spaceObject.Guid, 0, spaceObject.GetType().Name);
 			}
-
-			SpaceObjectVessel[] componentsInChildren = SpaceObjectsRoot.GetComponentsInChildren<SpaceObjectVessel>();
-			foreach (SpaceObjectVessel spaceObjectVessel in componentsInChildren)
-			{
-				if (spaceObjectVessel.Guid == guid)
-				{
-					Debug.LogWarning("Vessel not stored in space objects array, but exists in game: " + guid);
-					return spaceObjectVessel;
-				}
-			}
-
-			Debug.Log("Could not find space object vessel in world with guid: " + guid);
-
-			return null;
 		}
 
 		public void SendVesselRequest(SpaceObjectVessel obj, float time, GameScenes.SceneId sceneID, string tag)
@@ -567,13 +431,13 @@ namespace OpenHellion
 				PlayersOnServerResponse playersOnServerResponse = data as PlayersOnServerResponse;
 				if (playersOnServerResponse.SpawnPointID != null)
 				{
-					GetVessel(playersOnServerResponse.SpawnPointID.VesselGUID)
+					GetSpaceObject<SpaceObjectVessel>(playersOnServerResponse.SpawnPointID.VesselGUID)
 						.GetStructureObject<SceneSpawnPoint>(playersOnServerResponse.SpawnPointID.InSceneID)
 						.ParsePlayersOnServerResponse(playersOnServerResponse);
 				}
 				else if (playersOnServerResponse.SecuritySystemID != null)
 				{
-					(GetVessel(playersOnServerResponse.SecuritySystemID.VesselGUID) as Ship).SecuritySystem
+					GetSpaceObject<Ship>(playersOnServerResponse.SecuritySystemID.VesselGUID).SecuritySystem
 						.ParsePlayersOnServerResponse(playersOnServerResponse);
 				}
 			}
@@ -682,7 +546,7 @@ namespace OpenHellion
 					AnchorThrustVelocity = Vector3.zero;
 				}
 
-				DiagnosticsLog.Assert(!parentChanged || TryGetSpaceObject(movementMessage.ParentGuid, out SpaceObject _),
+				DiagnosticsLog.Assert(!parentChanged || SpaceObjectExist(movementMessage.ParentGuid),
 					$"movement message puts the player on unknown parent {movementMessage.ParentGuid}");
 				MyPlayer.Instance.ProcessMovementMessage(
 					movementMessage.ParentGuid,
@@ -748,7 +612,7 @@ namespace OpenHellion
 				{
 					foreach (MovementMessage.TransformInfo objectTransform in movementMessage.DynamicObjectsMovement)
 					{
-						DynamicObject dynamicObject = GetDynamicObject(objectTransform.Guid);
+						DynamicObject dynamicObject = GetSpaceObject<DynamicObject>(objectTransform.Guid);
 						if (dynamicObject != null)
 						{
 							if (objectTransform.Position == null || objectTransform.Rotation == null ||
@@ -772,7 +636,7 @@ namespace OpenHellion
 				{
 					foreach (MovementMessage.TransformInfo corpseTransform in movementMessage.CorpsesMovement)
 					{
-						Corpse corpse = GetCorpse(corpseTransform.Guid);
+						Corpse corpse = GetSpaceObject<Corpse>(corpseTransform.Guid);
 						if (corpse != null)
 						{
 							if (corpseTransform.Position == null || corpseTransform.Rotation == null ||
@@ -796,7 +660,7 @@ namespace OpenHellion
 				{
 					foreach (MovementMessage.OtherPlayerInfo playerInfo in movementMessage.OtherPlayersMovement)
 					{
-						OtherPlayer otherPlayer = GetPlayer(playerInfo.Guid);
+						OtherPlayer otherPlayer = GetSpaceObject<OtherPlayer>(playerInfo.Guid);
 						if (otherPlayer != null)
 						{
 							if (playerInfo.Position == null || playerInfo.Rotation == null)
@@ -833,7 +697,7 @@ namespace OpenHellion
 		/// </summary>
 		private void RequestSpawn(long guid)
 		{
-			if (_spawnInFlight.Contains(guid) || TryGetSpaceObject(guid, out SpaceObject _))
+			if (_spawnInFlight.Contains(guid) || SpaceObjectExist(guid))
 			{
 				return;
 			}
@@ -877,7 +741,7 @@ namespace OpenHellion
 
 			foreach (long guid in visibleObjects)
 			{
-				if (!TryGetSpaceObject(guid, out SpaceObject _))
+				if (!SpaceObjectExist(guid))
 				{
 					RequestSpawn(guid);
 				}
@@ -947,7 +811,7 @@ namespace OpenHellion
 				}
 			}
 
-			_spaceObjects.TryRemove(obj.Guid, out _);
+			RemoveSpaceObject(obj);
 
 			Destroy(obj.gameObject);
 		}
@@ -970,7 +834,7 @@ namespace OpenHellion
 
 					// If the object still isn't present, the server didn't return it. Back off before
 					// retrying so a guid we can't spawn isn't requested on every movement message.
-					if (!TryGetSpaceObject(guid, out SpaceObject _))
+					if (!SpaceObjectExist(guid))
 					{
 						Debug.LogWarning($"Spawn of '{guid}' produced nothing, backing off before retrying.");
 						_failedSpawnTimes[guid] = Time.unscaledTime;
@@ -986,7 +850,7 @@ namespace OpenHellion
 		// Order of spawning is very important here. Do not move unless you know what you are doing.
 		public async UniTask SpawnSpaceObjects(long[] guids, long mainObjectGuid = 0)
 		{
-			long[] unspawnedGuids = guids.Where(guid => !TryGetSpaceObject(guid, out SpaceObject _)).ToArray();
+			long[] unspawnedGuids = guids.Where(guid => !SpaceObjectExist(guid)).ToArray();
 			if (unspawnedGuids.Length == 0)
 			{
 				return;
@@ -1095,42 +959,12 @@ namespace OpenHellion
 			{
 				foreach (DynamicObjectDetails objectDetails in response.DynamicObjects)
 				{
-					if (GetDynamicObject(objectDetails.GUID) == null)
+					if (!SpaceObjectExist(objectDetails.GUID))
 					{
 						DynamicObject.CreateDynamicObject(this, objectDetails);
 					}
 				}
 			}
-		}
-
-
-		public SpaceObject GetObject(long guid, SpaceObjectType objectType)
-		{
-			switch (objectType)
-			{
-				case SpaceObjectType.Player:
-					if (guid == MyPlayer.Instance.Guid)
-					{
-						return MyPlayer.Instance;
-					}
-
-					return GetPlayer(guid);
-				case SpaceObjectType.DynamicObject:
-					return GetDynamicObject(guid);
-				case SpaceObjectType.Corpse:
-					return GetCorpse(guid);
-				case SpaceObjectType.PlayerPivot:
-				case SpaceObjectType.DynamicObjectPivot:
-				case SpaceObjectType.CorpsePivot:
-				case SpaceObjectType.Ship:
-				case SpaceObjectType.Asteroid:
-				{
-					TryGetSpaceObject(guid, out SpaceObject spaceObject);
-					return spaceObject;
-				}
-			}
-
-			throw new NotImplementedException();
 		}
 
 		public void MovePanelCursor(Transform trans, float panelWidth, float panelHeight)

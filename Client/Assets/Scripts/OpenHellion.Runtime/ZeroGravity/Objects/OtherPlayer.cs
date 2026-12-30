@@ -101,12 +101,12 @@ namespace ZeroGravity.Objects
 				return null;
 			}
 
-			if (world.GetPlayer(guid) != null)
+			if (world.SpaceObjectExist(guid))
 			{
 				return null;
 			}
 
-			world.TryGetSpaceObject(parentId, out ArtificialBody parent);
+			ArtificialBody parent = world.GetSpaceObject<ArtificialBody>(parentId);
 
 			GameObject gameObject = Addressables.InstantiateAsync("ThirdPersonCharacter", new Vector3(20000f, 20000f, 20000f), Quaternion.identity).WaitForCompletion();
 			gameObject.SetActive(value: false);
@@ -177,7 +177,7 @@ namespace ZeroGravity.Objects
 				targetingPoint.MainObject = otherPlayer;
 			}
 
-			world.AddPlayer(otherPlayer.Guid, otherPlayer);
+			world.AddSpaceObject(otherPlayer);
 			SceneSpawnPoint sceneSpawnPoint = spawnPointID > 0 && parent.Type == SpaceObjectType.Ship
 				? (parent as Ship).GetStructureObject<SceneSpawnPoint>(spawnPointID)
 				: null;
@@ -482,7 +482,7 @@ namespace ZeroGravity.Objects
 			base.OnDestroy();
 			EventSystem.RemoveListener(typeof(PlayerDrillingMessage), PlayerDrillingMessageListener);
 			EventSystem.RemoveListener(typeof(PlayerStatsMessage), PlayerStatsMessageListener);
-			World.RemovePlayer(Guid);
+			World.RemoveSpaceObject(this);
 		}
 
 		public void PlayerDrillingMessageListener(NetworkData data)

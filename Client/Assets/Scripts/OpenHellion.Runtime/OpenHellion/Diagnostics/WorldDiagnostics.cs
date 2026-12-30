@@ -133,7 +133,7 @@ namespace OpenHellion.Diagnostics
 			state = new DiagnosticsState
 			{
 				Parent = Describe(parent),
-				ParentKnown = parent != null && world.TryGetSpaceObject(parent.Guid, out SpaceObject _),
+				ParentKnown = parent != null && world.SpaceObjectExist(parent.Guid),
 				Anchor = Describe(world.TryGetSpaceObject(world.AnchorGuid, out ArtificialBody anchor) ? anchor : null) +
 				         (anchor == null ? $" ({world.AnchorGuid})" : ""),
 				Gravity = parent != null ? Quaternion.Inverse(parent.transform.rotation) * player.Gravity : player.Gravity,

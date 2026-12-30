@@ -148,7 +148,7 @@ namespace ZeroGravity.LevelDesign
 		{
 			if (details.Room1ID != null)
 			{
-				SpaceObjectVessel vessel = ParentVessel.World.GetVessel(details.Room1ID.VesselGUID);
+				SpaceObjectVessel vessel = ParentVessel.World.GetSpaceObject<SpaceObjectVessel>(details.Room1ID.VesselGUID);
 				if (vessel != null)
 				{
 					vessel.RoomTriggers.TryGetValue(details.Room1ID.InSceneID, out Room1);
@@ -161,7 +161,7 @@ namespace ZeroGravity.LevelDesign
 
 			if (details.Room2ID != null)
 			{
-				SpaceObjectVessel vessel2 = ParentVessel.World.GetVessel(details.Room2ID.VesselGUID);
+				SpaceObjectVessel vessel2 = ParentVessel.World.GetSpaceObject<SpaceObjectVessel>(details.Room2ID.VesselGUID);
 				if (vessel2 != null)
 				{
 					vessel2.RoomTriggers.TryGetValue(details.Room2ID.InSceneID, out Room2);

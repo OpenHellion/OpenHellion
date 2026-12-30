@@ -62,13 +62,11 @@ namespace ZeroGravity.Objects
 
 		private void OnDestroy()
 		{
-			World.RemoveArtificialBody(this);
+			World.RemoveSpaceObject(this);
 			if (GeometryRoot != null)
 			{
 				DestroyGeometry();
 			}
-
-			World.ActiveVessels.TryRemove(Guid, out _);
 		}
 
 		private void LoadInternal(GameObject template, AsteroidMiningPointDetails[] miningPoints)
@@ -89,7 +87,6 @@ namespace ZeroGravity.Objects
 			{
 				SetTargetPositionAndRotation(null, TargetRotation.Value, true);
 			}
-			World.ActiveVessels.TryAdd(Guid, this);
 			SceneHelper.FillCubemapProbes(sceneRoot, World);
 			SceneHelper.CheckTags(sceneRoot, Tag);
 			SceneHelper.FillMiningPoints(this, sceneRoot, MiningPoints, miningPoints);

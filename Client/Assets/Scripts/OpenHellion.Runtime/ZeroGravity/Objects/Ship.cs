@@ -1169,7 +1169,7 @@ namespace ZeroGravity.Objects
 			{
 				foreach (DockedVesselData dockedVessel in dockedVessels)
 				{
-					ConnectDoorRooms(World.GetVessel(dockedVessel.Guid) as Ship, dockedVessel.VesselObjects);
+					ConnectDoorRooms(World.GetSpaceObject<Ship>(dockedVessel.Guid), dockedVessel.VesselObjects);
 				}
 			}
 
@@ -1179,7 +1179,7 @@ namespace ZeroGravity.Objects
 			{
 				foreach (DockedVesselData dockedVessel in dockedVessels)
 				{
-					ApplyDockingPortDetails(World.GetVessel(dockedVessel.Guid) as Ship, dockedVessel.VesselObjects);
+					ApplyDockingPortDetails(World.GetSpaceObject<Ship>(dockedVessel.Guid), dockedVessel.VesselObjects);
 				}
 			}
 
@@ -1294,7 +1294,6 @@ namespace ZeroGravity.Objects
 			{
 				SetTargetPositionAndRotation(null, TargetRotation.Value, instant: true);
 			}
-			World.ActiveVessels.TryAdd(Guid, this);
 			StructureScene sscene = sceneRoot.GetComponent<StructureScene>();
 			Mass = sscene.Mass * 1000f;
 			List<StructureSceneConnection> sceneConnections =
@@ -1451,10 +1450,10 @@ namespace ZeroGravity.Objects
 				if (_currDockDetails.ExecutorsMerge != null && _currDockDetails.ExecutorsMerge.Count > 0)
 				{
 					Ship ship = _currDockDetails.ExecutorsMerge[0].ParentTriggerID.VesselGUID != Guid
-						? World.GetVessel(_currDockDetails.ExecutorsMerge[0].ParentTriggerID.VesselGUID) as Ship
+						? World.GetSpaceObject<Ship>(_currDockDetails.ExecutorsMerge[0].ParentTriggerID.VesselGUID)
 						: this;
 					Ship ship2 = _currDockDetails.ExecutorsMerge[0].ChildTriggerID.VesselGUID != Guid
-						? World.GetVessel(_currDockDetails.ExecutorsMerge[0].ChildTriggerID.VesselGUID) as Ship
+						? World.GetSpaceObject<Ship>(_currDockDetails.ExecutorsMerge[0].ChildTriggerID.VesselGUID)
 						: this;
 					if (ship != null && ship.SceneObjectsLoaded && ship2 != null && ship2.SceneObjectsLoaded)
 					{
@@ -1475,7 +1474,7 @@ namespace ZeroGravity.Objects
 			else if (_currDockDetails.ExecutorsMerge != null && _currDockDetails.ExecutorsMerge.Count > 0)
 			{
 				Ship ship3 = _currDockDetails.ExecutorsMerge[0].ParentTriggerID.VesselGUID != Guid
-					? World.GetVessel(_currDockDetails.ExecutorsMerge[0].ParentTriggerID.VesselGUID) as Ship
+					? World.GetSpaceObject<Ship>(_currDockDetails.ExecutorsMerge[0].ParentTriggerID.VesselGUID)
 					: this;
 				if (ship3 != null && ship3.SceneObjectsLoaded)
 				{
@@ -1507,7 +1506,7 @@ namespace ZeroGravity.Objects
 						continue;
 					}
 
-					SpaceObjectVessel vessel = World.GetVessel(pairedDoor.DoorID.VesselGUID);
+					SpaceObjectVessel vessel = World.GetSpaceObject<SpaceObjectVessel>(pairedDoor.DoorID.VesselGUID);
 					if (vessel == null)
 					{
 						continue;
@@ -1525,10 +1524,10 @@ namespace ZeroGravity.Objects
 					}
 
 					Ship ship4 = pairedDoor.PairedDoorID.VesselGUID != Guid
-						? World.GetVessel(pairedDoor.PairedDoorID.VesselGUID) as Ship
+						? World.GetSpaceObject<Ship>(pairedDoor.PairedDoorID.VesselGUID)
 						: this;
 					Ship ship5 = pairedDoor.DoorID.VesselGUID != Guid
-						? World.GetVessel(pairedDoor.DoorID.VesselGUID) as Ship
+						? World.GetSpaceObject<Ship>(pairedDoor.DoorID.VesselGUID)
 						: this;
 					if (!isDock)
 					{
@@ -1603,9 +1602,9 @@ namespace ZeroGravity.Objects
 
 			if (!isDock)
 			{
-				SceneDockingPort structureObject4 = World.GetVessel(_currDockDetails.ID.VesselGUID)
+				SceneDockingPort structureObject4 = World.GetSpaceObject<SpaceObjectVessel>(_currDockDetails.ID.VesselGUID)
 					.GetStructureObject<SceneDockingPort>(_currDockDetails.ID.InSceneID);
-				SceneDockingPort structureObject5 = World.GetVessel(_currDockDetails.DockedToID.VesselGUID)
+				SceneDockingPort structureObject5 = World.GetSpaceObject<SpaceObjectVessel>(_currDockDetails.DockedToID.VesselGUID)
 					.GetStructureObject<SceneDockingPort>(_currDockDetails.DockedToID.InSceneID);
 				if (structureObject4 != null)
 				{
@@ -1638,10 +1637,10 @@ namespace ZeroGravity.Objects
 			else
 			{
 				Ship ship6 = _currDockDetails.ID.VesselGUID != Guid
-					? World.GetVessel(_currDockDetails.ID.VesselGUID) as Ship
+					? World.GetSpaceObject<Ship>(_currDockDetails.ID.VesselGUID)
 					: this;
 				Ship ship7 = _currDockDetails.DockedToID.VesselGUID != Guid
-					? World.GetVessel(_currDockDetails.DockedToID.VesselGUID) as Ship
+					? World.GetSpaceObject<Ship>(_currDockDetails.DockedToID.VesselGUID)
 					: this;
 				if (ship6 != null)
 				{
@@ -1705,7 +1704,7 @@ namespace ZeroGravity.Objects
 			{
 				foreach (KeyValuePair<long, float[]> item in details.RelativePositionUpdate)
 				{
-					SpaceObjectVessel vessel = World.GetVessel(item.Key);
+					SpaceObjectVessel vessel = World.GetSpaceObject<SpaceObjectVessel>(item.Key);
 					vessel.RelativePosition = item.Value.ToVector3();
 					vessel.RelativeRotation = details.RelativeRotationUpdate[item.Key].ToQuaternion();
 				}
@@ -1878,8 +1877,8 @@ Quaternion.Lerp(startingRotation, targetRot, Mathf.SmoothStep(0f, 1f, _lerpTimer
 			Vector3 vector = (spaceObjectVessel as Ship).CollidersCenterOffset.ToVector3();
 			Quaternion value = spaceObjectVessel.transform.rotation;
 			spaceObjectVessel.ResetDockedToVessel();
-			Ship vessel = World.GetVessel(details.VesselOrbit.GUID.Value) as Ship;
-			Ship vessel2 = World.GetVessel(details.VesselOrbitOther.GUID.Value) as Ship;
+			Ship vessel = World.GetSpaceObject<Ship>(details.VesselOrbit.GUID.Value);
+			Ship vessel2 = World.GetSpaceObject<Ship>(details.VesselOrbitOther.GUID.Value);
 			vessel.RecreateDockedVesselsTree();
 			vessel2.RecreateDockedVesselsTree();
 			vessel.transform.SetParent(World.SpaceObjectsRoot.transform);
@@ -1890,7 +1889,7 @@ Quaternion.Lerp(startingRotation, targetRot, Mathf.SmoothStep(0f, 1f, _lerpTimer
 			{
 				foreach (KeyValuePair<long, float[]> item in details.RelativePositionUpdate)
 				{
-					SpaceObjectVessel vessel3 = World.GetVessel(item.Key);
+					SpaceObjectVessel vessel3 = World.GetSpaceObject<SpaceObjectVessel>(item.Key);
 					if (item.Key == vessel.Guid)
 					{
 						Quaternion value2 = details.RelativeRotationUpdate[item.Key].ToQuaternion();
@@ -2324,13 +2323,11 @@ Quaternion.Lerp(startingRotation, targetRot, Mathf.SmoothStep(0f, 1f, _lerpTimer
 			EventSystem.RemoveListener(typeof(VesselRequestResponse), VesselRequestResponseListener);
 			EventSystem.RemoveListener(typeof(DestroyVesselMessage), DestroyVesselMessageListener);
 
-			World.RemoveArtificialBody(this);
+			World.RemoveSpaceObject(this);
 			if (GeometryRoot != null)
 			{
 				DestroyGeometry();
 			}
-
-			World.ActiveVessels.TryRemove(Guid, out _);
 		}
 	}
 }

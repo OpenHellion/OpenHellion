@@ -97,7 +97,7 @@ namespace ZeroGravity.Objects
 			artificialBody.transform.localPosition = Vector3.zero;
 			artificialBody.SetTargetPositionAndRotation(position, rotation, true);
 
-			world.AddArtificialBody(artificialBody);
+			world.AddSpaceObject(artificialBody);
 			return artificialBody;
 		}
 
@@ -262,8 +262,7 @@ namespace ZeroGravity.Objects
 			StabilizeToTargetObj = null;
 			if (guid != 0)
 			{
-				World.TryGetSpaceObject(guid, out ArtificialBody target);
-				StabilizeToTargetObj = target;
+				StabilizeToTargetObj = World.GetSpaceObject<ArtificialBody>(guid);
 			}
 
 			if (StabilizeToTargetObj != null)

@@ -81,7 +81,7 @@ namespace ZeroGravity.Objects
 			component.InitializeInventory();
 			component.ReconnectAllBones();
 			component.gameObject.name = "Corpse_" + component.Guid;
-			template.World.AddCorpse(component.Guid, component);
+			template.World.AddSpaceObject(component);
 			component.Parent = template.Parent;
 			component.transform.SetPositionAndRotation(template.transform.position, template.transform.rotation);
 			foreach (KeyValuePair<AnimatorHelper.HumanBones, Transform> bone in template.animHelper.GetBones())
@@ -101,7 +101,7 @@ namespace ZeroGravity.Objects
 		public static Corpse Create(World world, long guid, Vector3 position, Quaternion rotation, long parentGUID, Gender gender,
 			DynamicObjectDetails[] dynamicObjects)
 		{
-			if (world.GetCorpse(guid) != null)
+			if (world.SpaceObjectExist(guid))
 			{
 				return null;
 			}
@@ -130,8 +130,8 @@ namespace ZeroGravity.Objects
 			corpse.ragdollComponent.ToggleRagdoll(enabled: true, corpse);
 
 			// Register before spawning the loot: each item's attach data names this corpse as its parent
-			// and is resolved through World.GetCorpse during ProcessAttachData.
-			world.AddCorpse(corpse.Guid, corpse);
+			// and is resolved through World.GetSpaceObject during ProcessAttachData.
+			world.AddSpaceObject(corpse);
 			corpse.SpawnInventory(dynamicObjects);
 
 			if (corpse.Inventory.ItemInHands != null)
@@ -275,6 +275,7 @@ namespace ZeroGravity.Objects
 		{
 			ragdollComponent.ToggleRagdoll(enabled: false, this);
 			RemoveOutfit();
+			World.RemoveSpaceObject(this);
 			Destroy(gameObject);
 			Create(this);
 		}
@@ -339,7 +340,7 @@ namespace ZeroGravity.Objects
 		protected override void OnDestroy()
 		{
 			base.OnDestroy();
-			World.RemoveCorpse(Guid);
+			World.RemoveSpaceObject(this);
 		}
 
 		public void ProcessMovementMessage(long parentGuid, Vector3 position, Quaternion rotation, Vector3 velocity, Vector3 angularVelocity)
@@ -379,7 +380,7 @@ namespace ZeroGravity.Objects
 				Parent = vessel;
 				if (pivotWeAreLeaving != null)
 				{
-					World.RemoveArtificialBody(pivotWeAreLeaving);
+					World.RemoveSpaceObject(pivotWeAreLeaving);
 					Destroy(pivotWeAreLeaving.gameObject);
 				}
 			}

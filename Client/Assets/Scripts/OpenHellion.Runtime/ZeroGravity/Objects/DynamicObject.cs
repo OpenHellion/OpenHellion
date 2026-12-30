@@ -317,9 +317,9 @@ namespace ZeroGravity.Objects
 				}
 
 				Pivot pivotWeAreLeaving = (Pivot)Parent;
-				Parent = World.GetVessel(attachData.ParentGUID);
+				Parent = World.GetSpaceObject<SpaceObjectVessel>(attachData.ParentGUID);
 				SetParentTransferableObjectsRoot();
-				World.RemoveArtificialBody(pivotWeAreLeaving);
+				World.RemoveSpaceObject(pivotWeAreLeaving);
 				Destroy(pivotWeAreLeaving.gameObject);
 				if (Item != null)
 				{
@@ -470,8 +470,8 @@ namespace ZeroGravity.Objects
 				return null;
 			}
 
-			SpaceObject parent = world.GetObject(details.AttachData.ParentGUID, details.AttachData.ParentType);
-			DynamicObject dynamicObject = world.GetObject(details.GUID, SpaceObjectType.DynamicObject) as DynamicObject;
+			SpaceObject parent = world.GetSpaceObject<SpaceObject>(details.AttachData.ParentGUID);
+			DynamicObject dynamicObject = world.GetSpaceObject<DynamicObject>(details.GUID);
 			bool reused = dynamicObject != null;
 			try
 			{
@@ -514,7 +514,7 @@ namespace ZeroGravity.Objects
 					dynamicObject.RigidBody.angularVelocity = dynamicObject.transform.parent.TransformDirection(details.AngularVelocity.ToVector3());
 				}
 
-				world.AddDynamicObject(details.GUID, dynamicObject);
+				world.AddSpaceObject(dynamicObject);
 
 				return dynamicObject;
 			}
@@ -541,7 +541,7 @@ namespace ZeroGravity.Objects
 			base.OnDestroy();
 			if (World != null)
 			{
-				World.RemoveDynamicObject(Guid, this);
+				World.RemoveSpaceObject(this);
 
 				// Only the object leaving the hands changes what the hands slot shows.
 				if (MyPlayer.Instance != null && Item != null && Item.Slot == MyPlayer.Instance.Inventory.HandsSlot)
@@ -564,7 +564,7 @@ namespace ZeroGravity.Objects
 				transform.parent = vessel.TransferableObjectsRoot.transform;
 				if (pivotWeAreLeaving != null)
 				{
-					World.RemoveArtificialBody(pivotWeAreLeaving);
+					World.RemoveSpaceObject(pivotWeAreLeaving);
 					Destroy(pivotWeAreLeaving.gameObject);
 				}
 

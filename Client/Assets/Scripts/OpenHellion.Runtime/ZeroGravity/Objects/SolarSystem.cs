@@ -67,7 +67,7 @@ namespace ZeroGravity.Objects
 		{
 			foreach (DynamicObjectInfo info in ((StateUpdateMessage)data).DynamicObjects ?? Array.Empty<DynamicObjectInfo>())
 			{
-				_world.GetDynamicObject(info.GUID)?.ApplyState(info.Stats, info.AttachData);
+				_world.GetSpaceObject<DynamicObject>(info.GUID)?.ApplyState(info.Stats, info.AttachData);
 			}
 		}
 

@@ -335,7 +335,7 @@ namespace ZeroGravity.LevelDesign
 				return;
 			}
 
-			OtherPlayer player = ParentVessel.World.GetPlayer(_triggeredPlayerGuid);
+			OtherPlayer player = ParentVessel.World.GetSpaceObject<OtherPlayer>(_triggeredPlayerGuid);
 			if (player != null)
 			{
 				player.OnIteractStart = null;
@@ -359,7 +359,7 @@ namespace ZeroGravity.LevelDesign
 				return;
 			}
 
-			OtherPlayer player = ParentVessel.World.GetPlayer(_triggeredPlayerGuid);
+			OtherPlayer player = ParentVessel.World.GetSpaceObject<OtherPlayer>(_triggeredPlayerGuid);
 			if (player != null)
 			{
 				player.OnIteractComplete = null;
@@ -383,7 +383,7 @@ namespace ZeroGravity.LevelDesign
 				return;
 			}
 
-			OtherPlayer player = ParentVessel.World.GetPlayer(_triggeredPlayerGuid);
+			OtherPlayer player = ParentVessel.World.GetSpaceObject<OtherPlayer>(_triggeredPlayerGuid);
 			if (player != null)
 			{
 				player.OnLockStart = null;
@@ -407,7 +407,7 @@ namespace ZeroGravity.LevelDesign
 				return;
 			}
 
-			OtherPlayer player = ParentVessel.World.GetPlayer(_triggeredPlayerGuid);
+			OtherPlayer player = ParentVessel.World.GetSpaceObject<OtherPlayer>(_triggeredPlayerGuid);
 			if (player != null)
 			{
 				player.OnLockComplete = null;
@@ -475,7 +475,7 @@ namespace ZeroGravity.LevelDesign
 			}
 			else
 			{
-				OtherPlayer player = ParentVessel.World.GetPlayer(_triggeredPlayerGuid);
+				OtherPlayer player = ParentVessel.World.GetSpaceObject<OtherPlayer>(_triggeredPlayerGuid);
 				if (player != null)
 				{
 					player.OnIteractStart = CharacterInteractStarted;
@@ -810,7 +810,7 @@ namespace ZeroGravity.LevelDesign
 				return;
 			}
 
-			OtherPlayer player = ParentVessel.World.GetPlayer(_triggeredPlayerGuid);
+			OtherPlayer player = ParentVessel.World.GetSpaceObject<OtherPlayer>(_triggeredPlayerGuid);
 			if (player != null)
 			{
 				if (!cis.ImmediatePositionChange && !isInstant &&
@@ -929,7 +929,7 @@ namespace ZeroGravity.LevelDesign
 				return;
 			}
 
-			OtherPlayer player = ParentVessel.World.GetPlayer(_triggeredPlayerGuid);
+			OtherPlayer player = ParentVessel.World.GetSpaceObject<OtherPlayer>(_triggeredPlayerGuid);
 			if (player != null)
 			{
 				player.tpsController.animHelper.ResetParameterTrigger(AnimatorHelper.Triggers.LockImmediate);
