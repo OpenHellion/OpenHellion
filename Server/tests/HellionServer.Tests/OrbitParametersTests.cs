@@ -459,6 +459,47 @@ public class OrbitParametersTests
 		});
 	}
 
+	[Test]
+	public void HeadOnEscapeTrajectoryKeepsMovingAlongItsPath(
+		[Values(1.001, 1.5, 10.0)] double escapeSpeedFraction,
+		[Values(0.0, 0.01, 0.1)] double degreesOffCentre,
+		[Values(1.0E8, 3.0E8)] double distance,
+		[Values(-1.0, 1.0)] double radialSign)
+	{
+		OrbitParameters planet = CreatePlanetOrbitingStar();
+		double mu = planet.GravParameter;
+		double speed = escapeSpeedFraction * System.Math.Sqrt(2.0 * mu / distance);
+		double offCentre = degreesOffCentre * System.Math.PI / 180.0;
+		Vector3D direction = new Vector3D(0.3, 0.4, 0.866).Normalized;
+		Vector3D tangent = Vector3D.Cross(direction, Vector3D.Up).Normalized;
+		Vector3D r = direction * distance;
+		Vector3D v = direction * (radialSign * speed * System.Math.Cos(offCentre)) + tangent * (speed * System.Math.Sin(offCentre));
+		Vector3D acceleration = r * (-mu / System.Math.Pow(distance, 3.0));
+		double solarSystemTime = 86400.0;
+		OrbitParameters orbit = new OrbitParameters();
+
+		orbit.InitFromStateVectors(planet, r, v, solarSystemTime, areValuesRelative: true);
+
+		if (degreesOffCentre == 0.0)
+		{
+			Assert.That(_assertFailures.ToString(), Does.Contain("degenerate straight-line trajectory"));
+			_assertFailures.Clear();
+		}
+		Assert.Multiple(() =>
+		{
+			Assert.That(orbit.Eccentricity, Is.GreaterThan(1.0), "path is an escape trajectory");
+			Assert.That(System.Math.Sign(orbit.TimeSincePeriapsis), Is.EqualTo(System.Math.Sign(radialSign)), "periapsis is ahead when approaching and behind when leaving");
+			foreach (double elapsed in new[] { 0.0, 0.05, 60.0 })
+			{
+				orbit.UpdateOrbit(solarSystemTime + elapsed);
+				Vector3D expectedPosition = r + v * elapsed + acceleration * (elapsed * elapsed / 2.0);
+				Vector3D expectedVelocity = v + acceleration * elapsed;
+				Assert.That((orbit.RelativePosition - expectedPosition).Magnitude, Is.LessThan(distance * 1E-6), $"position after {elapsed} s");
+				Assert.That((orbit.RelativeVelocity - expectedVelocity).Magnitude, Is.LessThan(speed * 1E-4), $"velocity after {elapsed} s");
+			}
+		});
+	}
+
 	[TestCaseSource(nameof(MoonFlybys))]
 	public void FlybyStateVectorsRoundTripToSameTimeBeforeAndAfterPeriapsis(double eccentricity, double periapsisDistance, double inclination, double argumentOfPeriapsis, double longitudeOfAscendingNode)
 	{

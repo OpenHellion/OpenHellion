@@ -476,6 +476,11 @@ namespace OpenHellion.Math
 
 		private static double CalculateTimeSincePeriapsis(OrbitParameters o, Vector3D relPosition, Vector3D relVelocity)
 		{
+			if (o._eccentricity >= 1.0)
+			{
+				double hyperbolicAnomaly = System.Math.Asinh(Vector3D.Dot(relPosition, relVelocity) / (o._eccentricity * System.Math.Sqrt((0.0 - o._semiMajorAxis) * o._parent._gravParameter)));
+				return CalculateTimeSincePeriapsis(o, o._eccentricity * System.Math.Sinh(hyperbolicAnomaly) - hyperbolicAnomaly);
+			}
 			double trueAnomaly = CalculateTrueAnomaly(o, relPosition, relVelocity);
 			double eccentricAnomaly = CalculateEccentricAnomalyFromTrueAnomaly(o, trueAnomaly);
 			double meanAnomaly = CalculateMeanAnomaly(o, trueAnomaly, eccentricAnomaly);
