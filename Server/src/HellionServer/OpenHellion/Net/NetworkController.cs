@@ -117,14 +117,15 @@ public static class NetworkController
 		Debug.Log("Started looking for connections.");
 	}
 
-	private static async Task LogOutRequestListener(NetworkData data)
+	private static Task LogOutRequestListener(NetworkData data)
 	{
-		await _transport.PrioritySend(data.Sender, new LogOutResponse
+		_transport.Send(data.Sender, new LogOutResponse
 		{
 			Sender = 0L,
 			Status = NetworkData.MessageStatus.Success,
 		});
 		DisconnectClient(data.Sender);
+		return Task.CompletedTask;
 	}
 
 
@@ -135,9 +136,9 @@ public static class NetworkController
 		return _transport.Tick(EventSystem.Invoke, EventSystem.InvokeSyncRequest);
 	}
 
-	public static Task Flush()
+	public static void Flush()
 	{
-		return _transport.Flush();
+		_transport.Flush();
 	}
 
 	/// <summary>

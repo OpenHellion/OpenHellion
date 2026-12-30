@@ -45,6 +45,8 @@ namespace OpenHellion.Network.Transport
 
 		private const int LoginTimeoutMilliseconds = 10000;
 
+		private const int WriteTimeoutMilliseconds = 30000;
+
 		// How long a closing socket keeps reading before it is forced shut.
 		private const int CloseTimeoutMilliseconds = 500;
 
@@ -80,12 +82,14 @@ namespace OpenHellion.Network.Transport
 
 		public int Connections => _connections.Count;
 
-		private struct ConnectionData
+		private sealed class ConnectionData
 		{
 			internal Socket Socket;
 			internal NetworkStream Stream;
 			internal CancellationTokenSource CancellationToken;
 			internal ConcurrentQueue<NetworkData> Outbound;
+			internal Task CurrentWrite = Task.CompletedTask;
+			internal bool DisconnectRequested;
 		}
 
 		public ServerTransport(Func<LogInRequest, EndPoint, long[], Task<(long Guid, LogInResponse Response)>> onLogin, Func<int> maxConnections,
@@ -241,7 +245,51 @@ namespace OpenHellion.Network.Transport
 
 		public async Task Tick(Func<NetworkData, Task> invoke, Func<NetworkData, Task<NetworkData>> answerSyncRequest)
 		{
-			while (_pendingLogins.TryDequeue(out var pendingLogIn))
+			while (_received.TryDequeue(out var received))
+			{
+				Interlocked.Increment(ref ReceivedCount);
+				try
+				{
+					if (received.Data.SyncRequest)
+					{
+						NetworkData response = await answerSyncRequest(received.Data);
+						response.ConversationGuid = received.Data.ConversationGuid;
+						response.SyncResponse = true;
+						Send(received.Guid, response);
+					}
+					else
+					{
+						await invoke(received.Data);
+					}
+				}
+				catch (Exception ex)
+				{
+					_onError(received.Guid, ex);
+					if (received.Data.SyncRequest)
+					{
+						Send(received.Guid, new NetworkData
+						{
+							Status = NetworkData.MessageStatus.Internal,
+							ConversationGuid = received.Data.ConversationGuid,
+							SyncResponse = true
+						});
+					}
+				}
+			}
+
+			while (_disconnectQueue.TryDequeue(out var disconnected))
+			{
+				try
+				{
+					await _onDisconnected(disconnected.Guid, disconnected.Reason);
+				}
+				catch (Exception ex)
+				{
+					_onError(disconnected.Guid, ex);
+				}
+			}
+
+			while (_disconnectQueue.IsEmpty && _pendingLogins.TryDequeue(out var pendingLogIn))
 			{
 				EndPoint remoteEndPoint = pendingLogIn.Socket.RemoteEndPoint;
 				long guid = 0;
@@ -289,50 +337,6 @@ namespace OpenHellion.Network.Transport
 
 				_ = LoginEnd(pendingLogIn.Socket, pendingLogIn.Stream, response);
 			}
-
-			while (_received.TryDequeue(out var received))
-			{
-				Interlocked.Increment(ref ReceivedCount);
-				try
-				{
-					if (received.Data.SyncRequest)
-					{
-						NetworkData response = await answerSyncRequest(received.Data);
-						response.ConversationGuid = received.Data.ConversationGuid;
-						response.SyncResponse = true;
-						Send(received.Guid, response);
-					}
-					else
-					{
-						await invoke(received.Data);
-					}
-				}
-				catch (Exception ex)
-				{
-					_onError(received.Guid, ex);
-					if (received.Data.SyncRequest)
-					{
-						Send(received.Guid, new NetworkData
-						{
-							Status = NetworkData.MessageStatus.Internal,
-							ConversationGuid = received.Data.ConversationGuid,
-							SyncResponse = true
-						});
-					}
-				}
-			}
-
-			while (_disconnectQueue.TryDequeue(out var disconnected))
-			{
-				try
-				{
-					await _onDisconnected(disconnected.Guid, disconnected.Reason);
-				}
-				catch (Exception ex)
-				{
-					_onError(disconnected.Guid, ex);
-				}
-			}
 		}
 
 		public void Send(long guid, NetworkData data)
@@ -354,48 +358,22 @@ namespace OpenHellion.Network.Transport
 			}
 		}
 
-		public async Task PrioritySend(long guid, NetworkData data)
+		public void Flush()
 		{
-			if (!_connections.TryGetValue(guid, out var connectionData))
+			foreach (var connection in _connections)
 			{
-				_onMessageDiscarded(guid, new InvalidOperationException($"Priority {data.GetType().Name} to a disconnected client."));
-				return;
+				// Messages to a client that is still taking the previous write stay queued.
+				if (connection.Value.CurrentWrite.IsCompleted)
+				{
+					connection.Value.CurrentWrite = FlushConnection(connection.Key, connection.Value);
+				}
 			}
-
-			while (connectionData.Outbound.TryDequeue(out _))
-			{
-			}
-
-			byte[] packedData;
-			try
-			{
-				packedData = ProtoSerialiser.Pack(data);
-			}
-			catch (Exception ex)
-			{
-				_onError(guid, new InvalidOperationException($"Dropping a priority {data.GetType().Name} for client {guid} that could not be serialised.", ex));
-				return;
-			}
-
-			try
-			{
-				await connectionData.Stream.WriteAsync(packedData, 0, packedData.Length, connectionData.CancellationToken.Token).ConfigureAwait(false);
-				Interlocked.Increment(ref SentCount);
-			}
-			catch (Exception ex) when (ex is IOException || ex is OperationCanceledException || ex is ObjectDisposedException)
-			{
-				CloseConnection(guid, ex);
-			}
-		}
-
-		public Task Flush()
-		{
-			return Task.WhenAll(_connections.ToArray().Select(connection => FlushConnection(connection.Key, connection.Value)));
 		}
 
 		private async Task FlushConnection(long guid, ConnectionData connection)
 		{
-			if (connection.Outbound.IsEmpty)
+			bool isLastWrite = connection.DisconnectRequested;
+			if (connection.Outbound.IsEmpty && !isLastWrite)
 			{
 				return;
 			}
@@ -417,11 +395,21 @@ namespace OpenHellion.Network.Transport
 				Interlocked.Increment(ref SentCount);
 			}
 
+			using var writeDeadline = CancellationTokenSource.CreateLinkedTokenSource(connection.CancellationToken.Token);
+			writeDeadline.CancelAfter(WriteTimeoutMilliseconds);
 			try
 			{
-				await connection.Stream.WriteAsync(batch.GetBuffer(), 0, (int)batch.Length, connection.CancellationToken.Token).ConfigureAwait(false);
+				await connection.Stream.WriteAsync(batch.GetBuffer(), 0, (int)batch.Length, writeDeadline.Token).ConfigureAwait(false);
+				if (isLastWrite)
+				{
+					CloseConnection(guid, null);
+				}
 			}
-			catch (Exception ex) when (ex is IOException || ex is OperationCanceledException || ex is ObjectDisposedException)
+			catch (OperationCanceledException ex)
+			{
+				CloseConnection(guid, new IOException($"Client did not read {batch.Length} bytes within {WriteTimeoutMilliseconds / 1000} s.", ex));
+			}
+			catch (Exception ex) when (ex is IOException || ex is ObjectDisposedException)
 			{
 				CloseConnection(guid, ex);
 			}
@@ -437,10 +425,13 @@ namespace OpenHellion.Network.Transport
 			return _connections.Keys.ToArray();
 		}
 
-		// Disconnect a client with the provided id.
+		// Disconnect a client with the provided id, once everything sent to it is written.
 		public void Disconnect(long guid)
 		{
-			CloseConnection(guid, null);
+			if (_connections.TryGetValue(guid, out var connectionData))
+			{
+				connectionData.DisconnectRequested = true;
+			}
 		}
 
 		/// <summary>

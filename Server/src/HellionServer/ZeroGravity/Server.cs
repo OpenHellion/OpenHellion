@@ -2499,7 +2499,7 @@ public sealed class Server
 
 			long timersDone = Stopwatch.GetTimestamp();
 			await SpawnManager.UpdateTimers(DeltaTime);
-			await NetworkController.Flush();
+			NetworkController.Flush();
 
 			long tickDuration = Stopwatch.GetTimestamp() - now;
 			secondTicks++;
