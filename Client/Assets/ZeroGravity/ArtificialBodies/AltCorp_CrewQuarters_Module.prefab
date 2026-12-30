@@ -32006,7 +32006,6 @@ GameObject:
   - component: {fileID: 8853920831911206889}
   - component: {fileID: 2731030790885589208}
   - component: {fileID: 6966313399646292491}
-  - component: {fileID: 3031408189050181941}
   m_Layer: 0
   m_Name: AltCorp_DockingDoor_Door01_CenterRight_MDL
   m_TagString: DontOptimize
@@ -32099,33 +32098,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d00aad860055a134f89961881af4a03f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!54 &3031408189050181941
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1060828783025637307}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &1063115612645287219
 GameObject:
   m_ObjectHideFlags: 0
@@ -141237,7 +141209,6 @@ GameObject:
   - component: {fileID: 7516384618140101573}
   - component: {fileID: 8906509844732246835}
   - component: {fileID: 5723160166339041458}
-  - component: {fileID: 7692756227676132879}
   m_Layer: 0
   m_Name: AltCorp_DockingDoor_Door01_CenterLeft_MDL
   m_TagString: DontOptimize
@@ -141331,33 +141302,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d00aad860055a134f89961881af4a03f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!54 &7692756227676132879
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3626821974540937866}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &3630886100154908232
 GameObject:
   m_ObjectHideFlags: 0

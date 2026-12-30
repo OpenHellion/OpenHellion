@@ -23804,7 +23804,6 @@ GameObject:
   - component: {fileID: 459653894026214713}
   - component: {fileID: 549307683759774978}
   - component: {fileID: 2066533010244521227}
-  - component: {fileID: 1412279260120465213}
   m_Layer: 0
   m_Name: AltCorp_DockingDoor_Door01_CenterLeft_MDL
   m_TagString: DontOptimize
@@ -23898,33 +23897,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d00aad860055a134f89961881af4a03f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!54 &1412279260120465213
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1532151698899317228}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &1534805734342293960
 GameObject:
   m_ObjectHideFlags: 0
@@ -66004,7 +65976,6 @@ GameObject:
   - component: {fileID: 345920564742885999}
   - component: {fileID: 8719215451081315471}
   - component: {fileID: 4811049404380030508}
-  - component: {fileID: 437345697570510649}
   m_Layer: 0
   m_Name: AltCorp_DockingDoor_Door01_CenterLeft_MDL
   m_TagString: DontOptimize
@@ -66098,33 +66069,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d00aad860055a134f89961881af4a03f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!54 &437345697570510649
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3747412446855723021}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &3749137702420177757
 GameObject:
   m_ObjectHideFlags: 0
@@ -93775,7 +93719,6 @@ GameObject:
   - component: {fileID: 8596052128046766707}
   - component: {fileID: 1499266095698818781}
   - component: {fileID: 4391755768482940725}
-  - component: {fileID: 4552946087168820657}
   m_Layer: 0
   m_Name: AltCorp_DockingDoor_Door01_CenterRight_MDL
   m_TagString: DontOptimize
@@ -93868,33 +93811,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d00aad860055a134f89961881af4a03f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!54 &4552946087168820657
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5467364504059241165}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &5473307886468685751
 GameObject:
   m_ObjectHideFlags: 0
@@ -105049,7 +104965,6 @@ GameObject:
   - component: {fileID: 3569685411460864398}
   - component: {fileID: 4166838479267527511}
   - component: {fileID: 4670183524955826706}
-  - component: {fileID: 4433067267605814805}
   m_Layer: 0
   m_Name: AltCorp_DockingDoor_Door01_CenterRight_MDL
   m_TagString: DontOptimize
@@ -105142,33 +105057,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d00aad860055a134f89961881af4a03f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!54 &4433067267605814805
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6166712753277609815}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &6172955798624298140
 GameObject:
   m_ObjectHideFlags: 0
