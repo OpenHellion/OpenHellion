@@ -80,7 +80,12 @@ namespace OpenHellion.Social.Discovery
 					}
 					catch (SocketException fault)
 					{
-						onInterfaceFailed(interfaceAddress, fault);
+						bool nobodyListensOnLoopback = IPAddress.IsLoopback(interfaceAddress) &&
+						                               fault.SocketErrorCode == SocketError.NetworkUnreachable;
+						if (!nobodyListensOnLoopback)
+						{
+							onInterfaceFailed(interfaceAddress, fault);
+						}
 					}
 				}
 
