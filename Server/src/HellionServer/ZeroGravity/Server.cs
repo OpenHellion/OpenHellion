@@ -2573,10 +2573,6 @@ public sealed class Server
 		}
 
 		MainLoopEnded.Set();
-		if (ParentProcess.FileName == "GameServerWatchdog.exe" && !ParentProcess.GetParentProcess().HasExited)
-		{
-			Restart = false;
-		}
 
 		if (Restart)
 		{
