@@ -51,7 +51,7 @@ internal class HandDrill : Item
 
 	public float DrillingStrength { get; private set; }
 
-	public bool CanDrill => Battery is { CurrentPower: > float.Epsilon } && Canister.HasSpace && DrillBit is
+	public bool CanDrill => Battery is { CurrentPower: > float.Epsilon } && Canister is { HasSpace: true } && DrillBit is
 	{
 		Health: > float.Epsilon
 	};

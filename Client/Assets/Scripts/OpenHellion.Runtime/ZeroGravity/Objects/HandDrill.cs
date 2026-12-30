@@ -101,25 +101,9 @@ namespace ZeroGravity.Objects
 
 		public override Transform TipOfItem => drillTip;
 
-		public bool CanDrill
-		{
-			get
-			{
-				float? num = Battery?.CurrentPower;
-				int result;
-				if (num.HasValue && num.GetValueOrDefault() > float.Epsilon && Canister.HasSpace)
-				{
-					float? num2 = DrillBit?.Health;
-					result = num2.HasValue && num2.GetValueOrDefault() > float.Epsilon ? 1 : 0;
-				}
-				else
-				{
-					result = 0;
-				}
-
-				return (byte)result != 0;
-			}
-		}
+		public bool CanDrill => Battery != null && Battery.CurrentPower > float.Epsilon
+			&& Canister != null && Canister.HasSpace
+			&& DrillBit != null && DrillBit.Health > float.Epsilon;
 
 		public override bool CanReloadOnInteract(Item item)
 		{
@@ -467,6 +451,7 @@ namespace ZeroGravity.Objects
 
 		public override void PrimaryReleased()
 		{
+			bool wasDrilling = IsDrilling;
 			IsDrilling = false;
 			miningTime = 0f;
 			drillAnimator.SetBool("Drilling", IsDrilling);
@@ -497,12 +482,14 @@ namespace ZeroGravity.Objects
 				MyPlayer.Instance.animHelper.SetParameter(null, null, null, null, null, null, null, null, null, null,
 					null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
 					null, null, null, null, null, null, null, null, null, null, null, null, null, null, false);
-				PlayerDrillingMessage playerDrillingMessage = new PlayerDrillingMessage
+				if (wasDrilling)
 				{
-					IsDrilling = false,
-					DontPlayEffect = true
-				};
-				NetworkController.Send(playerDrillingMessage);
+					NetworkController.Send(new PlayerDrillingMessage
+					{
+						IsDrilling = false,
+						DontPlayEffect = true
+					});
+				}
 			}
 
 			UpdateUI();
