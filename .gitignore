@@ -19,6 +19,8 @@ Client/[Rr]ecordings/
 Client/Assets/Packages/
 Client/ProjectSettings/Packages/*
 Client/Assets/AddressableAssetsData/Windows**
+Client/Assets/AddressableAssetsData/Linux**
+Client/ProjectSettings/ProjectAuditorSettings.asset
 # Unity3D generated file on crash reports
 sysinfo.txt
 # Builds
@@ -36,6 +38,7 @@ crashlytics-build.properties
 *_WwiseProject.wproj
 # WWise Picker (editor)
 **/Assets/Wwise/Editor/ProjectData/AkWwiseProjectData.asset*
+**/Assets/Wwise/API/Runtime/Plugins**
 WwiseUnityIntegration_*_Src.zip
 GeneratedSoundBanks**
 
@@ -49,6 +52,8 @@ UpgradeLog.htm
 *.mdb.meta
 # dotnet build output of the shared Common projects
 Common/.build/
+# Release archives made by BuildRelease.cs
+/Builds/
 *.zip
 *.7z
 *.gz
