@@ -48,7 +48,7 @@ namespace ZeroGravity.Objects
 
 		private Vector3 _movementTargetAngularVelocity;
 
-		private Gender Gender;
+		private GameObject hairObject;
 
 		public override SpaceObjectType Type => SpaceObjectType.Corpse;
 
@@ -66,36 +66,6 @@ namespace ZeroGravity.Objects
 				base.Parent = value;
 				SetParentTransferableObjectsRoot();
 			}
-		}
-
-		public static Corpse Create(Corpse template)
-		{
-			string prefabName = template.Gender == Gender.Male ? "CharacterCorpse" : "CharacterCorpseFemale";
-			GameObject gameObject = Addressables.InstantiateAsync(prefabName, new Vector3(20000f, 20000f, 20000f), Quaternion.identity).WaitForCompletion();
-			gameObject.SetActive(value: false);
-			Corpse component = gameObject.GetComponent<Corpse>();
-			component.World = template.World;
-			component.Gender = template.Gender;
-			component.Guid = template.Guid;
-			component.animHelper.CreateRig();
-			component.InitializeInventory();
-			component.ReconnectAllBones();
-			component.gameObject.name = "Corpse_" + component.Guid;
-			template.World.AddSpaceObject(component);
-			component.Parent = template.Parent;
-			component.transform.SetPositionAndRotation(template.transform.position, template.transform.rotation);
-			foreach (KeyValuePair<AnimatorHelper.HumanBones, Transform> bone in template.animHelper.GetBones())
-			{
-				if (component.corpseParts.ContainsKey((byte)bone.Key))
-				{
-					component.corpseParts[(byte)bone.Key].Trans.rotation = bone.Value.rotation;
-				}
-			}
-
-			component.SetKinematic(toggle: false);
-			gameObject.SetActive(value: true);
-			component.ragdollComponent.ToggleRagdoll(enabled: true, component);
-			return component;
 		}
 
 		public static Corpse Create(World world, long guid, Vector3 position, Quaternion rotation, long parentGUID, Gender gender,
@@ -117,11 +87,18 @@ namespace ZeroGravity.Objects
 			corpseGameObject.SetActive(value: false);
 			Corpse corpse = corpseGameObject.GetComponent<Corpse>();
 			corpse.World = world;
-			corpse.Gender = gender;
 			corpse.Guid = guid;
 			corpse.animHelper.CreateRig();
 			corpse.InitializeInventory();
 			corpse.ReconnectAllBones();
+			if (gender == Gender.Female)
+			{
+				corpse.hairObject = Addressables.InstantiateAsync("FemaleHair1").WaitForCompletion();
+				corpse.hairObject.transform.parent = corpse.animHelper.GetBone(AnimatorHelper.HumanBones.Head);
+				corpse.hairObject.transform.localPosition = Vector3.zero;
+				corpse.hairObject.transform.localScale = Vector3.one;
+			}
+
 			corpse.gameObject.name = "Corpse_" + corpse.Guid;
 			corpse.Parent = spaceObject;
 			corpse.transform.SetLocalPositionAndRotation(position, rotation);
@@ -209,14 +186,6 @@ namespace ZeroGravity.Objects
 				dynamicObject.ToggleEnabled(isEnabled: true, toggleColliders: true);
 			}
 
-			if (Gender == Gender.Female)
-			{
-				GameObject gameObject = Addressables.InstantiateAsync("FemaleHair1").WaitForCompletion();
-				gameObject.transform.parent = animHelper.GetBone(AnimatorHelper.HumanBones.Head);
-				gameObject.transform.localPosition = Vector3.zero;
-				gameObject.transform.localScale = Vector3.one;
-			}
-
 			SetKinematic(toggle: true);
 		}
 
@@ -274,10 +243,24 @@ namespace ZeroGravity.Objects
 		public void TakeOffOutfit()
 		{
 			ragdollComponent.ToggleRagdoll(enabled: false, this);
+			foreach (RagdollCollider suitCollider in outfitTransform.GetComponentsInChildren<RagdollCollider>(includeInactive: true))
+			{
+				suitCollider.CorpseObject = null;
+			}
+
+			Dictionary<AnimatorHelper.HumanBones, Transform> suitBones = new Dictionary<AnimatorHelper.HumanBones, Transform>(animHelper.GetBones());
 			RemoveOutfit();
-			World.RemoveSpaceObject(this);
-			Destroy(gameObject);
-			Create(this);
+			CurrentOutfit = null;
+			SetOutfitParent(basicOutfitHolder.GetChildren(), outfitTransform, activeGeometry: true);
+			RefreshOutfitData();
+			foreach (KeyValuePair<AnimatorHelper.HumanBones, Transform> suitBone in suitBones)
+			{
+				animHelper.GetBone(suitBone.Key).localRotation = suitBone.Value.localRotation;
+			}
+
+			animHelper.GetBone(AnimatorHelper.HumanBones.Hips).localPosition = suitBones[AnimatorHelper.HumanBones.Hips].localPosition;
+			ragdollComponent.ToggleRagdoll(enabled: true, this);
+			Inventory.SetOutfit(null);
 		}
 
 		private void RefreshHeadBones()
@@ -302,6 +285,10 @@ namespace ZeroGravity.Objects
 			centerOfMass.transform.localPosition = new Vector3(-0.133f, 0.014f, 0.001f);
 			centerOfMass.transform.localRotation = Quaternion.Euler(97.33099f, -90f, 0.2839966f);
 			RefreshHeadBones();
+			if (hairObject != null)
+			{
+				hairObject.transform.SetParent(animHelper.GetBone(AnimatorHelper.HumanBones.Head), worldPositionStays: false);
+			}
 		}
 
 		public InventorySlot GetInventorySlot(short attachedToID)
