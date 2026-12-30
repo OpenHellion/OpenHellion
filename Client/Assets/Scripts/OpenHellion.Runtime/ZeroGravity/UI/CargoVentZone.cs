@@ -15,6 +15,7 @@ namespace ZeroGravity.UI
 		public void OnDrop(PointerEventData eventData)
 		{
 			CargoTransferingResource component = MyCargoPanel.DragingItem.GetComponent<CargoTransferingResource>();
+			component.ToCompartment = null;
 			MyCargoPanel.SetTransferBox();
 		}
 	}

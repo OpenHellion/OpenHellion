@@ -929,102 +929,36 @@ public sealed class Server
 	public Task TransferResourcesMessageListener(NetworkData data)
 	{
 		var message = data as TransferResourceMessage;
-		SpaceObjectVessel fromVessel = Instance.GetVessel(message.FromVesselGuid);
-		SpaceObjectVessel toVessel = Instance.GetVessel(message.ToVesselGuid);
-		if (message.FromLocationType == ResourceLocationType.ResourcesTransferPoint)
+		ICargo fromCargo = FindCargo(message.FromLocationType, message.FromVesselGuid, message.FromInSceneID);
+		if (fromCargo == null)
 		{
-			ICargo toCargo2 = null;
-			if (message.ToLocationType == ResourceLocationType.CargoBay)
-			{
-				toCargo2 = toVessel.CargoBay;
-			}
-			else if (message.ToLocationType == ResourceLocationType.ResourceTank)
-			{
-				toCargo2 = toVessel.MainDistributionManager.GetResourceContainer(new VesselObjectID(message.ToVesselGuid, message.ToInSceneID));
-			}
-			DynamicObject dobj2 = fromVessel.AttachPoints.GetValueOrDefault(message.FromInSceneID)?.Item?.DynamicObj;
-			if (dobj2 is { Item: ICargo item } && toCargo2 != null)
-			{
-				if (message.ToLocationType != 0)
-				{
-					TransferResources(item, message.FromCompartmentID, toCargo2, message.ToCompartmentID, message.ResourceType, message.Quantity);
-				}
-				else
-				{
-					VentResources(item, message.FromCompartmentID, message.ResourceType, message.Quantity);
-				}
-			}
 			return Task.CompletedTask;
 		}
-		if (message.ToLocationType == ResourceLocationType.ResourcesTransferPoint)
-		{
-			ICargo fromCargo2 = null;
-			if (message.FromLocationType == ResourceLocationType.CargoBay)
-			{
-				fromCargo2 = fromVessel.CargoBay;
-			}
-			else if (message.FromLocationType == ResourceLocationType.ResourceTank)
-			{
-				fromCargo2 = fromVessel.MainDistributionManager.GetResourceContainer(new VesselObjectID(message.FromVesselGuid, message.FromInSceneID));
-			}
-			DynamicObject dobj = toVessel.AttachPoints.GetValueOrDefault(message.ToInSceneID)?.Item?.DynamicObj;
-			if (dobj is { Item: ICargo item } && fromCargo2 != null)
-			{
-				if (message.ToLocationType != 0)
-				{
-					TransferResources(fromCargo2, message.FromCompartmentID, item, message.ToCompartmentID, message.ResourceType, message.Quantity);
-				}
-				else
-				{
-					VentResources(item, message.FromCompartmentID, message.ResourceType, message.Quantity);
-				}
-			}
-			return Task.CompletedTask;
-		}
-		ICargo fromCargo = null;
-		if (message.FromLocationType == ResourceLocationType.CargoBay)
-		{
-			fromCargo = fromVessel.CargoBay;
-		}
-		else if (message.FromLocationType == ResourceLocationType.Refinery)
-		{
-			fromCargo = fromVessel.MainDistributionManager.GetSubSystem(new VesselObjectID(message.FromVesselGuid, message.FromInSceneID)) as SubSystemRefinery;
-		}
-		else if (message.FromLocationType == ResourceLocationType.Fabricator)
-		{
-			fromCargo = fromVessel.MainDistributionManager.GetSubSystem(new VesselObjectID(message.FromVesselGuid, message.FromInSceneID)) as SubSystemFabricator;
-		}
-		else if (message.FromLocationType == ResourceLocationType.ResourceTank)
-		{
-			fromCargo = fromVessel.MainDistributionManager.GetResourceContainer(new VesselObjectID(message.FromVesselGuid, message.FromInSceneID));
-		}
-		ICargo toCargo = null;
-		if (message.ToLocationType == ResourceLocationType.CargoBay)
-		{
-			toCargo = toVessel.CargoBay;
-		}
-		else if (message.ToLocationType == ResourceLocationType.Refinery)
-		{
-			toCargo = toVessel.MainDistributionManager.GetSubSystem(new VesselObjectID(message.ToVesselGuid, message.ToInSceneID)) as SubSystemRefinery;
-		}
-		else if (message.ToLocationType == ResourceLocationType.Fabricator)
-		{
-			toCargo = toVessel.MainDistributionManager.GetSubSystem(new VesselObjectID(message.ToVesselGuid, message.ToInSceneID)) as SubSystemFabricator;
-		}
-		else if (message.ToLocationType == ResourceLocationType.ResourceTank)
-		{
-			toCargo = toVessel.MainDistributionManager.GetResourceContainer(new VesselObjectID(message.ToVesselGuid, message.ToInSceneID));
-		}
-		else if (message.ToLocationType == ResourceLocationType.None)
+		if (message.ToLocationType == ResourceLocationType.None)
 		{
 			VentResources(fromCargo, message.FromCompartmentID, message.ResourceType, message.Quantity);
 			return Task.CompletedTask;
 		}
-		if (fromCargo != null && toCargo != null)
+		ICargo toCargo = FindCargo(message.ToLocationType, message.ToVesselGuid, message.ToInSceneID);
+		if (toCargo != null)
 		{
 			TransferResources(fromCargo, message.FromCompartmentID, toCargo, message.ToCompartmentID, message.ResourceType, message.Quantity);
 		}
 		return Task.CompletedTask;
+
+		ICargo FindCargo(ResourceLocationType locationType, long vesselGuid, int inSceneId)
+		{
+			SpaceObjectVessel vessel = GetVessel(vesselGuid);
+			return locationType switch
+			{
+				ResourceLocationType.ResourcesTransferPoint => vessel.AttachPoints.GetValueOrDefault(inSceneId)?.Item as ICargo,
+				ResourceLocationType.CargoBay => vessel.CargoBay,
+				ResourceLocationType.ResourceTank => vessel.MainDistributionManager.GetResourceContainer(new VesselObjectID(vesselGuid, inSceneId)),
+				ResourceLocationType.Refinery => vessel.MainDistributionManager.GetSubSystem(new VesselObjectID(vesselGuid, inSceneId)) as SubSystemRefinery,
+				ResourceLocationType.Fabricator => vessel.MainDistributionManager.GetSubSystem(new VesselObjectID(vesselGuid, inSceneId)) as SubSystemFabricator,
+				_ => null
+			};
+		}
 	}
 
 	public void TransferResources(ICargo fromCargo, short fromCompartmentId, ICargo toCargo, short toCompartmentId, ResourceType resourceType, float quantity)

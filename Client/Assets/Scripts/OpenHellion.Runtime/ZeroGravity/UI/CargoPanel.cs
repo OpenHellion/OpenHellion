@@ -1214,80 +1214,47 @@ namespace ZeroGravity.UI
 			CargoTransferingResource component = DragingItem.GetComponent<CargoTransferingResource>();
 			ICargoCompartment fromCompartment = component.FromCompartment;
 			ICargoCompartment toCompartment = component.ToCompartment;
-			TransferResourceMessage transferResourceMessage = null;
-			if (toCompartment != null && toCompartment.ParentCargo != null &&
-			    (toCompartment.ParentCargo is SceneCargoBay || toCompartment.ParentCargo is ResourceContainer ||
-			     toCompartment.ParentCargo is SubSystemRefinery || toCompartment.ParentCargo is SubSystemFabricator))
+			TransferResourceMessage transferResourceMessage = new TransferResourceMessage
 			{
-				VesselComponent vesselComponent = toCompartment.ParentCargo as VesselComponent;
-				TransferResourceMessage transferResourceMessage2 = new TransferResourceMessage
+				FromCompartmentID = fromCompartment.ID,
+				ResourceType = component.FromResource.ResourceType,
+				Quantity = TransferSlider.value
+			};
+			if (fromCompartment.ParentCargo is VesselComponent fromVesselComponent)
+			{
+				transferResourceMessage.FromLocationType = VesselComponentLocationType(fromCompartment.ParentCargo);
+				transferResourceMessage.FromVesselGuid = fromVesselComponent.ParentVessel.Guid;
+				transferResourceMessage.FromInSceneID = fromVesselComponent.InSceneID;
+			}
+			else
+			{
+				transferResourceMessage.FromLocationType = ResourceLocationType.ResourcesTransferPoint;
+				transferResourceMessage.FromVesselGuid = AttachPoint.ParentVessel.Guid;
+				transferResourceMessage.FromInSceneID = AttachPoint.InSceneID;
+			}
+
+			if (toCompartment == null)
+			{
+				transferResourceMessage.ToLocationType = ResourceLocationType.None;
+			}
+			else
+			{
+				transferResourceMessage.ToCompartmentID = toCompartment.ID;
+				if (toCompartment.ParentCargo is VesselComponent toVesselComponent)
 				{
-					ToLocationType = VesselComponentLocationType(toCompartment.ParentCargo),
-					ToVesselGuid = toCompartment.ParentCargo.ParentVessel.Guid,
-					ToInSceneID = vesselComponent.InSceneID,
-					ToCompartmentID = toCompartment.ID,
-					ResourceType = component.FromResource.ResourceType,
-					Quantity = TransferSlider.value
-				};
-				transferResourceMessage = transferResourceMessage2;
-				if (fromCompartment.ParentCargo.ParentVessel == null)
-				{
-					transferResourceMessage.FromLocationType = ResourceLocationType.ResourcesTransferPoint;
-					transferResourceMessage.FromVesselGuid = AttachPoint.ParentVessel.Guid;
-					transferResourceMessage.FromInSceneID = AttachPoint.InSceneID;
-					transferResourceMessage.FromCompartmentID = fromCompartment.ID;
+					transferResourceMessage.ToLocationType = VesselComponentLocationType(toCompartment.ParentCargo);
+					transferResourceMessage.ToVesselGuid = toVesselComponent.ParentVessel.Guid;
+					transferResourceMessage.ToInSceneID = toVesselComponent.InSceneID;
 				}
 				else
-				{
-					VesselComponent vesselComponent2 = fromCompartment.ParentCargo as VesselComponent;
-					transferResourceMessage.FromLocationType = VesselComponentLocationType(vesselComponent2 as ICargo);
-					transferResourceMessage.FromVesselGuid = fromCompartment.ParentCargo.ParentVessel.Guid;
-					transferResourceMessage.FromInSceneID = vesselComponent2.InSceneID;
-					transferResourceMessage.FromCompartmentID = fromCompartment.ID;
-				}
-			}
-			else if (fromCompartment.ParentCargo != null && (fromCompartment.ParentCargo is SceneCargoBay ||
-			                                                 fromCompartment.ParentCargo is ResourceContainer ||
-			                                                 fromCompartment.ParentCargo is SubSystemRefinery ||
-			                                                 fromCompartment.ParentCargo is SubSystemFabricator))
-			{
-				VesselComponent vesselComponent3 = fromCompartment.ParentCargo as VesselComponent;
-				TransferResourceMessage transferResourceMessage2 = new TransferResourceMessage
-				{
-					FromLocationType = VesselComponentLocationType(fromCompartment.ParentCargo),
-					FromVesselGuid = fromCompartment.ParentCargo.ParentVessel.Guid,
-					FromInSceneID = vesselComponent3.InSceneID,
-					FromCompartmentID = fromCompartment.ID,
-					ResourceType = component.FromResource.ResourceType,
-					Quantity = TransferSlider.value
-				};
-				transferResourceMessage = transferResourceMessage2;
-				if (component.ToCompartment == null)
-				{
-					transferResourceMessage.ToLocationType = ResourceLocationType.None;
-				}
-				else if (toCompartment.ParentCargo.ParentVessel == null)
 				{
 					transferResourceMessage.ToLocationType = ResourceLocationType.ResourcesTransferPoint;
 					transferResourceMessage.ToVesselGuid = AttachPoint.ParentVessel.Guid;
 					transferResourceMessage.ToInSceneID = AttachPoint.InSceneID;
-					transferResourceMessage.ToCompartmentID = toCompartment.ID;
-				}
-				else
-				{
-					VesselComponent vesselComponent4 = toCompartment.ParentCargo as VesselComponent;
-					transferResourceMessage.ToLocationType = VesselComponentLocationType(toCompartment as ICargo);
-					transferResourceMessage.ToVesselGuid = toCompartment.ParentCargo.ParentVessel.Guid;
-					transferResourceMessage.ToInSceneID = vesselComponent4.InSceneID;
-					transferResourceMessage.ToCompartmentID = toCompartment.ID;
 				}
 			}
 
-			if (transferResourceMessage != null)
-			{
-				NetworkController.Send(transferResourceMessage);
-			}
-
+			NetworkController.Send(transferResourceMessage);
 			CancelTransfer();
 			if (RefineryActive.activeInHierarchy)
 			{
