@@ -38,7 +38,7 @@ crashlytics-build.properties
 *_WwiseProject.wproj
 # WWise Picker (editor)
 **/Assets/Wwise/Editor/ProjectData/AkWwiseProjectData.asset*
-**/Assets/Wwise/API/Runtime/Plugins**
+**/Assets/Wwise/API/Runtime/Plugins/**/**.meta
 WwiseUnityIntegration_*_Src.zip
 GeneratedSoundBanks**
 
