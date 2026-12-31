@@ -261353,7 +261353,7 @@ MonoBehaviour:
           m_CallState: 2
         - m_Target: {fileID: 3193527810895017823}
           m_TargetAssemblyTypeName: 
-          m_MethodName: CancelState
+          m_MethodName: ChangeState
           m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -346446,7 +346446,7 @@ MonoBehaviour:
           m_CallState: 2
         - m_Target: {fileID: 1606211563545605710}
           m_TargetAssemblyTypeName: 
-          m_MethodName: CancelState
+          m_MethodName: ChangeState
           m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}

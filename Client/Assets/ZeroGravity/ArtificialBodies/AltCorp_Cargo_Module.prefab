@@ -128157,7 +128157,7 @@ MonoBehaviour:
           m_CallState: 2
         - m_Target: {fileID: 8548679763553382183}
           m_TargetAssemblyTypeName: 
-          m_MethodName: CancelState
+          m_MethodName: ChangeState
           m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -396571,7 +396571,7 @@ MonoBehaviour:
           m_CallState: 2
         - m_Target: {fileID: 5762990992366137842}
           m_TargetAssemblyTypeName: 
-          m_MethodName: CancelState
+          m_MethodName: ChangeState
           m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -508607,7 +508607,7 @@ MonoBehaviour:
           m_CallState: 2
         - m_Target: {fileID: 2653565640099498439}
           m_TargetAssemblyTypeName: 
-          m_MethodName: CancelState
+          m_MethodName: ChangeState
           m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -518565,7 +518565,7 @@ MonoBehaviour:
           m_CallState: 2
         - m_Target: {fileID: 5687238724793275306}
           m_TargetAssemblyTypeName: 
-          m_MethodName: CancelState
+          m_MethodName: ChangeState
           m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}

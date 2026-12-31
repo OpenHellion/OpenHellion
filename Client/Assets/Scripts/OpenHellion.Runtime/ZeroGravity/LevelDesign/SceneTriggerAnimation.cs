@@ -130,12 +130,6 @@ namespace ZeroGravity.LevelDesign
 			ChangeState(newState, true);
 		}
 
-		public void CancelState(bool oldState)
-		{
-			anim.SetTrigger("CancelInteraction");
-			anim.SetFloat("isActive", Convert.ToSingle(oldState));
-		}
-
 		public void PlayFail()
 		{
 			anim.Play("Fail");

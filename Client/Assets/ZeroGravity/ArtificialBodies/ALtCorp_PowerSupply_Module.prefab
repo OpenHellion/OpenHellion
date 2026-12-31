@@ -376952,7 +376952,7 @@ MonoBehaviour:
           m_CallState: 2
         - m_Target: {fileID: 927177661354258035}
           m_TargetAssemblyTypeName: 
-          m_MethodName: CancelState
+          m_MethodName: ChangeState
           m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
