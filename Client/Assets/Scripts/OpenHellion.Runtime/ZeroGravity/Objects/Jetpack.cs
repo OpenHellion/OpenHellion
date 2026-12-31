@@ -62,8 +62,6 @@ namespace ZeroGravity.Objects
 
 		public float PropellantConsumption = 0.005f;
 
-		public float MaxAngularVelocity = 20f;
-
 		public SoundEffect JetpackSounds;
 
 		public SoundEffect MyJetpackSounds;
@@ -321,8 +319,6 @@ namespace ZeroGravity.Objects
 						Helmet.Jetpack = this;
 					}
 
-					myPlayer.FpsController.RefreshMaxAngularVelocity();
-
 					MyPlayer.Instance.CheckEquipmentAchievement();
 				}
 				else if (myPlayer.FpsController.CurrentJetpack == this)
@@ -337,7 +333,6 @@ namespace ZeroGravity.Objects
 					}
 
 					StartNozzles(Vector4.zero);
-					myPlayer.FpsController.RefreshMaxAngularVelocity();
 				}
 			}
 		}

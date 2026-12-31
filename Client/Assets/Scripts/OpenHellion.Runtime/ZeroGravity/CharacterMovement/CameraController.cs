@@ -316,7 +316,8 @@ namespace ZeroGravity.CharacterMovement
 			}
 			else
 			{
-				characterController.RigidBody.maxAngularVelocity = characterController.MaxAngularVelocity;
+				characterController.RigidBody.maxAngularVelocity =
+					characterController.DefaultMaxAngularVelocity * Mathf.Deg2Rad;
 				Vector3 localRotation = new Vector3(xRotation, yRotation, (_leanRightAxis == 0f) ? 0f : zRotation) *
 				                        AngularTurnModifier;
 				characterController.RigidBody.AddRelativeTorque(

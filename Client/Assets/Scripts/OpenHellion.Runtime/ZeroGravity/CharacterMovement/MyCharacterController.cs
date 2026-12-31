@@ -253,8 +253,6 @@ namespace ZeroGravity.CharacterMovement
 
 		[FormerlySerializedAs("attachPointSaved")] public Transform AttachPointSaved;
 
-		public float MaxAngularVelocity { get; private set; }
-
 		public bool IsGrounded => _isGrounded;
 
 		public float HeadBobStrength
@@ -386,7 +384,6 @@ namespace ZeroGravity.CharacterMovement
 			_lastMovementState = MovementState.Normal;
 			_normalColliderHeight = _collider1G.height;
 			_collider0G.enabled = false;
-			RefreshMaxAngularVelocity();
 		}
 
 		private void Update()
@@ -1407,7 +1404,6 @@ namespace ZeroGravity.CharacterMovement
 				{
 					CurrentJetpack.IsActive = false;
 					CurrentJetpack.StartNozzles(Vector4.zero, myJetpack: true);
-					RefreshMaxAngularVelocity();
 				}
 
 				AnimatorHelper.SetParameter(null, false, false, false);
@@ -1632,11 +1628,6 @@ namespace ZeroGravity.CharacterMovement
 				{
 					CurrentJetpack.IsActive = !CurrentJetpack.IsActive;
 				}
-
-				if (!CurrentJetpack.IsActive)
-				{
-					RefreshMaxAngularVelocity();
-				}
 			}
 		}
 
@@ -1835,11 +1826,6 @@ namespace ZeroGravity.CharacterMovement
 			}
 
 			return 1;
-		}
-
-		public void RefreshMaxAngularVelocity()
-		{
-			MaxAngularVelocity = (float)(DefaultMaxAngularVelocity * (System.Math.PI / 180.0));
 		}
 
 		private void OnParticleCollision(GameObject other)

@@ -602,7 +602,7 @@ namespace ZeroGravity.UI
 			if (AttachPoint.Item is Jetpack)
 			{
 				Jetpack jetpack = AttachPoint.Item as Jetpack;
-				RefillAttachedButton.Activate(jetpack.CurrentOxygen != jetpack.MaxAngularVelocity ||
+				RefillAttachedButton.Activate(jetpack.CurrentOxygen != jetpack.MaxOxygen ||
 				                              jetpack.CurrentFuel != jetpack.MaxFuel);
 			}
 			else

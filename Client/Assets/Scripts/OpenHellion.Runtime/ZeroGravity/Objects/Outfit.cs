@@ -70,8 +70,6 @@ namespace ZeroGravity.Objects
 			public float DmgResistanceLegs = 1f;
 
 			public float CollisionResistance = 1f;
-
-			public float MaxAngularVelocity = 20f;
 		}
 
 		public Transform OutfitTrans;
