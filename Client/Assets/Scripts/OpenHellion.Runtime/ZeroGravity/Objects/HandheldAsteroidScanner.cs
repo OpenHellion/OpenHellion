@@ -70,10 +70,6 @@ namespace ZeroGravity.Objects
 			}
 		}
 
-		private float timeToScan;
-
-		private int penetrationLevel;
-
 		private ResourceType lasResScanned;
 
 		private float amountOfRes;
@@ -162,14 +158,6 @@ namespace ZeroGravity.Objects
 			}
 
 			return false;
-		}
-
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			HandheldAsteroidScannerData baseAuxData = GetBaseAuxData<HandheldAsteroidScannerData>();
-			baseAuxData.timeToScan = timeToScan;
-			baseAuxData.penetrationLevel = penetrationLevel;
-			return baseAuxData;
 		}
 
 		public override void ChangeEquip(EquipType type, Player pl)

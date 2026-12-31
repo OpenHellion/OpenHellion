@@ -80,17 +80,6 @@ namespace ZeroGravity.ShipComponents
 			_Compartments = new List<ICargoCompartment> { CargoResources };
 		}
 
-		public override SystemAuxData GetAuxData()
-		{
-			SubSystemRefineryAuxData subSystemRefineryAuxData = new SubSystemRefineryAuxData();
-			subSystemRefineryAuxData.Capacity = Capacity;
-			subSystemRefineryAuxData.ProcessingTime = ProcessingTime;
-			subSystemRefineryAuxData.Resources = Resources;
-			subSystemRefineryAuxData.CargoCompartments = new List<CargoCompartmentData>
-				{ (!(CargoResources == null)) ? CargoResources.GetData() : null };
-			return subSystemRefineryAuxData;
-		}
-
 		public ICargoCompartment GetCompartment(short? id = null)
 		{
 			_003CGetCompartment_003Ec__AnonStorey0 _003CGetCompartment_003Ec__AnonStorey =

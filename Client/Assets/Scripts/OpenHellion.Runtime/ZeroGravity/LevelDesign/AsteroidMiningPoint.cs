@@ -13,8 +13,6 @@ namespace ZeroGravity.LevelDesign
 	{
 		[SerializeField] private int _InSceneID;
 
-		[SerializeField] private float size = 1f;
-
 		[NonSerialized] public SpaceObjectVessel ParentVessel;
 
 		private World _world;
@@ -64,15 +62,6 @@ namespace ZeroGravity.LevelDesign
 			}
 
 			SetValues(ampd.Quantity, null);
-		}
-
-		public AsteroidMiningPointData GetData()
-		{
-			AsteroidMiningPointData asteroidMiningPointData = new AsteroidMiningPointData();
-			asteroidMiningPointData.InSceneID = InSceneID;
-			asteroidMiningPointData.Size = size;
-			asteroidMiningPointData.Position = transform.localPosition.ToArray();
-			return asteroidMiningPointData;
 		}
 
 		private void Awake()

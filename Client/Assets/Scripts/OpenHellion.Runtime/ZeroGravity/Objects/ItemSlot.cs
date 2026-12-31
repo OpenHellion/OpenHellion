@@ -18,8 +18,6 @@ namespace ZeroGravity.Objects
 
 		[SerializeField] private Transform _ItemPlacement;
 
-		public ItemCompoundType SpawnItem;
-
 		[NonSerialized] public ItemSlotUI UI;
 
 		private SpaceObject _Parent;
@@ -136,17 +134,6 @@ namespace ZeroGravity.Objects
 			}
 
 			return result;
-		}
-
-		public ItemSlotData GetData()
-		{
-			ItemSlotData itemSlotData = new ItemSlotData();
-			itemSlotData.ID = ID;
-			itemSlotData.ItemTypes = ItemTypes;
-			itemSlotData.GenericSubTypes = GenericSubTypes;
-			itemSlotData.MachineryPartTypes = MachineryPartTypes;
-			itemSlotData.SpawnItem = SpawnItem;
-			return itemSlotData;
 		}
 	}
 }

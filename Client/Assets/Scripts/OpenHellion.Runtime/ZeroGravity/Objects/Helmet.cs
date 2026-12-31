@@ -1,6 +1,5 @@
 using OpenHellion.Network.Messages;
 using OpenHellion.UI;
-using System;
 using UnityEngine;
 using OpenHellion.Data;
 using ZeroGravity.LevelDesign;
@@ -10,16 +9,6 @@ namespace ZeroGravity.Objects
 {
 	public class Helmet : Item, IBatteryConsumer
 	{
-		[Serializable]
-		public class Stats
-		{
-			public float DmgReduction;
-
-			public float DmgResistance = 1f;
-		}
-
-		public Stats HelmetStats;
-
 		[SerializeField] private SceneTriggerAnimation triggerAnim;
 
 		public bool IsVisorActive;
@@ -39,10 +28,6 @@ namespace ZeroGravity.Objects
 		public SoundEffect HelmetSounds;
 
 		public SoundEffect LightSounds;
-
-		public float LightPowerConsumption;
-
-		public float HUDPowerConsumption;
 
 		private bool isOxygenSupplyActivated;
 
@@ -326,19 +311,6 @@ namespace ZeroGravity.Objects
 			}
 
 			return false;
-		}
-
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			HelmetData baseAuxData = GetBaseAuxData<HelmetData>();
-			baseAuxData.IsLightActive = Light != null && Light.activeInHierarchy;
-			baseAuxData.IsVisorActive = triggerAnim != null && triggerAnim.IsActive;
-			baseAuxData.IsVisorToggleable = IsVisorToggable;
-			baseAuxData.DamageReduction = HelmetStats.DmgReduction;
-			baseAuxData.DamageResistance = HelmetStats.DmgResistance;
-			baseAuxData.LightPowerConsumption = LightPowerConsumption;
-			baseAuxData.HUDPowerConsumption = HUDPowerConsumption;
-			return baseAuxData;
 		}
 
 		public void SwitchCanvas(bool isRegular)

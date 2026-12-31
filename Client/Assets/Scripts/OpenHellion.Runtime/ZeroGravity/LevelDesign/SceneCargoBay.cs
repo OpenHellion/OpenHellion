@@ -50,15 +50,6 @@ namespace ZeroGravity.LevelDesign
 			_Compartments = new List<ICargoCompartment> { CargoBayResources };
 		}
 
-		public CargoBayData GetData()
-		{
-			CargoBayData cargoBayData = new CargoBayData();
-			cargoBayData.InSceneID = InSceneID;
-			cargoBayData.CargoCompartments = new List<CargoCompartmentData>
-				{ (!(CargoBayResources == null)) ? CargoBayResources.GetData() : null };
-			return cargoBayData;
-		}
-
 		public void SetDetails(CargoBayDetails details)
 		{
 			if (_Compartments == null)

@@ -1,5 +1,4 @@
 using UnityEngine;
-using OpenHellion.Data;
 using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects
@@ -43,14 +42,6 @@ namespace ZeroGravity.Objects
 					((DynamicObj.Parent as DynamicObject).Item as Weapon).UpdateUI();
 				}
 			}
-		}
-
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			MagazineData baseAuxData = GetBaseAuxData<MagazineData>();
-			baseAuxData.BulletCount = bulletCount;
-			baseAuxData.MaxBulletCount = maxBulletCount;
-			return baseAuxData;
 		}
 
 		public override string QuantityCheck()

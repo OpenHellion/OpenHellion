@@ -57,8 +57,6 @@ namespace ZeroGravity.Objects
 
 		public float vFrameDifference;
 
-		[Tooltip("HP per second")] public float Damage;
-
 		private float elapsedTime;
 
 		private float LookAtTime = 2f;
@@ -141,13 +139,6 @@ namespace ZeroGravity.Objects
 			                      (1 << LayerMask.NameToLayer("DynamicObject"));
 			EventSystem.AddListener(typeof(PortableTurretShootingMessage), PortableTurretShootingMessageListener);
 			radius = targettingHelper.GetComponent<SphereCollider>().radius;
-		}
-
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			PortableTurretData baseAuxData = GetBaseAuxData<PortableTurretData>();
-			baseAuxData.Damage = Damage;
-			return baseAuxData;
 		}
 
 		public override void ProcesStatsData(DynamicObjectStats data)

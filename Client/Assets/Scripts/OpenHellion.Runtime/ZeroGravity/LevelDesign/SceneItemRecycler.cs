@@ -53,13 +53,6 @@ namespace ZeroGravity.LevelDesign
 			set => _BaseVesselSystem = value;
 		}
 
-		public override BaseAttachPointData GetData()
-		{
-			ItemRecyclerAtachPointData data = new ItemRecyclerAtachPointData();
-			FillBaseAPData(ref data);
-			return data;
-		}
-
 		protected override void Start()
 		{
 			base.Start();

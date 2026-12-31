@@ -35,13 +35,6 @@ namespace ZeroGravity.Objects
 
 		public float ProporcionalHealth => Health / MaxHealth;
 
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			GenericItemData baseAuxData = GetBaseAuxData<GenericItemData>();
-			baseAuxData.SubType = SubType;
-			return baseAuxData;
-		}
-
 		private new void Start()
 		{
 			base.Start();

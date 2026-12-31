@@ -1,5 +1,4 @@
 using UnityEngine;
-using OpenHellion.Data;
 using ZeroGravity.Objects;
 using ZeroGravity.ShipComponents;
 
@@ -50,13 +49,6 @@ namespace ZeroGravity.LevelDesign
 			{
 				(Item as IVesselSystemAccessory).BaseVesselSystemUpdated();
 			}
-		}
-
-		public override BaseAttachPointData GetData()
-		{
-			ActiveAttachPointData data = new ActiveAttachPointData();
-			FillBaseAPData(ref data);
-			return data;
 		}
 	}
 }

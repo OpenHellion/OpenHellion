@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using OpenHellion.Data;
@@ -15,8 +14,6 @@ namespace ZeroGravity.ShipComponents
 				ResourceType = DistributionSystemType.Power
 			}
 		};
-
-		[Tooltip("Towable mass in tons")] public float BaseTowingCapacity;
 
 		public WarpData[] WarpsData;
 
@@ -37,19 +34,6 @@ namespace ZeroGravity.ShipComponents
 		}
 
 		public Dictionary<int, float?> WarpCellsFuel { get; private set; }
-
-		public override SystemAuxData GetAuxData()
-		{
-			if (WarpsData.Length == 0)
-			{
-				throw new Exception("At least 1 Warp must be defined.");
-			}
-
-			SubSystemFTLAuxData subSystemFTLAuxData = new SubSystemFTLAuxData();
-			subSystemFTLAuxData.BaseTowingCapacity = BaseTowingCapacity;
-			subSystemFTLAuxData.WarpsData = WarpsData;
-			return subSystemFTLAuxData;
-		}
 
 		public override void SetAuxDetails(IAuxDetails auxDetails)
 		{

@@ -74,15 +74,6 @@ namespace ZeroGravity.ShipComponents
 				planetZoneSensitivity, debrisFieldSensitivity);
 		}
 
-		public override SystemAuxData GetAuxData()
-		{
-			return new RadarAuxData
-			{
-				ActiveScanDuration = ActiveScanDuration,
-				PassiveRangePerSquareMetre = PassiveRangePerSquareMetre
-			};
-		}
-
 		public override void SetDetails(SubSystemDetails details, bool instant = false)
 		{
 			if (Status != details.Status && ActiveScanPending)

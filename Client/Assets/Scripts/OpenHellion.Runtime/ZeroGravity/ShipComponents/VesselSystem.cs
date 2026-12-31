@@ -12,12 +12,6 @@ namespace ZeroGravity.ShipComponents
 	{
 		public SceneTriggerRoom Room;
 
-		public float PowerUpTime;
-
-		public float CoolDownTime;
-
-		public bool AutoReactivate = true;
-
 		public UnityEvent OnOnlineEvent;
 
 		public UnityEvent OnOfflineEvent;

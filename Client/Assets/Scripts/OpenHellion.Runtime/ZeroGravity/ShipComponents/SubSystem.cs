@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -14,16 +12,10 @@ namespace ZeroGravity.ShipComponents
 	{
 		[Space(5f)] public float OperationRate = 1f;
 
-		public bool AutoTuneOperationRate;
-
 		[Space(5f)] [SerializeField] [FormerlySerializedAs("triggerAnimtion")]
 		protected SceneTriggerAnimation triggerAnimation;
 
-		[Space(5f)] public SystemSpawnSettings[] SpawnSettings = new SystemSpawnSettings[0];
-
 		[Space(5f)] [Multiline] public string DebugInfo;
-
-		[NonSerialized] public float InputFactorStandby = 1f;
 
 		public abstract SubSystemType Type { get; }
 
@@ -96,16 +88,6 @@ namespace ZeroGravity.ShipComponents
 			parentVessel.ChangeStats(null, null, null, null, details);
 		}
 
-		public bool IsEventFinished()
-		{
-			if (triggerAnimation != null)
-			{
-				return triggerAnimation.IsEventFinished;
-			}
-
-			return true;
-		}
-
 		public virtual void SetDetails(SystemStatus status, SystemSecondaryStatus secondaryStatus, float operationRate,
 			bool instant = false)
 		{
@@ -157,80 +139,6 @@ namespace ZeroGravity.ShipComponents
 			SpaceObjectVessel parentVessel = _ParentVessel;
 			SubSystemDetails details = GetDetails(!IsSwitchedOn());
 			parentVessel.ChangeStats(null, null, null, null, details);
-		}
-
-		public virtual SubSystemData GetData()
-		{
-			if (ResourceContainers.Length > 0)
-			{
-				ResourceContainer[] resourceContainers = ResourceContainers;
-				foreach (ResourceContainer resourceContainer in resourceContainers)
-				{
-					if (resourceContainer == null)
-					{
-						throw new Exception("Reference(s) missing in Resource Containers list.");
-					}
-				}
-			}
-
-			List<int> list = new List<int>();
-			if (MachineryPartSlots != null)
-			{
-				SceneMachineryPartSlot[] machineryPartSlots = MachineryPartSlots;
-				foreach (SceneMachineryPartSlot sceneMachineryPartSlot in machineryPartSlots)
-				{
-					list.Add(sceneMachineryPartSlot.InSceneID);
-				}
-			}
-
-			List<int> list2 = new List<int>();
-			if (ResourceContainers != null)
-			{
-				ResourceContainer[] resourceContainers2 = ResourceContainers;
-				foreach (ResourceContainer resourceContainer2 in resourceContainers2)
-				{
-					list2.Add(resourceContainer2.InSceneID);
-				}
-			}
-
-			SubSystemData subSystemData = new SubSystemData
-			{
-				InSceneID = InSceneID,
-				Type = Type,
-				ResourceRequirements = ResourceRequirements,
-				SpawnSettings = SpawnSettings,
-				Status = Status,
-				MachineryPartSlots = list,
-				ResourceContainers = list2,
-				OperationRate = OperationRate,
-				AutoTuneOperationRate = AutoTuneOperationRate,
-				AutoReactivate = AutoReactivate,
-				CoolDownTime = CoolDownTime,
-				PowerUpTime = PowerUpTime,
-				AuxData = GetAuxData(),
-				RoomID = (!(Room == null)) ? Room.InSceneID : (-1)
-			};
-			return subSystemData;
-		}
-
-		public virtual float GetConsumption(DistributionSystemType resourceType)
-		{
-			if (Status != SystemStatus.Online)
-			{
-				return 0f;
-			}
-
-			ResourceRequirement[] resourceRequirements = ResourceRequirements;
-			foreach (ResourceRequirement resourceRequirement in resourceRequirements)
-			{
-				if (resourceRequirement.ResourceType == resourceType)
-				{
-					return resourceRequirement.Nominal * OperationRate * InputFactor +
-					       resourceRequirement.Standby * InputFactorStandby;
-				}
-			}
-
-			return 0f;
 		}
 	}
 }

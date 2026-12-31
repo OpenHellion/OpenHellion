@@ -17,13 +17,6 @@ namespace ZeroGravity.LevelDesign
 
 		public override string InteractionTip => Localization.CargoAttachPoint;
 
-		public override BaseAttachPointData GetData()
-		{
-			ResourcesTransferPointData data = new ResourcesTransferPointData();
-			FillBaseAPData(ref data);
-			return data;
-		}
-
 		protected override void Awake()
 		{
 			if (attachableTypesList == null || attachableTypesList.Count == 0)

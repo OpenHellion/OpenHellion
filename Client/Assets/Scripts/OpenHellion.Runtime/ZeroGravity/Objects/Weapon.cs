@@ -427,26 +427,6 @@ namespace ZeroGravity.Objects
 			return true;
 		}
 
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			List<WeaponModData> list = new List<WeaponModData>();
-			foreach (WeaponMod mod in Mods)
-			{
-				list.Add(new WeaponModData
-				{
-					Damage = mod.Damage,
-					PowerCons = mod.PowerConsuption,
-					Range = mod.Range,
-					RateOfFire = mod.RateOfFire
-				});
-			}
-
-			WeaponData baseAuxData = GetBaseAuxData<WeaponData>();
-			baseAuxData.weaponMods = list;
-			baseAuxData.CurrentMod = Mods.IndexOf(CurrentWeaponMod);
-			return baseAuxData;
-		}
-
 		public override void ReloadStepComplete(Player pl, AnimatorHelper.ReloadStepType reloadStepType,
 			ref Item currentReloadItem, ref Item newReloadItem)
 		{

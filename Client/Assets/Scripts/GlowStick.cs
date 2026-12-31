@@ -1,5 +1,4 @@
 using UnityEngine;
-using OpenHellion.Data;
 using OpenHellion.Network.Messages;
 using ZeroGravity.Objects;
 
@@ -24,13 +23,6 @@ public class GlowStick : Item
 	{
 		isOn = true;
 		return false;
-	}
-
-	public override DynamicObjectAuxData GetAuxData()
-	{
-		GlowStickData baseAuxData = GetBaseAuxData<GlowStickData>();
-		baseAuxData.IsOn = isOn;
-		return baseAuxData;
 	}
 
 	public override void ProcesStatsData(DynamicObjectStats dos)

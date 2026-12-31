@@ -126,8 +126,6 @@ namespace ZeroGravity.Objects
 
 		public bool HasMelee;
 
-		public float MeleeDamage;
-
 		public float MeleeRange;
 
 		[Title("ITEM DESTRUCTION")] public bool DestructAt0HP;
@@ -934,40 +932,6 @@ namespace ZeroGravity.Objects
 		public virtual bool ProcessSlotChange(Inventory inv, InventorySlot mySlot, InventorySlot nextSlot)
 		{
 			return false;
-		}
-
-		public virtual DynamicObjectAuxData GetAuxData()
-		{
-			return null;
-		}
-
-		public T GetBaseAuxData<T>() where T : DynamicObjectAuxData
-		{
-			List<ItemSlotData> list = new List<ItemSlotData>();
-			ItemSlot[] componentsInChildren = GetComponentsInChildren<ItemSlot>(includeInactive: true);
-			foreach (ItemSlot itemSlot in componentsInChildren)
-			{
-				list.Add(itemSlot.GetData());
-			}
-
-			DynamicObjectAuxData dynamicObjectAuxData = Activator.CreateInstance(typeof(T)) as DynamicObjectAuxData;
-			dynamicObjectAuxData.Category = Category;
-			dynamicObjectAuxData.ItemType = Type;
-			dynamicObjectAuxData.MaxHealth = MaxHealth;
-			dynamicObjectAuxData.Health = Health;
-			dynamicObjectAuxData.Armor = Armor;
-			dynamicObjectAuxData.Damageable = Damageable;
-			dynamicObjectAuxData.Repairable = Repairable;
-			dynamicObjectAuxData.UsageWear = UsageWear;
-			dynamicObjectAuxData.MeleeDamage = MeleeDamage;
-			dynamicObjectAuxData.Tier = Tier;
-			dynamicObjectAuxData.TierMultipliers = TierMultipliers;
-			dynamicObjectAuxData.AuxValues = AuxValues;
-			dynamicObjectAuxData.Slots = list;
-			dynamicObjectAuxData.ExplosionDamage = ExplosionDamage;
-			dynamicObjectAuxData.ExplosionDamageType = ExplosionDamageType;
-			dynamicObjectAuxData.ExplosionRadius = ExplosionRadius;
-			return dynamicObjectAuxData as T;
 		}
 
 		public ItemIngredientsData GetIngredientsData()

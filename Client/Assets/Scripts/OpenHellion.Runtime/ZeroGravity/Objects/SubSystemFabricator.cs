@@ -77,19 +77,6 @@ namespace ZeroGravity.Objects
 			return _Compartments[0];
 		}
 
-		public override SystemAuxData GetAuxData()
-		{
-			SubSystemFabricatorAuxData subSystemFabricatorAuxData = new SubSystemFabricatorAuxData();
-			subSystemFabricatorAuxData.TimePerResourceUnit = TimePerResourceUnit;
-			subSystemFabricatorAuxData.AllowedItemTypes = AllowedItemTypes;
-			subSystemFabricatorAuxData.AttachPoints = (from m in AttachPoints
-				where m != null
-				select m.InSceneID).ToList();
-			subSystemFabricatorAuxData.CargoCompartments = new List<CargoCompartmentData>
-				{ !(CargoResources == null) ? CargoResources.GetData() : null };
-			return subSystemFabricatorAuxData;
-		}
-
 		public override void SetDetails(SubSystemDetails details, bool instant = false)
 		{
 			base.SetDetails(details, instant);

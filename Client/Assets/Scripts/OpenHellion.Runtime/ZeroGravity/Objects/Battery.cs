@@ -1,5 +1,4 @@
 using UnityEngine.UI;
-using OpenHellion.Data;
 using OpenHellion.Network.Messages;
 
 namespace ZeroGravity.Objects
@@ -25,14 +24,6 @@ namespace ZeroGravity.Objects
 		public override void ChangeQuantity(float amount)
 		{
 			CurrentPower += amount;
-		}
-
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			BatteryData baseAuxData = GetBaseAuxData<BatteryData>();
-			baseAuxData.CurrentPower = CurrentPower;
-			baseAuxData.MaxPower = MaxPower;
-			return baseAuxData;
 		}
 
 		public override void ProcesStatsData(DynamicObjectStats dos)

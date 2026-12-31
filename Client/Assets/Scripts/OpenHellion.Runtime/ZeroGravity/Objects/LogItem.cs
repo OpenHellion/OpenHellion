@@ -42,12 +42,5 @@ namespace ZeroGravity.Objects
 			ToolTip = HeadingText.text;
 			Name = HeadingText.text;
 		}
-
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			LogItemData baseAuxData = GetBaseAuxData<LogItemData>();
-			baseAuxData.logID = LogID;
-			return baseAuxData;
-		}
 	}
 }

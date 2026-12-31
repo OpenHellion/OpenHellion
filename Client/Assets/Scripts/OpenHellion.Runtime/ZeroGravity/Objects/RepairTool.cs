@@ -118,17 +118,6 @@ namespace ZeroGravity.Objects
 			}
 		}
 
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			RepairToolData baseAuxData = GetBaseAuxData<RepairToolData>();
-			baseAuxData.UsageCooldown = UsageCooldown;
-			baseAuxData.RepairAmount = RepairAmount;
-			baseAuxData.Range = Range;
-			baseAuxData.FuelCompartment = FuelCompartment.GetData();
-			baseAuxData.FuelConsumption = FuelConsumption;
-			return baseAuxData;
-		}
-
 		private void Update()
 		{
 			if (active && Type == ItemType.FireExtinguisher && FuelCompartment.Resources[0].Quantity > float.Epsilon &&

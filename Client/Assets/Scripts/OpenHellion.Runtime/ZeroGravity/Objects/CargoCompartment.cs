@@ -198,25 +198,6 @@ namespace ZeroGravity.Objects
 
 		private List<ResourceType> allowedResources => allowedResourcesDict[CompartmentType];
 
-		public bool AllowOnlyOneType
-		{
-			get
-			{
-				if (CompartmentType == CargoCompartmentType.CargoBayResources ||
-				    CompartmentType == CargoCompartmentType.RawResources ||
-				    CompartmentType == CargoCompartmentType.RefinedResources ||
-				    CompartmentType == CargoCompartmentType.CraftingResources ||
-				    CompartmentType == CargoCompartmentType.Canister ||
-				    CompartmentType == CargoCompartmentType.CargoBayResources ||
-				    CompartmentType == CargoCompartmentType.RefinedCanister)
-				{
-					return false;
-				}
-
-				return true;
-			}
-		}
-
 		public List<CargoResourceData> Resources
 		{
 			get => _Resources;
@@ -267,20 +248,6 @@ namespace ZeroGravity.Objects
 		private void Start()
 		{
 			_ParentCargo = GetComponentInParent<ICargo>();
-		}
-
-		public CargoCompartmentData GetData()
-		{
-			CargoCompartmentData cargoCompartmentData = new CargoCompartmentData
-			{
-				Type = CompartmentType,
-				ID = ID,
-				Capacity = Capacity,
-				AllowedResources = allowedResources,
-				AllowOnlyOneType = AllowOnlyOneType,
-				Resources = Resources
-			};
-			return cargoCompartmentData;
 		}
 
 		public bool IsAllowed(ResourceType resourceType)

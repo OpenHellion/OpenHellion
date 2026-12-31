@@ -1,5 +1,3 @@
-using OpenHellion.Data;
-
 namespace ZeroGravity.LevelDesign
 {
 	public class SceneAttachPoint : BaseSceneAttachPoint
@@ -15,13 +13,6 @@ namespace ZeroGravity.LevelDesign
 
 				return base.InteractionTip;
 			}
-		}
-
-		public override BaseAttachPointData GetData()
-		{
-			AttachPointData data = new AttachPointData();
-			FillBaseAPData(ref data);
-			return data;
 		}
 
 		public void PickUpItem()

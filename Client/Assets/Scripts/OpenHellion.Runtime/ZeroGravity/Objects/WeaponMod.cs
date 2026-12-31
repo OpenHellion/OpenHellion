@@ -14,8 +14,6 @@ namespace ZeroGravity.Objects
 
 		public FireMode ModsFireMode;
 
-		public float PowerConsuption;
-
 		public float Damage;
 
 		public float RateOfFire;

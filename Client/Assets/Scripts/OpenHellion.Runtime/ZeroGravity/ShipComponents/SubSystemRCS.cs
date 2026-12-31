@@ -27,15 +27,6 @@ namespace ZeroGravity.ShipComponents
 
 		public override ResourceRequirement[] ResourceRequirements => _ResourceRequirements;
 
-		public override SystemAuxData GetAuxData()
-		{
-			SubSystemRCSAuxData subSystemRCSAuxData = new SubSystemRCSAuxData();
-			subSystemRCSAuxData.Acceleration = Acceleration;
-			subSystemRCSAuxData.RotationAcceleration = RotationAcceleration;
-			subSystemRCSAuxData.RotationStabilization = RotationStabilization;
-			return subSystemRCSAuxData;
-		}
-
 		public override void SetAuxDetails(IAuxDetails auxDetails)
 		{
 			MaxOperationRate = (auxDetails as RCSAuxDetails).MaxOperationRate;

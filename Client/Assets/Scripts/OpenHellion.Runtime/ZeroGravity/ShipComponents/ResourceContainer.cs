@@ -16,10 +16,6 @@ namespace ZeroGravity.ShipComponents
 
 		public CargoCompartment CargoCompartment;
 
-		public float NominalInput;
-
-		public float NominalOutput;
-
 		[NonSerialized] public float QuantityChangeRate;
 
 		private List<ICargoCompartment> _Compartments;
@@ -66,20 +62,6 @@ namespace ZeroGravity.ShipComponents
 		public ICargoCompartment GetCompartment(short? id)
 		{
 			return CargoCompartment;
-		}
-
-		public ResourceContainerData GetData()
-		{
-			ResourceContainerData resourceContainerData = new ResourceContainerData();
-			resourceContainerData.InSceneID = InSceneID;
-			resourceContainerData.DistributionSystemType = DistributionSystemType;
-			resourceContainerData.CargoCompartment =
-				((!(CargoCompartment != null)) ? null : CargoCompartment.GetData());
-			resourceContainerData.NominalInput = NominalInput;
-			resourceContainerData.NominalOutput = NominalOutput;
-			resourceContainerData.IsInUse = IsInUse;
-			resourceContainerData.AuxData = GetAuxData();
-			return resourceContainerData;
 		}
 
 		public void SetDetails(ResourceContainerDetails details)

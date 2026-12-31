@@ -22,8 +22,6 @@ namespace ZeroGravity.ShipComponents
 
 		public float ReverseAcceleration = 1000f;
 
-		public float AccelerationBuildup = 2f;
-
 		public override SubSystemType Type
 		{
 			get { return SubSystemType.Engine; }
@@ -37,15 +35,6 @@ namespace ZeroGravity.ShipComponents
 		public bool ThrustActive
 		{
 			get { return Status == SystemStatus.Online && OperationRate > 0f; }
-		}
-
-		public override SystemAuxData GetAuxData()
-		{
-			SubSystemEngineAuxData subSystemEngineAuxData = new SubSystemEngineAuxData();
-			subSystemEngineAuxData.Acceleration = Acceleration;
-			subSystemEngineAuxData.ReverseAcceleration = ReverseAcceleration;
-			subSystemEngineAuxData.AccelerationBuildup = AccelerationBuildup;
-			return subSystemEngineAuxData;
 		}
 	}
 }

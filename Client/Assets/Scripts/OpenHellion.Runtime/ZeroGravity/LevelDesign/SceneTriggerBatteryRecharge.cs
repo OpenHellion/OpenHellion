@@ -17,13 +17,6 @@ namespace ZeroGravity.LevelDesign
 
 		public override string InteractionTip => Localization.PowerRechargeStation;
 
-		public override BaseAttachPointData GetData()
-		{
-			BatteryRechargePointData data = new BatteryRechargePointData();
-			FillBaseAPData(ref data);
-			return data;
-		}
-
 		protected override void Awake()
 		{
 			if (attachableTypesList == null || attachableTypesList.Count == 0)

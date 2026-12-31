@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using OpenHellion.Data;
@@ -18,32 +17,11 @@ namespace ZeroGravity.LevelDesign
 		public int MinTier;
 
 		public int MaxTier;
-
-		[Tooltip("Part rate of decay [HP/hr]")]
-		public float PartDecay;
-
 		public bool isActive = true;
 
 		public int SlotIndex;
 
 		public VesselComponent ParentVesselComponent;
-
-		public override BaseAttachPointData GetData()
-		{
-			MachineryPartSlotData machineryPartSlotData = new MachineryPartSlotData
-			{
-				ItemTypes = new List<ItemType> { ItemType.MachineryPart },
-				Scope = Scope,
-				MaxTier = MaxTier,
-				MinTier = MinTier,
-				PartDecay = PartDecay,
-				IsActive = isActive,
-				SlotIndex = SlotIndex
-			};
-			MachineryPartSlotData data = machineryPartSlotData;
-			FillBaseAPData(ref data);
-			return data;
-		}
 
 		protected override void Awake()
 		{

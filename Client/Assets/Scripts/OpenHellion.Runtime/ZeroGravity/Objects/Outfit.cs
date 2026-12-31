@@ -32,44 +32,6 @@ namespace ZeroGravity.Objects
 			public int CycleIndex = -1;
 
 			public List<InventorySlot.AttachData> ItemsToAttach = new List<InventorySlot.AttachData>();
-
-			public List<ItemType> GetAttachableItemTypes()
-			{
-				List<ItemType> list = new List<ItemType>();
-				if (ItemsToAttach != null && ItemsToAttach.Count > 0)
-				{
-					foreach (InventorySlot.AttachData item in ItemsToAttach)
-					{
-						list.Add(item.ItemType);
-					}
-
-					return list;
-				}
-
-				return list;
-			}
-		}
-
-		[Serializable]
-		public class Stats
-		{
-			public float DmgReductionTorso;
-
-			public float DmgReductionAbdomen;
-
-			public float DmgReductionArms;
-
-			public float DmgReductionLegs;
-
-			public float DmgResistanceTorso = 1f;
-
-			public float DmgResistanceAbdomen = 1f;
-
-			public float DmgResistanceArms = 1f;
-
-			public float DmgResistanceLegs = 1f;
-
-			public float CollisionResistance = 1f;
 		}
 
 		public Transform OutfitTrans;
@@ -77,8 +39,6 @@ namespace ZeroGravity.Objects
 		public Transform FoldedOutfitTrans;
 
 		public List<SkinnedMeshRenderer> ArmSkins;
-
-		public Stats OutfitStats;
 
 		[SerializeField] public List<SlotGroup> slotGroups;
 
@@ -181,38 +141,6 @@ namespace ZeroGravity.Objects
 		public override void Special()
 		{
 			RequestAttach(MyPlayer.Instance.Inventory.OutfitSlot);
-		}
-
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			List<InventorySlotData> list = new List<InventorySlotData>();
-			short num = 1;
-			foreach (SlotGroup slotGroup in slotGroups)
-			{
-				foreach (SlotInfo slot in slotGroup.Slots)
-				{
-					list.Add(new InventorySlotData
-					{
-						SlotID = num++,
-						SlotType = slot.Type,
-						MustBeEmptyToRemoveOutfit = slot.MustBeEmptyToRemoveOutfit,
-						ItemTypes = slot.GetAttachableItemTypes()
-					});
-				}
-			}
-
-			OutfitData baseAuxData = GetBaseAuxData<OutfitData>();
-			baseAuxData.InventorySlots = list;
-			baseAuxData.DamageReductionTorso = OutfitStats.DmgReductionTorso;
-			baseAuxData.DamageReductionAbdomen = OutfitStats.DmgReductionAbdomen;
-			baseAuxData.DamageReductionArms = OutfitStats.DmgReductionArms;
-			baseAuxData.DamageReductionLegs = OutfitStats.DmgReductionLegs;
-			baseAuxData.DamageResistanceTorso = OutfitStats.DmgResistanceTorso;
-			baseAuxData.DamageResistanceAbdomen = OutfitStats.DmgResistanceAbdomen;
-			baseAuxData.DamageResistanceArms = OutfitStats.DmgResistanceArms;
-			baseAuxData.DamageResistanceLegs = OutfitStats.DmgResistanceLegs;
-			baseAuxData.CollisionResistance = OutfitStats.CollisionResistance;
-			return baseAuxData;
 		}
 
 		public List<Item> AllItems()

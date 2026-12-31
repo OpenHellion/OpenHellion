@@ -1,5 +1,4 @@
 using OpenHellion.Network.Messages;
-using OpenHellion.Data;
 
 namespace ZeroGravity.Objects
 {
@@ -19,11 +18,6 @@ namespace ZeroGravity.Objects
 		public void SendPackage()
 		{
 			World.SolarSystem.SendCommand(StateUpdateRequest.CommandType.UseHackingTool, GUID);
-		}
-
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			return GetBaseAuxData<DisposableHackingToolData>();
 		}
 
 		public override string QuantityCheck()

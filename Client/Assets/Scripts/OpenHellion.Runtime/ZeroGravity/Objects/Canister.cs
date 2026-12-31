@@ -48,13 +48,6 @@ namespace ZeroGravity.Objects
 
 		public SpaceObjectVessel ParentVessel => null;
 
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			CanisterData baseAuxData = GetBaseAuxData<CanisterData>();
-			baseAuxData.CargoCompartment = CargoCompartment.GetData();
-			return baseAuxData;
-		}
-
 		public override void ProcesStatsData(DynamicObjectStats dos)
 		{
 			base.ProcesStatsData(dos);

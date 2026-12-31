@@ -33,10 +33,6 @@ namespace ZeroGravity.LevelDesign
 
 		public bool External;
 
-		[Range(0f, 1f)] public float MalfunctionThreshold;
-
-		[Range(0f, 1f)] public float RepairThreshold;
-
 		[Space(10f)] [Range(0f, 1f)] public float PrimaryDamageVisualThreshold;
 
 		public GameObject PrimaryDamageVisual;
@@ -302,44 +298,6 @@ namespace ZeroGravity.LevelDesign
 					lightEffect.Light.intensity = 0f;
 				}
 			}
-		}
-
-		public VesselRepairPointData GetData()
-		{
-			if (DamageType == RepairPointDamageType.System && AffectedSystem == null)
-			{
-				throw new Exception("Affected system not set.");
-			}
-
-			if (Room == null)
-			{
-				SceneTriggerRoom componentInParent = GetComponentInParent<SceneTriggerRoom>();
-				if (componentInParent != null)
-				{
-					Room = GetComponentInParent<SceneTriggerRoom>();
-				}
-
-				if (Room == null && (DamageType == RepairPointDamageType.Breach ||
-				                     DamageType == RepairPointDamageType.Fire ||
-				                     DamageType == RepairPointDamageType.Gravity))
-				{
-					throw new Exception("Room not set.");
-				}
-			}
-
-			VesselRepairPointData vesselRepairPointData = new VesselRepairPointData
-			{
-				InSceneID = InSceneID,
-				RoomID = Room != null ? Room.InSceneID : -1,
-				DamageType = DamageType,
-				AffectedSystemID = (AffectedSystem == null || DamageType != RepairPointDamageType.System)
-					? -1
-					: AffectedSystem.InSceneID,
-				MalfunctionThreshold = MalfunctionThreshold,
-				RepairThreshold = RepairThreshold,
-				External = External
-			};
-			return vesselRepairPointData;
 		}
 
 		private void Start()

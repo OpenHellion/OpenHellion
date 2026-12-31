@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenHellion;
@@ -13,227 +12,61 @@ namespace ZeroGravity.LevelDesign
 {
 	public static class SceneHelper
 	{
-		public static List<StructureSceneConnectionData> GetStructureConnectionData(GameObject rootObject)
+		public static void FillSubSystems(SpaceObjectVessel vessel, GameObject sceneRoot,
+			Dictionary<int, SubSystem> subSystems, List<SubSystemDetails> subSystemsDetails)
 		{
-			return new List<StructureSceneConnectionData>();
-		}
-
-		public static List<SpawnPointData> GetSpawnPointsData(GameObject rootObject)
-		{
-			return new List<SpawnPointData>();
-		}
-
-		public static List<SubSystemData> GetSubSystemsData(GameObject rootObject)
-		{
-			return new List<SubSystemData>();
-		}
-
-		public static List<GeneratorData> GetGeneratorsData(GameObject rootObject)
-		{
-			return new List<GeneratorData>();
-		}
-
-		public static List<NameTagData> GetNameTagsData(GameObject rootObject)
-		{
-			return new List<NameTagData>();
-		}
-
-		public static List<VesselRepairPointData> GetVesselRepaitPointsData(GameObject rootObject)
-		{
-			return new List<VesselRepairPointData>();
-		}
-
-		public static List<AsteroidMiningPointData> GetMiningPointsData(GameObject rootObject)
-		{
-			return new List<AsteroidMiningPointData>();
-		}
-
-		public static List<ResourceContainerData> GetResourceContainersData(GameObject rootObject)
-		{
-			return new List<ResourceContainerData>();
-		}
-
-		public static List<DynamicObjectSceneData> GetDynamicObjectsData(GameObject rootObject)
-		{
-			return new List<DynamicObjectSceneData>();
-		}
-
-		public static List<BaseAttachPointData> GetAttachPointData(GameObject rootObject)
-		{
-			return new List<BaseAttachPointData>();
-		}
-
-		public static List<SceneDockingPortData> GetSceneDockingPortData(GameObject rootObject)
-		{
-			return new List<SceneDockingPortData>();
-		}
-
-		public static List<SpawnObjectsWithChanceData> GetSpawnObjectsWithChanceData(GameObject rootObject)
-		{
-			return new List<SpawnObjectsWithChanceData>();
-		}
-
-		public static CargoBayData GetSceneCargoBayData(GameObject rootObject)
-		{
-			return null;
-		}
-
-		public static List<RoomData> GetRoomTriggersData(GameObject rootObject)
-		{
-			return new List<RoomData>();
-		}
-
-		public static float VolumeOfGameObject(GameObject gobj)
-		{
-			bool flag = gobj.GetComponent<SceneTriggerRoom>() != null;
-			float num = 0f;
-			Collider[] componentsInChildren = gobj.GetComponentsInChildren<Collider>();
-			foreach (Collider collider in componentsInChildren)
+			foreach (SubSystem subSystem in sceneRoot.GetComponentsInChildren<SubSystem>())
 			{
-				if (collider != null && (!flag || (flag &&
-				                                   (collider.gameObject.GetComponent<SceneTriggerRoomSegment>() !=
-					                                   null || collider.gameObject == gobj))))
+				subSystems[subSystem.InSceneID] = subSystem;
+				subSystem.SetParentVessel(vessel);
+				SubSystemDetails details = subSystemsDetails?.Find(m => m.InSceneID == subSystem.InSceneID);
+				if (details != null)
 				{
-					MeshFilter component = collider.GetComponent<MeshFilter>();
-					if (component == null || collider is BoxCollider)
-					{
-						Vector3 size = collider.bounds.size;
-						num += size.x * size.y * size.z * collider.transform.lossyScale.x *
-						       collider.transform.lossyScale.y * collider.transform.lossyScale.z;
-					}
-					else
-					{
-						num += VolumeOfMesh(component.sharedMesh) * collider.transform.lossyScale.x *
-						       collider.transform.lossyScale.y * collider.transform.lossyScale.z;
-					}
-				}
-			}
-
-			return num;
-		}
-
-		public static float SignedVolumeOfTriangle(Vector3 p1, Vector3 p2, Vector3 p3)
-		{
-			float num = p3.x * p2.y * p1.z;
-			float num2 = p2.x * p3.y * p1.z;
-			float num3 = p3.x * p1.y * p2.z;
-			float num4 = p1.x * p3.y * p2.z;
-			float num5 = p2.x * p1.y * p3.z;
-			float num6 = p1.x * p2.y * p3.z;
-			return 1f / 6f * (0f - num + num2 + num3 - num4 - num5 + num6);
-		}
-
-		public static float VolumeOfMesh(Mesh mesh)
-		{
-			float num = 0f;
-			Vector3[] vertices = mesh.vertices;
-			int[] triangles = mesh.triangles;
-			for (int i = 0; i < mesh.triangles.Length; i += 3)
-			{
-				Vector3 p = vertices[triangles[i]];
-				Vector3 p2 = vertices[triangles[i + 1]];
-				Vector3 p3 = vertices[triangles[i + 2]];
-				num += SignedVolumeOfTriangle(p, p2, p3);
-			}
-
-			return Mathf.Abs(num);
-		}
-
-		public static List<DoorData> GetDoorsData(GameObject rootObject,
-			string doorAirParticlesPrefabPath = "Assets/Prefabs/FX/Particles/AirDoorParticles.prefab",
-			bool isAutoSaveAll = false)
-		{
-			return new List<DoorData>();
-		}
-
-		public static List<SceneTriggerExecutorData> GetSceneTriggerExecutorsData(GameObject rootObject)
-		{
-			return new List<SceneTriggerExecutorData>();
-		}
-
-		public static void FillSubSystems(GameObject sceneRoot, Dictionary<int, SubSystem> subSystemsDict,
-			List<SubSystemDetails> subSystemsDetails)
-		{
-			SubSystem[] componentsInChildren = sceneRoot.GetComponentsInChildren<SubSystem>();
-			foreach (SubSystem subSys in componentsInChildren)
-			{
-				subSystemsDict[subSys.InSceneID] = subSys;
-				subSys.SetParentVessel(sceneRoot.GetComponentInParent<GeometryRoot>().MainObject as SpaceObjectVessel);
-				if (subSystemsDetails != null)
-				{
-					SubSystemDetails subSystemDetails =
-						subSystemsDetails.Find((SubSystemDetails m) => m.InSceneID == subSys.InSceneID);
-					if (subSystemDetails != null)
-					{
-						subSys.SetDetails(subSystemDetails, instant: true);
-					}
+					subSystem.SetDetails(details, instant: true);
 				}
 			}
 		}
 
-		public static void FillGenerators(GameObject sceneRoot, Dictionary<int, Generator> generatorsDict,
-			List<GeneratorDetails> generatorsDetails)
+		public static void FillGenerators(SpaceObjectVessel vessel, GameObject sceneRoot,
+			Dictionary<int, Generator> generators, List<GeneratorDetails> generatorsDetails)
 		{
-			Generator[] componentsInChildren = sceneRoot.GetComponentsInChildren<Generator>();
-			foreach (Generator generator in componentsInChildren)
+			foreach (Generator generator in sceneRoot.GetComponentsInChildren<Generator>())
 			{
-				generatorsDict[generator.InSceneID] = generator;
-				generator.SetParentVessel(
-					sceneRoot.GetComponentInParent<GeometryRoot>().MainObject as SpaceObjectVessel);
-				if (generatorsDetails != null)
+				generators[generator.InSceneID] = generator;
+				generator.SetParentVessel(vessel);
+				GeneratorDetails details = generatorsDetails?.Find(m => m.InSceneID == generator.InSceneID);
+				if (details != null)
 				{
-					GeneratorDetails generatorDetails =
-						generatorsDetails.Find((GeneratorDetails m) => m.InSceneID == generator.InSceneID);
-					if (generatorDetails != null)
-					{
-						generator.SetDetails(generatorDetails);
-					}
+					generator.SetDetails(details);
 				}
 			}
 		}
 
 		public static void FillRoomTriggers(SpaceObjectVessel vessel, GameObject sceneRoot,
-			Dictionary<int, SceneTriggerRoom> roomTriggersDict, List<RoomDetails> roomTriggersDetails)
+			Dictionary<int, SceneTriggerRoom> roomTriggers, List<RoomDetails> roomTriggersDetails)
 		{
-			SceneTriggerRoom[] componentsInChildren = sceneRoot.GetComponentsInChildren<SceneTriggerRoom>();
-			foreach (SceneTriggerRoom str in componentsInChildren)
+			foreach (SceneTriggerRoom roomTrigger in sceneRoot.GetComponentsInChildren<SceneTriggerRoom>())
 			{
-				roomTriggersDict[str.InSceneID] = str;
-				str.ParentVessel = vessel;
-				if (roomTriggersDetails != null)
+				roomTriggers[roomTrigger.InSceneID] = roomTrigger;
+				roomTrigger.ParentVessel = vessel;
+				RoomDetails details = roomTriggersDetails?.Find(m => m.InSceneID == roomTrigger.InSceneID);
+				if (details != null)
 				{
-					RoomDetails roomDetails = roomTriggersDetails.Find((RoomDetails m) => m.InSceneID == str.InSceneID);
-					if (roomDetails != null)
-					{
-						str.UseGravity = roomDetails.UseGravity;
-						str.AirPressure = roomDetails.AirPressure;
-						str.AirQuality = roomDetails.AirQuality;
-					}
+					roomTrigger.UseGravity = details.UseGravity;
+					roomTrigger.AirPressure = details.AirPressure;
+					roomTrigger.AirQuality = details.AirQuality;
 				}
 			}
 		}
 
-		public static void FillNameTags(Ship ship, GameObject sceneRoot, Dictionary<int, SceneNameTag> nameTags,
-			List<NameTagData> nameTagDetails)
+		public static void FillNameTags(Ship ship, GameObject sceneRoot, Dictionary<int, SceneNameTag> nameTags)
 		{
-			SceneNameTag[] componentsInChildren =
-				sceneRoot.GetComponentsInChildren<SceneNameTag>(includeInactive: true);
-			foreach (SceneNameTag obj in componentsInChildren)
+			foreach (SceneNameTag nameTag in sceneRoot.GetComponentsInChildren<SceneNameTag>(includeInactive: true))
 			{
-				if (obj.Local)
+				if (!nameTag.Local)
 				{
-					continue;
-				}
-
-				nameTags[obj.InSceneID] = obj;
-				obj.ParentVessel = ship;
-				if (nameTagDetails != null)
-				{
-					NameTagData nameTagData = nameTagDetails.Find((NameTagData m) => m.InSceneID == obj.InSceneID);
-					if (nameTagData != null)
-					{
-						obj.NameTagText = nameTagData.NameTagText;
-					}
+					nameTags[nameTag.InSceneID] = nameTag;
+					nameTag.ParentVessel = ship;
 				}
 			}
 		}
@@ -241,113 +74,87 @@ namespace ZeroGravity.LevelDesign
 		public static void FillRepairPoints(Ship ship, GameObject sceneRoot,
 			Dictionary<int, VesselRepairPoint> repairPoints, List<VesselRepairPointDetails> repairPointsDetails)
 		{
-			VesselRepairPoint[] componentsInChildren =
-				sceneRoot.GetComponentsInChildren<VesselRepairPoint>(includeInactive: true);
-			foreach (VesselRepairPoint obj in componentsInChildren)
+			foreach (VesselRepairPoint repairPoint in sceneRoot.GetComponentsInChildren<VesselRepairPoint>(includeInactive: true))
 			{
-				repairPoints[obj.InSceneID] = obj;
-				obj.ParentVessel = ship;
-				if (repairPointsDetails != null)
+				repairPoints[repairPoint.InSceneID] = repairPoint;
+				repairPoint.ParentVessel = ship;
+				VesselRepairPointDetails details = repairPointsDetails?.Find(m => m.InSceneID == repairPoint.InSceneID);
+				if (details != null)
 				{
-					VesselRepairPointDetails vesselRepairPointDetails =
-						repairPointsDetails.Find((VesselRepairPointDetails m) => m.InSceneID == obj.InSceneID);
-					if (vesselRepairPointDetails != null)
-					{
-						obj.MaxHealth = vesselRepairPointDetails.MaxHealth;
-						obj.Health = vesselRepairPointDetails.Health;
-						obj.SecondaryDamageActive = vesselRepairPointDetails.SecondaryDamageActive;
-					}
+					repairPoint.MaxHealth = details.MaxHealth;
+					repairPoint.Health = details.Health;
+					repairPoint.SecondaryDamageActive = details.SecondaryDamageActive;
 				}
 			}
 		}
 
 		public static void FillMiningPoints(Asteroid asteroid, GameObject sceneRoot,
-			Dictionary<int, AsteroidMiningPoint> repairPoints, AsteroidMiningPointDetails[] miningPointsDetails)
+			Dictionary<int, AsteroidMiningPoint> miningPoints, AsteroidMiningPointDetails[] miningPointsDetails)
 		{
-			AsteroidMiningPoint[] componentsInChildren =
-				sceneRoot.GetComponentsInChildren<AsteroidMiningPoint>(includeInactive: true);
-			foreach (AsteroidMiningPoint obj in componentsInChildren)
+			foreach (AsteroidMiningPoint miningPoint in sceneRoot.GetComponentsInChildren<AsteroidMiningPoint>(includeInactive: true))
 			{
-				repairPoints[obj.InSceneID] = obj;
-				obj.ParentVessel = asteroid;
-				if (miningPointsDetails != null)
+				miningPoints[miningPoint.InSceneID] = miningPoint;
+				miningPoint.ParentVessel = asteroid;
+				AsteroidMiningPointDetails details = miningPointsDetails?.FirstOrDefault(m => m.InSceneID == miningPoint.InSceneID);
+				if (details != null)
 				{
-					AsteroidMiningPointDetails asteroidMiningPointDetails =
-						miningPointsDetails.FirstOrDefault((AsteroidMiningPointDetails m) => m.InSceneID == obj.InSceneID);
-					if (asteroidMiningPointDetails != null)
-					{
-						obj.SetDetails(asteroidMiningPointDetails);
-					}
+					miningPoint.SetDetails(details);
 				}
 			}
 		}
 
 		public static void FillResourceContainers(GameObject sceneRoot,
-			Dictionary<int, ResourceContainer> resourceContainersDict,
-			List<ResourceContainerDetails> resourceContainersDetails)
+			Dictionary<int, ResourceContainer> resourceContainers, List<ResourceContainerDetails> resourceContainersDetails)
 		{
-			ResourceContainer[] componentsInChildren = sceneRoot.GetComponentsInChildren<ResourceContainer>();
-			foreach (ResourceContainer rc in componentsInChildren)
+			foreach (ResourceContainer resourceContainer in sceneRoot.GetComponentsInChildren<ResourceContainer>())
 			{
-				resourceContainersDict[rc.InSceneID] = rc;
-				if (resourceContainersDetails != null)
+				resourceContainers[resourceContainer.InSceneID] = resourceContainer;
+				ResourceContainerDetails details = resourceContainersDetails?.Find(m => m.InSceneID == resourceContainer.InSceneID);
+				if (details != null)
 				{
-					ResourceContainerDetails resourceContainerDetails =
-						resourceContainersDetails.Find((ResourceContainerDetails m) => m.InSceneID == rc.InSceneID);
-					if (resourceContainerDetails != null)
-					{
-						rc.SetDetails(resourceContainerDetails);
-					}
+					resourceContainer.SetDetails(details);
 				}
 			}
 		}
 
 		public static void FillDoors(SpaceObjectVessel vessel, GameObject sceneRoot,
-			Dictionary<int, SceneDoor> doorsDict, List<DoorDetails> doorsDetails)
+			Dictionary<int, SceneDoor> doors, List<DoorDetails> doorsDetails)
 		{
-			SceneDoor[] componentsInChildren = sceneRoot.GetComponentsInChildren<SceneDoor>();
-			foreach (SceneDoor sd in componentsInChildren)
+			foreach (SceneDoor door in sceneRoot.GetComponentsInChildren<SceneDoor>())
 			{
-				doorsDict[sd.InSceneID] = sd;
-				sd.ParentVessel = vessel;
-				if (doorsDetails != null)
+				doors[door.InSceneID] = door;
+				door.ParentVessel = vessel;
+				DoorDetails details = doorsDetails?.Find(m => m.InSceneID == door.InSceneID);
+				if (details != null)
 				{
-					DoorDetails doorDetails = doorsDetails.Find((DoorDetails m) => m.InSceneID == sd.InSceneID);
-					if (doorDetails != null)
-					{
-						sd.SetDoorDetails(doorDetails, isInstant: true);
-					}
+					door.SetDoorDetails(details, isInstant: true);
 				}
 			}
 		}
 
 		public static void FillSceneTriggerExecutors(SpaceObjectVessel vessel, GameObject sceneRoot,
-			Dictionary<int, SceneTriggerExecutor> SceneTriggerExecutors)
+			Dictionary<int, SceneTriggerExecutor> sceneTriggerExecutors)
 		{
-			foreach (SceneTriggerExecutor ste in sceneRoot.GetComponentsInChildren<SceneTriggerExecutor>(includeInactive: true))
+			foreach (SceneTriggerExecutor executor in sceneRoot.GetComponentsInChildren<SceneTriggerExecutor>(includeInactive: true))
 			{
-				SceneTriggerExecutors[ste.InSceneID] = ste;
-				ste.ParentVessel = vessel;
+				sceneTriggerExecutors[executor.InSceneID] = executor;
+				executor.ParentVessel = vessel;
 			}
 		}
 
 		public static void FillAttachPoints(SpaceObjectVessel vessel, GameObject sceneRoot,
-			Dictionary<int, BaseSceneAttachPoint> attachPointDict, List<AttachPointDetails> AttachPointsDetails)
+			Dictionary<int, BaseSceneAttachPoint> attachPoints, List<AttachPointDetails> attachPointsDetails)
 		{
-			BaseSceneAttachPoint[] componentsInChildren = sceneRoot.GetComponentsInChildren<BaseSceneAttachPoint>();
-			foreach (BaseSceneAttachPoint bsap in componentsInChildren)
+			foreach (BaseSceneAttachPoint attachPoint in sceneRoot.GetComponentsInChildren<BaseSceneAttachPoint>())
 			{
-				attachPointDict[bsap.InSceneID] = bsap;
-				bsap.ParentVessel = vessel;
-				if (AttachPointsDetails != null && bsap is SceneMachineryPartSlot)
+				attachPoints[attachPoint.InSceneID] = attachPoint;
+				attachPoint.ParentVessel = vessel;
+				if (attachPoint is SceneMachineryPartSlot machineryPartSlot)
 				{
-					AttachPointDetails attachPointDetails =
-						AttachPointsDetails.Find((AttachPointDetails m) => m.InSceneID == bsap.InSceneID);
-					if (attachPointDetails != null && attachPointDetails.AuxDetails != null)
+					AttachPointDetails details = attachPointsDetails?.Find(m => m.InSceneID == attachPoint.InSceneID);
+					if (details?.AuxDetails != null)
 					{
-						(bsap as SceneMachineryPartSlot).SetActive(
-							(attachPointDetails.AuxDetails as MachineryPartSlotAuxDetails).IsActive,
-							changeStats: false);
+						machineryPartSlot.SetActive(((MachineryPartSlotAuxDetails)details.AuxDetails).IsActive, changeStats: false);
 					}
 				}
 			}
@@ -356,149 +163,66 @@ namespace ZeroGravity.LevelDesign
 		public static void FillSceneDockingPorts(Ship ship, GameObject sceneRoot,
 			Dictionary<int, SceneDockingPort> sceneDockingPorts)
 		{
-			foreach (SceneDockingPort obj in sceneRoot.GetComponentsInChildren<SceneDockingPort>(includeInactive: true))
+			foreach (SceneDockingPort dockingPort in sceneRoot.GetComponentsInChildren<SceneDockingPort>(includeInactive: true))
 			{
-				sceneDockingPorts[obj.InSceneID] = obj;
-				obj.ParentShip = ship;
+				sceneDockingPorts[dockingPort.InSceneID] = dockingPort;
+				dockingPort.ParentShip = ship;
 			}
 		}
 
-		public static void FillSpawnWithChanceData(GameObject sceneRoot,
-			List<SpawnObjectsWithChanceDetails> SpawnChanceDetails)
+		public static void FillSpawnWithChanceData(GameObject sceneRoot, List<SpawnObjectsWithChanceDetails> spawnChanceDetails)
 		{
-			SpawnObjectsWithChanceScene[] componentsInChildren =
-				sceneRoot.GetComponentsInChildren<SpawnObjectsWithChanceScene>();
-			foreach (SpawnObjectsWithChanceScene sow in componentsInChildren)
+			foreach (SpawnObjectsWithChanceScene spawnWithChance in sceneRoot.GetComponentsInChildren<SpawnObjectsWithChanceScene>())
 			{
-				SpawnObjectsWithChanceDetails spawnObjectsWithChanceDetails =
-					SpawnChanceDetails.Find((SpawnObjectsWithChanceDetails m) => m.InSceneID == sow.InSceneID);
-				if (spawnObjectsWithChanceDetails != null)
+				SpawnObjectsWithChanceDetails details = spawnChanceDetails.Find(m => m.InSceneID == spawnWithChance.InSceneID);
+				if (details != null)
 				{
-					sow.SetDetails(spawnObjectsWithChanceDetails);
+					spawnWithChance.SetDetails(details);
 				}
 			}
 		}
 
-		public static void FillCargoBays(GameObject sceneRoot, Dictionary<int, SceneCargoBay> cargoBaysDict,
-			List<CargoBayDetails> cargoBaysDetails)
+		public static void FillSpawnPoints(Ship ship, GameObject sceneRoot, Dictionary<int, SceneSpawnPoint> sceneSpawnPoints)
 		{
-			SceneCargoBay[] componentsInChildren = sceneRoot.GetComponentsInChildren<SceneCargoBay>();
-			foreach (SceneCargoBay cargoBay in componentsInChildren)
+			foreach (SceneSpawnPoint spawnPoint in sceneRoot.GetComponentsInChildren<SceneSpawnPoint>(includeInactive: true))
 			{
-				cargoBaysDict[cargoBay.InSceneID] = cargoBay;
-				if (cargoBaysDetails != null)
-				{
-					CargoBayDetails cargoBayDetails =
-						cargoBaysDetails.Find((CargoBayDetails m) => m.InSceneID == cargoBay.InSceneID);
-					if (cargoBayDetails != null)
-					{
-						cargoBay.SetDetails(cargoBayDetails);
-					}
-				}
+				sceneSpawnPoints[spawnPoint.InSceneID] = spawnPoint;
+				spawnPoint.ParentVessel = ship;
 			}
 		}
 
-		public static void FillSpawnPoints(Ship sh, GameObject sceneRoot,
-			Dictionary<int, SceneSpawnPoint> sceneSpawnPoints, List<SpawnPointStats> sceneSpawnPointStats)
+		public static void FillCubemapProbes(GameObject sceneRoot, World world)
 		{
-			SceneSpawnPoint[] componentsInChildren =
-				sceneRoot.GetComponentsInChildren<SceneSpawnPoint>(includeInactive: true);
-			foreach (SceneSpawnPoint obj in componentsInChildren)
+			foreach (CubemapProbe cubemapProbe in sceneRoot.GetComponentsInChildren<CubemapProbe>())
 			{
-				sceneSpawnPoints[obj.InSceneID] = obj;
-				obj.ParentVessel = sh;
-				if (sceneSpawnPointStats != null)
-				{
-					SpawnPointStats spawnPointStats =
-						sceneSpawnPointStats.Find((SpawnPointStats m) => m.InSceneID == obj.InSceneID);
-					if (spawnPointStats != null)
-					{
-						obj.SetStats(spawnPointStats);
-					}
-				}
+				world.CubemapRenderer.AddReflectionProbe(cubemapProbe.GetComponent<ReflectionProbe>());
 			}
 		}
 
-		public static void FillCubemapProbes(GameObject sceneRoot, World state)
+		public static void RemoveCubemapProbes(GameObject sceneRoot, World world)
 		{
-			CubemapProbe[] componentsInChildren = sceneRoot.GetComponentsInChildren<CubemapProbe>();
-			foreach (CubemapProbe cubemapProbe in componentsInChildren)
+			foreach (CubemapProbe cubemapProbe in sceneRoot.GetComponentsInChildren<CubemapProbe>())
 			{
-				state.CubemapRenderer.AddReflectionProbe(cubemapProbe.GetComponent<ReflectionProbe>());
-			}
-		}
-
-		public static void RemoveCubemapProbes(GameObject sceneRoot, World state)
-		{
-			CubemapProbe[] componentsInChildren = sceneRoot.GetComponentsInChildren<CubemapProbe>();
-			foreach (CubemapProbe cubemapProbe in componentsInChildren)
-			{
-				state.CubemapRenderer.RemoveReflectionProbe(cubemapProbe.GetComponent<ReflectionProbe>());
-			}
-		}
-
-		public static void SerializeOcclusionObjects(GameObject sceneRoot)
-		{
-			ZeroOccluder[] componentsInChildren =
-				sceneRoot.GetComponentsInChildren<ZeroOccluder>(includeInactive: true);
-			foreach (ZeroOccluder zeroOccluder in componentsInChildren)
-			{
-				zeroOccluder.SerializeOcclusionObjects();
+				world.CubemapRenderer.RemoveReflectionProbe(cubemapProbe.GetComponent<ReflectionProbe>());
 			}
 		}
 
 		public static bool CompareTags(string sceneTags, string objectTags)
 		{
-			if (objectTags == null)
-			{
-				objectTags = string.Empty;
-			}
-
-			if (sceneTags == null)
-			{
-				sceneTags = string.Empty;
-			}
-
-			if (sceneTags == objectTags)
-			{
-				return true;
-			}
-
-			string[] array = objectTags.Split(';');
-			string[] array2 = sceneTags.Split(';');
-			foreach (string text in array2)
-			{
-				string[] array3 = array;
-				foreach (string text2 in array3)
-				{
-					if (text == text2)
-					{
-						return true;
-					}
-				}
-			}
-
-			return false;
+			return (sceneTags ?? string.Empty).Split(';').Intersect((objectTags ?? string.Empty).Split(';')).Any();
 		}
 
 		public static void FillEmblems(GameObject sceneRoot, SpaceObjectVessel vessel)
 		{
-			SceneVesselEmblem[] componentsInChildren =
-				sceneRoot.GetComponentsInChildren<SceneVesselEmblem>(includeInactive: true);
-			foreach (SceneVesselEmblem item in componentsInChildren)
-			{
-				vessel.Emblems.Add(item);
-			}
+			vessel.Emblems.AddRange(sceneRoot.GetComponentsInChildren<SceneVesselEmblem>(includeInactive: true));
 		}
 
 		public static void FillDamagePoints(GameObject sceneRoot, SpaceObjectVessel vessel)
 		{
 			vessel.DamagePoints = new List<DamagePointData>();
-			SceneDamagePoint[] componentsInChildren =
-				sceneRoot.GetComponentsInChildren<SceneDamagePoint>(includeInactive: true);
-			foreach (SceneDamagePoint sceneDamagePoint in componentsInChildren)
+			foreach (SceneDamagePoint sceneDamagePoint in sceneRoot.GetComponentsInChildren<SceneDamagePoint>(includeInactive: true))
 			{
-				sceneDamagePoint.Effects = sceneDamagePoint.Effects.Where((GameObject m) => m != null).ToList();
+				sceneDamagePoint.Effects = sceneDamagePoint.Effects.Where(effect => effect != null).ToList();
 				if (sceneDamagePoint.Effects.Count > 0)
 				{
 					sceneDamagePoint.transform.parent.gameObject.Activate(value: true);
@@ -514,63 +238,50 @@ namespace ZeroGravity.LevelDesign
 					});
 				}
 
-				UnityEngine.Object.Destroy(sceneDamagePoint.gameObject);
+				Object.Destroy(sceneDamagePoint.gameObject);
 			}
 		}
 
 		public static void CheckTags(GameObject sceneRoot, string sceneTags)
 		{
-			SceneObjectTag[] componentsInChildren =
-				sceneRoot.GetComponentsInChildren<SceneObjectTag>(includeInactive: true);
-			foreach (SceneObjectTag sceneObjectTag in componentsInChildren)
+			foreach (SceneObjectTag sceneObjectTag in sceneRoot.GetComponentsInChildren<SceneObjectTag>(includeInactive: true))
 			{
-				if (sceneObjectTag.TagAction != 0)
+				if (sceneObjectTag.TagAction != TagAction.None)
 				{
-					bool flag = CompareTags(sceneTags, SceneTagObject.TagsToString(sceneObjectTag.Tags));
-					sceneObjectTag.gameObject.SetActive(
-						(sceneObjectTag.TagAction == TagAction.DisableIfTagIs && !flag) ||
-						(sceneObjectTag.TagAction == TagAction.EnableIfTagIs && flag));
+					sceneObjectTag.gameObject.SetActive(CompareTags(sceneTags, SceneTagObject.TagsToString(sceneObjectTag.Tags)) ==
+					                                    (sceneObjectTag.TagAction == TagAction.EnableIfTagIs));
 				}
 			}
 
-			SceneTriggerExecutor[] componentsInChildren2 =
-				sceneRoot.GetComponentsInChildren<SceneTriggerExecutor>(includeInactive: true);
-			foreach (SceneTriggerExecutor SceneTriggerExecutor in componentsInChildren2)
+			SceneTrigger[] sceneTriggers = sceneRoot.GetComponentsInChildren<SceneTrigger>(includeInactive: true);
+			foreach (SceneTriggerExecutor executor in sceneRoot.GetComponentsInChildren<SceneTriggerExecutor>(includeInactive: true))
 			{
-				if (SceneTriggerExecutor.TagAction == TagAction.None)
+				if (executor.TagAction == TagAction.None)
 				{
 					continue;
 				}
 
-				bool flag2 = CompareTags(sceneTags, SceneTriggerExecutor.Tags);
-				SceneTriggerExecutor.enabled = (SceneTriggerExecutor.TagAction == TagAction.DisableIfTagIs && !flag2) ||
-				                               (SceneTriggerExecutor.TagAction == TagAction.EnableIfTagIs && flag2);
-				SceneTrigger[] componentsInChildren3 =
-					sceneRoot.GetComponentsInChildren<SceneTrigger>(includeInactive: true);
-				foreach (SceneTrigger sceneTrigger in componentsInChildren3)
+				executor.enabled = CompareTags(sceneTags, executor.Tags) == (executor.TagAction == TagAction.EnableIfTagIs);
+				foreach (SceneTrigger sceneTrigger in sceneTriggers)
 				{
-					if (sceneTrigger.Executor == SceneTriggerExecutor)
+					if (sceneTrigger.Executor == executor)
 					{
-						Collider[] components = sceneTrigger.GetComponents<Collider>();
-						foreach (Collider collider in components)
+						foreach (Collider collider in sceneTrigger.GetComponents<Collider>())
 						{
-							collider.enabled = SceneTriggerExecutor.enabled;
+							collider.enabled = executor.enabled;
 						}
 
-						sceneTrigger.enabled = SceneTriggerExecutor.enabled;
+						sceneTrigger.enabled = executor.enabled;
 					}
 				}
 			}
 
-			SceneSpawnPoint[] componentsInChildren4 =
-				sceneRoot.GetComponentsInChildren<SceneSpawnPoint>(includeInactive: true);
-			foreach (SceneSpawnPoint sceneSpawnPoint in componentsInChildren4)
+			foreach (SceneSpawnPoint sceneSpawnPoint in sceneRoot.GetComponentsInChildren<SceneSpawnPoint>(includeInactive: true))
 			{
-				if (sceneSpawnPoint.TagAction != 0)
+				if (sceneSpawnPoint.TagAction != TagAction.None)
 				{
-					bool flag3 = CompareTags(sceneTags, sceneSpawnPoint.Tags);
-					sceneSpawnPoint.enabled = (sceneSpawnPoint.TagAction == TagAction.DisableIfTagIs && !flag3) ||
-					                          (sceneSpawnPoint.TagAction == TagAction.EnableIfTagIs && flag3);
+					sceneSpawnPoint.enabled = CompareTags(sceneTags, sceneSpawnPoint.Tags) ==
+					                          (sceneSpawnPoint.TagAction == TagAction.EnableIfTagIs);
 				}
 			}
 		}

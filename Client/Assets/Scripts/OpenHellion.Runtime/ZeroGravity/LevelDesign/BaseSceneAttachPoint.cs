@@ -146,38 +146,6 @@ namespace ZeroGravity.LevelDesign
 			return result;
 		}
 
-		public abstract BaseAttachPointData GetData();
-
-		protected void FillBaseAPData<T>(ref T data) where T : BaseAttachPointData
-		{
-			List<ItemType> list = new List<ItemType>();
-			List<GenericItemSubType> list2 = new List<GenericItemSubType>();
-			List<MachineryPartType> list3 = new List<MachineryPartType>();
-			if (attachableTypesList != null && attachableTypesList.Count > 0)
-			{
-				foreach (AttachPointTransformData attachableTypes in attachableTypesList)
-				{
-					if (attachableTypes.ItemType == ItemType.GenericItem)
-					{
-						list2.Add(attachableTypes.GenericItemType);
-					}
-					else if (attachableTypes.ItemType == ItemType.MachineryPart)
-					{
-						list3.Add(attachableTypes.MachineryPartType);
-					}
-					else if (attachableTypes.ItemType != 0)
-					{
-						list.Add(attachableTypes.ItemType);
-					}
-				}
-			}
-
-			data.InSceneID = InSceneID;
-			data.ItemTypes = list.Distinct().ToList();
-			data.GenericSubTypes = list2.Distinct().ToList();
-			data.MachineryPartTypes = list3.Distinct().ToList();
-		}
-
 		protected virtual void Awake()
 		{
 			if (Collider == null)

@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
-using OpenHellion.Data;
 
 namespace ZeroGravity.LevelDesign
 {
@@ -19,51 +16,5 @@ namespace ZeroGravity.LevelDesign
 		public GameObject ExteriorObject;
 
 		public float RelativeDensity = 2.5f;
-
-		public bool SaveSceneData(out string error, List<CelestialSceneData> asteroids = null)
-		{
-			error = string.Empty;
-			return true;
-		}
-
-		public float GetMass()
-		{
-			float triggerVolume = 0f;
-			SceneTriggerRoom[] componentsInChildren = gameObject.GetComponentsInChildren<SceneTriggerRoom>();
-			foreach (SceneTriggerRoom sceneTriggerRoom in componentsInChildren)
-			{
-				triggerVolume += sceneTriggerRoom.Volume;
-			}
-
-			float objectVolume = 0f;
-			if (ExteriorObject != null)
-			{
-				objectVolume = SceneHelper.VolumeOfGameObject(ExteriorObject);
-				if (objectVolume <= 0f)
-				{
-					Debug.LogWarning("Unable to calculate volume of '" + ExteriorObject.name + "'");
-					ExteriorObject = null;
-				}
-			}
-
-			if (objectVolume <= float.Epsilon || objectVolume < triggerVolume)
-			{
-				SceneColliderShipCollision[] componentsInChildren2 =
-					gameObject.GetComponentsInChildren<SceneColliderShipCollision>();
-				foreach (SceneColliderShipCollision sceneColliderShipCollision in componentsInChildren2)
-				{
-					objectVolume += SceneHelper.VolumeOfGameObject(sceneColliderShipCollision.gameObject);
-				}
-			}
-
-			float num3 = (objectVolume - triggerVolume) * RelativeDensity;
-			if (num3 <= 0f)
-			{
-				throw new Exception(
-					"Error calculating structure mass (ExteriorObject field invalid OR room triggers summary volume too big OR ship colliders invalid)");
-			}
-
-			return num3;
-		}
 	}
 }

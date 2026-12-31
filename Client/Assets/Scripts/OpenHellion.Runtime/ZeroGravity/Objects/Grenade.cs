@@ -1,7 +1,6 @@
 using OpenHellion.Network.Messages;
 using OpenHellion;
 using UnityEngine;
-using OpenHellion.Data;
 
 namespace ZeroGravity.Objects
 {
@@ -137,14 +136,6 @@ namespace ZeroGravity.Objects
 			{
 				Explode();
 			}
-		}
-
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			GrenadeData baseAuxData = GetBaseAuxData<GrenadeData>();
-			baseAuxData.DetonationTime = DetonationTime;
-			baseAuxData.IsActive = isActive;
-			return baseAuxData;
 		}
 
 		private void OnDrawGizmosSelected()

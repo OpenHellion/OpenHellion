@@ -29,11 +29,6 @@ namespace ZeroGravity.ShipComponents
 
 		public SpaceObjectVessel ParentVessel => _ParentVessel;
 
-		public virtual SystemAuxData GetAuxData()
-		{
-			return null;
-		}
-
 		public virtual IAuxDetails GetAuxDetails()
 		{
 			return null;

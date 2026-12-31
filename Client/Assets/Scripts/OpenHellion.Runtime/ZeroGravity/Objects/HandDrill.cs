@@ -33,10 +33,6 @@ namespace ZeroGravity.Objects
 
 		public DrillEffectScript effectScript;
 
-		public float BatteryUsage;
-
-		public float DrillingStrength;
-
 		private bool initiateDrilling;
 
 		[SerializeField] public Animator drillAnimator;
@@ -517,14 +513,6 @@ namespace ZeroGravity.Objects
 
 			DrillCanvas.SetActive(Battery != null);
 			UpdateUI();
-		}
-
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			HandDrillData baseAuxData = GetBaseAuxData<HandDrillData>();
-			baseAuxData.BatteryConsumption = BatteryUsage;
-			baseAuxData.DrillingStrength = DrillingStrength;
-			return baseAuxData;
 		}
 
 		public override string QuantityCheck()

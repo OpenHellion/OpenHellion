@@ -1,5 +1,3 @@
-using System;
-using System.Linq;
 using UnityEngine;
 using OpenHellion.Data;
 
@@ -17,27 +15,8 @@ namespace ZeroGravity.ShipComponents
 			}
 		};
 
-		public float DecayDamageMultiplier = 0.1f;
-
-		public float DebrisFieldDamageMultiplier = 0.5f;
-
 		public override ResourceRequirement[] ResourceRequirements => _ResourceRequirements;
 
 		public override SubSystemType Type => SubSystemType.VesselBasePowerConsumer;
-
-		public override SystemAuxData GetAuxData()
-		{
-			if (ResourceRequirements.Length != 1 || ResourceRequirements.Count((ResourceRequirement m) =>
-				    m.ResourceType == DistributionSystemType.Power) != 1)
-			{
-				throw new Exception("Invalid ResourceRequirements");
-			}
-
-			return new VesselBaseSystemAuxData
-			{
-				DebrisFieldDamageMultiplier = DebrisFieldDamageMultiplier,
-				DecayDamageMultiplier = DecayDamageMultiplier
-			};
-		}
 	}
 }

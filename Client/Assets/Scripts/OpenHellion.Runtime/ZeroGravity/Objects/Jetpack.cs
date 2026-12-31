@@ -58,10 +58,6 @@ namespace ZeroGravity.Objects
 
 		public CargoCompartment PropellantCompartment;
 
-		public float OxygenConsumption = 0.008f;
-
-		public float PropellantConsumption = 0.005f;
-
 		public SoundEffect JetpackSounds;
 
 		public SoundEffect MyJetpackSounds;
@@ -376,16 +372,6 @@ namespace ZeroGravity.Objects
 			}
 
 			UpdateUI();
-		}
-
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			JetpackData baseAuxData = GetBaseAuxData<JetpackData>();
-			baseAuxData.OxygenCompartment = OxygenCompartment.GetData();
-			baseAuxData.PropellantCompartment = PropellantCompartment.GetData();
-			baseAuxData.OxygenConsumption = OxygenConsumption;
-			baseAuxData.PropellantConsumption = PropellantConsumption;
-			return baseAuxData;
 		}
 
 		public ICargoCompartment GetCompartment(short? id)

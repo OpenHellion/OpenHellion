@@ -314,16 +314,6 @@ namespace ZeroGravity.LevelDesign
 			}
 		}
 
-		public bool IsEventFinished()
-		{
-			if (triggerAnimation != null)
-			{
-				return triggerAnimation.IsEventFinished;
-			}
-
-			return !doAnimationCurve;
-		}
-
 		private void UpdateAnimationCurveData(bool isReset)
 		{
 			if (!isReset)

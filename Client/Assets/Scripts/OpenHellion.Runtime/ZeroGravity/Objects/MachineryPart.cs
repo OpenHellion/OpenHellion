@@ -1,4 +1,3 @@
-using System.Linq;
 using OpenHellion.Data;
 using OpenHellion.Network.Messages;
 
@@ -22,16 +21,6 @@ namespace ZeroGravity.Objects
 
 				return string.Empty;
 			}
-		}
-
-		public override DynamicObjectAuxData GetAuxData()
-		{
-			MachineryPartData baseAuxData = GetBaseAuxData<MachineryPartData>();
-			baseAuxData.PartType = PartType;
-			baseAuxData.MaxHealth = MaxHealth;
-			baseAuxData.Health = Health;
-			baseAuxData.AuxValues = AuxValues.ToArray();
-			return baseAuxData;
 		}
 
 		public override void ProcesStatsData(DynamicObjectStats dos)
