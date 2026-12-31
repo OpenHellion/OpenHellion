@@ -270,10 +270,6 @@ public sealed class Server
 
 	private static bool _persistenceSavingDisabled;
 
-	public static bool Restart;
-
-	public static bool CleanRestart = false;
-
 	public const double CelestialBodyDeathDistance = 10000.0;
 
 	public SpatialCollection<SpaceObject> SpaceObjects { get; private set; } = new(100000);
@@ -362,7 +358,7 @@ public sealed class Server
 
 	private static List<string> _serverAdmins = new List<string>();
 
-	public static double ServerRestartTimeSec = -1.0;
+	public static double ServerShutdownTimeSec = -1.0;
 
 	public static DateTime RestartTime;
 
@@ -742,7 +738,7 @@ public sealed class Server
 		DebrisVesselExplosionDamageMultiplier = Properties.GetProperty("debris_vessel_explosion_damage_multiplier", DebrisVesselExplosionDamageMultiplier);
 		DebrisVesselCollisionDamageMultiplier = Properties.GetProperty("debris_vessel_collision_damage_multiplier", DebrisVesselCollisionDamageMultiplier);
 		ActivateRepairPointChanceMultiplier = Properties.GetProperty("activate_repair_point_chance_multiplier", ActivateRepairPointChanceMultiplier);
-		ServerRestartTimeSec = Properties.GetProperty("server_restart_time", ServerRestartTimeSec);
+		ServerShutdownTimeSec = Properties.GetProperty("server_shutdown_time", ServerShutdownTimeSec);
 		JunkItemsCleanupScope = Properties.GetProperty("junk_items_cleanup_scope", JunkItemsCleanupScope);
 		JunkItemsTimeToLive = Properties.GetProperty("junk_items_time_to_live", JunkItemsTimeToLive);
 		JunkItemsCleanupInterval = Properties.GetProperty("junk_items_cleanup_interval", JunkItemsCleanupInterval);
@@ -1944,7 +1940,7 @@ public sealed class Server
 					spawnResponse.HomeGuid = pl.AuthorizedSpawnPoint.Ship.MainVessel.Guid;
 				}
 
-				if (ServerRestartTimeSec > 0.0)
+				if (ServerShutdownTimeSec > 0.0)
 				{
 					spawnResponse.TimeUntilServerRestart = (RestartTime - DateTime.UtcNow).TotalSeconds;
 				}
@@ -2399,9 +2395,9 @@ public sealed class Server
 		NetworkController.Start();
 		long tickPeriod = Stopwatch.Frequency / System.Math.Max(_numberOfTicks, 1L);
 		Volatile.Write(ref _lastTickTimestamp, Stopwatch.GetTimestamp());
-		if (ServerRestartTimeSec > 0.0)
+		if (ServerShutdownTimeSec > 0.0)
 		{
-			RestartTime = DateTime.UtcNow.AddSeconds(ServerRestartTimeSec);
+			RestartTime = DateTime.UtcNow.AddSeconds(ServerShutdownTimeSec);
 			SubscribeToTimer(UpdateTimer.TimerStep.Step_1_0_sec, ServerAutoRestartTimer);
 		}
 		DoomedShipController.SubscribeToTimer();
@@ -2513,11 +2509,6 @@ public sealed class Server
 		}
 
 		MainLoopEnded.Set();
-
-		if (Restart)
-		{
-			RestartServer(CleanRestart);
-		}
 	}
 
 	/// <summary>
@@ -2558,30 +2549,6 @@ public sealed class Server
 			_players.TryRemove(player.Guid, out _);
 			SpaceObjects.TryRemove(player.FakeGuid, out _);
 		}
-	}
-
-	public static void RestartServer(bool clean)
-	{
-		string fileName = "";
-		string arguments = "";
-		string[] commandLineArgs = Environment.GetCommandLineArgs();
-		foreach (string arg in commandLineArgs)
-		{
-			if (fileName == "")
-			{
-				fileName = arg;
-			}
-			else if (arg.ToLower() != "-noload" && arg.ToLower() != "-clean")
-			{
-				arguments = arguments + arg + " ";
-			}
-		}
-		if (clean)
-		{
-			arguments += " -noload";
-		}
-		Process.Start(fileName, arguments);
-		Process.GetCurrentProcess().Kill();
 	}
 
 	public void SubscribeToTimer(UpdateTimer.TimerStep step, UpdateTimer.TimeStepDelegate del)
@@ -2764,37 +2731,19 @@ public sealed class Server
 			{
 				await NetworkController.SendToAllAsync(new ServerRestartWarningMessage { SecondsUntilRestart = (int)_timeToRestart });
 			}
-			if (_timeToRestart == 1800.0)
+			_timeToRestart = _timeToRestart switch
 			{
-				_timeToRestart = 900.0;
-			}
-			else if (_timeToRestart == 900.0)
-			{
-				_timeToRestart = 300.0;
-			}
-			else if (_timeToRestart == 300.0)
-			{
-				_timeToRestart = 60.0;
-			}
-			else if (_timeToRestart == 60.0)
-			{
-				_timeToRestart = 10.0;
-			}
-			else if (_timeToRestart <= 10.0)
-			{
-				_timeToRestart -= 1.0;
-			}
-			else
-			{
-				_timeToRestart -= 300.0;
-			}
+				1800.0 => 900.0,
+				900.0 => 300.0,
+				300.0 => 60.0,
+				60.0 => 10.0,
+				_ => _timeToRestart - 1.0
+			};
 		}
 		if (currentTime > RestartTime)
 		{
 			IsRunning = false;
-			Restart = true;
 			SavePersistenceDataOnShutdown = true;
-			RestartTime = currentTime.AddSeconds(ServerRestartTimeSec);
 		}
 	}
 
