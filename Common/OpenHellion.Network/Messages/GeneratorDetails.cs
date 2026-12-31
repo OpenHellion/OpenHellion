@@ -12,8 +12,6 @@ namespace OpenHellion.Network.Messages
 
 		public SystemSecondaryStatus SecondaryStatus;
 
-		public float Output;
-
 		public float MaxOutput;
 
 		public float OutputRate;

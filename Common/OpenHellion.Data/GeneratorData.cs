@@ -8,10 +8,6 @@ namespace OpenHellion.Data
 
 		public GeneratorType Type;
 
-		public int RoomID;
-
-		public float Output;
-
 		public float PowerUpTime;
 
 		public float CoolDownTime;
@@ -19,8 +15,6 @@ namespace OpenHellion.Data
 		public bool AutoReactivate;
 
 		public float NominalOutput;
-
-		public float RequestedOutput;
 
 		public float OutputRate;
 

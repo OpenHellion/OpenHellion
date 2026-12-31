@@ -9,10 +9,6 @@ namespace ZeroGravity.ShipComponents
 {
 	public class GeneratorSolar : Generator, IPowerProvider
 	{
-		public float Efficiency = 1f;
-
-		public double ThresholdDistanceMax = 300000000000.0;
-
 		[SerializeField] private ResourceRequirement[] _ResourceRequirements = new ResourceRequirement[0];
 
 		[FormerlySerializedAs("DeployRetractExecuter")] [Space(10f)]
@@ -55,13 +51,6 @@ namespace ZeroGravity.ShipComponents
 		{
 			base.SetAuxDetails(auxDetails);
 			ExposureToSunlight = (auxDetails as GeneratorSolarAuxDetails).ExposureToSunlight;
-		}
-
-		public override SystemAuxData GetAuxData()
-		{
-			GeneratorSolarAuxData generatorSolarAuxData = new GeneratorSolarAuxData();
-			generatorSolarAuxData.Efficiency = Efficiency;
-			return generatorSolarAuxData;
 		}
 	}
 }

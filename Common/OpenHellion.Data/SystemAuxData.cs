@@ -27,8 +27,6 @@ namespace OpenHellion.Data
 					return jo.ToObject<SubSystemFTLAuxData>(serializer);
 				case SystemAuxDataType.Capacitor:
 					return jo.ToObject<GeneratorCapacitorAuxData>(serializer);
-				case SystemAuxDataType.PowerGenerator:
-					return jo.ToObject<GeneratorPowerAuxData>(serializer);
 				case SystemAuxDataType.Refinery:
 					return jo.ToObject<SubSystemRefineryAuxData>(serializer);
 				case SystemAuxDataType.Solar:

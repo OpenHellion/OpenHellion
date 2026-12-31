@@ -11,8 +11,6 @@ public class GeneratorCapacitor : Generator
 
 	private float _Capacity;
 
-	private float _CapacityChangeRate;
-
 	public override GeneratorType Type => GeneratorType.Capacitor;
 
 	public override DistributionSystemType OutputType => DistributionSystemType.Power;
@@ -51,22 +49,6 @@ public class GeneratorCapacitor : Generator
 		}
 	}
 
-	public float CapacityChangeRate
-	{
-		get
-		{
-			return _CapacityChangeRate;
-		}
-		set
-		{
-			if (_CapacityChangeRate != value)
-			{
-				StatusChanged = true;
-			}
-			_CapacityChangeRate = value;
-		}
-	}
-
 	public override bool FixedConsumption => true;
 
 	private GeneratorCapacitor(SpaceObjectVessel vessel, VesselObjectID id, GeneratorData genData)
@@ -88,8 +70,7 @@ public class GeneratorCapacitor : Generator
 		return new GeneratorCapacitorAuxDetails
 		{
 			MaxCapacity = MaxCapacity,
-			Capacity = Capacity,
-			CapacityChangeRate = CapacityChangeRate
+			Capacity = Capacity
 		};
 	}
 

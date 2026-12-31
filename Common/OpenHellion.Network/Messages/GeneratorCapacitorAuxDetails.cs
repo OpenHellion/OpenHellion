@@ -8,7 +8,5 @@ namespace OpenHellion.Network.Messages
 		public float MaxCapacity;
 
 		public float Capacity;
-
-		public float CapacityChangeRate;
 	}
 }

@@ -11,7 +11,6 @@ namespace OpenHellion.Data
 		FTL = 7,
 		Capacitor = 8,
 		Refinery = 9,
-		PowerGenerator = 10,
 		Solar = 11,
 		ScrubbedAirGenerator = 12,
 		Fabricator = 13,

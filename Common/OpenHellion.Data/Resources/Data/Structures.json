@@ -11420,13 +11420,10 @@
       {
         "InSceneID": 993,
         "Type": 5,
-        "RoomID": 953,
-        "Output": 0.0,
         "PowerUpTime": 9.0,
         "CoolDownTime": 9.0,
         "AutoReactivate": false,
         "NominalOutput": 300.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [],
@@ -11443,13 +11440,10 @@
       {
         "InSceneID": 994,
         "Type": 5,
-        "RoomID": 953,
-        "Output": 0.0,
         "PowerUpTime": 9.0,
         "CoolDownTime": 9.0,
         "AutoReactivate": false,
         "NominalOutput": 300.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [],
@@ -11466,13 +11460,10 @@
       {
         "InSceneID": 802,
         "Type": 4,
-        "RoomID": 6,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 1000000.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 3,
         "ResourceRequirements": [
@@ -11496,13 +11487,10 @@
       {
         "InSceneID": 996,
         "Type": 1,
-        "RoomID": 953,
-        "Output": 0.0,
         "PowerUpTime": 20.0,
         "CoolDownTime": 20.0,
         "AutoReactivate": false,
         "NominalOutput": 750.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [
@@ -11521,21 +11509,15 @@
         "ResourceContainers": [
           5
         ],
-        "AuxData": {
-          "ResponseTime": 0.0,
-          "AuxDataType": 10
-        }
+        "AuxData": null
       },
       {
         "InSceneID": 991,
         "Type": 3,
-        "RoomID": 953,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 0.3,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [
@@ -11567,13 +11549,10 @@
       {
         "InSceneID": 992,
         "Type": 2,
-        "RoomID": 953,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 30.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [
@@ -16590,13 +16569,10 @@
       {
         "InSceneID": 244,
         "Type": 4,
-        "RoomID": 228,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 1000000.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 3,
         "ResourceRequirements": [
@@ -16622,13 +16598,10 @@
       {
         "InSceneID": 1051,
         "Type": 1,
-        "RoomID": -1,
-        "Output": 0.0,
         "PowerUpTime": 20.0,
         "CoolDownTime": 20.0,
         "AutoReactivate": false,
         "NominalOutput": 500.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [
@@ -16649,10 +16622,7 @@
         "ResourceContainers": [
           1386
         ],
-        "AuxData": {
-          "ResponseTime": 0.0,
-          "AuxDataType": 10
-        }
+        "AuxData": null
       }
     ],
     "Rooms": [
@@ -22931,13 +22901,10 @@
       {
         "InSceneID": 232,
         "Type": 3,
-        "RoomID": 214,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 0.45,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 3,
         "ResourceRequirements": [
@@ -22975,13 +22942,10 @@
       {
         "InSceneID": 233,
         "Type": 2,
-        "RoomID": 214,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 50.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 3,
         "ResourceRequirements": [
@@ -44136,13 +44100,10 @@
       {
         "InSceneID": 5,
         "Type": 5,
-        "RoomID": 765,
-        "Output": 0.0,
         "PowerUpTime": 10.0,
         "CoolDownTime": 10.0,
         "AutoReactivate": true,
         "NominalOutput": 450.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [],
@@ -44159,13 +44120,10 @@
       {
         "InSceneID": 802,
         "Type": 4,
-        "RoomID": 765,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 1000000.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 3,
         "ResourceRequirements": [
@@ -44189,13 +44147,10 @@
       {
         "InSceneID": 800,
         "Type": 3,
-        "RoomID": 765,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 0.15,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [
@@ -44227,13 +44182,10 @@
       {
         "InSceneID": 801,
         "Type": 2,
-        "RoomID": 765,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 20.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [
@@ -66021,13 +65973,10 @@
       {
         "InSceneID": 244,
         "Type": 4,
-        "RoomID": -1,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 1000000.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 3,
         "ResourceRequirements": [
@@ -66052,13 +66001,10 @@
       {
         "InSceneID": 1315,
         "Type": 5,
-        "RoomID": 102,
-        "Output": 0.0,
         "PowerUpTime": 10.0,
         "CoolDownTime": 10.0,
         "AutoReactivate": true,
         "NominalOutput": 150.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [],
@@ -66075,13 +66021,10 @@
       {
         "InSceneID": 1316,
         "Type": 5,
-        "RoomID": 102,
-        "Output": 0.0,
         "PowerUpTime": 10.0,
         "CoolDownTime": 10.0,
         "AutoReactivate": true,
         "NominalOutput": 150.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [],
@@ -66098,13 +66041,10 @@
       {
         "InSceneID": 1317,
         "Type": 5,
-        "RoomID": 102,
-        "Output": 0.0,
         "PowerUpTime": 10.0,
         "CoolDownTime": 10.0,
         "AutoReactivate": true,
         "NominalOutput": 150.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [],
@@ -66121,13 +66061,10 @@
       {
         "InSceneID": 118,
         "Type": 5,
-        "RoomID": 102,
-        "Output": 0.0,
         "PowerUpTime": 10.0,
         "CoolDownTime": 10.0,
         "AutoReactivate": true,
         "NominalOutput": 150.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [],
@@ -73098,13 +73035,10 @@
       {
         "InSceneID": 1277,
         "Type": 5,
-        "RoomID": -1,
-        "Output": 0.0,
         "PowerUpTime": 10.0,
         "CoolDownTime": 10.0,
         "AutoReactivate": true,
         "NominalOutput": 600.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [],
@@ -73121,13 +73055,10 @@
       {
         "InSceneID": 1282,
         "Type": 3,
-        "RoomID": 1137,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 0.15,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [
@@ -73159,13 +73090,10 @@
       {
         "InSceneID": 244,
         "Type": 4,
-        "RoomID": 1137,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 1000000.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 3,
         "ResourceRequirements": [
@@ -81354,13 +81282,10 @@
       {
         "InSceneID": 244,
         "Type": 4,
-        "RoomID": 765,
-        "Output": 0.0,
         "PowerUpTime": 0.0,
         "CoolDownTime": 0.0,
         "AutoReactivate": true,
         "NominalOutput": 1000000.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 3,
         "ResourceRequirements": [
@@ -81386,13 +81311,10 @@
       {
         "InSceneID": 1039,
         "Type": 5,
-        "RoomID": 765,
-        "Output": 0.0,
         "PowerUpTime": 10.0,
         "CoolDownTime": 10.0,
         "AutoReactivate": true,
         "NominalOutput": 75.0,
-        "RequestedOutput": 0.0,
         "OutputRate": 1.0,
         "Status": 1,
         "ResourceRequirements": [],

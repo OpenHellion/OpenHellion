@@ -867,7 +867,6 @@ public class DistributionManager
 					InSceneID = kv.Key.InSceneID,
 					Status = kv.Value.Status,
 					SecondaryStatus = kv.Value.SecondaryStatus,
-					Output = kv.Value.Output,
 					MaxOutput = kv.Value.MaxOutput,
 					OutputRate = kv.Value.FixedConsumption && kv.Value.Status == SystemStatus.Online && kv.Value.OperationRate > float.Epsilon ? 1f : kv.Value.OperationRate,
 					InputFactor = kv.Value.InputFactor,
@@ -993,9 +992,6 @@ public class DistributionManager
 			prevRoomValues[cav] = new float[2] { cav.AirQuality, cav.AirPressure };
 		}
 		Dictionary<ResourceContainer, float> prevQuantities = _idResourceContainers.Values.ToDictionary((ResourceContainer k) => k, (ResourceContainer v) => v.Compartments.Sum((CargoCompartmentData c) => c.Resources.Sum((CargoResourceData r) => r.Quantity)));
-		Dictionary<GeneratorCapacitor, float> prevCapacities = (from m in _idGenerators.Values
-			where m is GeneratorCapacitor
-			select m as GeneratorCapacitor).ToDictionary((GeneratorCapacitor k) => k, (GeneratorCapacitor v) => v.Capacity);
 		foreach (Generator gen in _idGenerators.Values)
 		{
 			await gen.Update(duration);
@@ -1021,10 +1017,6 @@ public class DistributionManager
 		{
 			cr.AirQualityChangeRate = duration > 0.0 ? (float)((cr.AirQuality - prevAirQualities[cr]) / duration) : 0f;
 			cr.AirPressureChangeRate = duration > 0.0 ? (float)((cr.AirPressure - prevAirPressures[cr]) / duration) : 0f;
-		}
-		foreach (KeyValuePair<GeneratorCapacitor, float> kvCap in prevCapacities)
-		{
-			kvCap.Key.CapacityChangeRate = duration > 0.0 ? (float)((kvCap.Key.Capacity - kvCap.Value) / duration) : 0f;
 		}
 		foreach (KeyValuePair<ResourceContainer, float> kvRc in prevQuantities)
 		{
