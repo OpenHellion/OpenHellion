@@ -1,5 +1,19 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-5688282098361509799
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb9f2fe3baf0e8c46bf390df937e6187, type: 3}
+  m_Name: ScreenSpaceReflectionRendererFeature
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ScreenSpaceReflectionRendererFeature
+  m_Active: 1
+  afterOpaque: 0
 --- !u!114 &-4858436254590828918
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -41,7 +55,8 @@ MonoBehaviour:
   - {fileID: 4158617562523173380}
   - {fileID: 7629514360120553324}
   - {fileID: -4858436254590828918}
-  m_RendererFeatureMap: 0402e5caa360b6396c2fba3be37ae1698afe3bb1f75d93bcl
+  - {fileID: -5688282098361509799}
+  m_RendererFeatureMap: 0402e5caa360b6396c2fba3be37ae1698afe3bb1f75d93bc59d8f2c091290fb1l
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
   m_PrepassLayerMask:
