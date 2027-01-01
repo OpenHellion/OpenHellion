@@ -1,3 +1,4 @@
+using OpenHellion;
 using UnityEngine;
 
 /// <summary>
@@ -35,8 +36,10 @@ public class Lens : MonoBehaviour
 		{
 			if (_material == null)
 			{
-				_material = new Material(shader);
-				_material.hideFlags = HideFlags.HideAndDontSave;
+				_material = new Material(shader)
+				{
+					hideFlags = HideFlags.HideAndDontSave
+				};
 			}
 
 			return _material;
@@ -80,7 +83,14 @@ public class Lens : MonoBehaviour
 		Vector3 vector = _camera.WorldToScreenPoint(BH.transform.position);
 		material.SetVector("_Position", new Vector2(vector.x / _camera.pixelWidth, vector.y / _camera.pixelHeight));
 		material.SetFloat("_Ratio", ratio);
-		material.SetFloat("_Rad", (!(vector.z > 0f)) ? 0f : radius);
+		float zoomedRadius = 0f;
+		if (vector.z > 0f)
+		{
+			float zoomMagnification = Mathf.Tan(Globals.Instance.DefaultCameraFov * 0.5f * Mathf.Deg2Rad) /
+			Mathf.Tan(_camera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+			zoomedRadius = radius * zoomMagnification * zoomMagnification;
+		}
+		material.SetFloat("_Rad", zoomedRadius);
 		material.SetFloat("_Distance", Vector3.Distance(BH.transform.position, transform.position));
 		return material;
 	}
