@@ -1,14 +1,26 @@
 fileFormatVersion: 2
 guid: 8cc2606ae3958af4386c794db92b4807
-timeCreated: 1658595468
-licenseType: Free
-NativeFormatImporter:
-  objectHideFlags: 0
-  correspondingSourceObject: {fileID: 0}
-  prefabInternal: {fileID: 0}
-  name:
+TrueTypeFontImporter:
   externalObjects: {}
-  mainObjectFileID: 12800000
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Arimo
+  fallbackFontReferences: []
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  subsetRecipes:
+  - key: 9e3fad6220db8ea4a87451472b6d5739
+    characters: 20-7e,a0,200b,2026,25a1
+    flags: 1
+    faceIndex: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
