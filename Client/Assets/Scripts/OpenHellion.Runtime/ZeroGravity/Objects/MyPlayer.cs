@@ -47,10 +47,6 @@ namespace ZeroGravity.Objects
 			Special
 		}
 
-		public static float SendMovementInterval = 0.1f;
-
-		private float _sendMovementTime;
-
 		internal float ImpactVelocity;
 
 		[HideInInspector] public InteractLockDelegate OnIteractStart;
@@ -584,6 +580,11 @@ namespace ZeroGravity.Objects
 
 						if (corpseHit)
 						{
+							if (!otherPlayer)
+							{
+								hit.transform.GetComponentInParent<Corpse>().Claim();
+							}
+
 							Rigidbody hitRigidbody = hit.rigidbody;
 							if (hitRigidbody != null)
 							{
@@ -599,17 +600,17 @@ namespace ZeroGravity.Objects
 						DynamicObject componentInChildren = hit.transform.GetComponentInChildren<DynamicObject>();
 						if (componentInChildren != null)
 						{
-							if (!componentInChildren.IsAttached && componentInChildren.IsKinematic)
+							Vector3 shotForce = FpsController.MainCamera.transform.forward * 400f;
+							if (otherPlayer)
 							{
-								componentInChildren.Master = true;
-								componentInChildren.ToggleKinematic(value: false);
+								componentInChildren.AddForce(shotForce, ForceMode.Force);
+							}
+							else
+							{
+								componentInChildren.Claim(shotForce * Time.fixedDeltaTime / componentInChildren.Mass);
 							}
 
 							hitGUID = componentInChildren.Guid;
-							componentInChildren.AddForce(
-								Quaternion.LookRotation(FpsController.MainCamera.transform.forward,
-									FpsController.MainCamera.transform.up) * new Vector3(0f, 0f, 400f),
-								ForceMode.Force);
 							if (activeItem is Weapon weapon)
 							{
 								weapon.ConsumeShotAndPlayEffect(hit, BulletImpact.BulletImpactType.Object, shotRotation);
@@ -707,9 +708,9 @@ namespace ZeroGravity.Objects
 
 			ResetTriggerBools();
 			bool stickToVesselChanged = _prevStickToVessel != FpsController.StickToVessel;
-			if (stickToVesselChanged || _sendMovementTime + SendMovementInterval <= Time.fixedTime)
+			if (stickToVesselChanged || SendMovementTime + SendMovementInterval <= Time.fixedTime)
 			{
-				_sendMovementTime = Time.fixedTime;
+				SendMovementTime = Time.fixedTime;
 				_prevStickToVessel = FpsController.StickToVessel;
 
 				Transform frame = Parent.TransferableObjectsRoot.transform;
@@ -1372,9 +1373,7 @@ namespace ZeroGravity.Objects
 					if (componentInParent != null && componentInParent.AttachPoint == null &&
 						componentInParent.SubType == GenericItemSubType.BasketBall)
 					{
-						componentInParent.DynamicObj.ToggleKinematic(value: false);
-						componentInParent.DynamicObj.RigidBody.AddForce(transform.forward * 4f + transform.up * 2f,
-							ForceMode.VelocityChange);
+						componentInParent.DynamicObj.Claim(transform.forward * 4f + transform.up * 2f);
 						ImpactDetector componentInChildren =
 							componentInParent.DynamicObj.GetComponentInChildren<ImpactDetector>(includeInactive: true);
 						if (componentInChildren != null)

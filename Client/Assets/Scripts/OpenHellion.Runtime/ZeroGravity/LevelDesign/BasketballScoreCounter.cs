@@ -22,7 +22,7 @@ namespace ZeroGravity.LevelDesign
 		{
 			GenericItem componentInParent = coli.gameObject.GetComponentInParent<GenericItem>();
 			if (componentInParent != null && componentInParent.SubType == GenericItemSubType.BasketBall &&
-			    componentInParent.DynamicObj.Master && coli.gameObject.name == "ScoreTrigger")
+			    componentInParent.DynamicObj.IsOwner && coli.gameObject.name == "ScoreTrigger")
 			{
 				Counter++;
 			}

@@ -43,5 +43,6 @@
         <ProjectReference Include="..\..\..\Common\OpenHellion.State\OpenHellion.State.csproj"/>
         <ProjectReference Include="..\..\..\Common\OpenHellion.Utility\OpenHellion.Utility.csproj"/>
         <ProjectReference Include="..\OpenHellion.Physics\OpenHellion.Physics.csproj"/>
+        <ProjectReference Include="..\OpenHellion.Simulation\OpenHellion.Simulation.csproj"/>
     </ItemGroup>
 </Project>

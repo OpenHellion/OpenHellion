@@ -622,7 +622,7 @@ namespace OpenHellion
 								continue;
 							}
 
-							dynamicObject.ProcessMovementMessage(objectTransform.ParentGuid, objectTransform.Position.ToVector3(), objectTransform.Rotation.ToQuaternion(),
+							dynamicObject.ProcessMovementMessage(objectTransform.OwnerId, objectTransform.ParentGuid, objectTransform.Position.ToVector3(), objectTransform.Rotation.ToQuaternion(),
 								objectTransform.Velocity.ToVector3(), objectTransform.AngularVelocity.ToVector3());
 						}
 						else
@@ -646,7 +646,7 @@ namespace OpenHellion
 								continue;
 							}
 
-							corpse.ProcessMovementMessage(corpseTransform.ParentGuid, corpseTransform.Position.ToVector3(), corpseTransform.Rotation.ToQuaternion(),
+							corpse.ProcessMovementMessage(corpseTransform.OwnerId, corpseTransform.ParentGuid, corpseTransform.Position.ToVector3(), corpseTransform.Rotation.ToQuaternion(),
 								corpseTransform.Velocity.ToVector3(), corpseTransform.AngularVelocity.ToVector3());
 						}
 						else

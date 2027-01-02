@@ -2,13 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using OpenHellion;
 using OpenHellion.Network.Messages;
 using OpenHellion.Math;
+using OpenHellion.Simulation;
 using OpenHellion.State;
 
 namespace ZeroGravity.Objects;
 
-public class Corpse : SpaceObjectTransferable
+public class Corpse : SpaceObjectTransferable, IClientOwnable
 {
 	public double DestroyTime = 120000.0;
 
@@ -20,9 +22,17 @@ public class Corpse : SpaceObjectTransferable
 
 	public static readonly double InsideModuleTimer = TimeSpan.FromHours(24.0).TotalMilliseconds;
 
-	public Vector3D AngularVelocity;
+	public long OwnerId { get; set; }
 
-	public double LastChangeTime;
+	public double OwnedSince { get; set; }
+
+	public bool IsSimulated { get; set; }
+
+	public Vector3D LocalVelocity { get; set; }
+
+	public Vector3D AngularVelocity { get; set; }
+
+	public double LastChangeTime { get; set; }
 
 	private double _destroyAt;
 
@@ -71,6 +81,7 @@ public class Corpse : SpaceObjectTransferable
 		Server.Instance.Add(this);
 		CorpseInventory.ChangeParent(this);
 		LastChangeTime = Server.SolarSystemTime;
+		IsSimulated = true;
 		if (Parent is SpaceObjectVessel)
 		{
 			DestroyTime = (Parent as SpaceObjectVessel).IsPrefabStationVessel ? ArenaTimer : InsideModuleTimer;

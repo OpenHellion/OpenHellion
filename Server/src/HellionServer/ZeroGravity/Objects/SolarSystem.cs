@@ -8,6 +8,7 @@ using OpenHellion;
 using OpenHellion.Data;
 using OpenHellion.Math;
 using OpenHellion.Network.Messages;
+using OpenHellion.Simulation;
 using OpenHellion.Utility;
 using ZeroGravity.ShipComponents;
 using ZeroGravity.Spawn;
@@ -17,6 +18,10 @@ namespace ZeroGravity.Objects;
 public class SolarSystem
 {
 	public const double ViewRadius = 10000.0; // in meters
+
+	private const double MaxSimulationDistance = 50.0; // in meters
+
+	private const double OwnershipDuration = 5.0; // in seconds
 
 	public readonly SolarSystemState State = new();
 
@@ -37,6 +42,12 @@ public class SolarSystem
 	public double CurrentTime => _currentTime;
 
 	public int ArtificialBodiesCount => Server.Instance.ArtificialBodiesCount;
+
+	public SolarSystem()
+	{
+		EventSystem.AddListener<StateUpdateRequest>(StateUpdateRequestListener);
+		EventSystem.AddListener<MoveObjectRequest>(MoveObjectRequestListener);
+	}
 
 	public CelestialBody GetCelestialBody(long guid)
 	{
@@ -225,7 +236,7 @@ public class SolarSystem
 	/// <summary>
 	/// 	Runs a client's request against the state. Whatever it changes reaches the clients as a delta.
 	/// </summary>
-	public async Task StateUpdateRequestListener(NetworkData data)
+	private async Task StateUpdateRequestListener(NetworkData data)
 	{
 		StateUpdateRequest request = (StateUpdateRequest)data;
 		Player sender = Server.Instance.GetPlayer(data.Sender);
@@ -262,7 +273,6 @@ public class SolarSystem
 					vessel.AttachItem(item, request.Slot);
 					break;
 				case StateUpdateRequest.CommandType.Drop when reachable && location.IsSlot:
-				case StateUpdateRequest.CommandType.Relocate when location.Kind == LocationKind.Loose || (location.Kind == LocationKind.Floating && dynamicObject.MasterClientID == sender.Guid):
 					dynamicObject.Place(Server.Instance.GetSpaceObject(request.Target), sender, request.Position, request.Rotation, request.Velocity, request.Torque, request.ThrowForce);
 					break;
 				case StateUpdateRequest.CommandType.SetHelmetLight when held && item is Helmet helmet && (!request.Value || helmet.BatteryPower > float.Epsilon):
@@ -306,6 +316,159 @@ public class SolarSystem
 		}
 	}
 
+	private Task MoveObjectRequestListener(NetworkData data)
+	{
+		MoveObjectRequest request = (MoveObjectRequest)data;
+		if (Server.Instance.GetPlayer(data.Sender) is not { EnvironmentReady: true, IsAlive: true, Parent: not null } sender
+			|| Server.Instance.GetSpaceObject(request.Guid) is not SpaceObjectTransferable { Parent: ArtificialBody previousParent } movedObject
+			|| movedObject is not IClientOwnable ownable || movedObject is DynamicObject { IsAttached: true })
+		{
+			return Task.CompletedTask;
+		}
+
+		if (ownable.OwnerId != sender.FakeGuid && (IsOwnershipActive(ownable) || !request.IsSimulated || request.ParentGuid != previousParent.Guid))
+		{
+			ownable.LastChangeTime = CurrentTime;
+			return Task.CompletedTask;
+		}
+
+		ownable.LastChangeTime = CurrentTime;
+
+		bool isFloating = request.ParentGuid == PivotGuid.FromChildGuid(movedObject.Guid);
+		ArtificialBody body = !isFloating
+			? Server.Instance.GetVessel(request.ParentGuid)
+			: previousParent is SpaceObjectVessel vesselLeft ? vesselLeft.MainVessel : previousParent;
+		Vector3D position;
+		QuaternionD rotation;
+		Vector3D velocity;
+		Vector3D angularVelocity;
+		try
+		{
+			position = request.Position.ToVector3D();
+			rotation = request.Rotation.ToQuaternionD();
+			velocity = request.Velocity.ToVector3D();
+			angularVelocity = request.AngularVelocity.ToVector3D();
+		}
+		catch (System.ArgumentException ex)
+		{
+			Debug.LogWarning("Refused malformed object movement", movedObject.Guid, "sender", sender.Guid, ex.Message);
+			if (ownable.OwnerId == sender.FakeGuid)
+			{
+				ownable.OwnerId = 0;
+				ownable.IsSimulated = false;
+			}
+			return Task.CompletedTask;
+		}
+
+		Vector3D worldPosition = body switch
+		{
+			null => Vector3D.Zero,
+			SpaceObjectVessel vessel when !isFloating => vessel.Position + vessel.Rotation * vessel.StructureToLocalPosition(position),
+			_ => body.Position + position
+		};
+		if (body == null || (sender.Position - worldPosition).Magnitude > MaxSimulationDistance)
+		{
+			Debug.LogWarning("Refused object movement", movedObject.Guid, "sender", sender.Guid, "parent", request.ParentGuid, "position", position);
+			if (ownable.OwnerId == sender.FakeGuid)
+			{
+				ownable.OwnerId = 0;
+				ownable.IsSimulated = false;
+			}
+			return Task.CompletedTask;
+		}
+
+		if (movedObject is DynamicObject dynamicObject)
+		{
+			if (isFloating)
+			{
+				dynamicObject.Float(body);
+			}
+			else
+			{
+				dynamicObject.MoveTo(new ItemLocation(LocationKind.Loose, body.Guid, 0));
+			}
+			dynamicObject.LastSenderTime = System.DateTime.UtcNow;
+		}
+		else if (isFloating ? previousParent is SpaceObjectVessel : body != previousParent)
+		{
+			movedObject.Parent = isFloating ? new Pivot(movedObject, body) : body;
+			if (previousParent is Pivot)
+			{
+				RemoveArtificialBody(previousParent);
+			}
+		}
+
+		long ownerId = request.IsSimulated ? sender.FakeGuid : 0;
+		if (ownable.OwnerId != ownerId)
+		{
+			Debug.State($"{movedObject.ObjectType} {movedObject.Guid} owner {ownable.OwnerId} -> {ownerId}, reported by {sender.FakeGuid}");
+			ownable.OwnedSince = CurrentTime;
+		}
+		movedObject.LocalPosition = position;
+		movedObject.LocalRotation = rotation;
+		ownable.LocalVelocity = velocity;
+		ownable.AngularVelocity = angularVelocity;
+		ownable.IsSimulated = request.IsSimulated;
+		ownable.OwnerId = ownerId;
+		return Task.CompletedTask;
+	}
+
+	private bool IsOwnershipActive(IClientOwnable ownable)
+	{
+		return ownable.OwnerId != 0 && CurrentTime - ownable.OwnedSince < OwnershipDuration;
+	}
+
+	private static bool CanSimulate(Player player, SpaceObjectTransferable simulatedObject)
+	{
+		return player is { EnvironmentReady: true, IsAlive: true, Parent: not null }
+			&& (player.Position - simulatedObject.Position).Magnitude <= MaxSimulationDistance;
+	}
+
+	private void UpdateOwnerAndAddMovement<T>(Player player, T ownable, List<MovementMessage.TransformInfo> movements) where T : SpaceObjectTransferable, IClientOwnable
+	{
+		long previousOwnerId = ownable.OwnerId;
+		if (ownable.OwnerId != 0 && !CanSimulate(Server.Instance.GetSpaceObject(ownable.OwnerId) as Player, ownable))
+		{
+			ownable.OwnerId = 0;
+		}
+
+		// Clients switch off the colliders of hulls the player is not aboard.
+		if (ownable.OwnerId == 0 && ownable.IsSimulated && CanSimulate(player, ownable)
+			&& (ownable.Parent is not SpaceObjectVessel vessel || (player.Parent as SpaceObjectVessel)?.MainVessel == vessel.MainVessel))
+		{
+			ownable.OwnerId = player.FakeGuid;
+		}
+
+		if (ownable.OwnerId != previousOwnerId)
+		{
+			ownable.LastChangeTime = CurrentTime;
+			ownable.OwnedSince = CurrentTime;
+			Debug.State($"{ownable.ObjectType} {ownable.Guid} owner {previousOwnerId} -> {ownable.OwnerId}, handed over");
+		}
+
+		if (ownable.OwnerId == 0 && ownable.Parent is Pivot pivot && ownable.LocalVelocity != Vector3D.Zero)
+		{
+			pivot.AdjustPositionAndVelocity(Vector3D.Zero, pivot.Rotation * ownable.LocalVelocity);
+			ownable.LocalVelocity = Vector3D.Zero;
+		}
+
+		if (ownable.OwnerId != player.FakeGuid && ownable.LastChangeTime < player.LastMovementMessageSolarSystemTime)
+		{
+			return;
+		}
+
+		movements.Add(new MovementMessage.TransformInfo
+		{
+			Guid = ownable.Guid,
+			ParentGuid = ownable.Parent.Guid,
+			Position = ownable.LocalPosition.ToFloatArray(),
+			Rotation = ownable.LocalRotation.ToFloatArray(),
+			Velocity = ownable.LocalVelocity.ToFloatArray(),
+			AngularVelocity = ownable.AngularVelocity.ToFloatArray(),
+			OwnerId = ownable.OwnerId == player.FakeGuid || IsOwnershipActive(ownable) ? ownable.OwnerId : 0
+		});
+	}
+
 	/// <summary>
 	/// 	Applies the consequences of every item that moved since the changes were last cleared.
 	/// </summary>
@@ -335,6 +498,11 @@ public class SolarSystem
 			if (location.Kind != LocationKind.Floating && Server.Instance.GetSpaceObject(PivotGuid.FromChildGuid(dynamicObject.Guid)) is Pivot pivot)
 			{
 				RemoveArtificialBody(pivot);
+			}
+			if (location.IsSlot)
+			{
+				dynamicObject.OwnerId = 0;
+				dynamicObject.IsSimulated = false;
 			}
 			dynamicObject.LastChangeTime = Server.SolarSystemTime;
 			if (dynamicObject.Item != null)
@@ -668,39 +836,15 @@ public class SolarSystem
 
 					foreach (long corpseGuid in memberVessel.Corpses)
 					{
-						if (Server.Instance.SpaceObjects.TryGet(corpseGuid, out SpaceObject obj) && obj is Corpse corpse
-							&& corpse.LastChangeTime > player.LastMovementMessageSolarSystemTime)
+						if (Server.Instance.SpaceObjects.TryGet(corpseGuid, out SpaceObject obj) && obj is Corpse corpse)
 						{
-							MovementMessage.TransformInfo corpseInfo = new()
-							{
-								Guid = corpseGuid,
-								ParentGuid = corpse.Parent.Guid,
-								Position = corpse.LocalPosition.ToFloatArray(),
-								Rotation = corpse.LocalRotation.ToFloatArray(),
-								Velocity = Vector3D.Zero.ToFloatArray(),
-								AngularVelocity = corpse.AngularVelocity.ToFloatArray(),
-							};
-
-							movementMessage.CorpsesMovement.Add(corpseInfo);
+							UpdateOwnerAndAddMovement(player, corpse, movementMessage.CorpsesMovement);
 						}
 					}
 
 					foreach (DynamicObject dynamicObject in Server.Instance.ItemsInSpaceObject(memberVessel))
 					{
-						if (dynamicObject.LastChangeTime > player.LastMovementMessageSolarSystemTime)
-						{
-							MovementMessage.TransformInfo dynamicObjectInfo = new()
-							{
-								Guid = dynamicObject.Guid,
-								ParentGuid = dynamicObject.Parent.Guid,
-								Position = dynamicObject.LocalPosition.ToFloatArray(),
-								Rotation = dynamicObject.LocalRotation.ToFloatArray(),
-								Velocity = Vector3D.Zero.ToFloatArray(),
-								AngularVelocity = dynamicObject.AngularVelocity.ToFloatArray(),
-							};
-
-							movementMessage.DynamicObjectsMovement.Add(dynamicObjectInfo);
-						}
+						UpdateOwnerAndAddMovement(player, dynamicObject, movementMessage.DynamicObjectsMovement);
 					}
 				}
 			}
@@ -725,6 +869,14 @@ public class SolarSystem
 
 					movementMessage.OtherPlayersMovement.Add(playerInfo);
 				}
+			}
+			else if (artificialBody is Pivot { Child: DynamicObject floatingItem })
+			{
+				UpdateOwnerAndAddMovement(player, floatingItem, movementMessage.DynamicObjectsMovement);
+			}
+			else if (artificialBody is Pivot { Child: Corpse floatingCorpse })
+			{
+				UpdateOwnerAndAddMovement(player, floatingCorpse, movementMessage.CorpsesMovement);
 			}
 		}
 

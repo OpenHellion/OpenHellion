@@ -728,6 +728,14 @@ namespace ZeroGravity.Objects
 					dynamicObject.ToggleKinematic(optimizationEnabled);
 				}
 			}
+
+			if (optimizationEnabled)
+			{
+				foreach (Corpse corpse in TransferableObjectsRoot.GetComponentsInChildren<Corpse>())
+				{
+					corpse.ToggleKinematic(value: true);
+				}
+			}
 		}
 
 		public string GetDescription()

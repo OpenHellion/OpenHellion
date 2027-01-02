@@ -15,6 +15,7 @@
   <Folder Name="/src/">
     <Project Path="src/HellionServer/HellionServer.csproj" />
     <Project Path="src/OpenHellion.Physics/OpenHellion.Physics.csproj" />
+    <Project Path="src/OpenHellion.Simulation/OpenHellion.Simulation.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/HellionServer.Tests/HellionServer.Tests.csproj" />

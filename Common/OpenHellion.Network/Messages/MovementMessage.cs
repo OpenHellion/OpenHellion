@@ -50,6 +50,8 @@ namespace OpenHellion.Network.Messages
 			public long StabiliseToTargetGuid;
 
 			public float[] StabilisationOffset;
+
+			public long OwnerId;
 		}
 
 		[ProtoContract(ImplicitFields = ImplicitFields.AllPublic)]

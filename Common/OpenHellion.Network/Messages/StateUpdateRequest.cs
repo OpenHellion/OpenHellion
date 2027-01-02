@@ -53,7 +53,6 @@ namespace OpenHellion.Network.Messages
 			MoveToItemSlot,
 			MoveToAttachPoint,
 			Drop,
-			Relocate,
 			SetHelmetLight,
 			SetHelmetVisor,
 			SetWeaponMod,

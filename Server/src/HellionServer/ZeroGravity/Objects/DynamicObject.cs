@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using OpenHellion;
 using OpenHellion.Net;
 using OpenHellion.Network.Messages;
+using OpenHellion.Simulation;
 using OpenHellion.State;
 using OpenHellion.Data;
 using OpenHellion.Math;
@@ -13,13 +15,13 @@ using ZeroGravity.Spawn;
 
 namespace ZeroGravity.Objects;
 
-public class DynamicObject : SpaceObjectTransferable, IPersistantObject
+public class DynamicObject : SpaceObjectTransferable, IPersistantObject, IClientOwnable
 {
 	public short ItemID;
 
 	public ItemType ItemType;
 
-	private DateTime lastSenderTime;
+	public DateTime LastSenderTime;
 
 	private bool pickedUp;
 
@@ -37,11 +39,19 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 
 	public float SpawnWearMultiplier = 1f;
 
-	public Vector3D AngularVelocity;
-
 	public override SpaceObjectType ObjectType => SpaceObjectType.DynamicObject;
 
-	public long MasterClientID { get; private set; }
+	public long OwnerId { get; set; }
+
+	public double OwnedSince { get; set; }
+
+	public bool IsSimulated { get; set; }
+
+	public Vector3D LocalVelocity { get; set; }
+
+	public Vector3D AngularVelocity { get; set; }
+
+	public double LastChangeTime { get; set; }
 
 	public ItemId Row { get; private set; }
 
@@ -50,8 +60,6 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 	public bool IsAttached => State.Location(Row).IsSlot;
 
 	public short InvSlotID => State.Location(Row) is { Kind: LocationKind.Inventory } location ? location.SlotId : Inventory.NoneSlotID;
-
-	public double LastChangeTime;
 
 	public override SpaceObject Parent
 	{
@@ -135,11 +143,12 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 		{
 			State.SetImpulse(Row, velocityImpulse, torqueImpulse, throwForceImpulse);
 		}
-		if (Parent is not SpaceObjectVessel || sender.Parent == Parent)
-		{
-			MasterClientID = sender.Guid;
-			lastSenderTime = DateTime.UtcNow;
-		}
+		LocalVelocity = Vector3D.Zero;
+		AngularVelocity = Vector3D.Zero;
+		OwnerId = sender.FakeGuid;
+		OwnedSince = Server.SolarSystemTime;
+		IsSimulated = true;
+		LastSenderTime = DateTime.UtcNow;
 	}
 
 	private static System.Numerics.Vector3 ToVector3(float[] values)
@@ -209,7 +218,7 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 	{
 		foreach (Pivot pivot in Server.Instance.ArtificialBodies.OfType<Pivot>().ToArray())
 		{
-			if (pivot.Child is DynamicObject dynamicObject && (DateTime.UtcNow - dynamicObject.lastSenderTime).TotalSeconds >= 300.0)
+			if (pivot.Child is DynamicObject dynamicObject && (DateTime.UtcNow - dynamicObject.LastSenderTime).TotalSeconds >= 300.0)
 			{
 				await dynamicObject.Destroy();
 			}
@@ -220,7 +229,7 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 	{
 		ItemLocation location = State.Location(Row);
 		bool attached = location.IsSlot;
-		long parentGuid = location.Kind == LocationKind.Floating ? Guid : location.ParentKey;
+		long parentGuid = location.Kind == LocationKind.Floating ? PivotGuid.FromChildGuid(Guid) : location.ParentKey;
 		SpaceObject parent = Parent;
 		if (location.Kind == LocationKind.Inventory && State.TryGetItem(location.ParentKey, out ItemId outfit)
 			&& State.Location(outfit) is { Kind: LocationKind.Inventory, SlotId: Inventory.OutfitSlotID } wornOutfitLocation)
@@ -255,9 +264,7 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 			StatsData = stats,
 			AttachData = GetCurrAttachData(),
 			LocalPosition = LocalPosition.ToFloatArray(),
-			LocalRotation = LocalRotation.ToFloatArray(),
-			Velocity = Velocity.ToFloatArray(),
-			AngularVelocity = AngularVelocity.ToFloatArray()
+			LocalRotation = LocalRotation.ToFloatArray()
 		};
 	}
 
@@ -411,6 +418,7 @@ public class DynamicObject : SpaceObjectTransferable, IPersistantObject
 			sceneData.AuxData.Tier = tier;
 		}
 		DynamicObject dobj = await CreateDynamicObjectAsync(sceneData, parent, 0L, ignoreSpawnSettings: true);
+		dobj.IsSimulated = true;
 		if (dobj.Item == null)
 		{
 			return true;

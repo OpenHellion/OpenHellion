@@ -1,5 +1,9 @@
 using System;
 using OpenHellion;
+using OpenHellion.Math;
+using OpenHellion.Net;
+using OpenHellion.Network.Messages;
+using OpenHellion.Utility;
 using UnityEngine;
 using ZeroGravity.CharacterMovement;
 using ZeroGravity.LevelDesign;
@@ -8,6 +12,10 @@ namespace ZeroGravity.Objects
 {
 	public abstract class SpaceObjectTransferable : SpaceObject
 	{
+		protected const float SendMovementInterval = 0.1f;
+
+		protected const float ClaimTimeout = 0.3f;
+
 		[SerializeField] protected TransitionTriggerHelper TransitionTrigger;
 
 		private Vector3 _gravity;
@@ -19,6 +27,10 @@ namespace ZeroGravity.Objects
 		private bool _gravitySet;
 
 		protected bool IsDestroying;
+
+		protected float SendMovementTime;
+
+		protected float ClaimTime = float.NegativeInfinity;
 
 		public Vector3 Gravity => Parent == null ? _gravity : Parent.transform.rotation * _gravity;
 
@@ -116,6 +128,51 @@ namespace ZeroGravity.Objects
 			{
 				UpdateGravity();
 			}
+		}
+
+		protected void SendMovement(Rigidbody body)
+		{
+			SendMovementTime = Time.fixedTime;
+			NetworkController.Send(new MoveObjectRequest
+			{
+				Guid = Guid,
+				ParentGuid = Parent.Guid,
+				Position = transform.localPosition.ToArray(),
+				Rotation = transform.localRotation.ToArray(),
+				Velocity = transform.parent.InverseTransformDirection(body.linearVelocity).ToArray(),
+				AngularVelocity = transform.parent.InverseTransformDirection(body.angularVelocity).ToArray(),
+				IsSimulated = !body.isKinematic
+			});
+		}
+
+		protected void SendLeftVessel(SpaceObjectVessel mainVessel, Rigidbody body)
+		{
+			NetworkController.Send(new MoveObjectRequest
+			{
+				Guid = Guid,
+				ParentGuid = PivotGuid.FromChildGuid(Guid),
+				Position = (transform.position - mainVessel.transform.position).ToArray(),
+				Rotation = transform.rotation.ToArray(),
+				Velocity = body.linearVelocity.ToArray(),
+				AngularVelocity = body.angularVelocity.ToArray(),
+				IsSimulated = false
+			});
+		}
+
+		protected ArtificialBody GetOrCreateReportedParent(long parentGuid, SpaceObjectType pivotType)
+		{
+			if (World.TryGetSpaceObject(parentGuid, out ArtificialBody reportedParent))
+			{
+				return reportedParent;
+			}
+
+			ArtificialBody bodyWeAreLeaving = Parent is SpaceObjectVessel vessel ? vessel.MainVessel : Parent as ArtificialBody;
+			if (bodyWeAreLeaving == null || parentGuid != PivotGuid.FromChildGuid(Guid))
+			{
+				return null;
+			}
+
+			return Pivot.Create(pivotType, Guid, bodyWeAreLeaving, isMainObject: false);
 		}
 
 		protected virtual void OnDestroy()

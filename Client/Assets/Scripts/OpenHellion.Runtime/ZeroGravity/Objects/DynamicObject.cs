@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using OpenHellion;
 using OpenHellion.Math;
 using OpenHellion.Net;
+using OpenHellion.Simulation;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Rendering.Universal;
@@ -16,14 +17,15 @@ namespace ZeroGravity.Objects
 {
 	[RequireComponent(typeof(Rigidbody))]
 	[RequireComponent(typeof(TransitionTriggerHelper))]
-	public class DynamicObject : SpaceObjectTransferable
+	public class DynamicObject : SpaceObjectTransferable, IClientOwnable
 	{
 		[NonSerialized] public Rigidbody RigidBody;
 
 		private GameObject _collisionDetector;
 
-		// Local physics permission.
-		public bool Master = true;
+		public long OwnerId { get; set; }
+
+		public bool IsOwner => MyPlayer.Instance != null && OwnerId == MyPlayer.Instance.Guid;
 
 		private float _velocityCheckTimer;
 
@@ -32,10 +34,6 @@ namespace ZeroGravity.Objects
 		private Vector3 _movementTargetPosition;
 
 		private Quaternion _movementTargetRotation;
-
-		private Vector3 _movementTargetVelocity;
-
-		private Vector3 _movementTargetAngularVelocity;
 
 		[HideInInspector] public Item Item;
 
@@ -61,7 +59,7 @@ namespace ZeroGravity.Objects
 			get => RigidBody.angularVelocity;
 			set
 			{
-				if (Master)
+				if (IsOwner)
 				{
 					RigidBody.angularVelocity = value;
 				}
@@ -81,7 +79,7 @@ namespace ZeroGravity.Objects
 				base.Parent = value;
 				if (GetParent<MyPlayer>() != null)
 				{
-					Master = true;
+					OwnerId = MyPlayer.Instance.Guid;
 				}
 			}
 		}
@@ -146,19 +144,14 @@ namespace ZeroGravity.Objects
 					_velocityCheckTimer = 0f;
 				}
 			}
-			else if (_movementReceivedTime > 0f)
+			else if (!IsOwner && !IsAttached && _movementReceivedTime > 0f)
 			{
-				// Server owns this object: ease toward the last streamed position and velocity.
 				float num = Time.realtimeSinceStartup - _movementReceivedTime;
 				if (num < 1f)
 				{
 					transform.SetLocalPositionAndRotation(
 						Vector3.Lerp(transform.localPosition, _movementTargetPosition, Mathf.Pow(num, 0.5f)),
 						Quaternion.Slerp(transform.localRotation, _movementTargetRotation, Mathf.Pow(num, 0.5f)));
-					RigidBody.linearVelocity = Vector3.Lerp(RigidBody.linearVelocity,
-						transform.parent.TransformDirection(_movementTargetVelocity), Mathf.Pow(num, 0.5f));
-					RigidBody.angularVelocity = Vector3.Lerp(RigidBody.angularVelocity,
-						transform.parent.TransformDirection(_movementTargetAngularVelocity), Mathf.Pow(num, 0.5f));
 				}
 			}
 		}
@@ -170,25 +163,81 @@ namespace ZeroGravity.Objects
 				return;
 			}
 
+			if (IsOwner && SendMovementTime + SendMovementInterval <= Time.fixedTime)
+			{
+				SendMovement(RigidBody);
+			}
+
 			if (IsInsideSpaceObject && Gravity.IsNotEpsilonZero() && !IsKinematic)
 			{
 				RigidBody.linearVelocity += Gravity * Time.fixedDeltaTime;
 			}
 		}
 
-		// The server is authoritative for any object not currently held in an inventory/attach slot.
-		// Receiving a position hands control back to it: drop local ownership and follow the stream.
-		public void ProcessMovementMessage(long parentGuid, Vector3 position, Quaternion rotation, Vector3 velocity, Vector3 angularVelocity)
+		public void ProcessMovementMessage(long ownerId, long parentGuid, Vector3 position, Quaternion rotation, Vector3 velocity, Vector3 angularVelocity)
 		{
-			if (!IsAttached && parentGuid == Parent.Guid)
+			bool wasOwner = IsOwner;
+			bool isClaimPending = wasOwner && ownerId != OwnerId && Time.time - ClaimTime < ClaimTimeout;
+			if (isClaimPending && (Parent is not Pivot || Parent.Guid == parentGuid))
 			{
-				Master = false;
-				ToggleKinematic(value: true);
-				_movementReceivedTime = Time.realtimeSinceStartup;
-				_movementTargetPosition = position;
-				_movementTargetRotation = rotation;
-				_movementTargetVelocity = velocity;
-				_movementTargetAngularVelocity = angularVelocity;
+				return;
+			}
+
+			OwnerId = ownerId;
+			if (IsAttached || (IsOwner && wasOwner))
+			{
+				return;
+			}
+
+			ToggleKinematic(value: true);
+			if (Parent == null || Parent.Guid != parentGuid)
+			{
+				ArtificialBody reportedParent = GetOrCreateReportedParent(parentGuid, SpaceObjectType.DynamicObjectPivot);
+				if (Item == null || reportedParent == null)
+				{
+					return;
+				}
+
+				Item.AttachToObject(reportedParent, sendAttachMessage: false);
+			}
+
+			if (IsOwner)
+			{
+				Claim();
+				if (!IsKinematic)
+				{
+					RigidBody.linearVelocity = transform.parent.TransformDirection(velocity);
+					RigidBody.angularVelocity = transform.parent.TransformDirection(angularVelocity);
+				}
+
+				return;
+			}
+
+			_movementReceivedTime = Time.realtimeSinceStartup;
+			_movementTargetPosition = position;
+			_movementTargetRotation = rotation;
+		}
+
+		public void Claim()
+		{
+			Claim(Vector3.zero);
+		}
+
+		public void Claim(Vector3 velocityChange)
+		{
+			if (IsDestroying || IsAttached || (OwnerId != 0 && !IsOwner) || Parent is SpaceObjectVessel { OptimizationEnabled: true })
+			{
+				return;
+			}
+
+			bool wasOwner = IsOwner;
+			OwnerId = MyPlayer.Instance.Guid;
+			ToggleKinematic(value: false);
+			RigidBody.linearVelocity += velocityChange;
+			if (!wasOwner)
+			{
+				ClaimTime = Time.time;
+				SendMovement(RigidBody);
 			}
 		}
 
@@ -205,6 +254,12 @@ namespace ZeroGravity.Objects
 			}
 
 			if (attachData == null)
+			{
+				return;
+			}
+
+			// We simulate this object, so it has already been where the server now says it is.
+			if (IsOwner && !IsAttached && !attachData.IsAttached)
 			{
 				return;
 			}
@@ -252,7 +307,7 @@ namespace ZeroGravity.Objects
 
 				Action task = new Action(delegate
 				{
-					if (!myPlayerIsParent || !Master)
+					if (!myPlayerIsParent || !IsOwner)
 					{
 						if (attachData.LocalPosition != null)
 						{
@@ -265,7 +320,7 @@ namespace ZeroGravity.Objects
 						}
 					}
 
-					if (Master)
+					if (IsOwner)
 					{
 						if (attachData.Velocity != null)
 						{
@@ -348,7 +403,7 @@ namespace ZeroGravity.Objects
 
 		public void ToggleKinematic(bool value)
 		{
-			if (!Master && !value)
+			if (!IsOwner && !value)
 			{
 				value = true;
 			}
@@ -431,7 +486,7 @@ namespace ZeroGravity.Objects
 
 		public void AddForce(Vector3 force, ForceMode forceMode)
 		{
-			if (Master && !IsAttached)
+			if (IsOwner && !IsAttached)
 			{
 				if (IsKinematic)
 				{
@@ -444,7 +499,7 @@ namespace ZeroGravity.Objects
 
 		public void AddTorque(Vector3 torque)
 		{
-			if (Master && !IsAttached)
+			if (IsOwner && !IsAttached)
 			{
 				if (IsKinematic)
 				{
@@ -457,7 +512,7 @@ namespace ZeroGravity.Objects
 
 		public void AddTorque(Vector3 torque, ForceMode forceMode)
 		{
-			if (Master && !IsAttached && !IsKinematic)
+			if (IsOwner && !IsAttached && !IsKinematic)
 			{
 				RigidBody.AddTorque(torque, forceMode);
 			}
@@ -510,8 +565,6 @@ namespace ZeroGravity.Objects
 				{
 					dynamicObject.SetParentTransferableObjectsRoot();
 					dynamicObject.transform.SetLocalPositionAndRotation(details.LocalPosition.ToVector3(), details.LocalRotation.ToQuaternion());
-					dynamicObject.RigidBody.linearVelocity = dynamicObject.transform.parent.TransformDirection(details.Velocity.ToVector3());
-					dynamicObject.RigidBody.angularVelocity = dynamicObject.transform.parent.TransformDirection(details.AngularVelocity.ToVector3());
 				}
 
 				world.AddSpaceObject(dynamicObject);
@@ -556,54 +609,38 @@ namespace ZeroGravity.Objects
 
 		public override void EnterVessel(SpaceObjectVessel vessel)
 		{
-			if (!IsAttached)
+			if (IsOwner && !IsAttached && Parent != vessel)
 			{
-				bool parentChanged = Parent != vessel;
 				Pivot pivotWeAreLeaving = Parent as Pivot;
 				Parent = vessel;
 				transform.parent = vessel.TransferableObjectsRoot.transform;
 				if (pivotWeAreLeaving != null)
 				{
+					RigidBody.linearVelocity += pivotWeAreLeaving.Velocity - vessel.Velocity;
 					World.RemoveSpaceObject(pivotWeAreLeaving);
 					Destroy(pivotWeAreLeaving.gameObject);
 				}
 
-				// The server only learns about vessel membership from us, the same way ExitVessel and
-				// DockedVesselParentChanged report it.
-				if (parentChanged)
-				{
-					World.SolarSystem.SendCommand(StateUpdateRequest.CommandType.Relocate, Guid, vessel.Guid, position: transform.localPosition, rotation: transform.localRotation);
-				}
+				SendMovement(RigidBody);
 			}
 		}
 
 		/// <inheritdoc/>
 		public override void ExitVessel(bool forceExit)
 		{
-			if (Parent is Pivot { Type: SpaceObjectType.DynamicObjectPivot } || (IsAttached && !forceExit))
+			if (IsOwner && !IsAttached && Parent is SpaceObjectVessel vessel)
 			{
-				return;
+				SendLeftVessel(vessel.MainVessel, RigidBody);
 			}
-
-			ArtificialBody artificialBody = GetParent<ArtificialBody>();
-			if (artificialBody is SpaceObjectVessel parentVessel)
-			{
-				artificialBody = parentVessel.MainVessel;
-			}
-
-			if (artificialBody == null)
-			{
-				Debug.LogErrorFormat("Cannot exit vessel, cannot find parents artificial body {0}, {1}", name, Guid);
-				return;
-			}
-
-			Parent = Pivot.Create(SpaceObjectType.DynamicObjectPivot, Guid, artificialBody, isMainObject: false);
-			SetParentTransferableObjectsRoot();
-			World.SolarSystem.SendCommand(StateUpdateRequest.CommandType.Relocate, Guid, Parent.Guid, position: transform.localPosition, rotation: transform.localRotation);
 		}
 
 		public override void DockedVesselParentChanged(SpaceObjectVessel vessel)
 		{
+			if (!IsOwner)
+			{
+				return;
+			}
+
 			if (IsAttached)
 			{
 				Debug.LogErrorFormat("Attached object changed parent {0}, {1}, {2}, {3}", Parent.Guid, Parent.Type, vessel.Guid, vessel.Type);
@@ -611,13 +648,14 @@ namespace ZeroGravity.Objects
 
 			Parent = vessel;
 			transform.parent = vessel.TransferableObjectsRoot.transform;
-			World.SolarSystem.SendCommand(StateUpdateRequest.CommandType.Relocate, Guid, vessel.Guid, position: transform.localPosition, rotation: transform.localRotation);
+			SendMovement(RigidBody);
 		}
 
 		public override void OnGravityChanged(Vector3 oldGravity)
 		{
 			if (oldGravity != Vector3.zero && Gravity.IsEpsilonEqual(Vector3.zero))
 			{
+				Claim();
 				AddForce(
 					new Vector3(UnityEngine.Random.Range(0.001f, 0.05f), UnityEngine.Random.Range(0.001f, 0.05f),
 						UnityEngine.Random.Range(0.001f, 0.05f)), ForceMode.Impulse);
@@ -630,19 +668,11 @@ namespace ZeroGravity.Objects
 		{
 			if (!IsAttached && IsKinematic)
 			{
-				ToggleKinematic(value: false);
-				SpaceObjectTransferable componentInParent =
-					coli.gameObject.GetComponentInParent<SpaceObjectTransferable>();
-				if (componentInParent is MyPlayer)
+				SpaceObjectTransferable hitBy = coli.gameObject.GetComponentInParent<SpaceObjectTransferable>();
+				if (IsOwner || hitBy is MyPlayer || (hitBy is IClientOwnable ownable && ownable.OwnerId == MyPlayer.Instance.Guid))
 				{
-					Master = true;
+					Claim(coli.relativeVelocity);
 				}
-				else if (componentInParent is DynamicObject && (componentInParent as DynamicObject).Master)
-				{
-					Master = true;
-				}
-
-				AddForce(coli.relativeVelocity, ForceMode.VelocityChange);
 			}
 		}
 
@@ -676,7 +706,7 @@ namespace ZeroGravity.Objects
 				DynamicObject componentInParent = collider.GetComponentInParent<DynamicObject>();
 				if (componentInParent != null && !componentInParent.IsAttached && componentInParent.IsKinematic)
 				{
-					ToggleKinematic(value: false);
+					Claim();
 					componentInParent.CheckNearbyObjects(alreadyTraversed);
 				}
 			}

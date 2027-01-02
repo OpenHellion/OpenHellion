@@ -39,7 +39,7 @@ namespace ZeroGravity.LevelDesign
 			}
 
 			DynamicObject componentInParent = coli.GetComponentInParent<DynamicObject>();
-			if (componentInParent != null && componentInParent.Master && !componentInParent.IsAttached)
+			if (componentInParent != null && componentInParent.IsOwner && !componentInParent.IsAttached)
 			{
 				if (componentInParent.IsKinematic)
 				{
@@ -66,7 +66,7 @@ namespace ZeroGravity.LevelDesign
 			}
 
 			DynamicObject componentInParent = coli.GetComponentInParent<DynamicObject>();
-			if (componentInParent != null && componentInParent.Master && !componentInParent.IsAttached)
+			if (componentInParent != null && componentInParent.IsOwner && !componentInParent.IsAttached)
 			{
 				if (componentInParent.IsKinematic)
 				{

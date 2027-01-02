@@ -907,7 +907,6 @@ public sealed class Server
 		EventSystem.AddSyncRequestListener<PlayerSpawnRequest>(PlayerSpawnRequestListener);
 		EventSystem.AddSyncRequestListener<AvailableSpawnPointsRequest>(AvailableSpawnPointsRequestListener);
 		EventSystem.AddSyncRequestListener<ObjectsInfoRequest>(ObjectsInfoRequestListener);
-		EventSystem.AddListener<StateUpdateRequest>(SolarSystem.StateUpdateRequestListener);
 		EventSystem.AddSyncRequestListener<ChatMessage>(ChatMessageListener);
 		EventSystem.AddListener<TransferResourceMessage>(TransferResourcesMessageListener);
 		EventSystem.AddListener<FabricateItemMessage>(FabricateItemMessageListener);

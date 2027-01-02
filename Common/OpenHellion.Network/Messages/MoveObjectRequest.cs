@@ -39,10 +39,10 @@ namespace OpenHellion.Network.Messages
 
 		public float[] AngularVelocity;
 
-		// When > 0, the object is velocity-coupled to this body (the player "sticking" to a vessel
-		// in zero-G).
 		public long StabiliseToTargetGuid;
 
 		public float ImpactVelocity;
+
+		public bool IsSimulated;
 	}
 }

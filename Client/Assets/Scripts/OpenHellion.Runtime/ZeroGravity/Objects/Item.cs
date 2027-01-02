@@ -690,7 +690,7 @@ namespace ZeroGravity.Objects
 
 			if (spaceObject is OtherPlayer)
 			{
-				DynamicObj.Master = false;
+				DynamicObj.OwnerId = 0;
 				DynamicObj.ToggleKinematic(value: true);
 			}
 
@@ -768,7 +768,7 @@ namespace ZeroGravity.Objects
 			{
 				if (!DynamicObj.IsAttached)
 				{
-					if (!myPlayerIsParent || !DynamicObj.Master)
+					if (!myPlayerIsParent || !DynamicObj.IsOwner)
 					{
 						if (data.LocalPosition != null)
 						{
@@ -781,7 +781,7 @@ namespace ZeroGravity.Objects
 						}
 					}
 
-					if (DynamicObj.Master)
+					if (DynamicObj.IsOwner)
 					{
 						if (data.Velocity != null)
 						{
@@ -1693,9 +1693,8 @@ namespace ZeroGravity.Objects
 							}
 
 							Vector3 vector = transform.position - target;
-							colliderOverlaped.GetComponentInParent<DynamicObject>().AddForce(
-								vector.normalized * (1f - ExplosionRadius / vector.magnitude) * ExplosionImpulse,
-								ForceMode.Impulse);
+							componentInParent.DynamicObj.Claim(
+								vector.normalized * (1f - ExplosionRadius / vector.magnitude) * ExplosionImpulse / componentInParent.DynamicObj.Mass);
 							return true;
 						}
 

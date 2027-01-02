@@ -7,10 +7,11 @@ using ZeroGravity.CharacterMovement;
 using ZeroGravity.LevelDesign;
 using OpenHellion.Math;
 using OpenHellion.Network.Messages;
+using OpenHellion.Simulation;
 
 namespace ZeroGravity.Objects
 {
-	public class Corpse : SpaceObjectTransferable
+	public class Corpse : SpaceObjectTransferable, IClientOwnable
 	{
 		private class CorpsePart
 		{
@@ -20,6 +21,10 @@ namespace ZeroGravity.Objects
 		}
 
 		public Inventory Inventory;
+
+		public long OwnerId { get; set; }
+
+		public bool IsOwner => MyPlayer.Instance != null && OwnerId == MyPlayer.Instance.Guid;
 
 		[SerializeField] private RagdollHelper ragdollComponent;
 
@@ -37,15 +42,13 @@ namespace ZeroGravity.Objects
 
 		private Dictionary<byte, CorpsePart> corpseParts = new Dictionary<byte, CorpsePart>();
 
+		private float _velocityCheckTimer;
+
 		private float _movementReceivedTime = -1f;
 
 		private Vector3 _movementTargetPosition;
 
 		private Quaternion _movementTargetRotation;
-
-		private Vector3 _movementTargetVelocity;
-
-		private Vector3 _movementTargetAngularVelocity;
 
 		private GameObject hairObject;
 
@@ -102,6 +105,7 @@ namespace ZeroGravity.Objects
 			corpse.SetKinematic(toggle: false);
 			corpseGameObject.SetActive(value: true);
 			corpse.ragdollComponent.ToggleRagdoll(enabled: true, corpse);
+			corpse.ToggleKinematic(value: true);
 
 			// Register before spawning the loot.
 			world.AddSpaceObject(corpse);
@@ -240,6 +244,7 @@ namespace ZeroGravity.Objects
 
 			animHelper.GetBone(AnimatorHelper.HumanBones.Hips).localPosition = previousBones[AnimatorHelper.HumanBones.Hips].localPosition;
 			ragdollComponent.ToggleRagdoll(enabled: true, this);
+			ToggleKinematic(!IsOwner);
 		}
 
 		public void AddForce(Vector3 force, ForceMode forceMode)
@@ -260,12 +265,22 @@ namespace ZeroGravity.Objects
 
 		public void AddForce(Rigidbody rbody, Vector3 force, ForceMode forceMode)
 		{
+			if (!IsOwner)
+			{
+				return;
+			}
+
 			rbody.isKinematic = false;
 			rbody.AddForce(force, forceMode);
 		}
 
 		public void AddTorque(Rigidbody rbody, Vector3 torque, ForceMode forceMode)
 		{
+			if (!IsOwner)
+			{
+				return;
+			}
+
 			rbody.isKinematic = false;
 			rbody.AddTorque(torque, forceMode);
 		}
@@ -276,24 +291,91 @@ namespace ZeroGravity.Objects
 			World.RemoveSpaceObject(this);
 		}
 
-		public void ProcessMovementMessage(long parentGuid, Vector3 position, Quaternion rotation, Vector3 velocity, Vector3 angularVelocity)
+		public void ProcessMovementMessage(long ownerId, long parentGuid, Vector3 position, Quaternion rotation, Vector3 velocity, Vector3 angularVelocity)
 		{
-			if (parentGuid != Parent.Guid)
+			bool wasOwner = IsOwner;
+			bool isClaimPending = wasOwner && ownerId != OwnerId && Time.time - ClaimTime < ClaimTimeout;
+			if (isClaimPending && (Parent is not Pivot || Parent.Guid == parentGuid))
+			{
+				return;
+			}
+
+			OwnerId = ownerId;
+			if (IsOwner && wasOwner)
 			{
 				return;
 			}
 
 			ToggleKinematic(value: true);
+			if (Parent.Guid != parentGuid)
+			{
+				ArtificialBody reportedParent = GetOrCreateReportedParent(parentGuid, SpaceObjectType.CorpsePivot);
+				if (reportedParent == null)
+				{
+					return;
+				}
+
+				ChangeParent(reportedParent);
+			}
+
+			if (IsOwner)
+			{
+				Claim();
+				if (!IsKinematic)
+				{
+					RigidBody.linearVelocity = transform.parent.TransformDirection(velocity);
+					RigidBody.angularVelocity = transform.parent.TransformDirection(angularVelocity);
+				}
+
+				return;
+			}
+
 			_movementReceivedTime = Time.time;
 			_movementTargetPosition = position;
 			_movementTargetRotation = rotation;
-			_movementTargetVelocity = velocity;
-			_movementTargetAngularVelocity = angularVelocity;
+		}
+
+		public void Claim()
+		{
+			Claim(Vector3.zero);
+		}
+
+		public void Claim(Vector3 velocityChange)
+		{
+			if (IsDestroying || (OwnerId != 0 && !IsOwner) || Parent is SpaceObjectVessel { OptimizationEnabled: true })
+			{
+				return;
+			}
+
+			bool wasOwner = IsOwner;
+			OwnerId = MyPlayer.Instance.Guid;
+			ToggleKinematic(value: false);
+			RigidBody.linearVelocity += velocityChange;
+			if (!wasOwner)
+			{
+				ClaimTime = Time.time;
+				SendMovement(RigidBody);
+			}
+		}
+
+		private void ChangeParent(ArtificialBody newParent)
+		{
+			Pivot pivotWeAreLeaving = Parent as Pivot;
+			Parent = newParent;
+			if (pivotWeAreLeaving != null)
+			{
+				World.RemoveSpaceObject(pivotWeAreLeaving);
+				Destroy(pivotWeAreLeaving.gameObject);
+			}
 		}
 
 		public override void DockedVesselParentChanged(SpaceObjectVessel vessel)
 		{
-			Parent = vessel;
+			if (IsOwner)
+			{
+				ChangeParent(vessel);
+				SendMovement(RigidBody);
+			}
 		}
 
 		public override void OnGravityChanged(Vector3 oldGravity)
@@ -307,34 +389,24 @@ namespace ZeroGravity.Objects
 
 		public override void EnterVessel(SpaceObjectVessel vessel)
 		{
-			if (!IsKinematic && !(vessel == null))
+			if (IsOwner && vessel != null && Parent != vessel)
 			{
-				Pivot pivotWeAreLeaving = Parent as Pivot;
-				Parent = vessel;
-				if (pivotWeAreLeaving != null)
+				if (Parent is Pivot pivotWeAreLeaving)
 				{
-					World.RemoveSpaceObject(pivotWeAreLeaving);
-					Destroy(pivotWeAreLeaving.gameObject);
+					RigidBody.linearVelocity += pivotWeAreLeaving.Velocity - vessel.Velocity;
 				}
+
+				ChangeParent(vessel);
+				SendMovement(RigidBody);
 			}
 		}
 
 		/// <inheritdoc/>
 		public override void ExitVessel(bool forceExit)
 		{
-			if (!IsKinematic)
+			if (IsOwner && Parent is SpaceObjectVessel vessel)
 			{
-				ArtificialBody artificialBody = Parent is not SpaceObjectVessel
-					? Parent as ArtificialBody
-					: (Parent as SpaceObjectVessel).MainVessel;
-				if (artificialBody == null)
-				{
-					Debug.LogError("Corpse cannot exit vessel, cannot find parents artificial body" + name + Guid);
-				}
-				else
-				{
-					Parent = Pivot.Create(SpaceObjectType.CorpsePivot, Guid, artificialBody, isMainObject: false);
-				}
+				SendLeftVessel(vessel.MainVessel, RigidBody);
 			}
 		}
 
@@ -377,21 +449,45 @@ namespace ZeroGravity.Objects
 			corpseParts[hipsKey].Trans.parent = parent;
 
 			float num = Time.time - _movementReceivedTime;
-			if (_movementReceivedTime > 0f && num < 1f)
+			if (!IsKinematic)
+			{
+				if (RigidBody.linearVelocity.IsEpsilonEqual(Vector3.zero, 0.1f) && RigidBody.angularVelocity.IsEpsilonEqual(Vector3.zero, 0.5f))
+				{
+					_velocityCheckTimer += Time.deltaTime;
+					if (_velocityCheckTimer > 1f)
+					{
+						ToggleKinematic(value: true);
+					}
+				}
+				else
+				{
+					_velocityCheckTimer = 0f;
+				}
+			}
+			else if (!IsOwner && _movementReceivedTime > 0f && num < 1f)
 			{
 				transform.localPosition = Vector3.Lerp(transform.localPosition, _movementTargetPosition,
 					Mathf.Pow(num, 0.5f));
 				transform.localRotation = Quaternion.Slerp(transform.localRotation,
 					_movementTargetRotation, Mathf.Pow(num, 0.5f));
-				RigidBody.linearVelocity = Vector3.Lerp(RigidBody.linearVelocity,
-					transform.parent.TransformDirection(_movementTargetVelocity), Mathf.Pow(num, 0.5f));
-				RigidBody.angularVelocity = Vector3.Lerp(RigidBody.angularVelocity,
-					transform.parent.TransformDirection(_movementTargetAngularVelocity), Mathf.Pow(num, 0.5f));
+			}
+		}
+
+		private void FixedUpdate()
+		{
+			if (IsOwner && !IsDestroying && SendMovementTime + SendMovementInterval <= Time.fixedTime)
+			{
+				SendMovement(RigidBody);
 			}
 		}
 
 		public void ToggleKinematic(bool value)
 		{
+			if (!value)
+			{
+				_velocityCheckTimer = 0f;
+			}
+
 			RigidBody.isKinematic = value;
 		}
 
@@ -399,7 +495,7 @@ namespace ZeroGravity.Objects
 		{
 			if (IsKinematic)
 			{
-				AddForce(relativeVelocity, ForceMode.VelocityChange);
+				Claim(relativeVelocity);
 			}
 		}
 	}

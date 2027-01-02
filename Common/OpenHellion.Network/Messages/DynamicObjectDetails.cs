@@ -17,9 +17,5 @@ namespace OpenHellion.Network.Messages
 		public float[] LocalPosition;
 
 		public float[] LocalRotation;
-
-		public float[] Velocity;
-
-		public float[] AngularVelocity;
 	}
 }
